@@ -1,8 +1,8 @@
-# Vastu Rules Handbook — BK-01 + BK-02 + BK-03 (v0.3)
+# Vastu Rules Handbook — BK-01 + BK-02 + BK-03 + BK-04 (v0.4)
 
-Source: *Handbook of Vastu* by B. Niranjan Babu (`BK-01`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`) + *Elemental Balancing Through Colours in Vastu Shastra (Journal Paper)* (`BK-03`)  
-Tradition Profiles: `BK-01:Classical_8Dir_NiranjanBabu` | `BK-02:Modern_16Zone_32Entrance` | `BK-03:Modern_16Zone_ElementalColor`  
-Stage: Stage 3 (v0.3 — Stage 1 `BK-01` + Stage 2 `BK-02` preserved intact + `BK-03` diff-merge)
+Source: *Handbook of Vastu* by B. Niranjan Babu (`BK-01`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`) + *Elemental Balancing Through Colours in Vastu Shastra (Journal Paper)* (`BK-03`) + *Correct Vastu Energy Zone Gridding Methodology (IJSREM Paper)* (`BK-04`)  
+Tradition Profiles: `BK-01:Classical_8Dir_NiranjanBabu` | `BK-02:Modern_16Zone_32Entrance` | `BK-03:Modern_16Zone_ElementalColor` | `BK-04:Geometric_Gridding_Methodology`  
+Stage: Stage 4 (v0.4 — Stages 1–3 `BK-01`–`BK-03` preserved intact + `BK-04` diff-merge)
 
 ---
 
@@ -75,6 +75,13 @@ Stage: Stage 3 (v0.3 — Stage 1 `BK-01` + Stage 2 `BK-02` preserved intact + `B
 - **Creation cycle (`RULE-BK03-0006`, `[BK-03 | p.003]`):** `SPACE → WATER → AIR → FIRE → EARTH → SPACE` (resolves creation cycle of `OQ-056`).
 - **Destruction / Anti-Element pairs (`RULE-BK03-0007`, `[BK-03 | p.003]`):** Directed destruction edges `EARTH → WATER`, `WATER → FIRE`, `FIRE → SPACE`; symmetric anti-element pairs `{WATER, FIRE}`, `{WATER, EARTH}`, `{AIR, SPACE}`, `{FIRE, SPACE}` (ambiguity in `"so is earth"` after `Air-Space` logged in `OQ-057`).
 - **32-entrance angular division (`RULE-BK03-0010`, `[BK-03 | p.004]`):** `32` entrance padas at `11.25°` each (`8` per cardinal direction; `32 × 11.25° = 360.0°`), resolving the `11.25°` literal arc width in `OQ-054`.
+
+### 1.8 Comparative Gridding Geometry & Angular Projection Mathematics (BK-04)
+
+- **Equal-Angle `Shakti Chakra` (`RULE-BK04-0001`, `[BK-04 | p.001]`):** `16 zones = 360° / 16 = 22.5°`; `32 entrances = 22.5° / 2 = 11.25°` (resolves literal `22.5°` and `11.25°` strings in `OQ-054`, while rejected by `BK-04` under `CONFLICT-014`).
+- **True North Anchor (`RULE-BK04-0003`, `[BK-04 | p.002]`):** `0°` True North bisects `N5` (`Soma`) in half (`4` cells west, `4` cells east, center cell split in two), conflicting with `BK-02` `N4`/`N5` boundary at `0°` (`CONFLICT-015`).
+- **Two-Step Rectangular Plot Gridding (`RULE-BK04-0004`, `[BK-04 | p.002]`):** Step 1: centered `9×9` square grid of side `MIN(plot.length, plot.width)`; Step 2: extend radial lines from center to cut plot corners (closed-form algebraic projection omitted, `OQ-061`).
+- **Unequal `81-Padvinyaas` 16-Zone Angular Table (`RULE-BK04-0005`, `[BK-04 | p.003]`):** Repeating per `90°` quadrant: `N/E/S/W = 24.8°`, `NNE/ESE/SSW/WNW = 22.7°`, `NE/SE/SW/NW = 23.1°`, `ENE/SSE/WSW/NNW = 19.4°` (`4 × 90.0° = 360.0°`; unrounded CAD derivation omitted, `OQ-062`).
 
 ---
 
@@ -456,6 +463,13 @@ Stage: Stage 3 (v0.3 — Stage 1 `BK-01` + Stage 2 `BK-02` preserved intact + `B
 | `N6` | North | `DEFECT` | Poor social connection; obstinate and rude nature | `RULE-BK03-0013` | `[BK-03 | p.006]` |
 | `N7` | North | `DEFECT` | Challenges for girls, unlawful/unfair means, dishonour | `RULE-BK03-0014` | `[BK-03 | p.007]` |
 | `N8` | North | `IDEAL` | Higher bank balance | `RULE-BK03-0014` | `[BK-03 | p.007]` |
+
+### 2.16 Gridding Methodology Comparison & Boundary Formulas Table (BK-04)
+
+| Method Name | Geometry Type | Square (`1:1`) Behavior | Rectangular (`L != W`) Behavior | Centroid / Origin Definition | Entrance / Zone Assignment | Rule IDs | Citations |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `EQUAL_ANGLE_SHAKTI_CHAKRA` (critiqued in `BK-04`) | Polar equal-angle radial (`360/16 = 22.5°`, `360/32 = 11.25°`) | `BK-04` reports bar-chart distortion (`147` vs `207` on `0°` N square) | Unequal edge lengths; NOT_SPECIFIED_IN_BK04 beyond critique | Plot center; Fig 4 shows `N5` on `[0°, 11.25°]` (vs `BK-02` `N4`/`N5` edge at `0°`) | `16` equal `22.5°` zones, `32` equal `11.25°` padas (`CONFLICT-014`, `CONFLICT-015`) | `RULE-BK04-0001`, `RULE-BK04-0002`, `RULE-BK04-0003` | `[BK-04 | p.001]`, `[BK-04 | p.002]` |
+| `UNEQUAL_81_PADVINYAAS` (`BK-04` recommended) | `9 × 9` (`81`-cell) grid with unequal radial spans (`24.8° / 22.7° / 23.1° / 19.4°` per quadrant) | `12` non-corner zones equal; `4` corner zones higher (2 energy fields each, `OQ-064`); balanced within `[Min.FlowLine, HighflowLine]` (`OQ-063`) | Step 1: centered square `MIN(L, W)`; Step 2: extend rays to plot corners (`OQ-061`) | Plot center; `0°` True North bisects `N5` (`Soma`) in half | `32` outer entrances; `16` unequal zones summing to `360.0°` (`CONFLICT-016`) | `RULE-BK04-0001`, `RULE-BK04-0003`–`RULE-BK04-0007` | `[BK-04 | p.001]`–`[BK-04 | p.004]` |
 
 ---
 
@@ -6986,6 +7000,204 @@ Stage: Stage 3 (v0.3 — Stage 1 `BK-01` + Stage 2 `BK-02` preserved intact + `B
   book_rationale: "BK-02 assigns concrete functional verbs to every supported and holding Astro-Vastu aspect angle."
 ```
 
+### 3.10 Comparative Gridding Geometry & 81-Padvinyaas Rules (BK-04)
+
+#### BK-04 Rules
+
+```yaml
+- rule_id: "RULE-BK04-0001"
+  title: "81-Padvinyaas unequal gridding principle vs equal 22.5/11.25 Shakti Chakra"
+  domain: "GRIDDING_GEOMETRY"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.gridding_method"
+    - "engine_config.zone_model"
+    - "plot.polygon_vertices"
+  condition_expression: "IF engine_config.gridding_method == 'UNEQUAL_81_PADVINYAAS' THEN use 9x9 (81-cell, 32-outer-entrance) unequal angular division ELSE IF engine_config.gridding_method == 'EQUAL_ANGLE_SHAKTI_CHAKRA' THEN use 360/16 = 22.5 deg (16 zones) and 22.5/2 = 11.25 deg (32 entrances)"
+  formula_expression: "equal_zone_deg = 360 / 16 = 22.5; equal_pada_deg = 22.5 / 2 = 11.25; padvinyaas_cells = 9 * 9 = 81; outer_entrances = 32"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "Defines the equal-angle Shakti Chakra (22.5 deg / 11.25 deg) explicitly (answering OQ-054 literal arc text) and flags it as non-compliant in BK-04 in favor of unequal 81-Padvinyaas gridding (CONFLICT-014)."
+  recommendations:
+    allowed_values: ["UNEQUAL_81_PADVINYAAS"]
+    forbidden_values: ["EQUAL_ANGLE_SHAKTI_CHAKRA (under BK-04 profile)"]
+    remedies: ["Switch engine_config.gridding_method to UNEQUAL_81_PADVINYAAS"]
+  exceptions: ["EQUAL_ANGLE_SHAKTI_CHAKRA remains selectable under BK-02 and BK-03 profiles"]
+  conflicts_with: ["CONFLICT-014"]
+  source_page: 1
+  citation: "[BK-04 | p.001]"
+  verbatim_quote: "divide the Entire Circle of 360 degree into 16 Zones = 360/16 = 22.5"
+  book_rationale: "BK-04 rejects equal 22.5/11.25 Shakti Chakra division and prescribes 81-Padvinyaas unequal gridding based on a 9x9 grid."
+
+- rule_id: "RULE-BK04-0002"
+  title: "Equal-angle square-plot bar-chart imbalance defect at 0 deg North"
+  domain: "BAR_CHART"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "orientation.compass_top_edge_deg"
+    - "zone.all_16_area_shares_pct"
+    - "engine_config.gridding_method"
+  condition_expression: "IF plot.length == plot.width AND orientation.compass_top_edge_deg == 0 AND engine_config.gridding_method == 'EQUAL_ANGLE_SHAKTI_CHAKRA' THEN emit BAR_CHART_DISTORTION_WARNING (zones fall outside balanced range)"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "Demonstrates on a 0 deg North square plot that equal-angle slicing produces unequal zone areas falling below the minimum and above the maximum energy flow lines (Fig 3: 147 vs 207); conflicts with BK-02 equal-angle Shakti Chakra baseline (CONFLICT-014)."
+  recommendations:
+    allowed_values: ["UNEQUAL_81_PADVINYAAS (balanced square-plot reference)"]
+    forbidden_values: ["EQUAL_ANGLE_SHAKTI_CHAKRA for square-plot balance baseline"]
+    remedies: ["Apply unequal 81-Padvinyaas sector angles"]
+  exceptions: ["NONE"]
+  conflicts_with: ["CONFLICT-014"]
+  source_page: 2
+  citation: "[BK-04 | p.002]"
+  verbatim_quote: "by equal division of zones, some areas will always be below min. energy flow line"
+  book_rationale: "BK-04 validates gridding correctness by requiring a 0 deg North square plot to stay balanced on the 16-zone area bar chart."
+
+- rule_id: "RULE-BK04-0003"
+  title: "True North (0 deg) bisects N5 (Soma) energy field in half"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "entrance.pada_32"
+    - "orientation.compass_top_edge_deg"
+    - "engine_config.north_anchor_mode"
+  condition_expression: "IF engine_config.north_anchor_mode == 'N5_SOMA_BISECTED_AT_0' THEN True North (0 deg) bisects N5 (Soma) with 4 cells west and 4 cells east; ELSE IF 'N4_N5_BOUNDARY_AT_0' THEN 0 deg sits between N4 and N5"
+  formula_expression: "north_offset(N5_center) = 0.0 deg (4 outer cells left + 0.5 N5 | 0.5 N5 + 4 outer cells right)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "Requires 0 deg True North to bisect the center cell N5 (Soma) in half rather than placing N5 wholly east of 0 deg (0 to 11.25 deg) or placing the boundary between N4 and N5 at 0 deg as in BK-02 (CONFLICT-015)."
+  recommendations:
+    allowed_values: ["N5_SOMA_BISECTED_AT_0 (BK-04 profile)"]
+    forbidden_values: ["N5 wholly within [0, 11.25] deg"]
+    remedies: ["Select engine_config.north_anchor_mode explicitly for profile transparency"]
+  exceptions: ["N4_N5_BOUNDARY_AT_0 remains active under BK-02 profile (RULE-BK02-0006)"]
+  conflicts_with: ["CONFLICT-015"]
+  source_page: 2
+  citation: "[BK-04 | p.002]"
+  verbatim_quote: "0 Degree should divide N5 into 2 parts, whereas in above circular grid, we see N5"
+  book_rationale: "BK-04 aligns True North through the midpoint of N5 (Soma), contrasting directly with BK-02 anchoring N4/N5 at 0 deg."
+
+- rule_id: "RULE-BK04-0004"
+  title: "Two-step rectangular plot (0 deg North) 81-Padvinyaas gridding construction"
+  domain: "GRIDDING_GEOMETRY"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "plot.polygon_vertices"
+    - "engine_config.gridding_method"
+  condition_expression: "IF plot.length != plot.width AND engine_config.gridding_method == 'UNEQUAL_81_PADVINYAAS' THEN step_1: build centered 9x9 square grid of side = MIN(plot.length, plot.width); step_2: extend radial lines from center through square grid vertices to outer plot perimeter corners/edges"
+  formula_expression: "inner_square_side = MIN(plot.length, plot.width) (step-2 radial intersection closed-form equation NOT_SPECIFIED_IN_BK04, OQ-061)"
+  evaluation:
+    status: "FORMULA"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "Prescribes centering an inner square grid sized to the smaller plot side and extending lines from plot center to cut rectangular corners, rescaling outer cells such as E3 (Fig 7); exact vector-projection formula for arbitrary aspect ratios is omitted (OQ-061)."
+  recommendations:
+    allowed_values: ["Centered square of side MIN(length, width) + radial corner extension"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Exact ray-intersection algebra not printed in BK-04 prose (OQ-061)"]
+  conflicts_with: ["CONFLICT-014"]
+  source_page: 2
+  citation: "[BK-04 | p.002]"
+  verbatim_quote: "Find the center of rectangular plot & create square grid taking into account lower dimension"
+  book_rationale: "BK-04 generalizes the 9x9 square 81-Padvinyaas grid to rectangular plots via an inscribed square and corner-extending rays."
+
+- rule_id: "RULE-BK04-0005"
+  title: "Unequal 16-zone angular spans table (81-Padvinyaas CAD degrees)"
+  domain: "ZONE_16"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "zone.code_16"
+    - "engine_config.gridding_method"
+  condition_expression: "IF engine_config.gridding_method == 'UNEQUAL_81_PADVINYAAS' THEN sector_span_deg = {N:24.8, NNE:22.7, NE:23.1, ENE:19.4, E:24.8, ESE:22.7, SE:23.1, SSE:19.4, S:24.8, SSW:22.7, SW:23.1, WSW:19.4, W:24.8, WNW:22.7, NW:23.1, NNW:19.4}"
+  formula_expression: "quadrant_sum = 24.8 + 22.7 + 23.1 + 19.4 = 90.0 deg; total = 4 * 90.0 = 360.0 deg"
+  evaluation:
+    status: "FORMULA"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "Publishes exact CAD-plotted unequal 16-zone widths repeating symmetrically every 90 deg (summing to 360.0 deg) instead of 22.5 deg; Fig 8 OCR also displays 22.73 deg without publishing the exact trigonometric derivation formula (OQ-062)."
+  recommendations:
+    allowed_values: ["24.8 / 22.7 / 23.1 / 19.4 deg quadrant pattern"]
+    forbidden_values: ["22.5 deg uniform width (under BK-04 profile)"]
+    remedies: ["NONE"]
+  exceptions: ["Exact unrounded CAD derivation formula NOT_SPECIFIED_IN_BK04 (OQ-062)"]
+  conflicts_with: ["CONFLICT-014"]
+  source_page: 3
+  citation: "[BK-04 | p.003]"
+  verbatim_quote: "These angles are not equal and definately not 360/16 = 22.5"
+  book_rationale: "BK-04 supplies the concrete 16-zone angular degree table for unequal 81-Padvinyaas gridding."
+
+- rule_id: "RULE-BK04-0006"
+  title: "Square-plot energy flow chart validation using unequal 16-zone spans"
+  domain: "BAR_CHART"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "zone.all_16_area_shares_pct"
+    - "engine_config.gridding_method"
+  condition_expression: "IF engine_config.gridding_method == 'UNEQUAL_81_PADVINYAAS' AND plot.length == plot.width THEN evaluate 16-zone areas against Min.FlowLine, BalancedflowLine, and HighflowLine (all zones expected within balanced band)"
+  formula_expression: "Flow-line threshold equations NOT_SPECIFIED_IN_BK04 (OQ-063; BK-02 Lines of Balance defined in RULE-BK02-0003)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "Re-tests the same square plot from Section 2 using the unequal angles (Fig 9), asserting balanced flow between min and high lines; exact algebraic definitions of BalancedflowLine, HighflowLine, and Min.FlowLine are not printed in text (OQ-063)."
+  recommendations:
+    allowed_values: ["All 16 square-plot zones within [Min.FlowLine, HighflowLine]"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Fig 9 OCR displays numeric ticks (93.9, 104.35, 138, 207, 228.8) without prose equations (OQ-063)"]
+  conflicts_with: ["CONFLICT-014"]
+  source_page: 3
+  citation: "[BK-04 | p.003]"
+  verbatim_quote: "Now to test, we will take the above degrees and create bar chart:"
+  book_rationale: "BK-04 uses the balanced square-plot bar chart as its empirical check that unequal sector spans outperform equal 22.5 deg slicing."
+
+- rule_id: "RULE-BK04-0007"
+  title: "Square-plot 12 equal non-corner zones vs 4 elevated double-field corner zones"
+  domain: "BAR_CHART"
+  tradition_profile: "BK-04:Geometric_Gridding_Methodology"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "zone.code_16"
+    - "zone.all_16_area_shares_pct"
+    - "plot.length"
+    - "plot.width"
+    - "engine_config.gridding_method"
+  condition_expression: "IF engine_config.gridding_method == 'UNEQUAL_81_PADVINYAAS' AND plot.length == plot.width THEN expect 12 non-corner zones equal and 4 corner zones (NE, SE, SW, NW) higher (2 energy fields per corner zone)"
+  formula_expression: "non_corner_count = 12 (equal expected share); corner_count = 4 (2 energy fields each; exact ratio NOT_SPECIFIED_IN_BK04, OQ-064)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK04"
+    effect_summary: "States that on a balanced 0 deg North square plot under 81-Padvinyaas, 12 non-corner zones share equal values while the 4 corner zones carry higher energy because 2 energy fields govern each corner; contrasts with BK-02 uniform 6.25% mean across all 16 zones (CONFLICT-016)."
+  recommendations:
+    allowed_values: ["12 equal non-corner zones + 4 elevated corner zones (NE, SE, SW, NW)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Exact corner-to-non-corner multiplier NOT_SPECIFIED_IN_BK04 (OQ-064)"]
+  conflicts_with: ["CONFLICT-016"]
+  source_page: 4
+  citation: "[BK-04 | p.004]"
+  verbatim_quote: "The reason for 4 zones having more energy is these are corner zones."
+  book_rationale: "BK-04 attributes higher square-plot bar-chart readings in the 4 corner zones to dual energy-field governance per corner."
+```
+
 ---
 
 ## 4. Scoring & Priority Hierarchy (BK-01)
@@ -7009,3 +7221,8 @@ Stage: Stage 3 (v0.3 — Stage 1 `BK-01` + Stage 2 `BK-02` preserved intact + `B
   2. **Zone governing element over room-function color preference (`RULE-BK03-0015`, `[BK-03 | p.007]`):** Elemental color suitability (`Table 2.13`) strictly overrides room-usage aesthetic palettes (`CONFLICT-013`).
   3. **Explicit zone matrix lookup over generic anti-element inference (`RULE-BK03-0016`–`RULE-BK03-0020`, `[BK-03 | p.007]`–`[BK-03 | p.008]`):** Evaluate explicit allowed/forbidden zone lists (`BLUE`, `GREEN`, `RED`, `YELLOW` [flagging `OQ-060` for `SW`], `WHITE`); map `BLACK` to `WATER` (`RULE-BK03-0022`).
   4. **Universal safe fallback (`RULE-BK03-0021`, `[BK-03 | p.008]`):** `CREAM` is `IDEAL` across all 16 zones and serves as the conflict-free neutral recommendation when rooms span multiple zones.
+
+### 4.4 Gridding Algorithm Selection Precedence (BK-04)
+
+- **No numeric composite score (`SCORING_WEIGHTS_NOT_SPECIFIED_IN_BK04`).**
+- **Explicit calculation-mode selection:** Never silently blend equal-angle (`BK-02`/`BK-03`) and unequal `81-Padvinyaas` (`BK-04`) geometry. Select explicitly via `engine_config.gridding_method` (`UNEQUAL_81_PADVINYAAS` vs `EQUAL_ANGLE_SHAKTI_CHAKRA` vs `CLASSICAL_9X9_LINEAR`, `CONFLICT-014`) and `engine_config.north_anchor_mode` (`N5_SOMA_BISECTED_AT_0` vs `N4_N5_BOUNDARY_AT_0`, `CONFLICT-015`).

@@ -98,3 +98,4 @@
 
 | `Anti-Color / Anti-Element` | Color or element belonging to an enemy/destructive element pair relative to a zone's governing element; placing either inside that zone creates a Vastu defect. | `[BK-03 | p.001]`, `[BK-03 | p.003]` |
 | `Creation Cycle (Pancha Tattva)` | Directed generative cycle of the five elements: `Space → Water → Air → Fire → Earth → Space`. | `[BK-03 | p.003]` |
+| `81 Padvinyaas` | `9 × 9` grid (`81` cells, `32` outer entrances) prescribed by `BK-04` as an unequal-angle division methodology yielding quadrant zone spans `{24.8°, 22.7°, 23.1°, 19.4°}`. | `[BK-04 | p.001]`, `[BK-04 | p.003]` |

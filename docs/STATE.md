@@ -73,3 +73,12 @@ Source PDF: `books/BK-03_elemental_color_balancing.pdf` (10 portrait A4 pages ->
 | S3-B02 | p.004-p.006 | DONE | 5 | 2 | 1 | Zones S..NNW (OQ-058 SSE typo, CONFLICT-009 NNW awards vs BK-02 S), 11.25° 32-pada rule (PARTIALLY ANSWERS OQ-054!), entrance verdicts E1-E8/S1-S8/W1-W8/N1-N6 (CONFLICT-010 vs BK-01 9-part walls, OQ-059); RULE-BK03-0009..0013 |
 | S3-B03 | p.007-p.009 | DONE | 9 | 3 | 2 | N7/N8 (COMPLETELY ANSWERS OQ-055!), element color precedence, full Blue/Green/Red/Yellow/White/Cream/Black matrices incl. E/W (ANSWERS OQ-050 colors! OQ-052 still open, OQ-060 SW Yellow), CONFLICT-011..013, p.009 case-study quarantined; RULE-BK03-0014..0022 |
 | S3-B04 | p.010-p.010 | DONE | 0 | 0 | 0 | 0 | NO_RULES (bibliographic References 1-5 on journal p.126) |
+
+## Stage 4 Batches — BK-04
+
+Source PDF: `books/BK-04_gridding_methodology.pdf` (5 PDF pages -> 5 sequential pages, `native=0`, `native+image_ocr=5`, `ocr=0`, `low_text=0`).
+
+| Batch | Page Range | Status | New Rules Count | New Conflicts | OQs Answered | New FR Count | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S4-B01 | p.001-p.003 | DONE | 6 | 2 | 1 | 2 | 81-Padvinyaas vs Shakti Chakra (ANSWERS OQ-054 literal 22.5/11.25 text!), square-plot bar-chart distortion, N5 bisected at 0 deg, rectangular 2-step construction, unequal CAD degree table {24.8,22.7,23.1,19.4}; CONFLICT-014..015; OQ-061..063; RULE-BK04-0001..0006 |
+| S4-B02 | p.004-p.005 | DONE | 1 | 1 | 0 | 1 | 12 equal non-corner vs 4 elevated corner zones (2 fields each, CONFLICT-016, OQ-064); p.004 conclusions/refs/bios + p.005 blank/footer NO_RULES; RULE-BK04-0007 |

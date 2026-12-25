@@ -1,8 +1,8 @@
-# Software Requirements Specification (SRS) — VastuTool v0.3
+# Software Requirements Specification (SRS) — VastuTool v0.4
 
 Standard: IEEE 830 / ISO/IEC/IEEE 29148  
-Version: `0.3 — Stage 3 (BK-01 + BK-02 + BK-03)`  
-Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`)
+Version: `0.4 — Stage 4 (BK-01 + BK-02 + BK-03 + BK-04)`  
+Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`)
 
 ---
 
@@ -474,6 +474,13 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
 | `element.shape` | `enum` | none | `["TRIANGLE","SQUARE","WAVES","CIRCULAR","RECTANGULAR"]` | Derived | `RULE-BK03-0002`–`RULE-BK03-0005` |
 | `color.primary_family` | `enum` | none | `["RED","YELLOW","BLUE","WHITE","GREEN","CREAM","BLACK","OTHER"]` | No | `RULE-BK03-0001`–`RULE-BK03-0005`, `RULE-BK03-0015`–`RULE-BK03-0022` |
 | `entrance.pada_32` | `enum` | none | `["N1".."N8","E1".."E8","S1".."S8","W1".."W8"]` | No | `RULE-BK03-0010`–`RULE-BK03-0014` |
+
+### 3.4 Stage 4 — BK-04 Input Extensions
+
+| Field Path | Type | Unit | Allowed Values / Range | Required | Used By Rules |
+| --- | --- | --- | --- | --- | --- |
+| `engine_config.gridding_method` | `enum` | none | `["EQUAL_ANGLE_SHAKTI_CHAKRA","UNEQUAL_81_PADVINYAAS","CLASSICAL_9X9_LINEAR"]` | Yes | `RULE-BK04-0001`, `RULE-BK04-0002`, `RULE-BK04-0004`–`RULE-BK04-0006` |
+| `engine_config.north_anchor_mode` | `enum` | none | `["N4_N5_BOUNDARY_AT_0","N5_SOMA_BISECTED_AT_0"]` | Yes | `RULE-BK04-0003` |
 
 ---
 
@@ -1775,6 +1782,35 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
   - *Boundary/Edge:* Given `zone.code_16 = "S"`, `zone.element_5 = "FIRE"`, `color.primary_family = "BLACK"`, when evaluated, then emit `DEFECT` (`HIGH`, `WATER` vs `FIRE`).
 - **Linked Rules:** `[RULE-BK03-0015]`, `[RULE-BK03-0016]`, `[RULE-BK03-0017]`, `[RULE-BK03-0018]`, `[RULE-BK03-0019]`, `[RULE-BK03-0020]`, `[RULE-BK03-0021]`, `[RULE-BK03-0022]`
 
+### 4.10 Stage 4 — BK-04 Functional Requirements (`FR-GRD`)
+
+#### `FR-BK04-001` — Selectable Gridding Algorithm & North-Anchor Calculation Mode (`FR-GRD`)
+- **Priority:** `P0`
+- **Exact Inputs:** `engine_config.gridding_method`, `engine_config.north_anchor_mode`, `engine_config.zone_model`, `plot.polygon_vertices`, `entrance.pada_32`, `orientation.compass_top_edge_deg`, `zone.code_16`
+- **Exact Deterministic Logic / Math:** Switch deterministically between `EQUAL_ANGLE_SHAKTI_CHAKRA` (`16 × 22.5°`, `32 × 11.25°`), `UNEQUAL_81_PADVINYAAS` (`{N:24.8, NNE:22.7, NE:23.1, ENE:19.4}` repeated every `90°`, summing to `360.0°`, `RULE-BK04-0001`, `RULE-BK04-0005`), and `CLASSICAL_9X9_LINEAR`. Apply `engine_config.north_anchor_mode`: `N5_SOMA_BISECTED_AT_0` centers `N5` (`Soma`) on `0.0°` (`RULE-BK04-0003`), whereas `N4_N5_BOUNDARY_AT_0` places the `N4`/`N5` edge on `0.0°` (`RULE-BK02-0006`). Emit `CONFLICT-014` and `CONFLICT-015` when modes diverge across traditions.
+- **Acceptance Tests:**
+  - *Normal (square 1:1 plot):* Given `plot.length = 40`, `plot.width = 40`, `compass_top_edge_deg = 0.0`, `gridding_method = "UNEQUAL_81_PADVINYAAS"`, `north_anchor_mode = "N5_SOMA_BISECTED_AT_0"`, when evaluated, then assign quadrant spans `[24.8, 22.7, 23.1, 19.4]` summing to `90.0°` (`360.0°` total), bisect `N5` at `0.0°`, and attach `CONFLICT-014` and `CONFLICT-015`.
+  - *Boundary/Edge (rectangular 1:2 plot):* Given `plot.length = 60`, `plot.width = 30`, `gridding_method = "EQUAL_ANGLE_SHAKTI_CHAKRA"`, when compared against `UNEQUAL_81_PADVINYAAS`, then emit `22.5°` vs `{24.8, 22.7, 23.1, 19.4}` angular diff and attach `CONFLICT-014`.
+- **Linked Rules:** `[RULE-BK04-0001]`, `[RULE-BK04-0003]`, `[RULE-BK04-0005]`
+
+#### `FR-BK04-002` — Rectangular Plot Two-Step 81-Padvinyaas Construction & Bar-Chart Distortion Check (`FR-GRD`)
+- **Priority:** `P0`
+- **Exact Inputs:** `plot.length`, `plot.width`, `plot.polygon_vertices`, `orientation.compass_top_edge_deg`, `zone.all_16_area_shares_pct`, `engine_config.gridding_method`
+- **Exact Deterministic Logic / Math:** On a square plot at `0°` North, flag `BAR_CHART_DISTORTION_WARNING` if `gridding_method == "EQUAL_ANGLE_SHAKTI_CHAKRA"` (`RULE-BK04-0002`, `CONFLICT-014`). On rectangular plots (`plot.length != plot.width`) under `UNEQUAL_81_PADVINYAAS`, execute step 1 (`inner_square_side = MIN(plot.length, plot.width)` centered at plot centroid) and step 2 (extend rays from center to cut outer corners, `RULE-BK04-0004`, attaching `OQ-061` for closed-form equation), then evaluate the 16-zone area flow chart (`RULE-BK04-0006`, attaching `OQ-063` for Fig 9 flow-line equations).
+- **Acceptance Tests:**
+  - *Normal (square 1:1 plot):* Given `plot.length = 50`, `plot.width = 50`, `compass_top_edge_deg = 0.0`, `gridding_method = "EQUAL_ANGLE_SHAKTI_CHAKRA"`, when evaluated, then emit `BAR_CHART_DISTORTION_WARNING` citing `RULE-BK04-0002` and `CONFLICT-014`.
+  - *Boundary/Edge (rectangular 1:2 plot):* Given `plot.length = 60`, `plot.width = 30`, `gridding_method = "UNEQUAL_81_PADVINYAAS"`, when constructed, then set `inner_square_side = 30` (lower dimension), flag ray-extension step with `OQ-061`, and emit `OQ-063` on Fig 9 flow-line thresholds.
+- **Linked Rules:** `[RULE-BK04-0002]`, `[RULE-BK04-0004]`, `[RULE-BK04-0006]`
+
+#### `FR-BK04-003` — Dual-Mode Corner-Zone Baseline & 12-vs-4 Energy-Field Check (`FR-GRD`)
+- **Priority:** `P1`
+- **Exact Inputs:** `zone.code_16`, `zone.all_16_area_shares_pct`, `plot.length`, `plot.width`, `engine_config.gridding_method`
+- **Exact Deterministic Logic / Math:** Under `UNEQUAL_81_PADVINYAAS` on a square plot, separate the `12` non-corner zones (expected equal share) from the `4` corner zones (`NE`, `SE`, `SW`, `NW`, governed by `2` energy fields each, `RULE-BK04-0007`, attaching `OQ-064` because exact multiplier is absent). Flag `CONFLICT-016` when comparing against `BK-02`'s uniform `6.25%` ideal mean (`RULE-BK02-0002`).
+- **Acceptance Tests:**
+  - *Normal (square 1:1 plot):* Given `plot.length = 40`, `plot.width = 40`, `gridding_method = "UNEQUAL_81_PADVINYAAS"`, when evaluated, then partition zones into `12` non-corner and `4` corner zones (`NE`, `SE`, `SW`, `NW`), emit `CONFLICT-016`, and attach `OQ-064`.
+  - *Boundary/Edge (rectangular 1:2 plot):* Given `plot.length = 60`, `plot.width = 30`, `gridding_method = "UNEQUAL_81_PADVINYAAS"`, when evaluated, then skip the square-plot equality assumption and require Step-1/Step-2 rectangular gridding (`FR-BK04-002`).
+- **Linked Rules:** `[RULE-BK04-0007]`
+
 ---
 
 ## 5. Non-Functional Requirements (NFR)
@@ -1850,6 +1886,17 @@ All gaps and internal contradictions below are grounded strictly in `BK-01` and 
 5. **Cross-Book Conflicts (`CONFLICT-008`–`CONFLICT-013`):**
    - All six new conflicts (`CONFLICT-008` `ESE` appliances vs `BK-01` `SE`, `CONFLICT-009` `NNW` awards vs `BK-02` `S`, `CONFLICT-010` 32-pada `11.25°` vs 9-part linear walls, `CONFLICT-011` `RED`/`WHITE` across `ENE`–`SW` vs `BK-02`, `CONFLICT-012` `GREEN` `SE` / `YELLOW` `NW` vs `BK-02`, `CONFLICT-013` element precedence vs `BK-01` room colors) remain tracked dual-profile via `engine_config.tradition_profile` and `engine_config.zone_model` without silent overrides.
 
+### 6.4 Stage 4 — BK-04 Edge Cases & Known Gaps
+
+1. **Rectangular Aspect-Ratio Distortion & Dual-Mode Gridding (`CONFLICT-014`):**
+   - Equal-angle `Shakti Chakra` slicing (`16 × 22.5°`, `32 × 11.25°`, `BK-02`/`BK-03`) differs fundamentally from `BK-04` unequal `81-Padvinyaas` quadrant spans (`{24.8°, 22.7°, 23.1°, 19.4°}`). On non-square plots (`plot.length != plot.width`), `BK-04` prescribes centering a square grid of `MIN(plot.length, plot.width)` and extending corner rays (`RULE-BK04-0004`), without printing the closed-form ray-intersection equation (`OQ-061`).
+2. **Rotated-North Anchor & Bounding-Box vs. Centroid Behavior (`CONFLICT-015`):**
+   - `BK-02` anchors the `N4`/`N5` boundary at `0.0°` (`RULE-BK02-0006`), whereas `BK-04` bisects `N5` (`Soma`) in half at `0.0°` (`RULE-BK04-0003`) — shifting every pada sector by half a pada (`5.625°` on the `11.25°` grid). Both `BK-02` and `BK-04` center the grid on the plot center/area centroid rather than an axis-aligned bounding box; explicit `engine_config.gridding_method` and `engine_config.north_anchor_mode` toggles prevent silent mixing.
+3. **Dual-Mode Diff Reporting (`CONFLICT-016`):**
+   - On a `0°` North square plot, `BK-02` assigns a uniform `6.25%` ideal mean to all 16 zones (`RULE-BK02-0002`), whereas `BK-04` expects `12` equal non-corner zones and `4` elevated corner zones (`NE`, `SE`, `SW`, `NW`; `RULE-BK04-0007`). Audit reports emit the active mode output plus explicit conflict tags (`CONFLICT-014`–`CONFLICT-016`) when comparing traditions.
+4. **Unquantified `BK-04` Details (`OQ-061`–`OQ-064`):**
+   - Missing closed-form rectangular ray-extension algebra (`OQ-061`), unrounded CAD derivation for `{24.8, 22.7, 23.1, 19.4}` vs Fig 8 `22.73°` (`OQ-062`), Fig 9 flow-line threshold equations (`OQ-063`), and exact corner-to-non-corner energy multiplier (`OQ-064`). Note that `BK-01`'s `6` active `BLOCKER`s (`OQ-003`, `OQ-013`, `OQ-021`, `OQ-025`, `OQ-031`, `OQ-047`) remain open after `BK-04`.
+
 ---
 
 ## 7. Stage 1 Scope & Feasibility Assessment
@@ -1922,6 +1969,28 @@ Verified metrics computed by `python scripts/verify_stage3.py` across `BK-01` (`
 | 32-Entrance Pada Verdicts (`FR-E32`) | `HIGH` | Upgraded from `LOW` (Stage 2) to `HIGH`: `OQ-055` resolved in `BK-03` profile with all 32 verdicts (`E1`–`E8`, `S1`–`S8`, `W1`–`W8`, `N1`–`N8`) and explicit `11.25°` pada width (`OQ-054` partially resolved); dual-profile conflict against `BK-01` 9-part linear walls is isolated via `CONFLICT-010`. |
 | Elemental Color Engine (`FR-CLR2`) | `MEDIUM` | Explicit zone suitability matrices cover `BLUE`, `GREEN`, `RED`, `YELLOW`, `WHITE`, universal `CREAM`, and `BLACK`=`WATER` (`OQ-050` resolved for `E`/`W` colors); held at `MEDIUM` pending RGB/hex/HSV definitions (`OQ-052`), `SW` omission in `YELLOW` (`OQ-060`), and `BK-01`/`BK-02` conflict isolation (`CONFLICT-011`–`013`). |
 
+### 7.4 Stage 4 — Combined Scope & Feasibility Audit (`BK-01 + BK-02 + BK-03 + BK-04`)
+
+Verified metrics computed by `python scripts/verify_stage4.py` across `BK-01` (`160` split OCR pages), `BK-02` (`83` native pages), `BK-03` (`10` journal pages), and `BK-04` (`5` pages, `native=0`, `native+image_ocr=5`, `ocr=0`):
+
+| Metric | Stage 1 (`BK-01`) | Stage 2 (`BK-02`) | Stage 3 (`BK-03`) | Stage 4 (`BK-04`) | Combined Total |
+| --- | --- | --- | --- | --- | --- |
+| Pages extracted & reviewed | `160 / 160` | `83 / 83` | `10 / 10` | `5 / 5` (`native+image_ocr=5`) | `258 / 258` |
+| Atomic rules extracted | `201` (`0001`–`0201`) | `27` (`0001`–`0027`) | `22` (`0001`–`0022`) | `7` (`0001`–`0007`) | `257` |
+| `FULLY_DETERMINISTIC` rules | `167` (`83.08%`) | `24` (`88.89%`) | `16` (`72.73%`) | `3` (`42.86%`) | `210` (`81.71%`) |
+| `NEEDS_QUANTIFICATION` rules | `34` (`16.92%`) | `3` (`11.11%`) | `6` (`27.27%`) | `4` (`57.14%`) | `47` (`18.29%`) |
+| Verbatim quote verification | `201 / 201` exact | `27 / 27` exact | `22 / 22` exact | `7 / 7` exact | `257 / 257` exact |
+| Functional Requirements (`FR-*`) | `125` | `13` | `4` | `3` (`FR-BK04-001`–`003`) | `145` |
+| Cross-book conflicts (`CONFLICTS_LOG.md`) | — | `7` (`001`–`007`) | `6` (`008`–`013`) | `3` (`014`–`016`) | `16` |
+| Unique `inputs_required` fields | `374` | `28` new (`2` reused) | `4` new (`5` reused) | `2` new (`8` reused) | `408` |
+| Open Questions (`OPEN_QUESTIONS.md`) | `49` | `7` | `4` | `4` (`1` `MEDIUM`, `3` `LOW`) | `64` (`6` active, `3` resolved `BLOCKER`; `27` `MEDIUM`; `28` `LOW`) |
+
+| Stage 4 Module | Feasibility Rating | Concrete Justification |
+| --- | --- | --- |
+| Calculation-Mode Toggle & North Anchor (`FR-GRD`) | `HIGH` | `engine_config.gridding_method` (`EQUAL_ANGLE_SHAKTI_CHAKRA`, `UNEQUAL_81_PADVINYAAS`, `CLASSICAL_9X9_LINEAR`) and `engine_config.north_anchor_mode` (`N4_N5_BOUNDARY_AT_0`, `N5_SOMA_BISECTED_AT_0`) cleanly isolate `CONFLICT-014`–`016` with exact angular lookup tables (`OQ-054` resolved). |
+| Computational Geometry Engine — Square Plot (`FR-GRD`) | `HIGH` | Equal-angle (`22.5°`/`11.25°`) and unequal `81-Padvinyaas` (`24.8°`/`22.7°`/`23.1°`/`19.4°`, summing to `360.0°`) radial partitions execute in closed-form `O(1)` geometry; pending unrounded CAD formula note (`OQ-062`), Fig 9 threshold formula (`OQ-063`), and corner-zone multiplier (`OQ-064`). |
+| Computational Geometry Engine — Rectangular/Arbitrary Plot (`FR-GRD`) | `MEDIUM` | Centered inner square `MIN(L, W)` is exact; Step-2 radial corner-extension projection lacks a published closed-form vector equation in `BK-04` (`OQ-061`). |
+
 ---
 
 ## 8. Traceability Matrix
@@ -1963,3 +2032,12 @@ Verified metrics computed by `python scripts/verify_stage3.py` across `BK-01` (`
 | `ZONE_16` | `FR-BK03-002`, `FR-BK03-003` | `RULE-BK03-0008`, `RULE-BK03-0009` | `CONFLICT-001`, `CONFLICT-008`, `CONFLICT-009` | `[BK-03 | p.003]`, `[BK-03 | p.004]` |
 | `ENTRANCE_32` | `FR-BK03-003` | `RULE-BK03-0010`, `RULE-BK03-0011`, `RULE-BK03-0012`, `RULE-BK03-0013`, `RULE-BK03-0014` | `CONFLICT-010` | `[BK-03 | p.004]`, `[BK-03 | p.005]`, `[BK-03 | p.006]`, `[BK-03 | p.007]` |
 | `COLOR` | `FR-BK03-002`, `FR-BK03-004` | `RULE-BK03-0001`, `RULE-BK03-0015`, `RULE-BK03-0016`, `RULE-BK03-0017`, `RULE-BK03-0018`, `RULE-BK03-0019`, `RULE-BK03-0020`, `RULE-BK03-0021`, `RULE-BK03-0022` | `CONFLICT-011`, `CONFLICT-012`, `CONFLICT-013` | `[BK-03 | p.001]`, `[BK-03 | p.007]`, `[BK-03 | p.008]`, `[BK-03 | p.009]` |
+
+### 8.4 Stage 4 — BK-04 Traceability Matrix
+
+| Domain | FR IDs | Rule IDs | Conflicts | Source Pages |
+| --- | --- | --- | --- | --- |
+| `GRIDDING_GEOMETRY` | `FR-BK04-001`, `FR-BK04-002` | `RULE-BK04-0001`, `RULE-BK04-0004` | `CONFLICT-014` | `[BK-04 | p.001]`, `[BK-04 | p.002]` |
+| `ORIENTATION` | `FR-BK04-001` | `RULE-BK04-0003` | `CONFLICT-015` | `[BK-04 | p.002]` |
+| `ZONE_16` | `FR-BK04-001` | `RULE-BK04-0005` | `CONFLICT-014` | `[BK-04 | p.003]` |
+| `BAR_CHART` | `FR-BK04-002`, `FR-BK04-003` | `RULE-BK04-0002`, `RULE-BK04-0006`, `RULE-BK04-0007` | `CONFLICT-014`, `CONFLICT-016` | `[BK-04 | p.002]`, `[BK-04 | p.003]`, `[BK-04 | p.004]` |
