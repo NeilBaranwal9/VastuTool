@@ -35,6 +35,16 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ property_input: propertyInput, engine_config: engineConfig, preset }),
     }),
+  analytics: (propertyInput, engineConfig = null, preset = null) =>
+    requestJson("/api/analytics", {
+      method: "POST",
+      body: JSON.stringify({ property_input: propertyInput, engine_config: engineConfig, preset }),
+    }),
+  renderBlueprintPdf: (pdfBase64, page = 1) =>
+    requestJson("/api/blueprint/render-pdf", {
+      method: "POST",
+      body: JSON.stringify({ pdf_base64: pdfBase64, page }),
+    }),
   compare: (propertyInput, presets, overrides = null) =>
     requestJson("/api/compare", {
       method: "POST",

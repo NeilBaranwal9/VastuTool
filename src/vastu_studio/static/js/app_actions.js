@@ -9,8 +9,9 @@ import { renderCompare } from "./compare.js";
 import { addFloorFromCurrent, initProjectFromSingleFloor, loadProjectEnvelope, switchToFloor } from "./floors.js";
 import { redoSnapshot, undoSnapshot } from "./history.js";
 import { renderInspector } from "./inspector.js";
+import { renderReportBuilder } from "./report_builder.js";
 import { openSettingsDrawer, renderSettings } from "./settings.js";
-import { clearStoredLlmConfig, saveLlmConfig, state } from "./state.js";
+import { clearStoredLlmConfig, saveBrandConfig, saveLlmConfig, state } from "./state.js";
 
 function optNum(val) {
   return val === "" ? null : Number(val);
@@ -62,11 +63,32 @@ export function createStudioActions(ctx) {
     uploadBlueprint(file) {
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { state.blueprint.dataUrl = reader.result; renderBuilder(actions); renderCanvas(); };
+      reader.onload = async () => {
+        if (file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf") {
+          try {
+            const pdfRes = await api.renderBlueprintPdf(reader.result, 1);
+            state.blueprintPdf = { base64: reader.result, page: 1, page_count: pdfRes.page_count };
+            state.blueprint.dataUrl = pdfRes.data_url;
+          } catch (err) {
+            state.lastError = `PDF load failed: ${err.message}`;
+          }
+        } else {
+          state.blueprintPdf = null;
+          state.blueprint.dataUrl = reader.result;
+        }
+        renderBuilder(actions); renderCanvas(); renderInspector(actions);
+      };
       reader.readAsDataURL(file);
     },
+    async setBlueprintPage(pageNum) {
+      if (!state.blueprintPdf) return;
+      const pdfRes = await api.renderBlueprintPdf(state.blueprintPdf.base64, Number(pageNum));
+      Object.assign(state.blueprintPdf, { page: pdfRes.page, page_count: pdfRes.page_count });
+      state.blueprint.dataUrl = pdfRes.data_url;
+      renderBuilder(actions); renderCanvas();
+    },
     setBlueprintOpacity(val) { state.blueprint.opacity = val; renderCanvas(); },
-    clearBlueprint() { state.blueprint.dataUrl = null; renderBuilder(actions); renderCanvas(); },
+    clearBlueprint() { state.blueprint.dataUrl = null; state.blueprintPdf = null; renderBuilder(actions); renderCanvas(); },
     setTool(tool) { state.tool = tool; state.draftVertices = []; renderCadToolbar(actions); renderBuilder(actions); renderCanvas(); },
     toggleSnap() { state.snapEnabled = !state.snapEnabled; renderCadToolbar(actions); },
     toggleOrtho() { state.orthoEnabled = !state.orthoEnabled; renderCadToolbar(actions); },
@@ -92,6 +114,25 @@ export function createStudioActions(ctx) {
       if (key === "hasta_standard" && value === "CUSTOM_CM" && !state.engineConfig.custom_hasta_cm) state.engineConfig.custom_hasta_cm = 48.0;
       await runLiveAudit();
     },
+    setSpaceChartTab(tab) { state.spaceChartTab = tab; renderInspector(actions); },
+    setDevtaSearch(q) { state.devtaSearch = q; renderInspector(actions); },
+    selectPada(pada) { state.selectedPada = pada; renderInspector(actions); },
+    focusWorkflow(step) {
+      switchView("studio");
+      if (step === "plan") { state.accordions.plan = true; renderBuilder(actions); }
+      else if (step === "north") { state.accordions.compass = true; renderBuilder(actions); }
+      else if (step === "space") { state.inspectorTab = "zones"; renderInspector(actions); }
+    },
+    openReportBuilder() { renderReportBuilder(actions); document.getElementById("report-modal")?.classList.add("open"); },
+    closeReportBuilder() { document.getElementById("report-modal")?.classList.remove("open"); },
+    updateBrand(patch) { Object.assign(state.brandConfig, patch); saveBrandConfig(state.brandConfig); renderReportBuilder(actions); },
+    uploadBrandLogo(file) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { actions.updateBrand({ logoDataUrl: r.result }); };
+      r.readAsDataURL(file);
+    },
+    toggleReportModule(key, val) { state.reportModules[key] = Boolean(val); },
     setInspectorTab(tab) { state.inspectorTab = tab; renderInspector(actions); },
     setVerdictFilter(key, value) { state.verdictFilter[key] = value; renderInspector(actions); },
     toggleRuleExpand(id) { if (state.expandedRules.has(id)) state.expandedRules.delete(id); else state.expandedRules.add(id); renderInspector(actions); },

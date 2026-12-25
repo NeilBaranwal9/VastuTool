@@ -7,7 +7,7 @@ import { renderBuilder } from "./builder.js";
 import { renderCadToolbar } from "./cad_tools.js";
 import { fitCanvasToPlot, initCanvas, renderCanvas } from "./canvas.js";
 import { renderCompare } from "./compare.js";
-import { exportAuditJson, exportInputJson, printConsultantReport, saveProjectJson } from "./export.js";
+import { exportAuditJson, exportInputJson, saveProjectJson } from "./export.js";
 import { renderFloorSwitcher } from "./floors.js";
 import { renderGuide } from "./guide.js";
 import { pushSnapshot } from "./history.js";
@@ -53,8 +53,11 @@ async function runLiveAudit() {
   if (!state.propertyInput) return;
   try {
     state.lastError = null;
-    const res = await api.audit(state.propertyInput, state.engineConfig);
-    Object.assign(state, { report: res.report, overlay: res.overlay_geometry, elapsedMs: res.elapsed_ms, engineConfig: res.report.active_config });
+    const [res, anRes] = await Promise.all([
+      api.audit(state.propertyInput, state.engineConfig),
+      api.analytics(state.propertyInput, state.engineConfig),
+    ]);
+    Object.assign(state, { report: res.report, analytics: anRes, overlay: res.overlay_geometry, elapsedMs: res.elapsed_ms, engineConfig: res.report.active_config });
     await refreshExplanation();
   } catch (err) {
     state.lastError = err.message || "Audit failed";
@@ -87,7 +90,7 @@ const actions = createStudioActions({ commitMutation, runLiveAudit, scheduleAudi
 
 function handleKeydown(e) {
   if (e.key === "Shift") state.shiftHeld = true;
-  if (e.key === "Escape") { closeSettingsDrawer(); state.draftVertices = []; renderCanvas(); return; }
+  if (e.key === "Escape") { closeSettingsDrawer(); actions.closeReportBuilder(); state.draftVertices = []; renderCanvas(); return; }
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? actions.redo() : actions.undo(); }
@@ -104,7 +107,13 @@ function bindExportsAndBanner() {
   document.getElementById("btn-save-project").onclick = saveProjectJson;
   document.getElementById("btn-export-input").onclick = exportInputJson;
   document.getElementById("btn-export-audit").onclick = exportAuditJson;
-  document.getElementById("btn-print-report").onclick = printConsultantReport;
+  document.getElementById("btn-print-report").onclick = () => actions.openReportBuilder();
+  document.getElementById("btn-close-report").onclick = () => actions.closeReportBuilder();
+  document.getElementById("report-modal").addEventListener("click", (e) => { if (e.target.id === "report-modal") actions.closeReportBuilder(); });
+  document.getElementById("wf-step-plan").onclick = () => actions.focusWorkflow("plan");
+  document.getElementById("wf-step-north").onclick = () => actions.focusWorkflow("north");
+  document.getElementById("wf-step-space").onclick = () => actions.focusWorkflow("space");
+  document.getElementById("wf-step-report").onclick = () => actions.openReportBuilder();
   const banner = document.getElementById("first-time-banner");
   if (!localStorage.getItem("vastu_hint_dismissed")) banner.classList.remove("hidden");
   document.getElementById("btn-banner-guide").onclick = () => switchView("guide");

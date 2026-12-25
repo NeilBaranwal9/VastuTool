@@ -427,6 +427,63 @@
 .print-only { display: none; }
 .hidden { display: none !important; }
 
+/* Stage 15 4-step workflow strip & centered white-label report modal */
+.workflow-strip {
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+.wf-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.wf-step:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-default); }
+.wf-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.wf-sep { font-size: 10px; color: var(--text-muted); }
+
+#report-modal { justify-content: center; align-items: center; padding: 24px; }
+.report-panel {
+  width: 680px;
+  max-width: 100%;
+  max-height: 88vh;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 @media (max-width: 1320px) {
   :root { --left-w: 228px; --right-w: 364px; }
   .topbar { padding: 0 12px; gap: 8px; }

@@ -45,6 +45,26 @@ export function clearStoredLlmConfig() {
   return { ...DEFAULT_LLM };
 }
 
+const BRAND_STORAGE_KEY = "vastu_consultant_brand";
+const DEFAULT_BRAND = { companyName: "", consultantName: "", contact: "", clientName: "", propertyAddress: "", assessmentDate: new Date().toISOString().slice(0, 10), logoDataUrl: "" };
+
+export function loadBrandConfig() {
+  try {
+    const raw = localStorage.getItem(BRAND_STORAGE_KEY);
+    return raw ? { ...DEFAULT_BRAND, ...JSON.parse(raw) } : { ...DEFAULT_BRAND };
+  } catch {
+    return { ...DEFAULT_BRAND };
+  }
+}
+
+export function saveBrandConfig(cfg) {
+  try {
+    localStorage.setItem(BRAND_STORAGE_KEY, JSON.stringify(cfg));
+  } catch {
+    /* ignore quota errors */
+  }
+}
+
 export const state = {
   health: null,
   presets: {},
@@ -60,7 +80,14 @@ export const state = {
   propertyInput: null,
   engineConfig: null,
   report: null,
+  analytics: null,
   overlay: null,
+  spaceChartTab: "16",
+  devtaSearch: "",
+  selectedPada: "N4",
+  blueprintPdf: null,
+  brandConfig: loadBrandConfig(),
+  reportModules: { cover: true, blueprint: true, center_marma: true, charts: true, entrances: true, devtas: true, colors: true, remedies: true, ayadi: true, verdicts: true },
   elapsedMs: 0,
   lastError: null,
   tool: "select",
@@ -77,7 +104,12 @@ export const state = {
   overlays: {
     shaktiChakra: true,
     padas32: true,
+    grid3x3: false,
+    grid64: false,
     padvinyaas81: false,
+    marmsthan: false,
+    vpm: false,
+    dualCenter: true,
     brahmasthan: true,
     devtas45: false,
     roomLabels: true,

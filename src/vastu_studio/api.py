@@ -15,12 +15,14 @@ from vastu_core.ayadi import compute_ayadi_shadvarga, compute_navapadartha
 from vastu_core.compare import compare_profiles
 from vastu_core.config import CONFIG_SCHEMA_PATH, list_presets, resolve_config
 from vastu_core.engine import ENGINE_VERSION, run_audit
+from vastu_core.geometry.analytics import compute_space_analytics
 from vastu_core.geometry.polygon import compute_effective_north_deg
 from vastu_core.geometry.zones import build_pada_boundaries, build_zone_boundaries
 from vastu_core.registry import load_registry
 from vastu_core.simulator import run_what_if
 from vastu_core.validation import SchemaValidationError, validate_property_input
 
+from .blueprint_pdf import render_pdf_blueprint_base64
 from .explainer import (
     FocusSpec,
     answer_question,
@@ -32,8 +34,10 @@ from .explainer import (
 from .fixtures_loader import list_fixtures, load_fixture
 from .projects import validate_project_envelope
 from .schemas_api import (
+    AnalyticsRequest,
     AuditRequest,
     AyadiRequest,
+    BlueprintPdfRequest,
     CompareRequest,
     ExplainChatRequest,
     ExplainRequest,
@@ -212,6 +216,20 @@ def _register_compute_routes(app: FastAPI) -> None:
         return _compute_ayadi_payload(req)
 
 
+def _register_pro_routes(app: FastAPI) -> None:
+    @app.post("/api/analytics")
+    def api_analytics(req: AnalyticsRequest) -> Dict[str, Any]:
+        validate_property_input(req.property_input)
+        cfg = dict(req.engine_config or {})
+        if req.preset and "preset" not in cfg:
+            cfg["preset"] = req.preset
+        return compute_space_analytics(req.property_input, cfg)
+
+    @app.post("/api/blueprint/render-pdf")
+    def api_blueprint_render_pdf(req: BlueprintPdfRequest) -> Dict[str, Any]:
+        return render_pdf_blueprint_base64(req.pdf_base64, req.page)
+
+
 def create_app() -> FastAPI:
     app = FastAPI(
         title="VastuTool Deterministic Studio",
@@ -237,6 +255,7 @@ def create_app() -> FastAPI:
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     _register_meta_routes(app)
     _register_compute_routes(app)
+    _register_pro_routes(app)
     _register_explain_and_project_routes(app)
     return app
 

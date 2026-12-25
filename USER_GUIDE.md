@@ -36,8 +36,8 @@ Use the **floating toolbar** centered over the drafting canvas:
 - **Undo / Redo (`Ctrl+Z` / `Ctrl+Y`)** — 50-step snapshot stack for every edit on the active floor.
 - **Fit (`F`)** — recenters and zooms the floor plan cleanly into view.
 
-### Uploading a Blueprint Image
-In the left **Plan & Blueprint** accordion, click **Blueprint** to load a `PNG`, `JPG`, or `WebP` image locally in your browser (never uploaded to any server). Use the opacity slider to fade it underneath the SVG Shakti Chakra overlay while you trace.
+### Uploading a Blueprint Image or PDF
+In the left **Plan & Blueprint** accordion, click **Blueprint** to load a `PNG`, `JPG`, `WebP`, or multi-page **`PDF`** (rasterized offline in memory up to `15 MB` via PyMuPDF, zero temp files, never uploaded to any cloud). Multi-page PDFs display a page selector (`PDF Page 1/N`). Use the opacity slider to fade it underneath the SVG Shakti Chakra, `3×3`, `64-Pada Manduka`, `81-Pada Paramasayika`, `Marmsthan & Vansh Lines`, `Vastu Purusha Mandala`, and `Dual Center Offset` overlays while you trace.
 
 ---
 
@@ -64,7 +64,8 @@ Open the **North & Compass** accordion on the left rail:
 - **Explain (Default Right Tab):** Translates the current audit into plain English — headline health summary, what the engine just calculated, top defects with easiest next steps, and what is working. Click **Explain** on any verdict card, room color card, zone bar, or Ayadi output for a focused breakdown.
 - **Verdicts:** Search and filter all active rule evaluations (`DEFECT`, `IDEAL`, `CONDITIONAL`, book, severity). Click a card to view its exact verbatim quote from the source text and computed evidence JSON.
 - **Colors:** Shows allowed and forbidden color families per room under the active color precedence mode. Click any allowed color swatch to preview a **What-If** change (`Resolved` vs `Introduced` defect counts) before clicking **Apply** or **Revert**.
-- **Zones:** Crisp 16-zone area share bar chart with `6.25%` reference marker and `CUT` / `BALANCED` / `EXTENDED` flags. Click any row to explain that zone.
+- **Zones:** Complete multi-resolution space analytics suite with **8-Zone**, **16-Zone**, **32-Pada** bar charts, **5-Element** SVG donut chart (`Water`/`Air`/`Fire`/`Earth`/`Space`), searchable **45-Devta** energy table (`BK-02` vs `BK-05` numbering), and **Dual Center (Brahmasthan)** mass-vs-geometric offset readout. Click any 16-zone row to explain it.
+- **Entrances:** Interactive **32-Pada SVG Entrance Compass** (`N1`..`W8`) colored for the active school profile (`BK-03` vs `BK-06` North vs `BK-01`) with gold markers for placed doors. Click any pada wedge to inspect its status, area share, citation, verbatim quote, and jump directly to its rule in **Verdicts**.
 - **Remedies:** Prioritized zero-demolition and structural remedies filtered by your Settings toggles.
 - **Compare:** Side-by-side comparison across 2 to 5 presets highlighting `CONFLICT-001..031` disagreements, including North Indian `CLASSICAL_NORTH_VISHWAKARMA` (`BK-06`).
 - **Ayadi:** Computes both Manasara / Brihat Samhita 6-parameter Shadvarga (`BK-01`: `Aya`, `Vyaya`, `Rksa`, `Yoni`, `Vara`, `Tithi`, `Vayas`) and Vishwakarma Prakash 9-parameter area-based (`Pind = L × B`) Navapadartha (`BK-06`: `Aay`, `Vaar`, `Ansh`, `Dravya`, `Rinh`, `Nakshatra`, `Tithi`, `Yog`, `Aayu`), contrasting `ACHARYA_18IN` (`45.72 cm`), `VKP_24IN` (`60.96 cm`), and `MAYAMATA_72CM` (`72.0 cm`) (`ADR-002` / `ADR-010`).
@@ -100,4 +101,4 @@ Select the **`CLASSICAL_NORTH_VISHWAKARMA`** preset in **Settings** (or via CLI 
 ## 8. Settings & Exporting Reports
 
 - Open **Settings** to switch presets (`MODERN_16ZONE_DEFAULT`, `CLASSICAL_NIRANJAN_BABU`, `CLASSICAL_NORTH_VISHWAKARMA`, `ELEMENTAL_COLOR_STRICT`, `APPLIEDVASTU_APARTMENT`, `DUAL_GRID_COMPARE`) or individually toggle every `CONFLICT-001..031` and `ADR-001..011` control (gridding method, North anchor, color precedence, well authority, Hasta standard, Ayadi `c` parameter, Navapadartha `Aay` mode, bed proportion mode, advisory rules, scoring mode).
-- Use **Export ▾** to download `.vastu.json` projects, raw floor input JSON, schema-valid audit JSON, or print a clean consultant PDF report via your browser's print dialog.
+- Use **Export ▾ → Branded PDF Report** (or Step `4 Branded Report` in the Studio workflow strip) to open the **White-Label Branded Consultant Report Builder** (practice logo upload, consultant/client metadata saved solely in browser `localStorage`, 10 selectable report modules, print-ready PDF, and standalone offline `.html` client report download). You can also download `.vastu.json` projects, raw floor input JSON, or schema-valid audit JSON.

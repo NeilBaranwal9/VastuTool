@@ -74,3 +74,14 @@ class TestConnectionRequest(BaseModel):
 
 class ProjectValidateRequest(BaseModel):
     project: Dict[str, Any]
+
+
+class AnalyticsRequest(BaseModel):
+    property_input: Dict[str, Any]
+    engine_config: Optional[Dict[str, Any]] = None
+    preset: Optional[str] = None
+
+
+class BlueprintPdfRequest(BaseModel):
+    pdf_base64: str = Field(min_length=4)
+    page: int = Field(default=1, ge=1)

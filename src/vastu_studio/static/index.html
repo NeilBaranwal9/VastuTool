@@ -50,7 +50,7 @@
             <button class="dropdown-item" role="menuitem" id="btn-save-project" type="button">Save project (.vastu.json)</button>
             <button class="dropdown-item" role="menuitem" id="btn-export-input" type="button">Save active floor input JSON</button>
             <button class="dropdown-item" role="menuitem" id="btn-export-audit" type="button">Export audit JSON</button>
-            <button class="dropdown-item" role="menuitem" id="btn-print-report" type="button">Print / PDF report</button>
+            <button class="dropdown-item" role="menuitem" id="btn-print-report" type="button">Branded PDF Report</button>
           </div>
         </div>
         <button class="btn btn-sm btn-accent" id="btn-ai-explain" type="button">AI Explain</button>
@@ -70,8 +70,17 @@
         <aside class="dock dock-left" id="left-dock" aria-label="Plan controls"></aside>
 
         <section class="viewport" aria-label="Interactive architectural CAD canvas">
-          <div class="cad-toolbar" id="cad-toolbar" role="toolbar" aria-label="CAD drafting tools"></div>
+          <div class="workflow-strip" id="workflow-strip" role="navigation" aria-label="Workflow steps">
+            <button class="wf-step" id="wf-step-plan" type="button"><span class="wf-num">1</span>Floor Plan</button>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <button class="wf-step" id="wf-step-north" type="button"><span class="wf-num">2</span>True North</button>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <button class="wf-step" id="wf-step-space" type="button"><span class="wf-num">3</span>Space &amp; Rules</button>
+            <span class="wf-sep" aria-hidden="true">→</span>
+            <button class="wf-step" id="wf-step-report" type="button"><span class="wf-num">4</span>Branded Report</button>
+          </div>
           <div class="canvas-stage" id="canvas-stage">
+            <div class="cad-toolbar" id="cad-toolbar" role="toolbar" aria-label="CAD drafting tools"></div>
             <svg id="cad-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive floor plan and Vastu overlay"></svg>
             <div class="canvas-status mono" id="canvas-status">
               <span id="status-north">N 0.0°</span>
@@ -116,6 +125,19 @@
         <button class="btn btn-sm" id="btn-close-settings" type="button">Close</button>
       </div>
       <div class="drawer-body" id="settings-body"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-label="White-label branded report builder">
+    <div class="report-panel">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size:14px;font-weight:500;">Branded Consultant Report</div>
+          <div style="font-size:11px;color:var(--text-secondary);">Local white-label PDF &amp; standalone offline HTML export</div>
+        </div>
+        <button class="btn btn-sm" id="btn-close-report" type="button">Close</button>
+      </div>
+      <div class="drawer-body" id="report-modal-body"></div>
     </div>
   </div>
 

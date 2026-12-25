@@ -67,6 +67,14 @@
     margin-right: 4px;
   }
 
+  .print-logo {
+    max-height: 44px;
+    max-width: 140px;
+    object-fit: contain;
+  }
+
+  .print-sec { break-inside: avoid; margin-bottom: 14px; }
+
   h2 {
     font-size: 13px;
     font-weight: 500;

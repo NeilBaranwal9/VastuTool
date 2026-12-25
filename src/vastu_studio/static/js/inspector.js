@@ -1,13 +1,16 @@
 // Right Inspector shell: 4-chip KPI ribbon + 5 tabs routing to inspector_tabs / explainer.
 
+import { renderSpaceChartsNodes } from "./charts_svg.js";
 import { el, mount } from "./dom.js";
+import { renderEntranceCompassNodes } from "./entrance_compass.js";
 import { renderExplainNodes } from "./explainer.js";
-import { renderColorsNodes, renderRemediesNodes, renderVerdictsNodes, renderZonesNodes } from "./inspector_tabs.js";
+import { renderColorsNodes, renderRemediesNodes, renderVerdictsNodes } from "./inspector_tabs.js";
 import { state } from "./state.js";
 import { badgeEl, statusBannerEl } from "./ui_kit.js";
 
 const TABS = [
-  ["explain", "Explain"], ["verdicts", "Verdicts"], ["colors", "Colors"], ["zones", "Zones"], ["remedies", "Remedies"],
+  ["explain", "Explain"], ["verdicts", "Verdicts"], ["colors", "Colors"],
+  ["zones", "Zones"], ["entrances", "Entrances"], ["remedies", "Remedies"],
 ];
 
 function kpiChip(val, label, colorVar) {
@@ -41,7 +44,8 @@ function activeTabNodes(tab, actions) {
   if (tab === "explain") return renderExplainNodes(actions);
   if (tab === "verdicts") return renderVerdictsNodes(actions);
   if (tab === "colors") return renderColorsNodes(actions);
-  return tab === "zones" ? renderZonesNodes(actions) : renderRemediesNodes();
+  if (tab === "zones") return renderSpaceChartsNodes(actions);
+  return tab === "entrances" ? renderEntranceCompassNodes(actions) : renderRemediesNodes();
 }
 
 export function renderInspector(actions) {

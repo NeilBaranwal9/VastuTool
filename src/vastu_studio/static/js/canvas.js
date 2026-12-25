@@ -2,6 +2,7 @@
 
 import { applySnapAndOrtho, segmentLength } from "./cad_tools.js";
 import { renderEntities } from "./canvas_entities.js";
+import { renderAnalyticalOverlays } from "./canvas_grids.js";
 import { plotBounds, renderBrahmasthan, renderSecondaryOverlays, renderZoneOverlays } from "./canvas_overlays.js";
 import { clearEl, svgEl } from "./dom.js";
 import { state } from "./state.js";
@@ -99,6 +100,7 @@ export function renderCanvas() {
   svgEl("polygon", { points: verts.map(([x, y]) => `${x},${-y}`).join(" "), fill: "var(--room-fill-neutral)", stroke: "var(--text-secondary)", "stroke-width": frame.rBase * 0.01, "stroke-linejoin": "round" }, svg);
   renderZoneOverlays(svg, frame);
   renderSecondaryOverlays(svg, frame);
+  renderAnalyticalOverlays(svg, frame);
   renderEntities(svg, frame, { onSelect: callbacks.onSelect, onDragStart: (info) => { dragVertex = info; } });
   renderPlotHandles(svg, verts, frame.rBase);
   renderBrahmasthan(svg, frame);

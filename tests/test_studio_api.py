@@ -206,3 +206,28 @@ def test_index_html_served_offline() -> None:
     assert r.status_code == 200 and "VastuTool Studio" in r.text
     sanitized = r.text.replace("http://www.w3.org/2000/svg", "")
     assert "https://" not in sanitized and "http://" not in sanitized
+
+
+def test_analytics_and_pdf_blueprint_endpoints() -> None:
+    import base64
+    import fitz
+
+    prop = client.get("/api/fixtures/square_10x10_north0").json()["property_input"]
+    r_ok = client.post("/api/analytics", json={"property_input": prop, "preset": "MODERN_16ZONE_DEFAULT"})
+    assert r_ok.status_code == 200
+    body = r_ok.json()
+    assert len(body["zones_8"]) == 8 and len(body["padas_32"]) == 32 and len(body["devtas_45"]) == 45
+    assert client.post("/api/analytics", json={"property_input": {"schema_version": "1.0.0"}}).status_code == 422
+
+    with fitz.open() as doc:
+        doc.new_page(width=200, height=150).insert_text((20, 40), "Floor Plan Page 1")
+        doc.new_page(width=200, height=150).insert_text((20, 40), "Floor Plan Page 2")
+        pdf_bytes = doc.tobytes()
+    b64 = base64.b64encode(pdf_bytes).decode("ascii")
+    r_p1 = client.post("/api/blueprint/render-pdf", json={"pdf_base64": b64, "page": 1})
+    r_p2 = client.post("/api/blueprint/render-pdf", json={"pdf_base64": b64, "page": 2})
+    assert r_p1.status_code == 200 and r_p1.json()["page_count"] == 2
+    assert r_p1.json()["data_url"].startswith("data:image/png;base64,")
+    assert r_p2.status_code == 200 and r_p2.json()["page"] == 2
+    assert client.post("/api/blueprint/render-pdf", json={"pdf_base64": b64, "page": 5}).status_code == 422
+    assert client.post("/api/blueprint/render-pdf", json={"pdf_base64": "bm90LXBkZg==", "page": 1}).status_code == 422

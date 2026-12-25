@@ -79,6 +79,7 @@ function renderPadvinyaas(root, frame, ov) {
     }
     return;
   }
+  if (state.analytics?.grids?.grid_81) return;
   const verts = state.propertyInput?.plot?.polygon_vertices;
   if (!verts) return;
   const b = plotBounds(verts);

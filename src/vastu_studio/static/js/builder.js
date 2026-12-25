@@ -6,7 +6,10 @@ import { FIXTURE_TYPES, ROOM_TYPES, state } from "./state.js";
 import { fieldGroupEl, selectEl } from "./ui_kit.js";
 
 const OVERLAY_ITEMS = [
-  ["shaktiChakra", "16-Zone Shakti Chakra"], ["padas32", "32 Entrance Padas"], ["padvinyaas81", "81-Padvinyaas Overlay"],
+  ["shaktiChakra", "16-Zone Shakti Chakra"], ["padas32", "32 Entrance Padas"],
+  ["grid3x3", "3×3 Grid"], ["grid64", "64-Pada Manduka Grid"],
+  ["padvinyaas81", "81-Pada Paramasayika Grid"], ["marmsthan", "Marmsthan & Vansh Lines"],
+  ["vpm", "Vastu Purusha Mandala"], ["dualCenter", "Dual Center Offset"],
   ["brahmasthan", "Brahmasthan Centroid"], ["devtas45", "45 Devtas Ring"], ["roomLabels", "Room Labels"],
 ];
 
@@ -95,12 +98,20 @@ function planBodyEls(actions) {
     el("input", { type: "range", id: "bp-opacity", min: 0.05, max: 1, step: 0.05, value: state.blueprint.opacity, "aria-label": "Blueprint opacity", on: { input: (e) => actions.setBlueprintOpacity(Number(e.target.value)) } }),
     el("button", { class: "btn btn-sm btn-danger", id: "bp-clear", type: "button", text: "Clear blueprint", on: { click: () => actions.clearBlueprint() } }),
   ) : null;
+  const pdfCtrl = state.blueprintPdf && state.blueprintPdf.page_count > 1 ? fieldGroupEl({
+    label: `PDF Page (${state.blueprintPdf.page}/${state.blueprintPdf.page_count})`, forId: "bp-pdf-page",
+    control: selectEl({
+      id: "bp-pdf-page", value: state.blueprintPdf.page,
+      options: Array.from({ length: state.blueprintPdf.page_count }, (_, i) => ({ value: i + 1, label: `Page ${i + 1}` })),
+      onChange: (e) => actions.setBlueprintPage(Number(e.target.value)),
+    }),
+  }) : null;
   return [
     fieldGroupEl({ label: "Sample fixture", forId: "fixture-select", control: selectEl({ id: "fixture-select", value: state.activeFixtureName, options: fixtureOpts, onChange: (e) => actions.loadFixture(e.target.value) }) }),
     el("div", { class: "row-2" },
       el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Import JSON", el("input", { type: "file", id: "import-json-input", accept: ".json,application/json", hidden: true, on: { change: (e) => actions.importJson(e.target.files?.[0]) } })),
-      el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Blueprint", el("input", { type: "file", id: "blueprint-input", accept: "image/png,image/jpeg,image/webp", hidden: true, on: { change: (e) => actions.uploadBlueprint(e.target.files?.[0]) } }))),
-    drawToolControlsEl(),
+      el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Blueprint", el("input", { type: "file", id: "blueprint-input", accept: ".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf", hidden: true, on: { change: (e) => actions.uploadBlueprint(e.target.files?.[0]) } }))),
+    drawToolControlsEl(), pdfCtrl,
     bpCtrl,
   ];
 }
