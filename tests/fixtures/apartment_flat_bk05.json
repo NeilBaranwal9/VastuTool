@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "FLAT",
+    "floor_number": 20,
+    "floors_total": 25,
+    "facing_direction": "W"
+  },
+  "orientation": {
+    "compass_top_edge_deg": 0.0,
+    "north_angle_deg": 0.0,
+    "north_reference_type": "TRUE_NORTH",
+    "magnetic_declination_deg": 0.0
+  },
+  "plot": {
+    "polygon_vertices": [[0, 0], [12, 0], [12, 10], [0, 10]],
+    "length": 12.0,
+    "width": 10.0,
+    "unit": "METERS",
+    "shape": "RECTANGLE"
+  },
+  "brahmasthana": {
+    "usage": "OPEN_AREA",
+    "open_to_sky": false
+  },
+  "rooms": [
+    {
+      "id": "r_sse_bed",
+      "name": "SSE Bedroom",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "SSE",
+      "wall_colors": ["WHITE"]
+    },
+    {
+      "id": "r_nw_kitchen",
+      "name": "NW Kitchen",
+      "type": "KITCHEN",
+      "primary_zone_16": "NW",
+      "wall_colors": ["CREAM"]
+    },
+    {
+      "id": "r_ssw_toilet",
+      "name": "SSW Toilet",
+      "type": "TOILET",
+      "primary_zone_16": "SSW",
+      "wall_colors": ["YELLOW"]
+    },
+    {
+      "id": "r_ne_pooja",
+      "name": "NE Pooja",
+      "type": "POOJA",
+      "primary_zone_16": "NE",
+      "wall_colors": ["WHITE"]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_flat_main",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "midpoint_xy": [0.0, 6.6],
+      "attributes": { "pada_32": "W6" }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fx_bal_se",
+      "type": "BALCONY",
+      "zone_16": "SE",
+      "direction_8": "SE"
+    },
+    {
+      "id": "fx_bal_nne",
+      "type": "BALCONY",
+      "zone_16": "NNE",
+      "direction_8": "N"
+    },
+    {
+      "id": "fx_plant",
+      "type": "PEACE_LILY",
+      "zone_16": "E",
+      "direction_8": "E"
+    }
+  ],
+  "applied_remedies": [
+    {
+      "item_name": "PEACE_LILY",
+      "zone_16": "E"
+    }
+  ]
+}

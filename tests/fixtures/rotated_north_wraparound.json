@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "HOUSE",
+    "facing_direction": "N"
+  },
+  "orientation": {
+    "compass_top_edge_deg": 355.0,
+    "north_angle_deg": 355.0,
+    "north_reference_type": "TRUE_NORTH",
+    "magnetic_declination_deg": 0.0
+  },
+  "plot": {
+    "polygon_vertices": [[0, 0], [10, 0], [10, 10], [0, 10]],
+    "length": 10.0,
+    "width": 10.0,
+    "unit": "METERS",
+    "shape": "SQUARE"
+  },
+  "rooms": [
+    {
+      "id": "r_kitchen",
+      "name": "Kitchen",
+      "type": "KITCHEN",
+      "polygon_vertices": [[6, 0], [10, 0], [10, 4], [6, 4]],
+      "wall_colors": ["BLACK"]
+    },
+    {
+      "id": "r_master",
+      "name": "Master Bedroom",
+      "type": "MASTER_BEDROOM",
+      "polygon_vertices": [[0, 0], [4, 0], [4, 4], [0, 4]],
+      "wall_colors": ["CREAM"]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_main",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "midpoint_xy": [5.0, 10.0]
+    }
+  ],
+  "fixtures": []
+}

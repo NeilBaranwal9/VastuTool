@@ -1,0 +1,1706 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "APARTMENT",
+    "floor_number": 5,
+    "floors_total": 10
+  },
+  "orientation": {
+    "compass_top_edge_deg": 12.0,
+    "north_angle_deg": 12.0,
+    "north_reference_type": "TRUE_NORTH"
+  },
+  "plot": {
+    "polygon_vertices": [
+      [
+        0,
+        0
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        30,
+        20
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "length": 30.0,
+    "width": 20.0,
+    "unit": "METERS",
+    "shape": "RECTANGLE"
+  },
+  "brahmasthana": {
+    "usage": "OPEN_AREA",
+    "open_to_sky": true
+  },
+  "rooms": [
+    {
+      "id": "r_00",
+      "name": "Room 0",
+      "type": "BEDROOM",
+      "primary_zone_16": "N",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_01",
+      "name": "Room 1",
+      "type": "KITCHEN",
+      "primary_zone_16": "NNE",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_02",
+      "name": "Room 2",
+      "type": "TOILET",
+      "primary_zone_16": "NE",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_03",
+      "name": "Room 3",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "ENE",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_04",
+      "name": "Room 4",
+      "type": "STUDY_ROOM",
+      "primary_zone_16": "E",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_05",
+      "name": "Room 5",
+      "type": "DINING",
+      "primary_zone_16": "ESE",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_06",
+      "name": "Room 6",
+      "type": "POOJA",
+      "primary_zone_16": "SE",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_07",
+      "name": "Room 7",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "SSE",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_08",
+      "name": "Room 8",
+      "type": "BEDROOM",
+      "primary_zone_16": "S",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_09",
+      "name": "Room 9",
+      "type": "KITCHEN",
+      "primary_zone_16": "SSW",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_10",
+      "name": "Room 10",
+      "type": "TOILET",
+      "primary_zone_16": "SW",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_11",
+      "name": "Room 11",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "WSW",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_12",
+      "name": "Room 12",
+      "type": "STUDY_ROOM",
+      "primary_zone_16": "W",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_13",
+      "name": "Room 13",
+      "type": "DINING",
+      "primary_zone_16": "WNW",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_14",
+      "name": "Room 14",
+      "type": "POOJA",
+      "primary_zone_16": "NW",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_15",
+      "name": "Room 15",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "NNW",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_16",
+      "name": "Room 16",
+      "type": "BEDROOM",
+      "primary_zone_16": "N",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_17",
+      "name": "Room 17",
+      "type": "KITCHEN",
+      "primary_zone_16": "NNE",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_18",
+      "name": "Room 18",
+      "type": "TOILET",
+      "primary_zone_16": "NE",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_19",
+      "name": "Room 19",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "ENE",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_20",
+      "name": "Room 20",
+      "type": "STUDY_ROOM",
+      "primary_zone_16": "E",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_21",
+      "name": "Room 21",
+      "type": "DINING",
+      "primary_zone_16": "ESE",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_22",
+      "name": "Room 22",
+      "type": "POOJA",
+      "primary_zone_16": "SE",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_23",
+      "name": "Room 23",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "SSE",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_24",
+      "name": "Room 24",
+      "type": "BEDROOM",
+      "primary_zone_16": "S",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_25",
+      "name": "Room 25",
+      "type": "KITCHEN",
+      "primary_zone_16": "SSW",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_26",
+      "name": "Room 26",
+      "type": "TOILET",
+      "primary_zone_16": "SW",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_27",
+      "name": "Room 27",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "WSW",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_28",
+      "name": "Room 28",
+      "type": "STUDY_ROOM",
+      "primary_zone_16": "W",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_29",
+      "name": "Room 29",
+      "type": "DINING",
+      "primary_zone_16": "WNW",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_30",
+      "name": "Room 30",
+      "type": "POOJA",
+      "primary_zone_16": "NW",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_31",
+      "name": "Room 31",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "NNW",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_32",
+      "name": "Room 32",
+      "type": "BEDROOM",
+      "primary_zone_16": "N",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_33",
+      "name": "Room 33",
+      "type": "KITCHEN",
+      "primary_zone_16": "NNE",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_34",
+      "name": "Room 34",
+      "type": "TOILET",
+      "primary_zone_16": "NE",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_35",
+      "name": "Room 35",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "ENE",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_36",
+      "name": "Room 36",
+      "type": "STUDY_ROOM",
+      "primary_zone_16": "E",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_37",
+      "name": "Room 37",
+      "type": "DINING",
+      "primary_zone_16": "ESE",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_38",
+      "name": "Room 38",
+      "type": "POOJA",
+      "primary_zone_16": "SE",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_39",
+      "name": "Room 39",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "SSE",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_40",
+      "name": "Room 40",
+      "type": "BEDROOM",
+      "primary_zone_16": "S",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_41",
+      "name": "Room 41",
+      "type": "KITCHEN",
+      "primary_zone_16": "SSW",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_42",
+      "name": "Room 42",
+      "type": "TOILET",
+      "primary_zone_16": "SW",
+      "wall_colors": [
+        "CREAM"
+      ]
+    },
+    {
+      "id": "r_43",
+      "name": "Room 43",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "WSW",
+      "wall_colors": [
+        "WHITE"
+      ]
+    },
+    {
+      "id": "r_44",
+      "name": "Room 44",
+      "type": "STUDY_ROOM",
+      "primary_zone_16": "W",
+      "wall_colors": [
+        "BLUE"
+      ]
+    },
+    {
+      "id": "r_45",
+      "name": "Room 45",
+      "type": "DINING",
+      "primary_zone_16": "WNW",
+      "wall_colors": [
+        "GREEN"
+      ]
+    },
+    {
+      "id": "r_46",
+      "name": "Room 46",
+      "type": "POOJA",
+      "primary_zone_16": "NW",
+      "wall_colors": [
+        "RED"
+      ]
+    },
+    {
+      "id": "r_47",
+      "name": "Room 47",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "NNW",
+      "wall_colors": [
+        "YELLOW"
+      ]
+    },
+    {
+      "id": "r_48",
+      "name": "Room 48",
+      "type": "BEDROOM",
+      "primary_zone_16": "N",
+      "wall_colors": [
+        "BLACK"
+      ]
+    },
+    {
+      "id": "r_49",
+      "name": "Room 49",
+      "type": "KITCHEN",
+      "primary_zone_16": "NNE",
+      "wall_colors": [
+        "CREAM"
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_main",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "midpoint_xy": [
+        15.0,
+        20.0
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fx_000",
+      "type": "STOVE",
+      "room_id": "r_00",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_001",
+      "type": "SINK",
+      "room_id": "r_01",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_002",
+      "type": "TOILET",
+      "room_id": "r_02",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_003",
+      "type": "BED",
+      "room_id": "r_03",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_004",
+      "type": "MIRROR",
+      "room_id": "r_04",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_005",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_05",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_006",
+      "type": "BALCONY",
+      "room_id": "r_06",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_007",
+      "type": "PEACE_LILY",
+      "room_id": "r_07",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_008",
+      "type": "STOVE",
+      "room_id": "r_08",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_009",
+      "type": "SINK",
+      "room_id": "r_09",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_010",
+      "type": "TOILET",
+      "room_id": "r_10",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_011",
+      "type": "BED",
+      "room_id": "r_11",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_012",
+      "type": "MIRROR",
+      "room_id": "r_12",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_013",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_13",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_014",
+      "type": "BALCONY",
+      "room_id": "r_14",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_015",
+      "type": "PEACE_LILY",
+      "room_id": "r_15",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_016",
+      "type": "STOVE",
+      "room_id": "r_16",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_017",
+      "type": "SINK",
+      "room_id": "r_17",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_018",
+      "type": "TOILET",
+      "room_id": "r_18",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_019",
+      "type": "BED",
+      "room_id": "r_19",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_020",
+      "type": "MIRROR",
+      "room_id": "r_20",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_021",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_21",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_022",
+      "type": "BALCONY",
+      "room_id": "r_22",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_023",
+      "type": "PEACE_LILY",
+      "room_id": "r_23",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_024",
+      "type": "STOVE",
+      "room_id": "r_24",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_025",
+      "type": "SINK",
+      "room_id": "r_25",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_026",
+      "type": "TOILET",
+      "room_id": "r_26",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_027",
+      "type": "BED",
+      "room_id": "r_27",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_028",
+      "type": "MIRROR",
+      "room_id": "r_28",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_029",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_29",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_030",
+      "type": "BALCONY",
+      "room_id": "r_30",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_031",
+      "type": "PEACE_LILY",
+      "room_id": "r_31",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_032",
+      "type": "STOVE",
+      "room_id": "r_32",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_033",
+      "type": "SINK",
+      "room_id": "r_33",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_034",
+      "type": "TOILET",
+      "room_id": "r_34",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_035",
+      "type": "BED",
+      "room_id": "r_35",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_036",
+      "type": "MIRROR",
+      "room_id": "r_36",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_037",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_37",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_038",
+      "type": "BALCONY",
+      "room_id": "r_38",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_039",
+      "type": "PEACE_LILY",
+      "room_id": "r_39",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_040",
+      "type": "STOVE",
+      "room_id": "r_40",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_041",
+      "type": "SINK",
+      "room_id": "r_41",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_042",
+      "type": "TOILET",
+      "room_id": "r_42",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_043",
+      "type": "BED",
+      "room_id": "r_43",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_044",
+      "type": "MIRROR",
+      "room_id": "r_44",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_045",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_45",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_046",
+      "type": "BALCONY",
+      "room_id": "r_46",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_047",
+      "type": "PEACE_LILY",
+      "room_id": "r_47",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_048",
+      "type": "STOVE",
+      "room_id": "r_48",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_049",
+      "type": "SINK",
+      "room_id": "r_49",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_050",
+      "type": "TOILET",
+      "room_id": "r_00",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_051",
+      "type": "BED",
+      "room_id": "r_01",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_052",
+      "type": "MIRROR",
+      "room_id": "r_02",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_053",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_03",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_054",
+      "type": "BALCONY",
+      "room_id": "r_04",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_055",
+      "type": "PEACE_LILY",
+      "room_id": "r_05",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_056",
+      "type": "STOVE",
+      "room_id": "r_06",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_057",
+      "type": "SINK",
+      "room_id": "r_07",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_058",
+      "type": "TOILET",
+      "room_id": "r_08",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_059",
+      "type": "BED",
+      "room_id": "r_09",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_060",
+      "type": "MIRROR",
+      "room_id": "r_10",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_061",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_11",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_062",
+      "type": "BALCONY",
+      "room_id": "r_12",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_063",
+      "type": "PEACE_LILY",
+      "room_id": "r_13",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_064",
+      "type": "STOVE",
+      "room_id": "r_14",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_065",
+      "type": "SINK",
+      "room_id": "r_15",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_066",
+      "type": "TOILET",
+      "room_id": "r_16",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_067",
+      "type": "BED",
+      "room_id": "r_17",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_068",
+      "type": "MIRROR",
+      "room_id": "r_18",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_069",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_19",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_070",
+      "type": "BALCONY",
+      "room_id": "r_20",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_071",
+      "type": "PEACE_LILY",
+      "room_id": "r_21",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_072",
+      "type": "STOVE",
+      "room_id": "r_22",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_073",
+      "type": "SINK",
+      "room_id": "r_23",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_074",
+      "type": "TOILET",
+      "room_id": "r_24",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_075",
+      "type": "BED",
+      "room_id": "r_25",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_076",
+      "type": "MIRROR",
+      "room_id": "r_26",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_077",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_27",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_078",
+      "type": "BALCONY",
+      "room_id": "r_28",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_079",
+      "type": "PEACE_LILY",
+      "room_id": "r_29",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_080",
+      "type": "STOVE",
+      "room_id": "r_30",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_081",
+      "type": "SINK",
+      "room_id": "r_31",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_082",
+      "type": "TOILET",
+      "room_id": "r_32",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_083",
+      "type": "BED",
+      "room_id": "r_33",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_084",
+      "type": "MIRROR",
+      "room_id": "r_34",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_085",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_35",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_086",
+      "type": "BALCONY",
+      "room_id": "r_36",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_087",
+      "type": "PEACE_LILY",
+      "room_id": "r_37",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_088",
+      "type": "STOVE",
+      "room_id": "r_38",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_089",
+      "type": "SINK",
+      "room_id": "r_39",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_090",
+      "type": "TOILET",
+      "room_id": "r_40",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_091",
+      "type": "BED",
+      "room_id": "r_41",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_092",
+      "type": "MIRROR",
+      "room_id": "r_42",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_093",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_43",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_094",
+      "type": "BALCONY",
+      "room_id": "r_44",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_095",
+      "type": "PEACE_LILY",
+      "room_id": "r_45",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_096",
+      "type": "STOVE",
+      "room_id": "r_46",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_097",
+      "type": "SINK",
+      "room_id": "r_47",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_098",
+      "type": "TOILET",
+      "room_id": "r_48",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_099",
+      "type": "BED",
+      "room_id": "r_49",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_100",
+      "type": "MIRROR",
+      "room_id": "r_00",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_101",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_01",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_102",
+      "type": "BALCONY",
+      "room_id": "r_02",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_103",
+      "type": "PEACE_LILY",
+      "room_id": "r_03",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_104",
+      "type": "STOVE",
+      "room_id": "r_04",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_105",
+      "type": "SINK",
+      "room_id": "r_05",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_106",
+      "type": "TOILET",
+      "room_id": "r_06",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_107",
+      "type": "BED",
+      "room_id": "r_07",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_108",
+      "type": "MIRROR",
+      "room_id": "r_08",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_109",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_09",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_110",
+      "type": "BALCONY",
+      "room_id": "r_10",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_111",
+      "type": "PEACE_LILY",
+      "room_id": "r_11",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_112",
+      "type": "STOVE",
+      "room_id": "r_12",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_113",
+      "type": "SINK",
+      "room_id": "r_13",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_114",
+      "type": "TOILET",
+      "room_id": "r_14",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_115",
+      "type": "BED",
+      "room_id": "r_15",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_116",
+      "type": "MIRROR",
+      "room_id": "r_16",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_117",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_17",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_118",
+      "type": "BALCONY",
+      "room_id": "r_18",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_119",
+      "type": "PEACE_LILY",
+      "room_id": "r_19",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_120",
+      "type": "STOVE",
+      "room_id": "r_20",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_121",
+      "type": "SINK",
+      "room_id": "r_21",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_122",
+      "type": "TOILET",
+      "room_id": "r_22",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_123",
+      "type": "BED",
+      "room_id": "r_23",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_124",
+      "type": "MIRROR",
+      "room_id": "r_24",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_125",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_25",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_126",
+      "type": "BALCONY",
+      "room_id": "r_26",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_127",
+      "type": "PEACE_LILY",
+      "room_id": "r_27",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_128",
+      "type": "STOVE",
+      "room_id": "r_28",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_129",
+      "type": "SINK",
+      "room_id": "r_29",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_130",
+      "type": "TOILET",
+      "room_id": "r_30",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_131",
+      "type": "BED",
+      "room_id": "r_31",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_132",
+      "type": "MIRROR",
+      "room_id": "r_32",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_133",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_33",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_134",
+      "type": "BALCONY",
+      "room_id": "r_34",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_135",
+      "type": "PEACE_LILY",
+      "room_id": "r_35",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_136",
+      "type": "STOVE",
+      "room_id": "r_36",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_137",
+      "type": "SINK",
+      "room_id": "r_37",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_138",
+      "type": "TOILET",
+      "room_id": "r_38",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_139",
+      "type": "BED",
+      "room_id": "r_39",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_140",
+      "type": "MIRROR",
+      "room_id": "r_40",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_141",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_41",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_142",
+      "type": "BALCONY",
+      "room_id": "r_42",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_143",
+      "type": "PEACE_LILY",
+      "room_id": "r_43",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_144",
+      "type": "STOVE",
+      "room_id": "r_44",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_145",
+      "type": "SINK",
+      "room_id": "r_45",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_146",
+      "type": "TOILET",
+      "room_id": "r_46",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_147",
+      "type": "BED",
+      "room_id": "r_47",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_148",
+      "type": "MIRROR",
+      "room_id": "r_48",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_149",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_49",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_150",
+      "type": "BALCONY",
+      "room_id": "r_00",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_151",
+      "type": "PEACE_LILY",
+      "room_id": "r_01",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_152",
+      "type": "STOVE",
+      "room_id": "r_02",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_153",
+      "type": "SINK",
+      "room_id": "r_03",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_154",
+      "type": "TOILET",
+      "room_id": "r_04",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_155",
+      "type": "BED",
+      "room_id": "r_05",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_156",
+      "type": "MIRROR",
+      "room_id": "r_06",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_157",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_07",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_158",
+      "type": "BALCONY",
+      "room_id": "r_08",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_159",
+      "type": "PEACE_LILY",
+      "room_id": "r_09",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_160",
+      "type": "STOVE",
+      "room_id": "r_10",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_161",
+      "type": "SINK",
+      "room_id": "r_11",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_162",
+      "type": "TOILET",
+      "room_id": "r_12",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_163",
+      "type": "BED",
+      "room_id": "r_13",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_164",
+      "type": "MIRROR",
+      "room_id": "r_14",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_165",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_15",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_166",
+      "type": "BALCONY",
+      "room_id": "r_16",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_167",
+      "type": "PEACE_LILY",
+      "room_id": "r_17",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_168",
+      "type": "STOVE",
+      "room_id": "r_18",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_169",
+      "type": "SINK",
+      "room_id": "r_19",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_170",
+      "type": "TOILET",
+      "room_id": "r_20",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_171",
+      "type": "BED",
+      "room_id": "r_21",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_172",
+      "type": "MIRROR",
+      "room_id": "r_22",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_173",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_23",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_174",
+      "type": "BALCONY",
+      "room_id": "r_24",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_175",
+      "type": "PEACE_LILY",
+      "room_id": "r_25",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_176",
+      "type": "STOVE",
+      "room_id": "r_26",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_177",
+      "type": "SINK",
+      "room_id": "r_27",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_178",
+      "type": "TOILET",
+      "room_id": "r_28",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_179",
+      "type": "BED",
+      "room_id": "r_29",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_180",
+      "type": "MIRROR",
+      "room_id": "r_30",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_181",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_31",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_182",
+      "type": "BALCONY",
+      "room_id": "r_32",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_183",
+      "type": "PEACE_LILY",
+      "room_id": "r_33",
+      "zone_16": "SSE"
+    },
+    {
+      "id": "fx_184",
+      "type": "STOVE",
+      "room_id": "r_34",
+      "zone_16": "S"
+    },
+    {
+      "id": "fx_185",
+      "type": "SINK",
+      "room_id": "r_35",
+      "zone_16": "SSW"
+    },
+    {
+      "id": "fx_186",
+      "type": "TOILET",
+      "room_id": "r_36",
+      "zone_16": "SW"
+    },
+    {
+      "id": "fx_187",
+      "type": "BED",
+      "room_id": "r_37",
+      "zone_16": "WSW"
+    },
+    {
+      "id": "fx_188",
+      "type": "MIRROR",
+      "room_id": "r_38",
+      "zone_16": "W"
+    },
+    {
+      "id": "fx_189",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_39",
+      "zone_16": "WNW"
+    },
+    {
+      "id": "fx_190",
+      "type": "BALCONY",
+      "room_id": "r_40",
+      "zone_16": "NW"
+    },
+    {
+      "id": "fx_191",
+      "type": "PEACE_LILY",
+      "room_id": "r_41",
+      "zone_16": "NNW"
+    },
+    {
+      "id": "fx_192",
+      "type": "STOVE",
+      "room_id": "r_42",
+      "zone_16": "N"
+    },
+    {
+      "id": "fx_193",
+      "type": "SINK",
+      "room_id": "r_43",
+      "zone_16": "NNE"
+    },
+    {
+      "id": "fx_194",
+      "type": "TOILET",
+      "room_id": "r_44",
+      "zone_16": "NE"
+    },
+    {
+      "id": "fx_195",
+      "type": "BED",
+      "room_id": "r_45",
+      "zone_16": "ENE"
+    },
+    {
+      "id": "fx_196",
+      "type": "MIRROR",
+      "room_id": "r_46",
+      "zone_16": "E"
+    },
+    {
+      "id": "fx_197",
+      "type": "WASHING_MACHINE",
+      "room_id": "r_47",
+      "zone_16": "ESE"
+    },
+    {
+      "id": "fx_198",
+      "type": "BALCONY",
+      "room_id": "r_48",
+      "zone_16": "SE"
+    },
+    {
+      "id": "fx_199",
+      "type": "PEACE_LILY",
+      "room_id": "r_49",
+      "zone_16": "SSE"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "HOUSE",
+    "facing_direction": "N",
+    "construction_status": "EXISTING"
+  },
+  "orientation": {
+    "compass_top_edge_deg": 0.0,
+    "north_angle_deg": 0.0,
+    "north_reference_type": "TRUE_NORTH",
+    "magnetic_declination_deg": 0.0
+  },
+  "plot": {
+    "polygon_vertices": [[0, 0], [10, 0], [10, 10], [0, 10]],
+    "length": 10.0,
+    "width": 10.0,
+    "unit": "METERS",
+    "shape": "SQUARE"
+  },
+  "brahmasthana": {
+    "usage": "OPEN_AREA",
+    "open_to_sky": true,
+    "obstructions": []
+  },
+  "rooms": [
+    {
+      "id": "r_kitchen",
+      "name": "Kitchen",
+      "type": "KITCHEN",
+      "primary_direction_8": "SE",
+      "primary_zone_16": "SE",
+      "wall_colors": ["BLUE"]
+    },
+    {
+      "id": "r_toilet_ne",
+      "name": "NE Toilet",
+      "type": "TOILET",
+      "primary_direction_8": "NE",
+      "primary_zone_16": "NE",
+      "wall_colors": ["RED"]
+    },
+    {
+      "id": "r_master",
+      "name": "Master Bedroom",
+      "type": "MASTER_BEDROOM",
+      "primary_direction_8": "SW",
+      "primary_zone_16": "SW",
+      "wall_colors": ["YELLOW"]
+    },
+    {
+      "id": "r_living",
+      "name": "Living Room",
+      "type": "LIVING_ROOM",
+      "primary_direction_8": "N",
+      "primary_zone_16": "N",
+      "wall_colors": ["CREAM"]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_main",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "wall_side": "N",
+      "midpoint_xy": [4.5, 10.0],
+      "width": 1.2,
+      "height": 2.1
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fx_stove",
+      "type": "STOVE",
+      "room_id": "r_kitchen",
+      "zone_16": "SE",
+      "direction_8": "SE",
+      "element_5": "FIRE"
+    },
+    {
+      "id": "fx_wc",
+      "type": "TOILET",
+      "room_id": "r_toilet_ne",
+      "zone_16": "NE",
+      "direction_8": "NE"
+    },
+    {
+      "id": "fx_washer",
+      "type": "WASHING_MACHINE",
+      "zone_16": "ESE",
+      "direction_8": "E"
+    }
+  ],
+  "applied_remedies": [
+    {
+      "item_name": "Devta Marker N",
+      "zone_16": "N",
+      "mount_height_m": 1.5,
+      "mounting_method": "REMOVABLE_STRIP"
+    }
+  ],
+  "occupants": {
+    "astro_chart": {
+      "house_system": "PLACIDUS_SIDEREAL_LAHIRI",
+      "sign": "ARIES",
+      "caster_planet": "MARS",
+      "caster_longitude_deg": 10.0,
+      "target_longitude_deg": 191.0,
+      "aspect_angle_deg": 181.0,
+      "angular_distance_from_sun_deg": 25.0,
+      "distance_to_sign_boundary_deg": 3.0,
+      "house_number": 9
+    }
+  }
+}

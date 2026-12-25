@@ -1,0 +1,2325 @@
+{
+  "active_config": {
+    "allow_zero_demolition_remedies": true,
+    "ayadi_c_parameter": "CIRCUMFERENCE",
+    "ayadi_target_entity": "BUILDING",
+    "ayadi_variant": "MANASARA",
+    "bk01_ch16_precedence": "CHAPTER_16_CANON",
+    "color_precedence_mode": "ELEMENT_OVERRIDES_ROOM",
+    "custom_hasta_cm": null,
+    "door_ratio_authority": "RATIO_2_TO_1",
+    "floor_level_authority": "UNIFORM_CLASSICAL",
+    "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+    "hasta_standard": "ACHARYA_18IN",
+    "include_advisory_rules": true,
+    "mahadwara_counting_order": "CLOCKWISE_PERIMETER",
+    "main_door_authority": "CH16_SINGLE_DOOR",
+    "measurement_unit": "FEET",
+    "north_anchor_mode": "BOUNDARY_N4_N5",
+    "preset": "MODERN_16ZONE_DEFAULT",
+    "remedy_mode": "BOTH",
+    "scoring_mode": "SEVERITY_TIER_ONLY",
+    "severity_weights": {
+      "CRITICAL": 4,
+      "HIGH": 3,
+      "INFO": 0,
+      "LOW": 1,
+      "MEDIUM": 2
+    },
+    "storey_height_formula": "VEENA_SERIES",
+    "tithi_pournima_mode": "MOD_30_TABLE",
+    "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+    "well_authority": "BRIHAT_SAMHITA",
+    "zone_model": "MODERN_16_ZONE"
+  },
+  "active_conflicts": [
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-001"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-002"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-003"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-004"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-005"
+    },
+    {
+      "active_value": "True",
+      "config_flag": "allow_zero_demolition_remedies",
+      "conflict_id": "CONFLICT-006"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-007"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-008"
+    },
+    {
+      "active_value": "BK-02:Modern_16Zone_32Entrance",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-009"
+    },
+    {
+      "active_value": "MODERN_16_ZONE",
+      "config_flag": "zone_model",
+      "conflict_id": "CONFLICT-010"
+    },
+    {
+      "active_value": "ELEMENT_OVERRIDES_ROOM",
+      "config_flag": "color_precedence_mode",
+      "conflict_id": "CONFLICT-011"
+    },
+    {
+      "active_value": "ELEMENT_OVERRIDES_ROOM",
+      "config_flag": "color_precedence_mode",
+      "conflict_id": "CONFLICT-012"
+    },
+    {
+      "active_value": "ELEMENT_OVERRIDES_ROOM",
+      "config_flag": "color_precedence_mode",
+      "conflict_id": "CONFLICT-013"
+    }
+  ],
+  "ayadi_summary": null,
+  "engine_version": "0.1.0-stage7",
+  "geometry_summary": {
+    "aspect_ratio": 1.0,
+    "building_prakriti": "FIRE_AIR",
+    "centroid_inside_polygon": true,
+    "centroid_xy": [
+      5.0,
+      5.0
+    ],
+    "devta_45_mappings": [
+      {
+        "index": 1,
+        "name": "Roga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Weakener",
+        "zones": [
+          "NW"
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Naga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Attacker",
+        "zones": [
+          "NW",
+          "NNW"
+        ]
+      },
+      {
+        "index": 3,
+        "name": "Mukhya",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Designer",
+        "zones": [
+          "NNW"
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Bhallata",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Merchandiser",
+        "zones": [
+          "NNW",
+          "N"
+        ]
+      },
+      {
+        "index": 5,
+        "name": "Soma",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Solutions",
+        "zones": [
+          "N"
+        ]
+      },
+      {
+        "index": 6,
+        "name": "Bhujaga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Doctor",
+        "zones": [
+          "N",
+          "NNE"
+        ]
+      },
+      {
+        "index": 7,
+        "name": "Aditi",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Caretaker",
+        "zones": [
+          "NNE"
+        ]
+      },
+      {
+        "index": 8,
+        "name": "Diti",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Restrainer",
+        "zones": [
+          "NNE",
+          "NE"
+        ]
+      },
+      {
+        "index": 9,
+        "name": "Shikhi",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Visionary",
+        "zones": [
+          "NE"
+        ]
+      },
+      {
+        "index": 10,
+        "name": "Parjanya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Fertiliser",
+        "zones": [
+          "NE",
+          "ENE"
+        ]
+      },
+      {
+        "index": 11,
+        "name": "Jayanta",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Go-getter",
+        "zones": [
+          "ENE"
+        ]
+      },
+      {
+        "index": 12,
+        "name": "Mahendra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Manager",
+        "zones": [
+          "ENE",
+          "E"
+        ]
+      },
+      {
+        "index": 13,
+        "name": "Surya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Regulator",
+        "zones": [
+          "E"
+        ]
+      },
+      {
+        "index": 14,
+        "name": "Satya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Judge",
+        "zones": [
+          "E",
+          "ESE"
+        ]
+      },
+      {
+        "index": 15,
+        "name": "Bhrisha",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Grinder",
+        "zones": [
+          "ESE"
+        ]
+      },
+      {
+        "index": 16,
+        "name": "Antariksha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Expander",
+        "zones": [
+          "ESE",
+          "SE"
+        ]
+      },
+      {
+        "index": 17,
+        "name": "Agni",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Uplifter",
+        "zones": [
+          "SE"
+        ]
+      },
+      {
+        "index": 18,
+        "name": "Pusha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Navigator",
+        "zones": [
+          "SE",
+          "SSE"
+        ]
+      },
+      {
+        "index": 19,
+        "name": "Vitatha",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Cruncher",
+        "zones": [
+          "SSE"
+        ]
+      },
+      {
+        "index": 20,
+        "name": "Grihakshata",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Binder",
+        "zones": [
+          "SSE",
+          "S"
+        ]
+      },
+      {
+        "index": 21,
+        "name": "Yama",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Disciplinarian",
+        "zones": [
+          "S"
+        ]
+      },
+      {
+        "index": 22,
+        "name": "Gandharva",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Artist",
+        "zones": [
+          "S",
+          "SSW"
+        ]
+      },
+      {
+        "index": 23,
+        "name": "Bhringaraja",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Cleaner",
+        "zones": [
+          "SSW"
+        ]
+      },
+      {
+        "index": 24,
+        "name": "Mriga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Hunter",
+        "zones": [
+          "SSW",
+          "SW"
+        ]
+      },
+      {
+        "index": 25,
+        "name": "Pitru",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Ancestors",
+        "zones": [
+          "SW"
+        ]
+      },
+      {
+        "index": 26,
+        "name": "Dauvarika",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Guardian",
+        "zones": [
+          "SW",
+          "WSW"
+        ]
+      },
+      {
+        "index": 27,
+        "name": "Sugriva",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Grasper",
+        "zones": [
+          "WSW"
+        ]
+      },
+      {
+        "index": 28,
+        "name": "Pushpadanta",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Guru",
+        "zones": [
+          "WSW",
+          "W"
+        ]
+      },
+      {
+        "index": 29,
+        "name": "Varuna",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Chief operator",
+        "zones": [
+          "W"
+        ]
+      },
+      {
+        "index": 30,
+        "name": "Asura",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Undercover",
+        "zones": [
+          "W",
+          "WNW"
+        ]
+      },
+      {
+        "index": 31,
+        "name": "Shosha",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Drier",
+        "zones": [
+          "WNW"
+        ]
+      },
+      {
+        "index": 32,
+        "name": "Papayakshma",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Addiction",
+        "zones": [
+          "WNW",
+          "NW"
+        ]
+      },
+      {
+        "index": 33,
+        "name": "Prithvidhara",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "System architecture",
+        "zones": [
+          "NNW",
+          "N",
+          "NNE"
+        ]
+      },
+      {
+        "index": 34,
+        "name": "Aryama",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Liaison",
+        "zones": [
+          "ENE",
+          "E",
+          "ESE"
+        ]
+      },
+      {
+        "index": 35,
+        "name": "Vivasvan",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "The king",
+        "zones": [
+          "SSE",
+          "S",
+          "SSW"
+        ]
+      },
+      {
+        "index": 36,
+        "name": "Mitra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "HR and people",
+        "zones": [
+          "WSW",
+          "W",
+          "WNW"
+        ]
+      },
+      {
+        "index": 37,
+        "name": "Apa",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Nutrients",
+        "zones": [
+          "NNE",
+          "NE"
+        ]
+      },
+      {
+        "index": 38,
+        "name": "Apavatsa",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Vitamins",
+        "zones": [
+          "NE",
+          "ENE"
+        ]
+      },
+      {
+        "index": 39,
+        "name": "Savitra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Distributor",
+        "zones": [
+          "ESE",
+          "SE"
+        ]
+      },
+      {
+        "index": 40,
+        "name": "Savita",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Sponsor",
+        "zones": [
+          "SE",
+          "SSE"
+        ]
+      },
+      {
+        "index": 41,
+        "name": "Indra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Chief executor",
+        "zones": [
+          "SSW",
+          "SW"
+        ]
+      },
+      {
+        "index": 42,
+        "name": "Jaya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Strategist",
+        "zones": [
+          "SW",
+          "WSW"
+        ]
+      },
+      {
+        "index": 43,
+        "name": "Rudra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Controller",
+        "zones": [
+          "WNW",
+          "NW"
+        ]
+      },
+      {
+        "index": 44,
+        "name": "Rajayakshma",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Choker",
+        "zones": [
+          "NW",
+          "NNW"
+        ]
+      },
+      {
+        "index": 45,
+        "name": "Brahma",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Centre",
+        "role": "The goal",
+        "zones": [
+          "CENTER"
+        ]
+      }
+    ],
+    "entrance_padas": [
+      {
+        "azimuth_deg": 354.2894,
+        "boundary_delta_deg": 5.5394,
+        "is_main_entrance": true,
+        "opening_id": "op_main",
+        "pada_32": "N4",
+        "straddles_boundary": false
+      }
+    ],
+    "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+    "max_balance_line_pct": 7.2728,
+    "min_balance_line_pct": 5.6114,
+    "north_anchor_mode": "BOUNDARY_N4_N5",
+    "plot_area": 100.0,
+    "room_projections": [
+      {
+        "from_polygon": false,
+        "primary_zone_16": "SE",
+        "room_id": "r_kitchen",
+        "room_type": "KITCHEN",
+        "zone_area_shares_pct": {
+          "SE": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "N",
+        "room_id": "r_living",
+        "room_type": "LIVING_ROOM",
+        "zone_area_shares_pct": {
+          "N": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "SW",
+        "room_id": "r_master",
+        "room_type": "MASTER_BEDROOM",
+        "zone_area_shares_pct": {
+          "SW": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "NE",
+        "room_id": "r_toilet_ne",
+        "room_type": "TOILET",
+        "zone_area_shares_pct": {
+          "NE": 100.0
+        }
+      }
+    ],
+    "true_north_deg": 0.0,
+    "zone_area_shares_pct": {
+      "E": 4.9728,
+      "ENE": 5.8658,
+      "ESE": 5.8658,
+      "N": 4.9728,
+      "NE": 8.2955,
+      "NNE": 5.8658,
+      "NNW": 5.8658,
+      "NW": 8.2955,
+      "S": 4.9728,
+      "SE": 8.2955,
+      "SSE": 5.8658,
+      "SSW": 5.8658,
+      "SW": 8.2955,
+      "W": 4.9728,
+      "WNW": 5.8658,
+      "WSW": 5.8658
+    },
+    "zone_balance_flags": {
+      "E": "CUT",
+      "ENE": "BALANCED",
+      "ESE": "BALANCED",
+      "N": "CUT",
+      "NE": "EXTENSION",
+      "NNE": "BALANCED",
+      "NNW": "BALANCED",
+      "NW": "EXTENSION",
+      "S": "CUT",
+      "SE": "EXTENSION",
+      "SSE": "BALANCED",
+      "SSW": "BALANCED",
+      "SW": "EXTENSION",
+      "W": "CUT",
+      "WNW": "BALANCED",
+      "WSW": "BALANCED"
+    }
+  },
+  "remedy_plan": [
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Remove or replace anti-color/anti-element with zone-friendly element color",
+      "priority": 1,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-03 | p.001]"
+      ],
+      "target_id": "r_kitchen"
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Repaint room walls to match the zone's governing element or Cream",
+      "priority": 2,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-03 | p.007]"
+      ],
+      "target_id": "r_kitchen"
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Replace Blue in SE/SSE/S/SSW/SW with zone-compatible color or Cream",
+      "priority": 3,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-03 | p.007]"
+      ],
+      "target_id": "r_kitchen"
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Replace Red in N..NE and WSW..NNW with zone-compatible color or Cream",
+      "priority": 4,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-03 | p.008]"
+      ],
+      "target_id": "r_toilet_ne"
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Treat affected Devta through its zone using colour, tape, or metal strip after checking bar graph",
+      "priority": 5,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.008]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Apply element tape or metal strip matching balance status",
+      "priority": 6,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.006]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Optional symbols listed in Table 2.11; Blue Sapphire requires consultant confirmation",
+      "priority": 7,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.076]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Apply zone-matched color, metal strip, and symbolic placement object",
+      "priority": 8,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.009]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Paste 3-inch Yellow Tape or embed Brass Strip for SSW improper placement",
+      "priority": 9,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.010]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Place enclosed waste bin in SSW",
+      "priority": 10,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.010]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Place pair of love birds/mandarin ducks in NNW",
+      "priority": 11,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.010]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "Remove or shift objects of planets casting 90° (stopping) or 180° (blocking) hits",
+      "priority": 12,
+      "remedy_type": "ZERO_DEMOLITION",
+      "rule_citations": [
+        "[BK-02 | p.076]"
+      ],
+      "target_id": null
+    }
+  ],
+  "room_color_recommendations": [
+    {
+      "active_defects": [
+        "wall_colors=BLUE clashes with SE (FIRE) [RULE-BK03-0015]"
+      ],
+      "allowed_colors": [
+        "CREAM",
+        "GREEN",
+        "RED",
+        "YELLOW"
+      ],
+      "element_5": "FIRE",
+      "forbidden_colors": [
+        "BLACK",
+        "BLUE",
+        "WHITE"
+      ],
+      "room_id": "r_kitchen",
+      "rule_citations": [
+        "[BK-03 | p.007]",
+        "[BK-03 | p.008]",
+        "[BK-03 | p.009]"
+      ],
+      "zone_16": "SE"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "BLUE",
+        "CREAM",
+        "GREEN",
+        "WHITE"
+      ],
+      "element_5": "WATER",
+      "forbidden_colors": [
+        "RED",
+        "YELLOW"
+      ],
+      "room_id": "r_living",
+      "rule_citations": [
+        "[BK-03 | p.007]",
+        "[BK-03 | p.008]"
+      ],
+      "zone_16": "N"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "CREAM",
+        "RED",
+        "WHITE"
+      ],
+      "element_5": "EARTH",
+      "forbidden_colors": [
+        "BLUE",
+        "GREEN"
+      ],
+      "room_id": "r_master",
+      "rule_citations": [
+        "[BK-03 | p.007]",
+        "[BK-03 | p.008]"
+      ],
+      "zone_16": "SW"
+    },
+    {
+      "active_defects": [
+        "wall_colors=RED clashes with NE (WATER) [RULE-BK03-0015]"
+      ],
+      "allowed_colors": [
+        "BLUE",
+        "CREAM",
+        "GREEN",
+        "WHITE"
+      ],
+      "element_5": "WATER",
+      "forbidden_colors": [
+        "RED",
+        "YELLOW"
+      ],
+      "room_id": "r_toilet_ne",
+      "rule_citations": [
+        "[BK-03 | p.007]",
+        "[BK-03 | p.008]"
+      ],
+      "zone_16": "NE"
+    }
+  ],
+  "rule_verdicts": [
+    {
+      "citation": "[BK-02 | p.003]",
+      "computed_evidence": {
+        "centroid_inside_polygon": true,
+        "centroid_xy": [
+          5.0,
+          5.0
+        ],
+        "true_north_deg": 0.0
+      },
+      "conflicts_with": [],
+      "effect_summary": "Computes plot centre as the centre of area of the boundary polygon and adjusts the plan top-edge compass bearing by magnetic declination to obtain true North (answers BK-01 OQ-014 in BK-02 profile only).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0001",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Centre: centre of area of the boundary Compass reading of the plan's top edge:"
+    },
+    {
+      "citation": "[BK-02 | p.003]",
+      "computed_evidence": {
+        "direction_8_arc_deg": 45.0,
+        "ideal_mean_pct": 6.25,
+        "zone_count": 16
+      },
+      "conflicts_with": [],
+      "effect_summary": "Divides the 360-degree plot into 16 zones overlaid on eight 45-degree directions, defining 6.25% as the ideal mean area share per zone.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0002",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Solid lines: the 16 zones. Dotted lines: the 8 directions, each 45° wide."
+    },
+    {
+      "citation": "[BK-02 | p.004]",
+      "computed_evidence": {
+        "cuts": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "extensions": [
+          "NE",
+          "SE",
+          "SW",
+          "NW"
+        ],
+        "max_line_pct": 7.2728,
+        "min_line_pct": 5.6114
+      },
+      "conflicts_with": [],
+      "effect_summary": "Sets lower and upper lines of balance halfway between the 6.25% ideal mean and the smallest/largest zone share; below lower line is a Cut, above upper line is an Extension.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0003",
+      "severity": "MEDIUM",
+      "status": "CONDITIONAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Lines of balance: halfway between the average (6.25%) and the largest or smallest zone;"
+    },
+    {
+      "citation": "[BK-02 | p.004]",
+      "computed_evidence": {
+        "zone_elements": {
+          "E": "AIR",
+          "ENE": "AIR",
+          "ESE": "AIR",
+          "N": "WATER",
+          "NE": "WATER",
+          "NNE": "WATER",
+          "NNW": "WATER",
+          "NW": "SPACE",
+          "S": "FIRE",
+          "SE": "FIRE",
+          "SSE": "FIRE",
+          "SSW": "EARTH",
+          "SW": "EARTH",
+          "W": "SPACE",
+          "WNW": "SPACE",
+          "WSW": "SPACE"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Assigns each of the 16 zones to one of five elements: Water (NNW, N, NNE, NE), Air (ENE, E, ESE), Fire (SE, SSE, S), Earth (SSW, SW), and Space (WSW, W, WNW, NW).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0004",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "ZONE SHARE BALANCE MARKED HERE TRADITION SUITS N Water"
+    },
+    {
+      "citation": "[BK-02 | p.004]",
+      "computed_evidence": {
+        "aligned": [
+          {
+            "room_id": "r_kitchen",
+            "type": "KITCHEN",
+            "zone_16": "SE"
+          },
+          {
+            "room_id": "r_living",
+            "type": "LIVING_ROOM",
+            "zone_16": "N"
+          },
+          {
+            "room_id": "r_master",
+            "type": "MASTER_BEDROOM",
+            "zone_16": "SW"
+          }
+        ],
+        "misaligned": [
+          {
+            "room_id": "r_toilet_ne",
+            "type": "TOILET",
+            "zone_16": "NE"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-001",
+        "CONFLICT-002",
+        "CONFLICT-003",
+        "CONFLICT-004",
+        "CONFLICT-005"
+      ],
+      "effect_summary": "1 room(s) outside BK-02 TRADITION SUITS; 3 room(s) aligned.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0005",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Pooja, Living room, Dining, Study, Home office, Cash safe / locker, Borewell / boring, Mirror,"
+    },
+    {
+      "citation": "[BK-02 | p.005]",
+      "computed_evidence": {
+        "devta_count": 45,
+        "north_anchor_mode": "BOUNDARY_N4_N5",
+        "pada_count": 32
+      },
+      "conflicts_with": [],
+      "effect_summary": "Defines the concentric MV Shakti Chakra coordinate system anchoring N4 and N5 directly at True North (0 deg) from the plot centre.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0006",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Brahma and the 44 devtas with their MV roles inside the plot circle, then the 32 entrance padas"
+    },
+    {
+      "citation": "[BK-02 | p.006]",
+      "computed_evidence": {
+        "zone_actions": {
+          "E": {
+            "action": "STRENGTHEN",
+            "remedy_element": "WATER"
+          },
+          "N": {
+            "action": "STRENGTHEN",
+            "remedy_element": "SPACE"
+          },
+          "NE": {
+            "action": "CALM",
+            "remedy_element": "AIR"
+          },
+          "NW": {
+            "action": "CALM",
+            "remedy_element": "WATER"
+          },
+          "S": {
+            "action": "STRENGTHEN",
+            "remedy_element": "AIR"
+          },
+          "SE": {
+            "action": "CALM",
+            "remedy_element": "EARTH"
+          },
+          "SW": {
+            "action": "CALM",
+            "remedy_element": "SPACE"
+          },
+          "W": {
+            "action": "STRENGTHEN",
+            "remedy_element": "EARTH"
+          }
+        }
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Assigns each of the 16 zones its MV theme (N: Opportunities ... NNW: Attraction) and prescribes strengthening Reduced zones with the feeding element or calming Extended zones with the element fed.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0007",
+      "severity": "MEDIUM",
+      "status": "REMEDY",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Strengthen the zone: a tape or strip of the element that feeds it."
+    },
+    {
+      "citation": "[BK-02 | p.006]",
+      "computed_evidence": {
+        "building_prakriti": "FIRE_AIR"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Aggregates the 16 zone shares into three prakriti groups (Fire: E..SSW [6 zones], Air: SW..NW [5 zones], Water: NNW..ENE [5 zones]); the two strongest groups name the building nature.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0008",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "The fire zones (E to SSW), air zones (SW to NW) and water zones (NNW to ENE) are added up;"
+    },
+    {
+      "citation": "[BK-02 | p.007]",
+      "computed_evidence": {
+        "outer_devta_count": 32,
+        "scheme": "Roga"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Catalogues outer-ring Devtas 1 (Roga) through 32 (Papayakshma) with each Devta's exact MV role and overlapping 16-zone span.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0009",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "NO. DEVTA MV ROLE ZONES ON THIS PLAN 1 Roga Weakener"
+    },
+    {
+      "citation": "[BK-02 | p.008]",
+      "computed_evidence": {
+        "count": 36,
+        "devtas_needing_care": [
+          "Roga",
+          "Naga",
+          "Bhallata",
+          "Soma",
+          "Bhujaga",
+          "Diti",
+          "Shikhi",
+          "Parjanya",
+          "Mahendra",
+          "Surya",
+          "Satya",
+          "Antariksha",
+          "Agni",
+          "Pusha",
+          "Grihakshata",
+          "Yama",
+          "Gandharva",
+          "Mriga",
+          "Pitru",
+          "Dauvarika",
+          "Pushpadanta",
+          "Varuna",
+          "Asura",
+          "Papayakshma",
+          "Prithvidhara",
+          "Aryama",
+          "Vivasvan",
+          "Mitra",
+          "Apa",
+          "Apavatsa",
+          "Savitra",
+          "Savita",
+          "Indra",
+          "Jaya",
+          "Rudra",
+          "Rajayakshma"
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Catalogues inner Devtas 33 (Prithvidhara) through 45 (Brahma, Centre) and triggers zone-level colour, tape, or metal-strip treatment when a Devta's zone is Reduced/Extended or contains an element-clashing item.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0010",
+      "severity": "MEDIUM",
+      "status": "REMEDY",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "A devta needs care where its zone is reduced or extended, or holds a room or item"
+    },
+    {
+      "citation": "[BK-02 | p.009]",
+      "computed_evidence": {
+        "zones": {
+          "ENE": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "RED",
+                "GREY",
+                "BROWN"
+              ],
+              "use": [
+                "GREEN",
+                "BLUE"
+              ]
+            }
+          },
+          "ESE": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "RED",
+                "ORANGE"
+              ],
+              "use": [
+                "GREEN",
+                "CREAM",
+                "GREY"
+              ]
+            }
+          },
+          "N": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [
+              "Lord Kuber Idol",
+              "Green Money Plant",
+              "Lush Green Forest Landscape Artwork"
+            ],
+            "palette": {
+              "avoid": [
+                "RED",
+                "YELLOW"
+              ],
+              "use": [
+                "GREEN",
+                "BLUE"
+              ]
+            }
+          },
+          "NE": {
+            "metal": "BRASS",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "RED",
+                "BLACK",
+                "GREY",
+                "BROWN"
+              ],
+              "use": [
+                "WHITE",
+                "YELLOW",
+                "METALLIC_GOLD"
+              ]
+            }
+          },
+          "NNE": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [
+              "Lord Dhanvantari Idol / Healing Image",
+              "Medicine Storage Sanctuary"
+            ],
+            "palette": {
+              "avoid": [
+                "RED",
+                "ORANGE",
+                "GREY"
+              ],
+              "use": [
+                "OFF_WHITE",
+                "CREAM",
+                "BLUE"
+              ]
+            }
+          },
+          "S": {
+            "metal": "COPPER",
+            "objects": [
+              "Award Trophies & Brand Accreditations",
+              "Red Elephant"
+            ],
+            "palette": {
+              "avoid": [
+                "BLUE",
+                "BLACK"
+              ],
+              "use": [
+                "RED",
+                "METALLIC_GOLD"
+              ]
+            }
+          },
+          "SE": {
+            "metal": "COPPER",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "BLUE",
+                "BLACK",
+                "GREEN"
+              ],
+              "use": [
+                "RED",
+                "ORANGE",
+                "PINK"
+              ]
+            }
+          },
+          "SSE": {
+            "metal": "COPPER",
+            "objects": [
+              "Brass Sword (Talwar) / Shield",
+              "Charging Bull"
+            ],
+            "palette": {
+              "avoid": [
+                "BLUE",
+                "BLACK"
+              ],
+              "use": [
+                "RED",
+                "ORANGE",
+                "BROWN"
+              ]
+            }
+          }
+        }
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Specifies Use/Avoid color palettes, metal strips (Stainless Steel/Aluminum, Brass, Copper), and symbolic objects (Kuber, money plant, Dhanvantari, medicine container, sword/shield, charging bull, awards, red elephant) for N through S; RGB/hex codes NOT_SPECIFIED_IN_BK02 (OQ-052).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-050",
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK02-0011",
+      "severity": "INFO",
+      "status": "REMEDY",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Use: Emerald Green, Light Blue, Teal · Avoid: Red, Deep Yellow, Maroon"
+    },
+    {
+      "citation": "[BK-02 | p.010]",
+      "computed_evidence": {
+        "ssw_balance": "BALANCED",
+        "ssw_tape_width_in": 3.0,
+        "zones": {
+          "NNW": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [
+              "Pair of Love Birds / Mandarin Ducks"
+            ],
+            "palette": {
+              "avoid": [
+                "RED",
+                "YELLOW"
+              ],
+              "use": [
+                "BLUE",
+                "INDIGO",
+                "WHITE"
+              ]
+            }
+          },
+          "NW": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "RED",
+                "YELLOW"
+              ],
+              "use": [
+                "WHITE",
+                "METALLIC_SILVER"
+              ]
+            }
+          },
+          "SSW": {
+            "metal": "BRASS",
+            "objects": [
+              "3-inch Yellow Tape or Brass Strip",
+              "Enclosed Yellow/Grey Dustbin"
+            ],
+            "palette": {
+              "avoid": [
+                "BLUE",
+                "GREEN",
+                "RED"
+              ],
+              "use": [
+                "YELLOW",
+                "CREAM",
+                "BROWN"
+              ]
+            }
+          },
+          "SW": {
+            "metal": "BRASS",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "BLUE",
+                "GREEN",
+                "RED"
+              ],
+              "use": [
+                "YELLOW",
+                "BROWN"
+              ]
+            }
+          },
+          "WNW": {
+            "metal": "STAINLESS_STEEL_ALUMINUM",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "RED",
+                "BROWN"
+              ],
+              "use": [
+                "WHITE",
+                "OFF_WHITE",
+                "CREAM"
+              ]
+            }
+          },
+          "WSW": {
+            "metal": "IRON_LEAD",
+            "objects": [],
+            "palette": {
+              "avoid": [
+                "RED",
+                "GREEN"
+              ],
+              "use": [
+                "METALLIC_SILVER",
+                "WHITE",
+                "GREY",
+                "CREAM"
+              ]
+            }
+          }
+        }
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Specifies Use/Avoid palettes, metal strips (Brass, Iron/Lead, Stainless Steel/Aluminum), 3-inch Yellow Tape / Brass Strip for SSW defects, enclosed yellow/grey dustbin in SSW, and love birds/mandarin ducks in NNW; RGB/hex codes NOT_SPECIFIED_IN_BK02 (OQ-052).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-050",
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK02-0012",
+      "severity": "INFO",
+      "status": "REMEDY",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "If an entry door or improper placement exists in SSW, paste a 3-inch Yellow Tape or embed a Brass Strip."
+    },
+    {
+      "citation": "[BK-02 | p.011]",
+      "computed_evidence": {
+        "mapped_zone": "E",
+        "sign": "ARIES"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Maps each of the 12 sidereal zodiac signs on a house cusp deterministically to one of 12 Vastu zones (leaving ESE, SSE, SSW, and WNW unmapped).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0013",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Each house governs a life area and maps via its sign to a Vastu direction."
+    },
+    {
+      "citation": "[BK-02 | p.011]",
+      "computed_evidence": {
+        "angle_deg": 181.0,
+        "result": "HARD_HIT"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Classifies green supportive angles (30°, 60°, 120°, 150°) and red hard-hit angles (45°, 90°, 135°, 180°) with ±5° orb; Rahu and Ketu receive hits but do not cast hits.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0014",
+      "severity": "MEDIUM",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Positive angles: 30°, 60°, 120°, 150°. Hard Hit angles: 45°, 90°, 135°, 180° (orb +/- 5°)."
+    },
+    {
+      "citation": "[BK-02 | p.014]",
+      "computed_evidence": {
+        "house_system": "PLACIDUS_SIDEREAL_LAHIRI"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Locks Astro-Vastu chart calculation to Placidus cusps with Lahiri sidereal ayanamsa, cusp-based occupancy, sign-ruler lordship, and Rahu/Ketu acting for their sign lord.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0015",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Placidus cusps, sidereal (Lahiri). A planet occupies the house whose cusp it has passed;"
+    },
+    {
+      "citation": "[BK-02 | p.015]",
+      "computed_evidence": {
+        "delta_deg": 181.0,
+        "matched_hits": [
+          180.0
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Computes hits strictly forward along the zodiac from caster to target planet or house cusp within a 5° orb across {30, 45, 60, 90, 120, 135, 150, 180}°.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0016",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "A planet hits a planet or a house cusp lying 30, 45, 60, 90, 120, 135, 150, 180 degrees ahead"
+    },
+    {
+      "citation": "[BK-02 | p.016]",
+      "computed_evidence": {
+        "lord": "MARS",
+        "sign": "ARIES"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Defines classical planetary rulers for all 12 zodiac signs used to compute Astro-Vastu house lordships (Rahu and Ketu adopt the lord of their occupied sign per RULE-BK02-0015).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0017",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Signs run anticlockwise from Aries at the top; the outer ring names each sign’s lord."
+    },
+    {
+      "citation": "[BK-02 | p.032]",
+      "computed_evidence": {
+        "result_sources": [
+          "PLANETS_ASPECTING_NODE",
+          "PLANETS_AHEAD_IN_SAME_SIGN",
+          "STAR_LORD",
+          "SIGN_LORD"
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Determines Rahu and Ketu house/result representations from four ordered inputs: aspecting planets, planets ahead in the same sign, nakshatra star lord, and occupied sign lord.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0018",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Rahu and Ketu give the results of the planets aspecting them, the planets ahead of them in their sign,"
+    },
+    {
+      "citation": "[BK-02 | p.033]",
+      "computed_evidence": {
+        "combust": false,
+        "distance_deg": 25.0,
+        "planet": "MARS"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Flags combustion when a planet lies within the Sun's angular orb: Moon 12°, Mars 17°, Mercury 14°, Jupiter 11°, Venus 10°, Saturn 15°.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0019",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "within the Sun's orb (Moon 12°, Mars 17°, Mercury 14°, Jupiter 11°, Venus 10°, Saturn 15°)."
+    },
+    {
+      "citation": "[BK-02 | p.038]",
+      "computed_evidence": {
+        "durations_years": {
+          "JUPITER": 16,
+          "KETU": 7,
+          "MARS": 7,
+          "MERCURY": 17,
+          "MOON": 10,
+          "RAHU": 18,
+          "SATURN": 19,
+          "SUN": 6,
+          "VENUS": 20
+        },
+        "total_cycle_years": 120,
+        "year_days": 365.25
+      },
+      "conflicts_with": [],
+      "effect_summary": "Defines the 9-planet Vimshottari mahadasha sequence (Ketu 7y, Venus 20y, Sun 6y, Moon 10y, Mars 7y, Rahu 18y, Jupiter 16y, Saturn 19y, Mercury 17y) with 9 antardashas per mahadasha on a 365.25-day year.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0020",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Each mahadasha with its nine antardashas; periods that ended before birth are left blank. Year of 365.25 days."
+    },
+    {
+      "citation": "[BK-02 | p.065]",
+      "computed_evidence": {
+        "planet_object_families": {
+          "JUPITER": "temple/heavy books",
+          "KETU": "disposal/toilet",
+          "MARS": "stove/heating",
+          "MERCURY": "electronics/plants",
+          "MOON": "water dispenser/linen",
+          "RAHU": "TV/clocks/CCTV",
+          "SATURN": "storage/fridge",
+          "SUN": "MCB/inverter",
+          "VENUS": "decor/furniture"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Links all nine planets to tangible domestic objects, materials/metals, color families, and geometric forms used in Astro-Vastu object diagnostics (e.g., Ketu=disposal/toilet, Mars=stove/heating, Saturn=storage/fridge, Jupiter=temple/heavy books, Mercury=electronics/plants, Rahu=TV/clocks/CCTV, Sun=MCB/inverter, Moon=water dispenser/linen, Venus=decor/furniture).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0021",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Each planet stands for a family of objects. They are found in the zone of the sign"
+    },
+    {
+      "citation": "[BK-02 | p.065]",
+      "computed_evidence": {
+        "dual_sign": true,
+        "sign_padas": [
+          "E6"
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Counts any cusp or planet within 4° of a zodiac sign boundary in both adjacent signs and maps six signs to eight entrance padas: Aries(E6), Taurus(W7), Scorpio(S7), Capricorn(S3,S6), Aquarius(W6), Pisces(E7,S2).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0022",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "A cusp or planet within 4° of a sign boundary counts in both signs."
+    },
+    {
+      "citation": "[BK-02 | p.066]",
+      "computed_evidence": {
+        "action": "BLOCKING",
+        "angle_deg": 181.0
+      },
+      "conflicts_with": [],
+      "effect_summary": "Refines hit-angle polarity into six functional labels (assisting, supportive, very essential, pausing, stopping, blocking) describing how objects linked to a hitting planet affect a house's activity in its cusp-sign zone.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0023",
+      "severity": "MEDIUM",
+      "status": "FORMULA",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Hits: 30° and 150° assisting, 45° and 135° pausing, 60° supportive, 90° stopping, 120° very essential, 180° blocking (within 5°)."
+    },
+    {
+      "citation": "[BK-02 | p.076]",
+      "computed_evidence": {
+        "planet_direction": "S",
+        "shift_objects": true
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Maps each running mahadasha/antardasha lord to its planetary direction (Mercury N, Jupiter NE, Sun E, Venus SE, Mars S, Rahu SW, Saturn W, Moon NW, Ketu Centre) and recommends removing/shifting objects of planets casting 90° or 180° hits from the impacted house-cusp zone.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0024",
+      "severity": "INFO",
+      "status": "REMEDY",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "associates the running mahadasha and antardasha with planetary directions: Mercury N, Jupiter NE, Sun E,"
+    },
+    {
+      "citation": "[BK-02 | p.077]",
+      "computed_evidence": {
+        "house_number": 9,
+        "room_mapping": "Kitchen"
+      },
+      "conflicts_with": [
+        "CONFLICT-007"
+      ],
+      "effect_summary": "Assigns rooms and floors for owned properties dynamically from the 4th-house entrance onward using each house's cusp sign zone (floors: H4 ground, H7 first, H10 second, H1 top); pausing/stopping/blocking hit planets' objects should be kept out.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0025",
+      "severity": "MEDIUM",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "For a property the family owns, the 4th house is the entrance and each room follows from it."
+    },
+    {
+      "citation": "[BK-02 | p.076]",
+      "computed_evidence": {
+        "listed_planets": [
+          "JUPITER",
+          "MERCURY",
+          "SATURN",
+          "VENUS"
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Documents optional traditional dasha-period symbols, colors, and devotional practices for Venus (p.076), Saturn (p.076, p.080), Mercury (p.078), and Jupiter (p.078); symbols for Sun, Moon, Mars, Rahu, and Ketu are NOT_SPECIFIED_IN_BK02 (OQ-053).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-053"
+      ],
+      "rule_id": "RULE-BK02-0026",
+      "severity": "LOW",
+      "status": "REMEDY",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Symbols, colours and devotional practices are optional traditional suggestions."
+    },
+    {
+      "citation": "[BK-02 | p.082]",
+      "computed_evidence": {
+        "invalid_markers": [],
+        "valid_markers": [
+          {
+            "item_name": "Devta Marker N",
+            "mount_height_m": 1.5,
+            "mounting_method": "REMOVABLE_STRIP"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-006"
+      ],
+      "effect_summary": "Specifies mounting Devta markers on Hit or Marma zones at 1.4 m to 1.6 m (4.5 ft to 5.5 ft) above the finished floor using removable picture-hanging strips, museum putty, or a small shelf (no nails or screws, keeping spot tidy and well lit); no-nails aspect aligns with BK-01 Marma protection (RULE-BK01-0066), while the marker itself is governed by CONFLICT-006.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK02-0027",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+      "verbatim_quote": "Measure 1.4 m to 1.6 m (4.5 ft to 5.5 ft) up from the finished floor for a wall marker."
+    },
+    {
+      "citation": "[BK-03 | p.001]",
+      "computed_evidence": {
+        "clashes": [
+          {
+            "color": "BLUE",
+            "color_element": "WATER",
+            "room_id": "r_kitchen",
+            "zone_16": "SE",
+            "zone_element": "FIRE"
+          },
+          {
+            "color": "RED",
+            "color_element": "FIRE",
+            "room_id": "r_toilet_ne",
+            "zone_16": "NE",
+            "zone_element": "WATER"
+          }
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Detected 2 anti-color / anti-element clash(es).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0001",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "If we use anti color in any zone, then a defect is created in that Vastu."
+    },
+    {
+      "citation": "[BK-03 | p.002]",
+      "computed_evidence": {
+        "element": "FIRE",
+        "spec": {
+          "color": "RED",
+          "shape": "TRIANGLE"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Maps Fire to primary color Red, shape Triangle, and objects generating direct heat (sunlight, lamps, candles); RGB/hex bounds NOT_SPECIFIED_IN_BK03 (OQ-052).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK03-0002",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "The element fire has the colour red as its primary shade and it is conferred triangle in shape."
+    },
+    {
+      "citation": "[BK-03 | p.002]",
+      "computed_evidence": {
+        "element": "EARTH",
+        "spec": {
+          "color": "YELLOW",
+          "shape": "SQUARE"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Maps Earth to primary color Yellow (and its hues), shape Square, and rocks, crystals, clay, or sand; RGB/hex bounds NOT_SPECIFIED_IN_BK03 (OQ-052).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK03-0003",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "The element earth has the colour yellow and its hues, as its beneficial shade and square as its shape."
+    },
+    {
+      "citation": "[BK-03 | p.002]",
+      "computed_evidence": {
+        "element": "WATER",
+        "spec": {
+          "color": "BLUE",
+          "shape": "WAVES"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Maps Water to primary color Blue, shape Waves, and glass, curvy/winding forms, fountains, bird baths, or taps; RGB/hex bounds NOT_SPECIFIED_IN_BK03 (OQ-052).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK03-0004",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "The element itself explains the colour which is blue in shade along with the shape which is of course waves."
+    },
+    {
+      "citation": "[BK-03 | p.003]",
+      "computed_evidence": {
+        "AIR": {
+          "color": "GREEN",
+          "shape": "RECTANGULAR"
+        },
+        "SPACE": {
+          "color": "WHITE",
+          "shape": "CIRCULAR"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Maps Space to White and Circular, and Air to Green, Rectangular, metal balls, and wind chimes; RGB/hex bounds NOT_SPECIFIED_IN_BK03 (OQ-052).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK03-0005",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "While being circular in shape, white is the primary colour of the element space."
+    },
+    {
+      "citation": "[BK-03 | p.003]",
+      "computed_evidence": {
+        "creates": {
+          "AIR": "FIRE",
+          "EARTH": "SPACE",
+          "FIRE": "EARTH",
+          "SPACE": "WATER",
+          "WATER": "AIR"
+        },
+        "parent": {
+          "AIR": "WATER",
+          "EARTH": "FIRE",
+          "FIRE": "AIR",
+          "SPACE": "EARTH",
+          "WATER": "SPACE"
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Explicitly defines the Pancha Tattva creation cycle: Space creates Water, Water creates Air, Air creates Fire, Fire creates Earth, Earth creates Space (resolves creation cycle of OQ-056).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0006",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "Whereas, space creates water, water creates air. Air, further, creates fire which creates earth. Earth creates space"
+    },
+    {
+      "citation": "[BK-03 | p.003]",
+      "computed_evidence": {
+        "anti_pairs": [
+          [
+            "AIR",
+            "SPACE"
+          ],
+          [
+            "EARTH",
+            "WATER"
+          ],
+          [
+            "FIRE",
+            "SPACE"
+          ],
+          [
+            "FIRE",
+            "WATER"
+          ]
+        ],
+        "destroys": {
+          "AIR": [],
+          "EARTH": [
+            "WATER"
+          ],
+          "FIRE": [
+            "SPACE"
+          ],
+          "SPACE": [],
+          "WATER": [
+            "FIRE"
+          ]
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Defines directed destruction edges (Earth destroys Water, Water destroys Fire, Fire destroys Space) and symmetric anti-element pairs (Water-Fire, Water-Earth, Air-Space, Fire-Space); ambiguity of 'so is earth' after Air-Space logged in OQ-057.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "open_questions": [
+        "OQ-057"
+      ],
+      "rule_id": "RULE-BK03-0007",
+      "severity": "INFO",
+      "status": "DEFECT",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "earth destroys water and water destroys fire in turn. Air creates fire and fire creates earth."
+    },
+    {
+      "citation": "[BK-03 | p.003]",
+      "computed_evidence": {
+        "ese_churning_appliances": [
+          {
+            "fixture_id": "fx_washer",
+            "type": "WASHING_MACHINE",
+            "zone_16": "ESE"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-008"
+      ],
+      "effect_summary": "Matches BK-02 element assignments for N through SSE (RULE-BK02-0004) and assigns specific rooms/objects (e.g., washing machine/dishwasher/grinder in ESE, contradicting BK-01 SE appliance rule logged as CONFLICT-008).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0008",
+      "severity": "MEDIUM",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "Washing machine, dish washer or grinder can be kept and used here."
+    },
+    {
+      "citation": "[BK-03 | p.004]",
+      "computed_evidence": {
+        "sw_disposal_defects": []
+      },
+      "conflicts_with": [
+        "CONFLICT-001",
+        "CONFLICT-009"
+      ],
+      "effect_summary": "Completes BK-03 16-zone attributes (S through NNW, aligning with BK-02 RULE-BK02-0004 once SSW typo in OQ-058 is noted); toilet in SSW conflicts with BK-01 NW/SE (CONFLICT-001) and awards in NNW conflict with BK-02 S (CONFLICT-009).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "open_questions": [
+        "OQ-058"
+      ],
+      "rule_id": "RULE-BK03-0009",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "If certificates or awards are kept herein then even in the career, the energies can help a lot."
+    },
+    {
+      "citation": "[BK-03 | p.004]",
+      "computed_evidence": {
+        "main_entrances": [
+          {
+            "azimuth": 354.2894,
+            "id": "op_main",
+            "pada": "N4"
+          }
+        ],
+        "pada_width_deg": 11.25,
+        "padas_per_side": 8
+      },
+      "conflicts_with": [
+        "CONFLICT-010"
+      ],
+      "effect_summary": "Divides 360° into 32 entrance padas of 11.25° each (8 per cardinal direction; resolves 11.25° literal arc in OQ-054) and places entrance evaluation as primary over internal room layout.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0010",
+      "severity": "HIGH",
+      "status": "FORMULA",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "Every direction has an angular division of 11.25 degrees each with which an astounding number of 32 divisions are formed."
+    },
+    {
+      "citation": "[BK-03 | p.005]",
+      "computed_evidence": {
+        "evaluated_padas": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "matches": []
+      },
+      "conflicts_with": [
+        "CONFLICT-010"
+      ],
+      "effect_summary": "Evaluates East padas: E1 (fire/accidents), E2 (wasteful spending + baby girls), E3 (money/profits/success), E4 (government/authority support), E5 (short temper/mental strain), E6 (unreliability), E7 (insensitivity/nuisance), E8 (losses/burglary); prose typo 'next five' logged in OQ-059.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0011",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "E3: Bringing in money, profits, flow of cash and overall success in work and life."
+    },
+    {
+      "citation": "[BK-03 | p.006]",
+      "computed_evidence": {
+        "evaluated_padas": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5",
+          "W6",
+          "W7",
+          "W8"
+        ],
+        "matches": []
+      },
+      "conflicts_with": [
+        "CONFLICT-010"
+      ],
+      "effect_summary": "Evaluates S1-S8 (S2 PR/success, S3 prosperity, S4 industrial/sons; S1/S5/S6/S7/S8 adverse) and W1-W8 (W3 growth/prosperity/love, W4 neutral; W1/W2/W5/W6/W7/W8 adverse); S2/S3 and W3 conflict with BK-01 9-part wall zones (CONFLICT-010).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0012",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "S3: While spreading and gaining prosperity, the occupants of a house with this entrance become smarter"
+    },
+    {
+      "citation": "[BK-03 | p.006]",
+      "computed_evidence": {
+        "matches": [
+          {
+            "effect": "Abundant money (earned, won, or inherited)",
+            "opening_id": "op_main",
+            "pada_32": "N4",
+            "straddles_boundary": false,
+            "verdict": "IDEAL"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-010"
+      ],
+      "effect_summary": "Evaluates N1 (paranoia), N2 (insecurity/fear of enemies), N3 (boys/money), N4 (abundant money/inheritance), N5 (religiousness), N6 (social disconnection/rudeness); N7-N8 continue in S3-B03.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0013",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "N4: Infinite money whether earned, won or the occupants get it in inheritance but money is abundant."
+    },
+    {
+      "citation": "[BK-03 | p.007]",
+      "computed_evidence": {
+        "evaluated_padas": [
+          "N7",
+          "N8"
+        ],
+        "matches": []
+      },
+      "conflicts_with": [
+        "CONFLICT-010"
+      ],
+      "effect_summary": "Completes the 32-entrance pada table: N7 (challenges for girls, unlawful/dishonour) is adverse; N8 (higher bank balance) is favourable (resolves OQ-055 together with RULE-BK03-0011..0013; N8 conflicts with BK-01 N 3-5 under CONFLICT-010).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0014",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "N7: The family of the occupants face challenges for the girls in the house,"
+    },
+    {
+      "citation": "[BK-03 | p.007]",
+      "computed_evidence": {
+        "color_precedence_mode": "ELEMENT_OVERRIDES_ROOM",
+        "violations": [
+          {
+            "color": "BLUE",
+            "element": "FIRE",
+            "room_id": "r_kitchen",
+            "room_type": "KITCHEN",
+            "zone_16": "SE"
+          },
+          {
+            "color": "RED",
+            "element": "WATER",
+            "room_id": "r_toilet_ne",
+            "room_type": "TOILET",
+            "zone_16": "NE"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-013"
+      ],
+      "effect_summary": "Mandates choosing colors strictly by the zone's governing element rather than room usage aesthetics (e.g., painting a bedroom blood red violates element rules; conflicts with BK-01 room-global color rules in CONFLICT-013).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0015",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "however the colours must be chosen as per the elements without fail."
+    },
+    {
+      "citation": "[BK-03 | p.007]",
+      "computed_evidence": {
+        "color": "BLUE",
+        "matches": [
+          {
+            "result": "DEFECT",
+            "room_id": "r_kitchen",
+            "zone_16": "SE"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-012",
+        "CONFLICT-013"
+      ],
+      "effect_summary": "Allows Blue in 11 zones (N..ESE and WSW..NNW, supplying E and W for OQ-050) and forbids Blue in SE, SSE, S, SSW, and SW; conflicts with BK-01 SW/general bedroom blue (CONFLICT-013) and BK-02 WSW/WNW/NW blue limits (CONFLICT-012).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0016",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "blue colour is considered as denigrating due to many reasons such as less immunity, increased level of stress"
+    },
+    {
+      "citation": "[BK-03 | p.007]",
+      "computed_evidence": {
+        "color": "GREEN",
+        "matches": []
+      },
+      "conflicts_with": [
+        "CONFLICT-012"
+      ],
+      "effect_summary": "Allows Green in 10 zones (N..S and NNW, supplying E for OQ-050) and forbids Green in SSW, SW, WSW, W, WNW, and NW (supplying W for OQ-050); SE green conflicts with BK-02 Avoid Dark Green in SE (CONFLICT-012).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0017",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "green colour can generate ample benefits in ways unimagined. In some zones it helps in wealth generation"
+    },
+    {
+      "citation": "[BK-03 | p.008]",
+      "computed_evidence": {
+        "color": "RED",
+        "matches": [
+          {
+            "result": "DEFECT",
+            "room_id": "r_toilet_ne",
+            "zone_16": "NE"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-011"
+      ],
+      "effect_summary": "Allows Red in ENE..SW (8 zones, including E) and forbids Red in N, NNE, NE, WSW, W, WNW, NW, and NNW; ENE/ESE/SSW/SW Red allowance conflicts directly with BK-02 Avoid Red (CONFLICT-011).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0018",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "Red colour is considered unfavourable in the zones such as North, North-North-East, North-East, West-South-West, West,"
+    },
+    {
+      "citation": "[BK-03 | p.008]",
+      "computed_evidence": {
+        "color": "YELLOW",
+        "matches": [
+          {
+            "result": "CONDITIONAL",
+            "room_id": "r_master",
+            "zone_16": "SW"
+          }
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-012"
+      ],
+      "effect_summary": "Allows Yellow in SE, SSE, S, SSW, WSW, W, WNW, and NW (forbids N, NNE, NE, ENE, E, ESE, NNW); SW is omitted from both lists (OQ-060); NW Yellow conflicts with BK-02 Avoid Deep Yellow in NW (CONFLICT-012).",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "open_questions": [
+        "OQ-060"
+      ],
+      "rule_id": "RULE-BK03-0019",
+      "severity": "INFO",
+      "status": "CONDITIONAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "North-West are the zones in which yellow can create massive positive returns."
+    },
+    {
+      "citation": "[BK-03 | p.008]",
+      "computed_evidence": {
+        "color": "WHITE",
+        "matches": []
+      },
+      "conflicts_with": [
+        "CONFLICT-011",
+        "CONFLICT-013"
+      ],
+      "effect_summary": "Allows White in N, NNE, NE, SW, WSW, W, WNW, NW, and NNW (forbids ENE, E, ESE, SE, SSE, S, SSW); diagram lists 20 named white shades without RGB/hex (OQ-052); conflicts with BK-01 E living room White (CONFLICT-013) and BK-02 ENE/ESE/SSW neutral tints (CONFLICT-011).",
+      "evaluation_mode": "ADVISORY_NEEDS_QUANTIFICATION",
+      "open_questions": [
+        "OQ-052"
+      ],
+      "rule_id": "RULE-BK03-0020",
+      "severity": "INFO",
+      "status": "NOT_APPLICABLE",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "White is a colour of peace, yet the zones East-North-East, East, East-South-East, South-East, South-South-East, South,"
+    },
+    {
+      "citation": "[BK-03 | p.008]",
+      "computed_evidence": {
+        "cream_rooms": [
+          "r_living"
+        ],
+        "universal_zone_count": 16
+      },
+      "conflicts_with": [],
+      "effect_summary": "Establishes Cream as the single universal neutral wall/surface color beneficial in all 16 zones (serves as the universal safe fallback color; aligns with BK-01 dining Cream p.090).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0021",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "Cream is the only colour which is beneficial in all the zones."
+    },
+    {
+      "citation": "[BK-03 | p.009]",
+      "computed_evidence": {
+        "black_in_fire_zones": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Treats Black surfaces (e.g., black window panes) as Water element, clashing with Fire zones such as South (aligns with BK-02 Avoid Black in SE/SSE/S).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK03-0022",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+      "verbatim_quote": "black window pane has been installed in the South of their bedrooms which plays the role of the water element"
+    }
+  ],
+  "rules_registry_sha256": "fe7ed992b2a02173cd3b02d5585f779bc4fc1376acd5f681ab162b72a5be6ea1",
+  "summary_metrics": {
+    "balance_verdict": "MERIT_EXCEEDS_DEMERIT",
+    "demerit_count": 6,
+    "merit_count": 16,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 6,
+      "INFO": 34,
+      "LOW": 2,
+      "MEDIUM": 7
+    },
+    "weighted_score": null,
+    "weighted_score_disclaimer": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "HOUSE",
+    "facing_direction": "N"
+  },
+  "orientation": {
+    "compass_top_edge_deg": 0.0,
+    "north_angle_deg": 0.0,
+    "north_reference_type": "TRUE_NORTH",
+    "magnetic_declination_deg": 0.0
+  },
+  "plot": {
+    "polygon_vertices": [[0, 0], [12, 0], [12, 3], [3, 3], [3, 12], [0, 12]],
+    "unit": "METERS",
+    "shape": "L_SHAPE",
+    "cuts": ["NE"]
+  },
+  "rooms": [
+    {
+      "id": "r_living",
+      "name": "Living Room",
+      "type": "LIVING_ROOM",
+      "primary_zone_16": "N",
+      "wall_colors": ["WHITE"]
+    },
+    {
+      "id": "r_sw",
+      "name": "Master Bedroom",
+      "type": "MASTER_BEDROOM",
+      "primary_zone_16": "SW",
+      "wall_colors": ["CREAM"]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_main",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "midpoint_xy": [1.5, 12.0]
+    }
+  ],
+  "fixtures": []
+}

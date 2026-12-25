@@ -2,6 +2,10 @@
 workspace/
 books/*.pdf
 
-# Python cache
+# Python cache and packaging artifacts
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
+dist/
+build/
