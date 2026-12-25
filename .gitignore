@@ -1,0 +1,7 @@
+# Raw PDFs and temporary extracted page dumps
+workspace/
+books/*.pdf
+
+# Python cache
+__pycache__/
+*.pyc

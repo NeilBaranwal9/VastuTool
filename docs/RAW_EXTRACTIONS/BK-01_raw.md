@@ -1,0 +1,5207 @@
+# Raw Atomic Rule Extractions — BK-01 (Handbook of Vastu)
+
+Tradition Profile: `BK-01:Classical_8Dir_NiranjanBabu`  
+Author: B. Niranjan Babu  
+Source PDF: `books/BK-01_handbook_of_vastu.pdf` (80 PDF spreads -> 160 sequential OCR pages)
+
+<!-- Append YAML rule blocks strictly in 5-page batch order below. Never delete or compress prior blocks. -->
+
+```yaml
+- rule_id: "RULE-BK01-0001"
+  title: "Southerly water-vein indicator at palm or coconut tree with anthills"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.tree_type"
+    - "surroundings.tree_covered_with_anthills"
+  condition_expression: "IF surroundings.tree_type IN ['PALM', 'COCONUT'] AND surroundings.tree_covered_with_anthills == true THEN report southerly water_vein at distance = 6 cubits and depth = 20 cubits from tree"
+  formula_expression: "water_vein.direction = 'SOUTH'; water_vein.distance_cubits = 6; water_vein.depth_cubits = 20"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Indicates a southerly water-vein located 6 cubits from the tree at a depth of 20 cubits (Brihat Samhita stanza 40 cited in BK-01)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 15
+  citation: "[BK-01 | p.015]"
+  verbatim_quote: "a southerly water-vein is present at a depth of 20cubits/and at a distance of 6 cubits from the tree."
+  book_rationale: "BK-01 cites Brihat Samhita stanza 40 stating that a palm or coconut tree covered with anthills indicates an underground southerly water-vein."
+
+- rule_id: "RULE-BK01-0002"
+  title: "Water tank or sump side-length orientation"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.water_tank.east_side_length"
+    - "fixtures.water_tank.west_side_length"
+    - "fixtures.water_tank.north_side_length"
+    - "fixtures.water_tank.south_side_length"
+  condition_expression: "IF fixtures.water_tank.east_side_length > fixtures.water_tank.north_side_length AND fixtures.water_tank.east_side_length > fixtures.water_tank.south_side_length AND fixtures.water_tank.west_side_length > fixtures.water_tank.north_side_length AND fixtures.water_tank.west_side_length > fixtures.water_tank.south_side_length THEN IDEAL ELSE DEFECT"
+  formula_expression: "MIN(east_side_length, west_side_length) > MAX(north_side_length, south_side_length)"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Water tanks or sumps satisfy the Brihat Samhita proportion cited in BK-01 when eastern and western sides are longer than southern and northern sides."
+  recommendations:
+    allowed_values: ["east_side_length > north_side_length", "east_side_length > south_side_length", "west_side_length > north_side_length", "west_side_length > south_side_length"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 15
+  citation: "[BK-01 | p.015]"
+  verbatim_quote: "recommends water tanks or sumps to have their eastern and western sides longer than the southern and northern sides."
+  book_rationale: "BK-01 cites Brihat Samhita recommending water tanks or sumps have longer eastern and western sides than southern and northern sides."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0003"
+  title: "Manasara architectural units: angula and hasta"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "engine_config.measurement_unit"
+    - "dimensions.length_angula"
+    - "dimensions.length_hasta"
+  condition_expression: "IF engine_config.measurement_unit == 'HASTA' THEN convert_to_angula = dimensions.length_hasta * 24; convert_to_inches_approx = dimensions.length_angula * 0.75"
+  formula_expression: "1 hasta = 24 angulas; 1 angula = 0.75 inches (approximate per BK-01)"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Defines architectural unit conversion 1 hasta = 24 angulas and an approximate angula value of 3/4 inch; exact inch/cm factor requires Chapter 9 confirmation."
+  recommendations:
+    allowed_values: ["HASTA", "ANGULA"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 17
+  citation: "[BK-01 | p.017]"
+  verbatim_quote: "breadth of a thumb (roughly 3/4 of an inch and hasta (24 angulas) for architectural measure"
+  book_rationale: "BK-01 cites Manasara defining angula as thumb breadth (roughly 3/4 inch) and hasta as 24 angulas for architectural measurement."
+
+- rule_id: "RULE-BK01-0004"
+  title: "Manasara merit-versus-demerit evaluation principle"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "audit.total_merit_score"
+    - "audit.total_demerit_score"
+  condition_expression: "IF audit.total_merit_score > audit.total_demerit_score THEN ACCEPTABLE ELSE IF audit.total_demerit_score > audit.total_merit_score THEN DEFECT ELSE CONDITIONAL"
+  formula_expression: "net_balance = total_merit_score - total_demerit_score"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Property has no net defect when merit exceeds demerit and is completely defective when demerit exceeds merit; numeric weights and equality tie-break are NOT_SPECIFIED_IN_BK01."
+  recommendations:
+    allowed_values: ["total_merit_score > total_demerit_score"]
+    forbidden_values: ["total_demerit_score > total_merit_score"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 17
+  citation: "[BK-01 | p.017]"
+  verbatim_quote: "when the merit is more than demerit, there is no defect in it; but if the demerit"
+  book_rationale: "BK-01 cites a Manasara sloka evaluating overall building quality by comparing accumulated merits against demerits."
+
+- rule_id: "RULE-BK01-0005"
+  title: "Well placement in North, North-East, or East (Mayamata reference)"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.well.zone"
+  condition_expression: "IF fixtures.well.zone IN ['N', 'NE', 'E'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Mayamata slokas cited in BK-01 prescribe placing wells in the North, North-East, or East zone of the plot."
+  recommendations:
+    allowed_values: ["N", "NE", "E"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 18
+  citation: "[BK-01 | p.018]"
+  verbatim_quote: "recommend the placement of wells either in the north, north east or east of the plot."
+  book_rationale: "BK-01 cites Mayamata slokas that recommend placing wells in the North, North-East, or East of the plot."
+
+- rule_id: "RULE-BK01-0006"
+  title: "Status of pyramids, mirrors, and yantras as non-integral aids"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "remedies.applied_items"
+  condition_expression: "IF remedies.applied_items CONTAINS ANY OF ['PYRAMID', 'MIRROR', 'YANTRA'] THEN classify as OPTIONAL_AID (NOT_CORE_VASTU_FIX)"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Pyramids, mirrors, and yantras are classified as non-integral supplementary aids rather than core Vastu Shastra compliance remedies."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NONE"]
+    remedies: ["Classify pyramids, mirrors, and yantras strictly as optional aids, not substitutes for core Vastu compliance"]
+  exceptions: ["NONE"]
+  source_page: 19
+  citation: "[BK-01 | p.019]"
+  verbatim_quote: "Pyramids, mirrors and yantras are not on integral part of Vastu"
+  book_rationale: "BK-01 explicitly states that pyramids, mirrors, and yantras are not an integral part of Vastu and serve only as aids."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0007"
+  title: "Chara Vastu seasonal gaze direction by lunar month"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "calendar.lunar_month"
+  condition_expression: "IF calendar.lunar_month IN ['BHADRAPADA', 'ASHWAYUJA', 'KARTHIKA'] THEN gaze_direction = 'S' ELSE IF calendar.lunar_month IN ['MARGASIRA', 'PUSHYA', 'MAGHA'] THEN gaze_direction = 'W' ELSE IF calendar.lunar_month IN ['PHALGUNA', 'CHAITRA', 'VAISHAKA'] THEN gaze_direction = 'N' ELSE IF calendar.lunar_month IN ['JYESHTA', 'ASHADA', 'SHRAVANA'] THEN gaze_direction = 'E'"
+  formula_expression: "NONE"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Maps each Hindu lunar month to the seasonal gaze direction of Vastu Purusha (Chara Vastu)."
+  recommendations:
+    allowed_values: ["S", "W", "N", "E"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 21
+  citation: "[BK-01 | p.021]"
+  verbatim_quote: "gaze is directed towards South during Bhadrupada, Ashwayuju and Karthika"
+  book_rationale: "BK-01 defines Chara Vastu gaze directions across the four 3-month lunar seasons (pp. 021-022)."
+
+- rule_id: "RULE-BK01-0008"
+  title: "Sthira Vastu anatomical direction mapping"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "mandala.vastu_mode"
+  condition_expression: "IF mandala.vastu_mode == 'STHIRA' THEN head = 'NE', right_arm = 'SE', left_arm = 'NW', feet = 'SW'"
+  formula_expression: "NONE"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Permanent building siting uses Sthira Vastu with head at NE, right arm at SE, left arm at NW, and feet at SW."
+  recommendations:
+    allowed_values: ["NE", "SE", "NW", "SW"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 22
+  citation: "[BK-01 | p.022]"
+  verbatim_quote: "his head on the North-east and his right arm on the South- east."
+  book_rationale: "BK-01 defines the permanent Sthira Vastu orientation of Vastu Purusha across the four intercardinal corners."
+
+- rule_id: "RULE-BK01-0009"
+  title: "Square or rectangular plot shape preference (Brihat Samhita)"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.shape"
+  condition_expression: "IF plot.shape IN ['SQUARE', 'RECTANGLE'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plots shaped as square or rectangle preserve all limbs of Vastu Nara and confer happiness, wealth, and honour."
+  recommendations:
+    allowed_values: ["SQUARE", "RECTANGLE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 23
+  citation: "[BK-01 | p.023]"
+  verbatim_quote: "Brihat Samhita clearly recommends a square or rectangle site with the following sloka."
+  book_rationale: "BK-01 cites Brihat Samhita recommending square or rectangular sites so all limbs of Vastu Nara remain complete."
+
+- rule_id: "RULE-BK01-0010"
+  title: "South-East corner cut defect"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.corner_cuts"
+  condition_expression: "IF 'SE' IN plot.corner_cuts THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plot cut in the South-East causes loss of wealth and unhappiness through women (missing right arm of Vastu Nara)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["SE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 23
+  citation: "[BK-01 | p.023]"
+  verbatim_quote: "South-east Loss of wealth, unhappiness through women"
+  book_rationale: "BK-01 Table 2.01 links a South-East cut to the missing right arm of Vastu Nara."
+
+- rule_id: "RULE-BK01-0011"
+  title: "North-West corner cut defect"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.corner_cuts"
+  condition_expression: "IF 'NW' IN plot.corner_cuts THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plot cut in the North-West causes loss of money and food (missing left arm of Vastu Nara)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 23
+  citation: "[BK-01 | p.023]"
+  verbatim_quote: "North-west Loss of money and food"
+  book_rationale: "BK-01 Table 2.01 links a North-West cut to the missing left arm of Vastu Nara."
+
+- rule_id: "RULE-BK01-0012"
+  title: "North-East corner cut defect"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.corner_cuts"
+  condition_expression: "IF 'NE' IN plot.corner_cuts THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plot cut in the North-East causes fall from virtues with no morals, scruples, or character (missing head of Vastu Nara)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 23
+  citation: "[BK-01 | p.023]"
+  verbatim_quote: "North-eas! Fall from virtues - no morals, scruples or character"
+  book_rationale: "BK-01 Table 2.01 links a North-East cut to the missing head of Vastu Nara."
+
+- rule_id: "RULE-BK01-0013"
+  title: "South-West corner cut defect"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.corner_cuts"
+  condition_expression: "IF 'SW' IN plot.corner_cuts THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plot cut in the South-West causes problems through women, possible death of sons, and servile attitude (missing feet of Vastu Nara)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["SW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 23
+  citation: "[BK-01 | p.023]"
+  verbatim_quote: "South-west Problems through women, likely death of sons and servile attitude."
+  book_rationale: "BK-01 Table 2.01 links a South-West cut to the missing feet of Vastu Nara."
+
+- rule_id: "RULE-BK01-0014"
+  title: "Plot center of gravity (Brahmanabhi / Brahmabindu) definition"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.polygon_vertices"
+  condition_expression: "IF plot.polygon_vertices forms valid closed non-self-intersecting polygon THEN compute polygon centroid as brahmanabhi_brahmabindu"
+  formula_expression: "C_x = (1 / (6A)) * SUM((x_i + x_{i+1}) * (x_i*y_{i+1} - x_{i+1}*y_i)); C_y = (1 / (6A)) * SUM((y_i + y_{i+1}) * (x_i*y_{i+1} - x_{i+1}*y_i))"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Defines Brahmanabhi / Brahmabindu as the centre of gravity (centroid) of the plot."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 25
+  citation: "[BK-01 | p.025]"
+  verbatim_quote: "Brahmanabhi or Brahmabindu or the centre of gravity of the plot"
+  book_rationale: "BK-01 defines Brahmanabhi or Brahmabindu in the Pechaka diagram as the centre of gravity of the plot."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0015"
+  title: "Cardinal orientation requirement for plot selection"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "plot.oriented_to_cardinal_directions"
+  condition_expression: "IF plot.oriented_to_cardinal_directions == true THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plots not oriented to the cardinal directions must be avoided; exact angular tolerance is NOT_SPECIFIED_IN_BK01."
+  recommendations:
+    allowed_values: ["oriented_to_cardinal_directions == true"]
+    forbidden_values: ["oriented_to_cardinal_directions == false"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 26
+  citation: "[BK-01 | p.026]"
+  verbatim_quote: "Avoid buying plots which. are not oriented to cardinal directions."
+  book_rationale: "BK-01 advises against purchasing plots that are not aligned to the cardinal directions."
+
+- rule_id: "RULE-BK01-0016"
+  title: "Rectangular plot length-to-width ratio limits"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+  condition_expression: "IF plot.length / plot.width <= 1.25 THEN IDEAL ELSE IF plot.length / plot.width <= 2.0 THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "ratio = MAX(plot.length, plot.width) / MIN(plot.length, plot.width); max_allowed = 2.0; mayamata_ratio = 1.25"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Rectangular site length must not exceed 2.0 times width; Mayamata prescribes a ratio of 1:1.25."
+  recommendations:
+    allowed_values: ["ratio <= 2.0", "ratio == 1.25 (Mayamata)"]
+    forbidden_values: ["ratio > 2.0"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 26
+  citation: "[BK-01 | p.026]"
+  verbatim_quote: "let not the length be more than twice the width. Mayamata, however prescribes a ratio"
+  book_rationale: "BK-01 limits rectangular length to at most twice the width and notes Mayamata prescribes a 1:1.25 ratio."
+
+- rule_id: "RULE-BK01-0017"
+  title: "Plot slope towards North or East"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.slope_direction"
+  condition_expression: "IF plot.slope_direction IN ['N', 'E', 'NE'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sites sloping towards North and East support health, wealth, and success in life."
+  recommendations:
+    allowed_values: ["N", "E", "NE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 27
+  citation: "[BK-01 | p.027]"
+  verbatim_quote: "Sites which slope towards north and east are said to be good for health, wealth and success"
+  book_rationale: "BK-01 states that plots sloping towards North and East are favorable for health, wealth, and success."
+
+- rule_id: "RULE-BK01-0018"
+  title: "Manasara site elevation by building purpose"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "property.building_type"
+    - "plot.elevated_side"
+  condition_expression: "IF (property.building_type == 'TEMPLE' AND plot.elevated_side == 'S') OR (property.building_type == 'RESIDENTIAL' AND plot.elevated_side == 'W') THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Manasara assigns south-elevated (north-sloping) sites to temples/gods/thinkers and west-elevated (east-sloping) sites to human residences/others."
+  recommendations:
+    allowed_values: ["TEMPLE -> elevated S (slope N)", "RESIDENTIAL -> elevated W (slope E)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 27
+  citation: "[BK-01 | p.027]"
+  verbatim_quote: "quadrangular ground elevated/ towards the south and west is suitable for gods and men respectively."
+  book_rationale: "BK-01 cites Manasara linking South-elevated ground to gods/temples and West-elevated ground to men/salas."
+
+- rule_id: "RULE-BK01-0019"
+  title: "Avoid plots near temples, burial grounds, or factories"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "surroundings.adjacent_landmarks"
+  condition_expression: "IF surroundings.adjacent_landmarks CONTAINS ANY OF ['TEMPLE', 'BURIAL_GROUND', 'FACTORY'] THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sites in the vicinity of temples, near or on burial grounds, or near factories must be avoided; exact distance threshold is NOT_SPECIFIED_IN_BK01."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["TEMPLE", "BURIAL_GROUND", "FACTORY"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 27
+  citation: "[BK-01 | p.027]"
+  verbatim_quote: "Avoid sites in the vicinity of temples and near or on,burial grounds. Sites near factories should also be avoided."
+  book_rationale: "BK-01 instructs avoiding sites near temples, burial grounds, or factories as places of disturbance."
+
+- rule_id: "RULE-BK01-0020"
+  title: "Plot facing direction preference (East/North vs South/West)"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.facing_direction"
+  condition_expression: "IF plot.facing_direction IN ['E', 'N'] THEN IDEAL ELSE IF plot.facing_direction IN ['S', 'W'] THEN CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "East- and North-facing plots are favorable; South- and West-facing plots are not rejected and require extra Vastu strength."
+  recommendations:
+    allowed_values: ["E", "N", "S (with extra Vastu strength)", "W (with extra Vastu strength)"]
+    forbidden_values: ["NONE"]
+    remedies: ["Apply extra Vastu compliance measures for South- or West-facing plots rather than rejecting the plot"]
+  exceptions: ["South- and West-facing plots need not be rejected"]
+  source_page: 27
+  citation: "[BK-01 | p.027]"
+  verbatim_quote: "East and north facing plots are good. It however does not mean that south and west facing.plots are bad."
+  book_rationale: "BK-01 clarifies that East and North facings are good while South and West facings are usable with extra Vastu strength."
+
+- rule_id: "RULE-BK01-0021"
+  title: "Levelling remedy for North or East elevated plots"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.elevated_side"
+    - "plot.already_purchased"
+  condition_expression: "IF plot.elevated_side IN ['N', 'E', 'NE'] AND plot.already_purchased == true THEN recommend levelling plot"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "An already-purchased site elevated on the North and/or East is rectified by levelling the plot."
+  recommendations:
+    allowed_values: ["LEVELLED_PLOT"]
+    forbidden_values: ["NONE"]
+    remedies: ["Rectify by levelling the plot so North and East are not elevated"]
+  exceptions: ["NONE"]
+  source_page: 27
+  citation: "[BK-01 | p.027]"
+  verbatim_quote: "North and/or east elevated has the plot. already been purchased. The plot can be rectified by levelling"
+  book_rationale: "BK-01 provides levelling as the corrective measure for already-purchased plots elevated in the North or East."
+
+- rule_id: "RULE-BK01-0022"
+  title: "Avoid triangular, circular, oval, and irregular plot shapes"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.shape"
+  condition_expression: "IF plot.shape IN ['TRIANGLE', 'CIRCLE', 'OVAL', 'IRREGULAR'] THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plots shaped as triangles, circles, ovals, or other irregular forms must be avoided."
+  recommendations:
+    allowed_values: ["SQUARE", "RECTANGLE"]
+    forbidden_values: ["TRIANGLE", "CIRCLE", "OVAL", "IRREGULAR"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 28
+  citation: "[BK-01 | p.028]"
+  verbatim_quote: "Avoid plots in the shape of 1) Triangle Fig 4.03 2) Circle or Oval"
+  book_rationale: "BK-01 explicitly instructs avoiding triangular, circular, oval, and other irregular plot shapes."
+
+- rule_id: "RULE-BK01-0023"
+  title: "Avoid tortoise-shell raised center plots"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.center_raised_tortoise"
+  condition_expression: "IF plot.center_raised_tortoise == true THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sites whose centres are raised like a tortoise shell must be avoided."
+  recommendations:
+    allowed_values: ["center_raised_tortoise == false"]
+    forbidden_values: ["center_raised_tortoise == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 29
+  citation: "[BK-01 | p.029]"
+  verbatim_quote: "Avoid sites whose centres are raised like a tortoise shell:"
+  book_rationale: "BK-01 instructs avoiding sites with a raised center resembling a tortoise shell."
+
+- rule_id: "RULE-BK01-0024"
+  title: "Plot extension (growth) in North-East vs other sides"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "plot.extensions"
+  condition_expression: "IF plot.extensions == ['NE'] THEN IDEAL ELSE IF plot.extensions CONTAINS ANY OF ['SE', 'SW', 'NW'] THEN CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "North-East growth is favorable; growth on other sides requires geometric correction per Fig 4.08 (diagram details NOT_SPECIFIED_IN_BK01 text)."
+  recommendations:
+    allowed_values: ["NE"]
+    forbidden_values: ["NONE"]
+    remedies: ["Correct non-NE plot growths per Fig 4.08 diagram"]
+  exceptions: ["NONE"]
+  source_page: 29
+  citation: "[BK-01 | p.029]"
+  verbatim_quote: "Sites with North-East growth are good."
+  book_rationale: "BK-01 states North-East growth is good and notes other-side growths require correction shown in Fig 4.08."
+
+- rule_id: "RULE-BK01-0025"
+  title: "Avoid smaller plot between two bigger plots"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.smaller_between_bigger_plots"
+  condition_expression: "IF plot.smaller_between_bigger_plots == true THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Smaller plots located between two bigger plots must be avoided."
+  recommendations:
+    allowed_values: ["smaller_between_bigger_plots == false"]
+    forbidden_values: ["smaller_between_bigger_plots == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 30
+  citation: "[BK-01 | p.030]"
+  verbatim_quote: "Avoid purchasing smaller plots in between two bigger plots"
+  book_rationale: "BK-01 advises against purchasing a smaller plot sandwiched between two bigger plots."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0026"
+  title: "Additional adjacent land purchase directions"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.expansion_direction"
+  condition_expression: "IF plot.expansion_direction IN ['N', 'E', 'NE'] THEN IDEAL ELSE IF plot.expansion_direction IN ['S', 'W', 'SW', 'SE', 'NW'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "When expanding an existing plot, acquire adjacent land strictly on North, East, or North-East; avoid South, West, South-West, South-East, and North-West."
+  recommendations:
+    allowed_values: ["N", "E", "NE"]
+    forbidden_values: ["S", "W", "SW", "SE", "NW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 31
+  citation: "[BK-01 | p.031]"
+  verbatim_quote: "avoid buying land that is to south, west, south-west, south- east or north-west of your plot."
+  book_rationale: "BK-01 restricts additional land purchase around an existing plot to North, East, or North-East."
+
+- rule_id: "RULE-BK01-0027"
+  title: "Qualitative soil inspection criteria (Brihat Samhita)"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "plot.soil_texture"
+    - "plot.soil_smell_and_taste"
+    - "plot.soil_hollow_underneath"
+  condition_expression: "IF plot.soil_texture == 'SOFT' AND plot.soil_smell_and_taste == 'SWEET' AND plot.soil_hollow_underneath == false THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Soil must be soft, of sweet smell and taste, and not hollow underneath; objective lab thresholds are NOT_SPECIFIED_IN_BK01."
+  recommendations:
+    allowed_values: ["SOFT", "SWEET", "hollow_underneath == false"]
+    forbidden_values: ["hollow_underneath == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 31
+  citation: "[BK-01 | p.031]"
+  verbatim_quote: "the soil should be soft, of sweet smell and taste and not hollow underneath."
+  book_rationale: "BK-01 cites Brihat Samhita requiring soft, sweet-smelling/tasting, non-hollow soil."
+
+- rule_id: "RULE-BK01-0028"
+  title: "Soil pit refill suitability test"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.soil_pit_refill_status"
+  condition_expression: "IF plot.soil_pit_refill_status == 'OVERFLOWS' THEN IDEAL ELSE IF plot.soil_pit_refill_status == 'JUST_FILLS' THEN ACCEPTABLE ELSE IF plot.soil_pit_refill_status == 'INSUFFICIENT' THEN DEFECT"
+  formula_expression: "compare(refilled_soil_volume, excavated_pit_volume)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "After 24-hour sunrise-to-sunrise pit refill: overflowing soil is fit (IDEAL), just-filled is moderate (ACCEPTABLE), and insufficiently filled is unfit for construction (DEFECT)."
+  recommendations:
+    allowed_values: ["OVERFLOWS", "JUST_FILLS"]
+    forbidden_values: ["INSUFFICIENT"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 31
+  citation: "[BK-01 | p.031]"
+  verbatim_quote: "If the pit overflows, the soil is said to be fit for building."
+  book_rationale: "BK-01 prescribes a 24-hour sunrise-to-sunrise pit refill test to classify soil suitability for construction."
+
+- rule_id: "RULE-BK01-0029"
+  title: "Main cardinal directions elevation and depression matrix (Table 4.01)"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.elevated_side"
+    - "plot.depressed_side"
+  condition_expression: "IF plot.elevated_side IN ['S', 'W'] OR plot.depressed_side IN ['N', 'E'] THEN IDEAL ELSE IF plot.elevated_side IN ['N', 'E'] OR plot.depressed_side IN ['S', 'W'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Elevated S -> healthy/wealthy/prosperous; Elevated W -> good children and fame; Elevated N -> miserable monetary situation; Elevated E -> unhappiness from children; Depressed S -> severe health/money/reputation/medical bills; Depressed N -> prosperous and healthy; Depressed W -> education suffers and financial weakness; Depressed E -> fit health and prosperity."
+  recommendations:
+    allowed_values: ["elevated_side IN ['S', 'W']", "depressed_side IN ['N', 'E']"]
+    forbidden_values: ["elevated_side IN ['N', 'E']", "depressed_side IN ['S', 'W']"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 32
+  citation: "[BK-01 | p.032]"
+  verbatim_quote: "Direction South North West East Elevation Healthy Creates Gives Unhappiness"
+  book_rationale: "BK-01 Table 4.01 maps elevation and depression of the four cardinal directions to occupant outcomes."
+
+- rule_id: "RULE-BK01-0030"
+  title: "Intermediary directions relative elevation matrix (Table 4.02)"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "plot.corner_elevations.ne"
+    - "plot.corner_elevations.nw"
+    - "plot.corner_elevations.se"
+    - "plot.corner_elevations.sw"
+  condition_expression: "IF sw >= se AND se >= nw AND nw >= ne THEN IDEAL ELSE IF ne == MAX(ne, nw, se, sw) OR se == MIN(ne, nw, se, sw) OR nw < ne OR sw == MIN(ne, nw, se, sw) THEN DEFECT"
+  formula_expression: "optimal_order: NE < NW < SE < SW"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "SW highest gives all-round prosperity and health (depressed weakens master/wife/eldest son); SE lowest gives fires, frauds, and extreme difference of opinions; NW higher than NE and lower than SW/SE gives welfare and contentment (lower than NE causes ill health); NE lowest gives all-round prosperity and health (highest drains health and wealth). SE elevation cell wording flagged in OQ-011."
+  recommendations:
+    allowed_values: ["NE lowest", "SW highest", "NE < NW < SE < SW"]
+    forbidden_values: ["NE highest", "SE lowest", "NW < NE", "SW lowest"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 33
+  citation: "[BK-01 | p.033]"
+  verbatim_quote: "Direction South-west South-east North-west North-east Elevation All round"
+  book_rationale: "BK-01 Table 4.02 specifies relative elevation and depression outcomes for the four intercardinal corners."
+
+- rule_id: "RULE-BK01-0031"
+  title: "Veedhi Shoola: North of North-East (favourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'N_OF_NE' IN surroundings.veedhi_shoola_directions THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from North of North-East is favourable (Table 5.01: Yes)."
+  recommendations:
+    allowed_values: ["N_OF_NE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "Veedhi shoolas Favourable North of north-east Yes"
+  book_rationale: "BK-01 Table 5.01 classifies a North-of-North-East Veedhi Shoola as favourable."
+
+- rule_id: "RULE-BK01-0032"
+  title: "Veedhi Shoola: East of North-East (favourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'E_OF_NE' IN surroundings.veedhi_shoola_directions THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from East of North-East is favourable (Table 5.01: Yes)."
+  recommendations:
+    allowed_values: ["E_OF_NE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "North of north-east Yes East of north-east Yes"
+  book_rationale: "BK-01 Table 5.01 classifies an East-of-North-East Veedhi Shoola as favourable."
+
+- rule_id: "RULE-BK01-0033"
+  title: "Veedhi Shoola: South of South-East (favourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'S_OF_SE' IN surroundings.veedhi_shoola_directions THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from South of South-East is favourable (Table 5.01: Yes)."
+  recommendations:
+    allowed_values: ["S_OF_SE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "East of north-east Yes South of south-east Yes"
+  book_rationale: "BK-01 Table 5.01 classifies a South-of-South-East Veedhi Shoola as favourable."
+
+- rule_id: "RULE-BK01-0034"
+  title: "Veedhi Shoola: East of South-East (unfavourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'E_OF_SE' IN surroundings.veedhi_shoola_directions THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from East of South-East is unfavourable (Table 5.01: No)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["E_OF_SE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "South of south-east Yes East of south-east No"
+  book_rationale: "BK-01 Table 5.01 classifies an East-of-South-East Veedhi Shoola as unfavourable."
+
+- rule_id: "RULE-BK01-0035"
+  title: "Veedhi Shoola: North of North-West (unfavourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'N_OF_NW' IN surroundings.veedhi_shoola_directions THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from North of North-West is unfavourable (Table 5.01: No)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["N_OF_NW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "East of south-east No North of north-west No"
+  book_rationale: "BK-01 Table 5.01 classifies a North-of-North-West Veedhi Shoola as unfavourable."
+
+- rule_id: "RULE-BK01-0036"
+  title: "Veedhi Shoola: West of North-West (favourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'W_OF_NW' IN surroundings.veedhi_shoola_directions THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from West of North-West is favourable (Table 5.01: Yes)."
+  recommendations:
+    allowed_values: ["W_OF_NW"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "North of north-west No West of north-west Yes"
+  book_rationale: "BK-01 Table 5.01 classifies a West-of-North-West Veedhi Shoola as favourable."
+
+- rule_id: "RULE-BK01-0037"
+  title: "Veedhi Shoola: West of South-West (unfavourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'W_OF_SW' IN surroundings.veedhi_shoola_directions THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from West of South-West is unfavourable (Table 5.01: No)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["W_OF_SW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "West of north-west Yes West of south-west No"
+  book_rationale: "BK-01 Table 5.01 classifies a West-of-South-West Veedhi Shoola as unfavourable."
+
+- rule_id: "RULE-BK01-0038"
+  title: "Veedhi Shoola: South of South-West (unfavourable)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF 'S_OF_SW' IN surroundings.veedhi_shoola_directions THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dead-end road thrusting from South of South-West is unfavourable (Table 5.01: No)."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["S_OF_SW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 34
+  citation: "[BK-01 | p.034]"
+  verbatim_quote: "West of south-west No South of south-wcst No"
+  book_rationale: "BK-01 Table 5.01 classifies a South-of-South-West Veedhi Shoola as unfavourable."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0039"
+  title: "Favourable Veedhi Shoola tier ranking (Best vs Moderate)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.veedhi_shoola_directions"
+  condition_expression: "IF dir IN ['N_OF_NE', 'E_OF_NE'] THEN tier = 'BEST' ELSE IF dir IN ['S_OF_SE', 'W_OF_NW'] THEN tier = 'MODERATE'"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Classifies favourable Veedhi Shoolas into Best (N_OF_NE, E_OF_NE) and Moderate (S_OF_SE, W_OF_NW)."
+  recommendations:
+    allowed_values: ["N_OF_NE (Best)", "E_OF_NE (Best)", "S_OF_SE (Moderate)", "W_OF_NW (Moderate)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 36
+  citation: "[BK-01 | p.036]"
+  verbatim_quote: "North of north-east Best 2. East of north-east Best 3. South of south-east Moderate"
+  book_rationale: "BK-01 ranks favourable Veedhi Shoolas as Best for NE roads and Moderate for S_OF_SE and W_OF_NW."
+
+- rule_id: "RULE-BK01-0040"
+  title: "Corner plot direction evaluation matrix"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.is_corner_plot"
+    - "plot.corner_direction"
+  condition_expression: "IF plot.is_corner_plot == true THEN IF plot.corner_direction == 'NE' THEN IDEAL ELSE IF plot.corner_direction IN ['SE', 'NW', 'SW'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "NE corner plot is best (healthy, prosperous, contented); SE yields tensions and monetary problems; NW yields addictions, bad thoughts, and mercurial thinking; SW weakens master and eldest son."
+  recommendations:
+    allowed_values: ["NE"]
+    forbidden_values: ["SE", "NW", "SW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 37
+  citation: "[BK-01 | p.037]"
+  verbatim_quote: "North-east corner plots are the best. As far as possible avoid the other corner plots"
+  book_rationale: "BK-01 recommends NE corner plots and advises avoiding SE, NW, and SW corner plots."
+
+- rule_id: "RULE-BK01-0041"
+  title: "Mitigation for occupied non-NE corner plots"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "plot.is_corner_plot"
+    - "plot.corner_direction"
+    - "plot.already_occupied"
+  condition_expression: "IF plot.is_corner_plot == true AND plot.corner_direction IN ['SE', 'NW', 'SW'] AND plot.already_occupied == true THEN flag REMEDIATION_REQUIRED"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Occupied SE, NW, or SW corner plots can reduce drawbacks by applying Vastu building principles; specific corrective checklist is NOT_SPECIFIED_IN_BK01 at p.038."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NONE"]
+    remedies: ["Apply building-level Vastu principles to reduce corner-plot drawbacks"]
+  exceptions: ["Applies to plots already occupied"]
+  source_page: 38
+  citation: "[BK-01 | p.038]"
+  verbatim_quote: "by proper application of vastu principles to your building, you can minimise/eliminate the drawbacks."
+  book_rationale: "BK-01 states drawbacks of non-recommended occupied corner plots are reduced by applying Vastu principles to the building."
+
+- rule_id: "RULE-BK01-0042"
+  title: "Pre-construction site ploughing, levelling, and debris removal"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.site_ploughed_and_levelled"
+    - "plot.debris_cleared"
+  condition_expression: "IF plot.site_ploughed_and_levelled == true AND plot.debris_cleared == true THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Selected site must be ploughed and levelled at an auspicious time with nails, hair, bones, rubbish, and litter removed."
+  recommendations:
+    allowed_values: ["site_ploughed_and_levelled == true", "debris_cleared == true"]
+    forbidden_values: ["nails", "hair", "bones", "rubbish", "litter"]
+    remedies: ["Plough, level, and clear nails, hair, bones, rubbish, and litter before construction"]
+  exceptions: ["NONE"]
+  source_page: 38
+  citation: "[BK-01 | p.038]"
+  verbatim_quote: "remove nails, hair, bones and other rubbish, litter etc."
+  book_rationale: "BK-01 mandates ploughing, levelling, and removing foreign organic/metallic debris after site selection."
+
+- rule_id: "RULE-BK01-0043"
+  title: "Compound wall and building cardinal alignment"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "building.cardinal_alignment_deg"
+    - "compound_wall.cardinal_alignment_deg"
+  condition_expression: "IF ABS(building.cardinal_alignment_deg) == 0 AND ABS(compound_wall.cardinal_alignment_deg) == 0 THEN IDEAL ELSE DEFECT"
+  formula_expression: "deviation = ABS(measured_azimuth_deg - cardinal_axis_deg)"
+  evaluation:
+    status: "IDEAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Both the compound wall and the building must align to the four cardinal directions; exact numeric tolerance is NOT_SPECIFIED_IN_BK01."
+  recommendations:
+    allowed_values: ["0° deviation from E/W/N/S"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 39
+  citation: "[BK-01 | p.039]"
+  verbatim_quote: "The compound wall and the building should perfectly orient themselves to the four cardinal directions"
+  book_rationale: "BK-01 requires both compound wall and building to align directly with East, West, North, and South."
+
+- rule_id: "RULE-BK01-0044"
+  title: "Sankhu (gnomon) dimensions and 2-cubit levelled base"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "orientation.sankhu_type"
+    - "orientation.sankhu_base_square_side_inches"
+  condition_expression: "IF orientation.sankhu_type == 'UTTAMA' THEN height_angula = 24, base_angula = 6, top_angula = 2 ELSE IF orientation.sankhu_type == 'MADHYAMA' THEN height_angula = 18, base_angula = 5, top_angula = 1 ELSE IF orientation.sankhu_type == 'ADHAMA' THEN height_angula = 12, base_angula = 4, top_angula = 0.5; AND base_square_side = 2 cubits = 36 inches"
+  formula_expression: "1 cubit = 18 inches; 1 angula = 0.75 inches (verified from 24 angulas = 18 in, 18 angulas = 13.5 in, 5 angulas = 3.75 in)"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Specifies Uttama (24/6/2 angulas), Madhyama (18/5/1 angulas), and Adhama (12/4/0.5 angulas) gnomon geometry on a levelled 2-cubit (36-inch) square."
+  recommendations:
+    allowed_values: ["UTTAMA", "MADHYAMA", "ADHAMA", "ivory", "sandalwood", "wood"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 39
+  citation: "[BK-01 | p.039]"
+  verbatim_quote: "Gno- mon or Sankhu is made of ivory, sandalwood or wood. Three types of Sankhu are mentioned:"
+  book_rationale: "BK-01 gives classical Mayamata/Manasara gnomon specifications and inch equivalents (1 cubit = 18 in, 1 angula = 0.75 in)."
+
+- rule_id: "RULE-BK01-0045"
+  title: "Sankhu circle-and-fish cardinal axis construction method"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "orientation.sankhu_height"
+    - "orientation.forenoon_shadow_point"
+    - "orientation.afternoon_shadow_point"
+  condition_expression: "Draw circle centered at Sankhu with radius R = 2 * sankhu_height; mark forenoon intercept P_w and afternoon intercept P_e; E-W axis = line(P_w, P_e); draw circles centered at P_w and P_e with radius d = distance(P_w, P_e); N-S axis = line joining their two intersections"
+  formula_expression: "R = 2 * h; d = ||P_e - P_w||; N,S = intersect(Circle(P_w, d), Circle(P_e, d))"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Determines true East-West and North-South axes via gnomon shadow intercepts on radius 2h and perpendicular bisector circle intersections."
+  recommendations:
+    allowed_values: ["R = 2 * sankhu_height"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 40
+  citation: "[BK-01 | p.040]"
+  verbatim_quote: "The two intersecting points which are the head and tail of the fish are the north and south points."
+  book_rationale: "BK-01 describes the geometric gnomon-and-fish construction for finding East-West and North-South lines."
+
+- rule_id: "RULE-BK01-0046"
+  title: "Valid calendar windows for Sankhu orientation measurement"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "orientation.measurement_solar_sign"
+  condition_expression: "IF orientation.measurement_solar_sign IN ['KANYA', 'VRISHABHA'] THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "To minimize apachchhaya (penumbra) measurement error, perform Sankhu orientation during August-September (Kanya) or April-May (Vrishabha)."
+  recommendations:
+    allowed_values: ["KANYA (August-September)", "VRISHABHA (April-May)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 40
+  citation: "[BK-01 | p.040]"
+  verbatim_quote: "sankhu can be used during the months of Au- gust and September corresponding to Kanya"
+  book_rationale: "BK-01 limits Sankhu use to Kanya (Aug-Sep) or Vrishabha (Apr-May) due to penumbra/umbra demarcation difficulty."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0047"
+  title: "East-facing building orientation preference"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.facing_direction"
+  condition_expression: "IF building.facing_direction == 'E' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "An East-facing building is highly auspicious because morning sunlight enters the house."
+  recommendations:
+    allowed_values: ["E"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 41
+  citation: "[BK-01 | p.041]"
+  verbatim_quote: "The east facing building is considered to be highly auspicious."
+  book_rationale: "BK-01 explains that an East-facing building admits morning solar rays beneficial for health."
+
+- rule_id: "RULE-BK01-0048"
+  title: "Pre-construction plot deity offerings (Manasara)"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "site_rituals.plot_deity_offerings_completed"
+  condition_expression: "IF site_rituals.plot_deity_offerings_completed == true THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Offerings to plot deities starting from Brahma bring affluence, peace of mind, harmony, and well-being; omission yields unhappiness."
+  recommendations:
+    allowed_values: ["plot_deity_offerings_completed == true"]
+    forbidden_values: ["NONE"]
+    remedies: ["Clean plot, mark deity grid starting from Brahma, and complete offerings before construction"]
+  exceptions: ["NONE"]
+  source_page: 42
+  citation: "[BK-01 | p.042]"
+  verbatim_quote: "The Manasara says if the offerings are not made, there will be unhappiness."
+  book_rationale: "BK-01 cites Manasara prescribing offerings to the plot deities beginning with Brahma."
+
+- rule_id: "RULE-BK01-0049"
+  title: "Architectural unit assignment: angula vs hasta"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "dimensions.object_type"
+    - "engine_config.measurement_unit"
+  condition_expression: "IF dimensions.object_type == 'IDOL' THEN recommended_unit = 'ANGULA' ELSE IF dimensions.object_type IN ['RESIDENTIAL_BUILDING', 'TEMPLE', 'PALACE', 'CONVEYANCE', 'COUCH'] THEN recommended_unit = 'HASTA'"
+  formula_expression: "1 hasta = 24 angulas = 18 inches (at 0.75 in/angula)"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Assigns angula for idols and hasta (24 angulas / 18 inches) for residential buildings, temples, palaces, conveyances, and couches."
+  recommendations:
+    allowed_values: ["IDOL -> ANGULA", "BUILDING/TEMPLE/PALACE -> HASTA"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 44
+  citation: "[BK-01 | p.044]"
+  verbatim_quote: "the Hasta (24 angulas or 18\") or cubit for measuring the residential buildings, temples and palaces."
+  book_rationale: "BK-01 assigns angula to idols and hasta (24 angulas / 18 inches) to buildings and furniture."
+
+- rule_id: "RULE-BK01-0050"
+  title: "Manasara linear unit conversion hierarchy (paramaanu to raju)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.measurement_unit"
+    - "dimensions.length_value"
+  condition_expression: "Apply exact integer ratios: 8 paramaanu = 1 ratha_dhooli; 8 ratha_dhooli = 1 vaalagna; 8 vaalagna = 1 liksha; 8 liksha = 1 yooka; 8 yooka = 1 yava; 8 yava = 1 angula; 12 angula = 1 vitasti; 2 vitasti = 1 kishku (hasta = 24 angula); 25 angula = 1 praajaapatya; 26 angula = 1 dhanurmushti; 4 dhanurmushti = 1 dhanda; 8 dhanda = 1 raju"
+  formula_expression: "1 raju = 8 * 4 * 26 angula = 832 angula; at 0.75 in/angula, 1 kishku = 18 in and 1 raju = 624 in = 52 ft"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Defines the complete Manasara traditional measurement ladder from paramaanu to raju (832 angulas / 52 feet)."
+  recommendations:
+    allowed_values: ["ANGULA", "VITASTI", "KISHKU", "HASTA", "PRAAJAAPATYA", "DHANURMUSHTI", "DHANDA", "RAJU"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 45
+  citation: "[BK-01 | p.045]"
+  verbatim_quote: "A raju is the standard length of a rope and works out to 26x4x8 angula or 832 angula"
+  book_rationale: "BK-01 reproduces Manasara's unit conversion ladder and verifies 1 raju equals 832 angulas (roughly 52 feet)."
+
+- rule_id: "RULE-BK01-0051"
+  title: "Mayamata angula standard (3 cm) vs Acharya standard (0.75 in)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "engine_config.angula_standard"
+  condition_expression: "IF engine_config.angula_standard == 'ACHARYA_MANASARA' THEN angula_cm = 1.905 (0.75 in) ELSE IF engine_config.angula_standard == 'MAYAMATA' THEN angula_cm = 3.0"
+  formula_expression: "ACHARYA: 1 hasta = 45.72 cm (18 in); MAYAMATA: 1 hasta = 72.0 cm (28.346 in)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "BK-01 presents two conflicting angula definitions: 0.75 in (1.905 cm, P.K. Acharya) and 3.0 cm (Mayamata, 8 barley grains side by side). Logged as INTERNAL_CONFLICT OQ-013."
+  recommendations:
+    allowed_values: ["ACHARYA_MANASARA (0.75 in)", "MAYAMATA (3.0 cm)"]
+    forbidden_values: ["NONE"]
+    remedies: ["Expose engine_config.angula_standard explicitly so every Ayadi computation declares which angula basis is used"]
+  exceptions: ["NONE"]
+  source_page: 45
+  citation: "[BK-01 | p.045]"
+  verbatim_quote: "the yava measurement (8 bar- ley grains placed side by side) works out to 3 cms."
+  book_rationale: "BK-01 quotes Mayamata defining 8 barley grains (angula) as 3 cm alongside P.K. Acharya's 3/4-inch angula."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0052"
+  title: "Ayadi Aya formula and remainder evaluation (Manasara)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.length_ayadi"
+  condition_expression: "aya = (building.length_ayadi * 8) MOD 12; IF aya IN [1, 2] THEN DEFECT ELSE IDEAL"
+  formula_expression: "aya = (l * 8) % 12"
+  evaluation:
+    status: "FORMULA"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Remainders 1 (becomes poor) and 2 (ill health to wife) are unfavourable; remainders 0 and 3..11 indicate positive results (Table 10.01)."
+  recommendations:
+    allowed_values: ["aya IN [0, 3, 4, 5, 6, 7, 8, 9, 10, 11]"]
+    forbidden_values: ["aya IN [1, 2]"]
+    remedies: ["Adjust building length l so (l * 8) % 12 is not 1 or 2"]
+  exceptions: ["NONE"]
+  source_page: 47
+  citation: "[BK-01 | p.047]"
+  verbatim_quote: "When the length l is multiplied by 8 and then divided by 12, the remainder is known as aya."
+  book_rationale: "BK-01 cites Manasara defining Aya as (l * 8) mod 12 with remainders 1 and 2 negative and 0, 3..11 positive (pp. 047-048)."
+
+- rule_id: "RULE-BK01-0053"
+  title: "Ayadi Vyaya formula and remainder table (Manasara)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.breadth_ayadi"
+  condition_expression: "vyaya = (building.breadth_ayadi * 9) MOD 10; lookup Table 10.02 (0..9)"
+  formula_expression: "vyaya = (b * 9) % 10"
+  evaluation:
+    status: "FORMULA"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Computes Vyaya = (b * 9) % 10 and maps remainders 0..9 per Table 10.02 (remainder 6 indicates problems of the eye; remainder 0 is conducive to happiness)."
+  recommendations:
+    allowed_values: ["vyaya IN [0, 1, 2, 3, 4, 5, 7, 8, 9]"]
+    forbidden_values: ["vyaya == 6"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 48
+  citation: "[BK-01 | p.048]"
+  verbatim_quote: "When the breadth (b) is multiplied by 9 and is divided by 10, the remainder is known as vyaya."
+  book_rationale: "BK-01 cites Manasara defining Vyaya as (b * 9) mod 10 and lists outcomes in Table 10.02."
+
+- rule_id: "RULE-BK01-0054"
+  title: "Aya versus Vyaya balance rule"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.length_ayadi"
+    - "building.breadth_ayadi"
+  condition_expression: "IF aya > vyaya THEN IDEAL ELSE IF aya == vyaya THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "aya = (l * 8) % 12; vyaya = (b * 9) % 10; compare(aya, vyaya)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "aya > vyaya yields all-round prosperity (IDEAL); aya == vyaya has no defect (ACCEPTABLE); aya < vyaya is inauspicious (DEFECT)."
+  recommendations:
+    allowed_values: ["aya > vyaya", "aya == vyaya"]
+    forbidden_values: ["aya < vyaya"]
+    remedies: ["Alter l or b until aya >= vyaya"]
+  exceptions: ["NONE"]
+  source_page: 48
+  citation: "[BK-01 | p.048]"
+  verbatim_quote: "If the aya is greater than the vyaya it is good for all round prosperity."
+  book_rationale: "BK-01 prescribes that Aya must exceed Vyaya for prosperity, equals Vyaya with no defect, and must not fall below Vyaya."
+
+- rule_id: "RULE-BK01-0055"
+  title: "Ayadi Rksa (Nakshatra) formula and parity rule"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "building.length_ayadi"
+  condition_expression: "rksa = (building.length_ayadi * 8) MOD 27; IF rksa MOD 2 == 1 THEN IDEAL ELSE DEFECT"
+  formula_expression: "rksa = (l * 8) % 27"
+  evaluation:
+    status: "FORMULA"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Odd Rksa remainders are auspicious and even remainders are inauspicious; Manasara Ch. LXIV note introduces exception for 2nd, 4th, 9th, and birth star (logged in OQ-018)."
+  recommendations:
+    allowed_values: ["odd rksa (1, 3, 5, ..., 25)"]
+    forbidden_values: ["even rksa (0, 2, 4, ..., 26)"]
+    remedies: ["NONE"]
+  exceptions: ["Manasara Ch. LXIV also cites 2nd, 4th, 9th, and owner birth star as auspicious (INTERNAL_CONFLICT OQ-018)"]
+  source_page: 49
+  citation: "[BK-01 | p.049]"
+  verbatim_quote: "Multiply the length (l) by 8 and divide by 27: The remainder is called rksa or nakshatra."
+  book_rationale: "BK-01 defines Rksa as (l * 8) mod 27 with odd remainders auspicious while noting Manasara Ch. LXIV ambiguity."
+
+- rule_id: "RULE-BK01-0056"
+  title: "Ayadi Yoni formula and Table 10.03 orientation mapping (Manasara)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.breadth_ayadi"
+  condition_expression: "yoni = (building.breadth_ayadi * 3) MOD 8; IF yoni IN [1, 3, 5, 7] THEN IDEAL ELSE DEFECT"
+  formula_expression: "yoni = (b * 3) % 8"
+  evaluation:
+    status: "FORMULA"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Maps odd remainders to cardinal auspicious Yonis (1 Dhwaja->E, 3 Simha->S, 5 Vrishabha->W, 7 Gaja->N) and even/0 remainders to bad intercardinal Yonis (2 Dhuma->SE, 4 Shwana->SW, 6 Khara->NW, 0/8 Kaaka->NE)."
+  recommendations:
+    allowed_values: ["1 (Dhwaja, E)", "3 (Simha, S)", "5 (Vrishabha, W)", "7 (Gaja, N)"]
+    forbidden_values: ["2 (Dhuma, SE)", "4 (Shwana, SW)", "6 (Khara, NW)", "0/8 (Kaaka, NE)"]
+    remedies: ["If yoni remainder is 0 or even, alter building breadth b"]
+  exceptions: ["NONE"]
+  source_page: 49
+  citation: "[BK-01 | p.049]"
+  verbatim_quote: "When the breadth (b) is multiplied by 3 and divided by 8, the remainder is known as yoni."
+  book_rationale: "BK-01 defines Manasara Yoni as (b * 3) mod 8 and maps remainders to the 8 directions in Table 10.03 (p.050)."
+
+- rule_id: "RULE-BK01-0057"
+  title: "Ayadi Yoni alternative formula (Brihat Samhita)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.ayadi_variant"
+    - "building.length_ayadi"
+    - "building.breadth_ayadi"
+  condition_expression: "IF engine_config.ayadi_variant == 'BRIHAT_SAMHITA' THEN yoni = (building.length_ayadi * building.breadth_ayadi) MOD 8"
+  formula_expression: "yoni_brihat = (l * b) % 8"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Provides the Brihat Samhita alternative Yoni calculation (area modulo 8); differs from Manasara (b * 3) % 8 (logged as INTERNAL_CONFLICT OQ-019)."
+  recommendations:
+    allowed_values: ["MANASARA", "BRIHAT_SAMHITA"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 50
+  citation: "[BK-01 | p.050]"
+  verbatim_quote: "Brihat Samhita caiculates the yoni in a slightly different manner. The area (length x breadth) is divided by 8."
+  book_rationale: "BK-01 notes Brihat Samhita computes Yoni as (length * breadth) mod 8 rather than (breadth * 3) mod 8."
+
+- rule_id: "RULE-BK01-0058"
+  title: "Dhwaja Yoni ranking and facing-direction alignment check"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.breadth_ayadi"
+    - "building.facing_direction"
+  condition_expression: "yoni = (building.breadth_ayadi * 3) MOD 8; IF yoni == 1 AND building.facing_direction == 'E' THEN IDEAL (BEST_YONI) ELSE IF yoni_direction(yoni) != building.facing_direction THEN DEFECT"
+  formula_expression: "yoni_direction = {1:'E', 2:'SE', 3:'S', 4:'SW', 5:'W', 6:'NW', 7:'N', 0:'NE'}"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dhwaja Yoni (remainder 1, East) is the best auspicious Yoni; building facing must align with the cardinal direction dictated by its auspicious Yoni."
+  recommendations:
+    allowed_values: ["Dhwaja (1, E)", "Simha (3, S)", "Vrishabha (5, W)", "Gaja (7, N)"]
+    forbidden_values: ["yoni_direction != building.facing_direction"]
+    remedies: ["Adjust breadth b so Yoni matches the cardinal facing direction (preferring Dhwaja for East)"]
+  exceptions: ["NONE"]
+  source_page: 50
+  citation: "[BK-01 | p.050]"
+  verbatim_quote: "The classical texts opine that Dhwaja Yoni is the best of all auspicious Yonis."
+  book_rationale: "BK-01 states auspicious Yoni defines correct building orientation and names Dhwaja Yoni as the best."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0059"
+  title: "Ayadi Vara (solar day) formula and Table 10.04 evaluation"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "building.circumference_or_height_ayadi"
+  condition_expression: "vara = (building.circumference_or_height_ayadi * 9) MOD 7; IF vara IN [2, 4, 5, 6] THEN IDEAL ELSE DEFECT"
+  formula_expression: "vara = (c * 9) % 7"
+  evaluation:
+    status: "FORMULA"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Remainders 2 (Monday), 4 (Wednesday), 5 (Thursday), and 6 (Friday) are favourable for beginning construction; 1 (Sunday), 3 (Tuesday), and 0/7 (Saturday) are not favourable. Ambiguity over parameter c (circumference vs thickness vs height) is logged in OQ-021."
+  recommendations:
+    allowed_values: ["2 (Monday)", "4 (Wednesday)", "5 (Thursday)", "6 (Friday)"]
+    forbidden_values: ["1 (Sunday)", "3 (Tuesday)", "0/7 (Saturday)"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 51
+  citation: "[BK-01 | p.051]"
+  verbatim_quote: "When the circumference is multiplied by nine and then di- vided by seven, the remainder is Vara."
+  book_rationale: "BK-01 cites Manasara defining Vara as (c * 9) mod 7 and flags whether c means circumference, thickness, or height."
+
+- rule_id: "RULE-BK01-0060"
+  title: "Ayadi Tithi (lunar day) formula and Table 10.05 evaluation"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "building.circumference_or_height_ayadi"
+    - "engine_config.tithi_pournima_mode"
+  condition_expression: "tithi = (building.circumference_or_height_ayadi * 9) MOD 30; lookup Table 10.05 (favourable: 2, 3, 5, 7, 10, 12, 13; moderate: 6; unfavourable: 1, 4, 8, 9, 11, 14, 15 Amavasya)"
+  formula_expression: "tithi = (c * 9) % 30"
+  evaluation:
+    status: "FORMULA"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Computes Tithi = (c * 9) % 30 to choose lunar day for starting construction; Pournima exception noted on p.052; mapping of remainders 16..29 and 0 logged in OQ-022."
+  recommendations:
+    allowed_values: ["2 (Dvitiya)", "3 (Tritiya)", "5 (Panchami)", "6 (Sashti, moderate)", "7 (Saptami)", "10 (Dasami)", "12 (Dvadasi)", "13 (Trayodasi)"]
+    forbidden_values: ["1 (Prathama)", "4 (Chaturthi)", "8 (Ashtami)", "9 (Navami)", "11 (Ekadasi)", "14 (Chaturdasi)", "15 (Amavasya)"]
+    remedies: ["NONE"]
+  exceptions: ["Manasara does not consider Pournima (full moon) unfavourable"]
+  source_page: 52
+  citation: "[BK-01 | p.052]"
+  verbatim_quote: "When the circumference is multiplied by 9 and then divided by 30, the remainder is Tithi."
+  book_rationale: "BK-01 cites Manasara defining Tithi as (c * 9) mod 30 and tabulates favourable and unfavourable lunar days in Table 10.05."
+
+- rule_id: "RULE-BK01-0061"
+  title: "Ayadi calculations apply to the building footprint in hasta (not plot)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.length_ayadi"
+    - "building.breadth_ayadi"
+    - "engine_config.ayadi_target_entity"
+  condition_expression: "IF engine_config.ayadi_target_entity == 'BUILDING' AND input_unit == 'HASTA' THEN VALID ELSE REJECT"
+  formula_expression: "Worked example: l = 40 hasta, b = 27 hasta -> Aya = 8, Vyaya = 3, Rksa = 23, Yoni = 1"
+  evaluation:
+    status: "FORMULA"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Practical worked example confirms Ayadi Shadvarga uses building dimensions (not site dimensions) expressed in hasta (cubits). Example discrepancy h=13 vs 8 logged in OQ-020."
+  recommendations:
+    allowed_values: ["BUILDING", "HASTA"]
+    forbidden_values: ["SITE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 53
+  citation: "[BK-01 | p.053]"
+  verbatim_quote: "a building (not a site) of length 40 hasta(of cubit), breadth 27 hasta and height 13"
+  book_rationale: "BK-01 clarifies through its worked example that Ayadi Shadvarga evaluates building dimensions in hasta rather than site dimensions."
+
+- rule_id: "RULE-BK01-0062"
+  title: "Vayas (age of the building) formula"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.length_ayadi"
+    - "building.breadth_ayadi"
+  condition_expression: "vayas_years = ((building.length_ayadi * building.breadth_ayadi) * 27) MOD 100"
+  formula_expression: "vayas = ((l * b) * 27) % 100"
+  evaluation:
+    status: "FORMULA"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Computes Vayas (longevity/age of the building in years) from building area in hasta; worked example (40 * 27) * 27 % 100 = 60 years."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 54
+  citation: "[BK-01 | p.054]"
+  verbatim_quote: "multiplying the area of the build- ing (l x b) by 27 and dividing by 100 is the Vayas"
+  book_rationale: "BK-01 documents the Vayas formula yielding the building's expected age in years from (l * b * 27) mod 100."
+
+- rule_id: "RULE-BK01-0063"
+  title: "Priority hierarchy inside Ayadi Shadvarga (four core formulae)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "ayadi.aya_status"
+    - "ayadi.vyaya_status"
+    - "ayadi.yoni_status"
+    - "ayadi.rksa_status"
+  condition_expression: "IF ayadi.aya_status != 'DEFECT' AND ayadi.vyaya_status != 'DEFECT' AND ayadi.yoni_status != 'DEFECT' AND ayadi.rksa_status != 'DEFECT' THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "core_pass = (aya_pass AND vyaya_pass AND aya_ge_vyaya AND yoni_pass AND rksa_pass)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Marks Aya, Vyaya, Yoni, and Rksa (Nakshatra) as the four primary proportional checks within Ayadi Shadvarga."
+  recommendations:
+    allowed_values: ["Pass Aya, Vyaya, Yoni, and Rksa"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 54
+  citation: "[BK-01 | p.054]"
+  verbatim_quote: "Of all the Shadvarga Aya, Vyaya, Yoni and Nakshatra are extremeiy important."
+  book_rationale: "BK-01 designates Aya, Vyaya, Yoni, and Nakshatra as the four core proportions defining structural proportionality."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0064"
+  title: "Brahmasthana 9-square definition on 81-pada grid and cleanliness rule"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "mandala.grid_size"
+    - "rooms.items[].zone"
+    - "brahmasthana.has_dirty_items_or_leftovers"
+  condition_expression: "IF mandala.grid_size == 9 THEN brahmasthana_cells = {(r,c) | 3 <= r <= 5 AND 3 <= c <= 5} (9 of 81 cells); IF brahmasthana.has_dirty_items_or_leftovers == true THEN DEFECT"
+  formula_expression: "brahmasthana_area_ratio = 9 / 81 = 1 / 9 (0.1111)"
+  evaluation:
+    status: "DEFECT"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Central 9 squares of the 9x9 (81-pada) Paramasayika grid form the Brahmasthana; dirty things or leftovers inside harm the owner (Brihat Samhita Ch. LIII, Sl. 66)."
+  recommendations:
+    allowed_values: ["Clean open central courtyard", "Family deity temple"]
+    forbidden_values: ["dirty items", "leftovers"]
+    remedies: ["Remove dirty items and leftovers from the central 9 squares"]
+  exceptions: ["NONE"]
+  source_page: 56
+  citation: "[BK-01 | p.056]"
+  verbatim_quote: "The central portion called-the Brahmasthana corresponds to the nine squares of the 81 grid plan"
+  book_rationale: "BK-01 defines the Brahmasthana as the central 9 squares of the 81-pada grid and warns against polluting it."
+
+- rule_id: "RULE-BK01-0065"
+  title: "Family deity temple permitted in Brahmasthana (Manasara)"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type == 'FAMILY_DEITY_TEMPLE' AND room.zone == 'CENTER' THEN ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Manasara permits constructing the temple of the family deity inside the Brahmasthana."
+  recommendations:
+    allowed_values: ["CENTER (Brahmasthana)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 57
+  citation: "[BK-01 | p.057]"
+  verbatim_quote: "The Manasara categorically states that in the Brahmasthana, the temple of the family.deity can be built."
+  book_rationale: "BK-01 cites Manasara explicitly allowing a family deity temple inside the Brahmasthana."
+
+- rule_id: "RULE-BK01-0066"
+  title: "Marma vulnerable lines and points obstruction prohibition"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.heavy_or_structural_points"
+    - "plot.polygon_vertices"
+  condition_expression: "Compute Nadi (N-S centerline), Vamsa (E-W centerline), Konasutra (longer diagonals across Brahmasthana), and square midpoints; IF any nail, pillar, peg, or heavy object intersects these Marma points/lines THEN DEFECT"
+  formula_expression: "Marma = {Nadi (x=C_x), Vamsa (y=C_y), Konasutra (plot diagonals), grid_cell_midpoints}"
+  evaluation:
+    status: "DEFECT"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Hurting Marma points or Brahmasthana lines (Nadi, Vamsa, Konasutra) with nails, pillars, pegs, or heavy objects harms corresponding limbs of the owner (Brihat Samhita Ch. LIII, Sl. 58)."
+  recommendations:
+    allowed_values: ["Keep Marma lines and intersection points clear"]
+    forbidden_values: ["nails", "pillars", "pegs", "heavy objects on Marma"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 58
+  citation: "[BK-01 | p.058]"
+  verbatim_quote: "if these, vulnerable points are 'hurt' by nails, pillars, pegs, heavy objects, the owner will be troubled"
+  book_rationale: "BK-01 cites Mayamata and Brihat Samhita prohibiting structural penetrations or heavy loads on Marma lines and points (pp. 057-058)."
+
+- rule_id: "RULE-BK01-0067"
+  title: "Foundation pooja and first digging location (North-East)"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "construction.pooja_corner"
+    - "construction.priest_facing_direction"
+  condition_expression: "IF construction.pooja_corner == 'NE' AND construction.priest_facing_direction == 'E' THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Guddali / Bhumi pooja and first digging occur in the North-East corner with the purohit facing East."
+  recommendations:
+    allowed_values: ["pooja_corner == 'NE'", "priest_facing_direction == 'E'"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 59
+  citation: "[BK-01 | p.059]"
+  verbatim_quote: "the Guddali pooja or Bhumi pooja should be done in the North-east corner of the plot."
+  book_rationale: "BK-01 prescribes performing Bhumi pooja and initial digging in the NE corner facing East."
+
+- rule_id: "RULE-BK01-0068"
+  title: "Foundation-laying Muhurtha and household eligibility criteria"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "calendar.lunar_month"
+    - "calendar.nakshatra"
+    - "calendar.tithi_number"
+    - "calendar.weekday"
+    - "calendar.is_adhika_masa"
+    - "muhurtha.sun_sign_modality"
+    - "muhurtha.lagna_modality"
+    - "muhurtha.malefics_in_3_6_11"
+    - "muhurtha.benefics_in_kendra_trikona"
+    - "muhurtha.eighth_house_vacant_unafflicted"
+    - "household.female_in_6th_pregnancy_month"
+    - "household.member_seriously_ill"
+  condition_expression: "IF lunar_month IN ['CHAITRA','VAISAKHA','SRAVANA','KARTIKA','MAGHA'] AND is_adhika_masa == false AND nakshatra IN ['ROHINI','MRIGASIRA','HASTA','CHITTA','UTTARA','JYESHTA','UTTARASHADA','SRAVANA'] AND (tithi_number IN [1,2,3,5,6,7,10,11,13,15]) AND weekday IN ['WEDNESDAY','THURSDAY','FRIDAY'] AND lagna_modality == 'FIXED' AND sun_sign_modality == 'FIXED' AND malefics_in_3_6_11 == true AND benefics_in_kendra_trikona == true AND eighth_house_vacant_unafflicted == true AND female_in_6th_pregnancy_month == false AND member_seriously_ill == false THEN IDEAL ELSE DEFECT"
+  formula_expression: "allowed_tithis = {odd in 1..29 except 9} UNION {2, 6, 10}"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Enumerates auspicious months, nakshatras, lunar days, weekdays (Wed/Thu/Fri), fixed lagna, planetary house placements, and household exclusions for starting construction (pp. 059-060)."
+  recommendations:
+    allowed_values: ["Chaitra/Vaisakha/Sravana/Kartika/Magha", "Wed/Thu/Fri", "Fixed Lagna"]
+    forbidden_values: ["9th lunar day", "Adhika Masa", "6th month pregnancy", "serious household illness"]
+    remedies: ["NONE"]
+  exceptions: ["Monday appears in Ayadi Vara Table 10.04 (p.051) but not in Foundation weekdays (p.059) — logged in OQ-024"]
+  source_page: 59
+  citation: "[BK-01 | p.059]"
+  verbatim_quote: "All odd lunar days except the 9th are good. The 2nd, 6th and 1Oth lunar days are also auspicious."
+  book_rationale: "BK-01 lists astrological electional criteria and household constraints for starting foundation construction (pp. 059-060)."
+
+- rule_id: "RULE-BK01-0069"
+  title: "Foundation soil digging sequence"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "construction.digging_sequence"
+  condition_expression: "IF construction.digging_sequence == ['NE', 'NW', 'SE', 'SW'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Excavation for laying the foundation must proceed in exact order: NE -> NW -> SE -> SW."
+  recommendations:
+    allowed_values: ["['NE', 'NW', 'SE', 'SW']"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 60
+  citation: "[BK-01 | p.060]"
+  verbatim_quote: "Digging of the soil for laying the foundation should be in the following order. North-east Sector"
+  book_rationale: "BK-01 specifies digging order 1. NE, 2. NW, 3. SE, 4. SW."
+
+- rule_id: "RULE-BK01-0070"
+  title: "Foundation laying sequence (reverse of digging)"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "construction.foundation_laying_sequence"
+  condition_expression: "IF construction.foundation_laying_sequence == ['SW', 'SE', 'NW', 'NE'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "foundation_laying_sequence == REVERSE(['NE', 'NW', 'SE', 'SW'])"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Laying the foundation proceeds in reverse order of digging: SW -> SE -> NW -> NE."
+  recommendations:
+    allowed_values: ["['SW', 'SE', 'NW', 'NE']"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 60
+  citation: "[BK-01 | p.060]"
+  verbatim_quote: "Laying of the Foundation should be in the reverse of the above viz., 1. South-west 2. South-east"
+  book_rationale: "BK-01 specifies foundation laying order 1. SW, 2. SE, 3. NW, 4. NE."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0071"
+  title: "Excavate well or sump first; well vs sump selection in N/NE"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.well.is_first_excavation"
+    - "fixtures.well.water_found_in_n_or_ne"
+    - "fixtures.well.type"
+  condition_expression: "IF fixtures.well.water_found_in_n_or_ne == true THEN recommend 'WELL' ELSE recommend 'SUMP'; AND require fixtures.well.is_first_excavation == true"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dig a well or sump immediately after site selection and poojas; dig a well only if water is found in N or NE, otherwise construct a sump (preferring N of NE, deep)."
+  recommendations:
+    allowed_values: ["N_OF_NE", "is_first_excavation == true", "deep well/sump"]
+    forbidden_values: ["NONE"]
+    remedies: ["Construct a sump in N or NE when groundwater is absent in N/NE"]
+  exceptions: ["NONE"]
+  source_page: 62
+  citation: "[BK-01 | p.062]"
+  verbatim_quote: "A well (or sump) should preferubly be placed in the North of North-eust. Deep wells are good."
+  book_rationale: "BK-01 prescribes digging the well or sump first in N of NE, choosing a sump when water is unavailable in N or NE."
+
+- rule_id: "RULE-BK01-0072"
+  title: "Well or sump must not intersect Marma / energy lines"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.well.intersects_marma_line"
+  condition_expression: "IF fixtures.well.intersects_marma_line == true THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Energy lines (Konasutra / centerlines per Fig 13.02) must not cross a well or sump."
+  recommendations:
+    allowed_values: ["intersects_marma_line == false"]
+    forbidden_values: ["intersects_marma_line == true"]
+    remedies: ["Offset well/sump away from diagonal and centerline energy axes"]
+  exceptions: ["NONE"]
+  source_page: 63
+  citation: "[BK-01 | p.063]"
+  verbatim_quote: "dig the well or sump in such a man- ner that the energy lines do not cross the well"
+  book_rationale: "BK-01 prohibits placing a well or sump across the plot's energy lines (Fig 13.02)."
+
+- rule_id: "RULE-BK01-0073"
+  title: "Well / sump sub-zone outcomes (Tables 13.01 / 17.01 and 13.02)"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.well.sub_zone"
+  condition_expression: "IF fixtures.well.sub_zone IN ['E_OF_NE', 'N_OF_NE'] THEN IDEAL ELSE IF fixtures.well.sub_zone IN ['W_OF_NW', 'N_OF_NW', 'S_OF_SW', 'W_OF_SW', 'S_OF_SE', 'E_OF_SE', 'CENTER'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "E_OF_NE: good finances/education; N_OF_NE: increase of finances/prosperity; W_OF_NW: moderate finances/poverty/bitterness; N_OF_NW: litigation/finance quarrels; SW: death of eldest/head, financial ruin, quarrels with women; SE: child problems, crumbling finances, fire; CENTER: disintegration of family."
+  recommendations:
+    allowed_values: ["N_OF_NE", "E_OF_NE"]
+    forbidden_values: ["W_OF_NW", "N_OF_NW", "S_OF_SW", "W_OF_SW", "S_OF_SE", "E_OF_SE", "CENTER"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 63
+  citation: "[BK-01 | p.063]"
+  verbatim_quote: "Well dug East of North of West of North of"
+  book_rationale: "BK-01 Tables 13.01 (printed 17.01) and 13.02 (p.064) classify sub-zone placements for wells and sumps."
+
+- rule_id: "RULE-BK01-0074"
+  title: "Well placement 8-direction matrix (Brihat Samhita Table 13.03)"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.well_authority"
+    - "fixtures.well.zone"
+  condition_expression: "IF engine_config.well_authority == 'BRIHAT_SAMHITA' THEN IF fixtures.well.zone IN ['N', 'NE'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Brihat Samhita Table 13.03: N (increase of wealth) and NE (prosperity of children) are auspicious; E (loss of children), SE (fire danger), S (fear of enemies), SW (quarrels among women), W (weakness of women), NW (poverty) are defects. Conflicts with Mayamata on E and W (OQ-025)."
+  recommendations:
+    allowed_values: ["N", "NE"]
+    forbidden_values: ["E", "SE", "S", "SW", "W", "NW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 64
+  citation: "[BK-01 | p.064]"
+  verbatim_quote: "The Brihat Samhita, however recommends wells or sumps in north and north east only"
+  book_rationale: "BK-01 Table 13.03 restricts wells/sumps under Brihat Samhita strictly to North and North-East."
+
+- rule_id: "RULE-BK01-0075"
+  title: "Well placement 9-zone matrix (Mayamata Fig 13.03)"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.well_authority"
+    - "fixtures.well.zone"
+  condition_expression: "IF engine_config.well_authority == 'MAYAMATA' THEN IF fixtures.well.zone IN ['N', 'NE', 'E', 'W'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Mayamata Fig 13.03: N (happiness), NE (prosperity), E (wealth), W (success and happiness) are positive; NW (injuries/loss), SE (likely loss of son), S (bad for wife), SW (misfortune/sickness/untold suffering), CENTER (extremely bad). Conflicts with Brihat Samhita on E and W (OQ-025)."
+  recommendations:
+    allowed_values: ["N", "NE", "E", "W"]
+    forbidden_values: ["NW", "SE", "S", "SW", "CENTER"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 65
+  citation: "[BK-01 | p.065]"
+  verbatim_quote: "NORTH-WEST NORTH NORTH-EAST Injuries, loss Happiness Prosperity"
+  book_rationale: "BK-01 reproduces Mayamata Fig 13.03 grading all eight directions and center for well placement."
+
+- rule_id: "RULE-BK01-0076"
+  title: "Sump shape and site-proportional sizing"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "fixtures.sump.shape"
+    - "fixtures.sump.length"
+    - "fixtures.sump.breadth"
+    - "fixtures.sump.depth"
+    - "plot.length"
+    - "plot.width"
+  condition_expression: "IF fixtures.sump.shape == 'SQUARE' OR (fixtures.sump.length / fixtures.sump.breadth == plot.width / plot.length OR fixtures.sump.length / fixtures.sump.breadth == plot.length / plot.width) THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "Example: plot 40 x 60 -> sump ratio 2:3, depth 2 or 3"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sumps should be square and as deep as possible, or proportioned to site dimensions (example 40x60 site -> 2:3 sump with depth 2 or 3); minimum depth threshold is NOT_SPECIFIED_IN_BK01 (OQ-026)."
+  recommendations:
+    allowed_values: ["SQUARE", "Proportional to plot length:width"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 65
+  citation: "[BK-01 | p.065]"
+  verbatim_quote: "for a 40' x 60' site have your sumpdug in 2:3 ratio with the depth either 2 or 3"
+  book_rationale: "BK-01 recommends wide deep square sumps or sumps scaled proportionally to site dimensions (pp. 064-065)."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0077"
+  title: "Compound wall peg-laying sequence"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "compound_wall.peg_sequence"
+    - "compound_wall.sides_enclosed_count"
+  condition_expression: "IF compound_wall.sides_enclosed_count == 4 AND compound_wall.peg_sequence == ['NE', 'NW', 'SE', 'SW'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Compound walls enclose all four sides with layout pegs placed in order NE -> NW -> SE -> SW after directional alignment."
+  recommendations:
+    allowed_values: ["4 sides", "['NE', 'NW', 'SE', 'SW']"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 66
+  citation: "[BK-01 | p.066]"
+  verbatim_quote: "put pegs beginning from north-east, north-west, south- east and then south-west corners."
+  book_rationale: "BK-01 instructs enclosing all four sides with compound walls and placing pegs in NE, NW, SE, SW order."
+
+- rule_id: "RULE-BK01-0078"
+  title: "Compound gate 4th-of-9-parts placement formula (Table 14.01)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "compound_wall.road_side"
+    - "compound_wall.gate_segment_index_1_to_9"
+    - "compound_wall.gate_reference_corner"
+  condition_expression: "IF (road_side=='N' AND gate_reference_corner=='W' AND idx==4) OR (road_side=='W' AND gate_reference_corner=='S' AND idx==4) OR (road_side=='S' AND gate_reference_corner=='E' AND idx==4) OR (road_side=='E' AND gate_reference_corner=='N' AND idx==4) THEN IDEAL ELSE DEFECT"
+  formula_expression: "segment_span = [3 * wall_length / 9, 4 * wall_length / 9] measured from reference_corner"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Compound gate belongs in the 4th of 9 equal parts measured from W (North road), S (West road), E (South road), or N (East road)."
+  recommendations:
+    allowed_values: ["N road: 4th/9 from W", "W road: 4th/9 from S", "S road: 4th/9 from E", "E road: 4th/9 from N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 66
+  citation: "[BK-01 | p.066]"
+  verbatim_quote: "North 4th part of nine parts from west West 4th part of nine parts from south"
+  book_rationale: "BK-01 Table 14.01 locates the compound gate in the 4th of 9 parts from the specified reference corner."
+
+- rule_id: "RULE-BK01-0079"
+  title: "Compound wall height and thickness asymmetry (S/W vs N/E)"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "compound_wall.height_n"
+    - "compound_wall.height_e"
+    - "compound_wall.height_s"
+    - "compound_wall.height_w"
+    - "compound_wall.thickness_n"
+    - "compound_wall.thickness_e"
+    - "compound_wall.thickness_s"
+    - "compound_wall.thickness_w"
+  condition_expression: "IF MIN(height_s, height_w) > MAX(height_n, height_e) AND MIN(thickness_s, thickness_w) > MAX(thickness_n, thickness_e) THEN IDEAL ELSE DEFECT"
+  formula_expression: "min(h_S, h_W) > max(h_N, h_E) AND min(t_S, t_W) > max(t_N, t_E)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "South and West compound walls must be higher and thicker than North and East walls; N/E may use fencing or brick walls while S/W use stone walls (pp. 066-067)."
+  recommendations:
+    allowed_values: ["S/W higher and thicker", "S/W stone wall", "N/E brick wall or fencing"]
+    forbidden_values: ["N/E higher or thicker than S/W"]
+    remedies: ["Raise or thicken South and West compound walls relative to North and East"]
+  exceptions: ["NONE"]
+  source_page: 66
+  citation: "[BK-01 | p.066]"
+  verbatim_quote: "compound walls on the south and west higher and thicker than the north and east walls."
+  book_rationale: "BK-01 requires South and West compound walls to exceed North and East walls in both height and thickness."
+
+- rule_id: "RULE-BK01-0080"
+  title: "Main building structural independence from compound walls"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.touches_compound_wall"
+  condition_expression: "IF building.touches_compound_wall == false THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Main building must remain independent and detached from the compound walls."
+  recommendations:
+    allowed_values: ["touches_compound_wall == false"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 67
+  citation: "[BK-01 | p.067]"
+  verbatim_quote: "The building to come up later may be totally independent of the compound walls."
+  book_rationale: "BK-01 states the building can stand totally independent of the compound walls."
+
+- rule_id: "RULE-BK01-0081"
+  title: "Minimum 1/9 setback between building and compound wall"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.setback_length_axis"
+    - "building.setback_breadth_axis"
+    - "plot.length"
+    - "plot.width"
+  condition_expression: "IF building.setback_length_axis >= plot.length / 9 AND building.setback_breadth_axis >= plot.width / 9 THEN IDEAL ELSE DEFECT"
+  formula_expression: "setback_L >= L / 9; setback_B >= B / 9"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Open space between the building and the compound wall must be at least 1/9 of plot length and 1/9 of plot breadth (Fig 14.02; per-side vs combined ambiguity logged in OQ-027)."
+  recommendations:
+    allowed_values: ["setback_L >= L/9", "setback_B >= B/9"]
+    forbidden_values: ["setback_L < L/9", "setback_B < B/9"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 68
+  citation: "[BK-01 | p.068]"
+  verbatim_quote: "The space to be left between the building and the compound wall should be atleast 1/9"
+  book_rationale: "BK-01 sets a minimum 1/9 length and breadth setback between the building and compound wall (Fig 14.02)."
+
+- rule_id: "RULE-BK01-0082"
+  title: "Garage placement touching compound wall only (NW or SE)"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+    - "rooms.items[].touches_compound_wall"
+    - "rooms.items[].touches_main_building"
+  condition_expression: "IF room.type == 'GARAGE' THEN IF room.zone IN ['NW', 'SE'] AND room.touches_compound_wall == true AND room.touches_main_building == false THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Garage belongs in NW or SE, touching the compound wall and detached from the main building."
+  recommendations:
+    allowed_values: ["NW", "SE", "touches_compound_wall == true", "touches_main_building == false"]
+    forbidden_values: ["touches_main_building == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 68
+  citation: "[BK-01 | p.068]"
+  verbatim_quote: "a garage has to come it can be either in the north-west or in the south-east touching"
+  book_rationale: "BK-01 restricts a detached garage to NW or SE touching only the compound wall."
+
+- rule_id: "RULE-BK01-0083"
+  title: "North zone room placement: Treasury"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type == 'TREASURY' AND room.zone == 'N' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Treasury in North (Uttara)."
+  recommendations:
+    allowed_values: ["N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "consists of a treasury in the North, prayer room in the North-east"
+  book_rationale: "BK-01 Chapter 15 places the treasury in the North zone."
+
+- rule_id: "RULE-BK01-0084"
+  title: "North-East zone room placement: Prayer (Pooja), Verandah, Portico, no weights"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['POOJA', 'VERANDAH', 'PORTICO'] AND room.zone == 'NE' THEN IDEAL; IF room.type == 'HEAVY_STORAGE' AND room.zone == 'NE' THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Pooja/prayer room, verandah, and portico in NE (Eashanya) and prohibits weights in NE."
+  recommendations:
+    allowed_values: ["NE: POOJA, VERANDAH, PORTICO"]
+    forbidden_values: ["NE: heavy weights"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "prayer room in the North-east, bath, dining in the East"
+  book_rationale: "BK-01 Chapter 15 and Fig 15.01 place prayer room, verandah, portico, and no weights in NE."
+
+- rule_id: "RULE-BK01-0085"
+  title: "East zone room placement: Bath and Dining"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['BATHROOM', 'DINING'] AND room.zone == 'E' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Bath and Dining in East (Poorva); fluid storage (ghee/milk) placement near East/Center flagged in OQ-028."
+  recommendations:
+    allowed_values: ["E: BATHROOM, DINING"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "bath, dining in the East, kitchen in the South-east"
+  book_rationale: "BK-01 Chapter 15 places bath and dining rooms in the East zone."
+
+- rule_id: "RULE-BK01-0086"
+  title: "South-East zone room placement: Kitchen and Garage"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['KITCHEN', 'GARAGE'] AND room.zone == 'SE' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Kitchen (and Garage per Fig 15.01 / p.068) in South-East (Agneya)."
+  recommendations:
+    allowed_values: ["SE: KITCHEN, GARAGE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "kitchen in the South-east, bedroom, dining in the South"
+  book_rationale: "BK-01 Chapter 15 places the kitchen in South-East (Agneya)."
+
+- rule_id: "RULE-BK01-0087"
+  title: "South zone room placement: Bedroom and Dining"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['BEDROOM', 'DINING'] AND room.zone == 'S' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Bedroom and Dining in South (Dakshina)."
+  recommendations:
+    allowed_values: ["S: BEDROOM, DINING"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "bedroom, dining in the South, master's room, store in the South-west"
+  book_rationale: "BK-01 Chapter 15 places bedroom and dining in the South zone."
+
+- rule_id: "RULE-BK01-0088"
+  title: "South-West zone room placement: Master Bedroom, Dressing Room, Asset Store"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['MASTER_BEDROOM', 'DRESSING_ROOM', 'STORE_ASSETS'] AND room.zone == 'SW' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Master Bedroom, Dressing Room, and Store for assets in South-West (Nairutya)."
+  recommendations:
+    allowed_values: ["SW: MASTER_BEDROOM, DRESSING_ROOM, STORE_ASSETS"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "master's room, store in the South-west, children room in West"
+  book_rationale: "BK-01 Chapter 15 and Fig 15.01 place master bedroom, dressing room, and asset store in SW."
+
+- rule_id: "RULE-BK01-0089"
+  title: "West zone room placement: Children Room and Study Room"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['CHILDREN_ROOM', 'STUDY_ROOM'] AND room.zone == 'W' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Children's Room and Study Room in West (Paschima)."
+  recommendations:
+    allowed_values: ["W: CHILDREN_ROOM, STUDY_ROOM"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "children room in West and granary, toilets, guest rooms in the North west."
+  book_rationale: "BK-01 Chapter 15 and Fig 15.01 place children's room and study room in the West zone."
+
+- rule_id: "RULE-BK01-0090"
+  title: "North-West zone room placement: Granary, Toilets, Animal Sheds, Garage, Guest Rooms"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['GRANARY', 'TOILET', 'ANIMAL_SHED', 'GARAGE', 'GUEST_ROOM'] AND room.zone == 'NW' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "House overview places Granary, Toilets, Animal Sheds, Garage, and Guest Rooms in North-West (Vayuvya)."
+  recommendations:
+    allowed_values: ["NW: GRANARY, TOILET, ANIMAL_SHED, GARAGE, GUEST_ROOM"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 69
+  citation: "[BK-01 | p.069]"
+  verbatim_quote: "and granary, toilets, guest rooms in the North west."
+  book_rationale: "BK-01 Chapter 15 and Fig 15.01 place granary, toilets, animal sheds, garage, and guest rooms in NW."
+
+- rule_id: "RULE-BK01-0091"
+  title: "Building footprint positioned in South-West with more open space in North and East"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.setback_north"
+    - "building.setback_south"
+    - "building.setback_east"
+    - "building.setback_west"
+  condition_expression: "IF building.setback_north > building.setback_south AND building.setback_east > building.setback_west THEN IDEAL ELSE DEFECT"
+  formula_expression: "open_space_N > open_space_S AND open_space_E > open_space_W"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Position main structure in the South-West portion of the plot leaving greater open space on the North and East sides (Fig 15.02)."
+  recommendations:
+    allowed_values: ["setback_north > setback_south", "setback_east > setback_west"]
+    forbidden_values: ["setback_south >= setback_north", "setback_west >= setback_east"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 70
+  citation: "[BK-01 | p.070]"
+  verbatim_quote: "have the structure or building constructed in south-west portion of the plot. More space on the north"
+  book_rationale: "BK-01 Fig 15.02 advises situating the building toward SW with greater open margins on N and E."
+
+- rule_id: "RULE-BK01-0092"
+  title: "Keep Paisacha zone free of construction"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "mandala.paisacha_zone_clear"
+  condition_expression: "IF mandala.paisacha_zone_clear == true THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Classical works prescribe keeping the outer Paisacha zone free; exact width/boundary ring is NOT_SPECIFIED_IN_BK01 text (Fig 15.03, OQ-029)."
+  recommendations:
+    allowed_values: ["paisacha_zone_clear == true"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 70
+  citation: "[BK-01 | p.070]"
+  verbatim_quote: "The classical works recommend the paisacha zone to be kept free."
+  book_rationale: "BK-01 states classical texts recommend keeping the Paisacha zone (Fig 15.03) clear."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0093"
+  title: "Prohibition of split-level construction (Brihat Samhita)"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.has_split_levels"
+    - "building.floor_level_uniform"
+  condition_expression: "IF building.has_split_levels == true OR building.floor_level_uniform == false THEN DEFECT ELSE IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Brihat Samhita strictly disallows split-level constructions and prescribes raising the floor level uniformly on all sides."
+  recommendations:
+    allowed_values: ["has_split_levels == false", "floor_level_uniform == true"]
+    forbidden_values: ["has_split_levels == true"]
+    remedies: ["Raise floor levels uniformly across all sides"]
+  exceptions: ["NONE"]
+  source_page: 73
+  citation: "[BK-01 | p.073]"
+  verbatim_quote: "The Brihat Samhita categorically disallows split level con- structions."
+  book_rationale: "BK-01 cites Brihat Samhita disallowing split-level buildings and requiring uniform elevation on all sides."
+
+- rule_id: "RULE-BK01-0094"
+  title: "East wall Mahadwara exalted zones (parts 2, 3, 4 of 9)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.segment_index_1_to_9"
+  condition_expression: "IF wall_side == 'E' AND segment_index_1_to_9 IN [2, 3, 4] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "2: Parjanya (daughters), 3: Jayanta (financial soundness), 4: Indra/Mahendra (royal favour)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On the East wall divided into 9 parts, parts 2 (Parjanya), 3 (Jayanta), and 4 (Indra) are exalted; counting direction from corner relies on visual Fig 16.01 (OQ-031)."
+  recommendations:
+    allowed_values: ["2 (Parjanya)", "3 (Jayanta)", "4 (Indra)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 74
+  citation: "[BK-01 | p.074]"
+  verbatim_quote: "On the east, the second, third and fourth parts which are as- signed to Purjauya, Juyanta and Indra"
+  book_rationale: "BK-01 defines East-wall main-door exalted zones as parts 2, 3, and 4 of 9 per Brihat Samhita."
+
+- rule_id: "RULE-BK01-0095"
+  title: "Avoid main door in exact middle of building wall"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.is_centered_on_wall"
+  condition_expression: "IF openings.main_door.is_centered_on_wall == true THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Prohibits doors in the middle of a building wall; conflicts with 5th-of-9 part approvals on West and North walls (logged as INTERNAL_CONFLICT OQ-030)."
+  recommendations:
+    allowed_values: ["is_centered_on_wall == false"]
+    forbidden_values: ["is_centered_on_wall == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 74
+  citation: "[BK-01 | p.074]"
+  verbatim_quote: "Avoid doors in the niddle of a building."
+  book_rationale: "BK-01 Chapter 16 At-a-glance warns against placing doors in the middle of a building."
+
+- rule_id: "RULE-BK01-0096"
+  title: "South wall Mahadwara exalted zone (part 4 of 9)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.segment_index_1_to_9"
+  condition_expression: "IF wall_side == 'S' AND segment_index_1_to_9 == 4 THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "4: Brihatakshata (increase of food and children)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On the South wall divided into 9 parts, part 4 (Brihatakshata) is exalted for increase of food and children; counting direction logged in OQ-031."
+  recommendations:
+    allowed_values: ["4 (Brihatakshata)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 75
+  citation: "[BK-01 | p.075]"
+  verbatim_quote: "On the South, the fourth part assigned to Brihatakshata is the exalted zone."
+  book_rationale: "BK-01 assigns South-wall main door exalted zone strictly to part 4 (Brihatakshata)."
+
+- rule_id: "RULE-BK01-0097"
+  title: "West wall Mahadwara exalted zones (parts 4 and 5 of 9)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.segment_index_1_to_9"
+  condition_expression: "IF wall_side == 'W' AND segment_index_1_to_9 IN [4, 5] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "4: Kusumadanta (sons/wealth), 5: Varuna (wealth)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On the West wall divided into 9 parts, parts 4 (Kusumadanta) and 5 (Varuna) are exalted; part 5 conflict with middle-door prohibition logged in OQ-030 and counting origin in OQ-031."
+  recommendations:
+    allowed_values: ["4 (Kusumadanta)", "5 (Varuna)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 75
+  citation: "[BK-01 | p.075]"
+  verbatim_quote: "On the West, the exalted zones are the fourth and fifth parts corresponding to the Kusumadanta and Varuna"
+  book_rationale: "BK-01 designates parts 4 and 5 (Kusumadanta and Varuna) as exalted West-wall main door zones."
+
+- rule_id: "RULE-BK01-0098"
+  title: "North wall Mahadwara exalted zones (parts 3, 4, 5 of 9)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.segment_index_1_to_9"
+  condition_expression: "IF wall_side == 'N' AND segment_index_1_to_9 IN [3, 4, 5] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "3: Mukhya (wealth/sons), 4: Bhallata (virtues), 5: Soma (children/wealth)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On the North wall divided into 9 parts, parts 3 (Mukhya), 4 (Bhallata), and 5 (Soma) are ideal; part 5 conflict logged in OQ-030 and counting origin in OQ-031."
+  recommendations:
+    allowed_values: ["3 (Mukhya)", "4 (Bhallata)", "5 (Soma)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 75
+  citation: "[BK-01 | p.075]"
+  verbatim_quote: "On the North, the third, fourth and fifth parts represented by Mukhya, Bhallata and Soma"
+  book_rationale: "BK-01 designates parts 3, 4, and 5 (Mukhya, Bhallata, Soma) as ideal North-wall main door zones."
+
+- rule_id: "RULE-BK01-0099"
+  title: "Ideal four-sided main door alignment in the 4th exalted zone"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.doors_all_four_sides_in_4th_zone"
+  condition_expression: "IF openings.doors_all_four_sides_in_4th_zone == true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "4th_zones = {E: Indra/Mahendra, S: Brihatakshata, W: Kusumadanta, N: Bhallata}"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Mayamata and Samarangana Sutradhara recommend placing doors on all four sides in the 4th exalted zone (Indra, Brihatakshata, Kusumadanta, Bhallata)."
+  recommendations:
+    allowed_values: ["E: Indra (4)", "S: Brihatakshata (4)", "W: Kusumadanta (4)", "N: Bhallata (4)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 75
+  citation: "[BK-01 | p.075]"
+  verbatim_quote: "Ideally the main building can have door on all the four sides in the fourth exalted zone."
+  book_rationale: "BK-01 cites Mayamata and Samarangana Sutradhara preferring the 4th exalted zone on all four sides."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0100"
+  title: "Main door sized as largest door in the building"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.area"
+    - "openings.other_doors_max_area"
+  condition_expression: "IF openings.main_door.area >= openings.other_doors_max_area THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "area(main_door) >= MAX(area(d) for d in other_doors)"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Main door is recommended to be the biggest door in the building."
+  recommendations:
+    allowed_values: ["area(main_door) >= MAX(area(other_doors))"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 76
+  citation: "[BK-01 | p.076]"
+  verbatim_quote: "The main door can be the biggest of all doors."
+  book_rationale: "BK-01 allows and recommends making the main door the largest of all doors."
+
+- rule_id: "RULE-BK01-0101"
+  title: "Door height-to-width ratio (Manasara 2:1 vs Brihat Samhita 3:1)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.height"
+    - "openings.main_door.width"
+    - "engine_config.door_ratio_authority"
+  condition_expression: "IF engine_config.door_ratio_authority == 'MANASARA' THEN height >= 2 * width ELSE IF engine_config.door_ratio_authority == 'BRIHAT_SAMHITA' THEN height == 3 * width"
+  formula_expression: "ratio = height / width; MANASARA: ratio >= 2.0; BRIHAT_SAMHITA: ratio == 3.0"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Manasara requires door height >= 2x width; Brihat Samhita and Viswakarma Prakasha prescribe 3x width (INTERNAL_CONFLICT OQ-032)."
+  recommendations:
+    allowed_values: ["MANASARA: height >= 2 * width", "BRIHAT_SAMHITA: height == 3 * width"]
+    forbidden_values: ["height < 2 * width"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 76
+  citation: "[BK-01 | p.076]"
+  verbatim_quote: "height of a door has to be atleast twice its width. Brihat Samhita and Visvakarma Prakasha prescribe"
+  book_rationale: "BK-01 cites conflicting door proportion standards between Manasara (at least 2:1) and Brihat Samhita / Viswakarma Prakasha (3:1)."
+
+- rule_id: "RULE-BK01-0102"
+  title: "Main door decorative emblem maximum size (< 1 hasta)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.decoration_motif"
+    - "openings.main_door.decoration_height_inches"
+  condition_expression: "IF decoration_motif IN ['KULADEVATA', 'LAKSHMI_ELEPHANTS', 'COW_AND_CALF', 'OM', 'SWASTIKA'] AND decoration_height_inches < 18 THEN IDEAL ELSE DEFECT"
+  formula_expression: "decoration_height < 1 hasta (18 inches)"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Main door emblems (Kuladevata, Lakshmi with elephants, cow and calf, Om, Swastika) are placed at normal vision height and kept smaller than 1 hasta (18 in)."
+  recommendations:
+    allowed_values: ["KULADEVATA", "LAKSHMI_ELEPHANTS", "COW_AND_CALF", "OM", "SWASTIKA", "height < 18 in"]
+    forbidden_values: ["height >= 18 in"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 77
+  citation: "[BK-01 | p.077]"
+  verbatim_quote: "Kuladevata or the family diety - the image being less than one Hasta (or cubit equal to 18\")"
+  book_rationale: "BK-01 prescribes main door sacred motifs sized under 1 hasta (18 inches) at normal vision height."
+
+- rule_id: "RULE-BK01-0103"
+  title: "Threshold / sill presence on main and interior doors"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.doors[].has_threshold"
+  condition_expression: "IF ALL door.has_threshold == true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Both main door and other doors are advised to include a sill or threshold."
+  recommendations:
+    allowed_values: ["has_threshold == true"]
+    forbidden_values: ["NONE"]
+    remedies: ["Install a threshold/sill on main and interior doors"]
+  exceptions: ["NONE"]
+  source_page: 77
+  citation: "[BK-01 | p.077]"
+  verbatim_quote: "advisable to have a sill or threshold not only for the main door but also the"
+  book_rationale: "BK-01 advises thresholds on main and interior doors to block insects and regulate ground forces."
+
+- rule_id: "RULE-BK01-0104"
+  title: "Maximum five door frames (shakas) limit (Samarangana Sutradhara)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.shaka_frame_count"
+  condition_expression: "IF openings.main_door.shaka_frame_count <= 5 THEN IDEAL ELSE DEFECT"
+  formula_expression: "shaka_frame_count <= 5"
+  evaluation:
+    status: "DEFECT"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Samarangana Sutradhara prohibits more than 5 shakas (frames) on a door; the 5th horizontal frame (Nandini) forms a top ventilator (pp. 077-078)."
+  recommendations:
+    allowed_values: ["shaka_frame_count <= 5"]
+    forbidden_values: ["shaka_frame_count > 5"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 77
+  citation: "[BK-01 | p.077]"
+  verbatim_quote: "The Samarangana Sutradhara does not recommend more than five shakas (frames) for a door."
+  book_rationale: "BK-01 cites Samarangana Sutradhara capping door frames (shakas) at five."
+
+- rule_id: "RULE-BK01-0105"
+  title: "Samarangana Sutradhara prohibition of centered main door"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.is_centered_on_wall"
+  condition_expression: "IF openings.main_door.is_centered_on_wall == true THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Samarangana Sutradhara states a main door in the middle of the house indicates ruin of the family (reinforces RULE-BK01-0095; conflict with W/N 5th part logged in OQ-030)."
+  recommendations:
+    allowed_values: ["is_centered_on_wall == false"]
+    forbidden_values: ["is_centered_on_wall == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 78
+  citation: "[BK-01 | p.078]"
+  verbatim_quote: "which broadly translated means, that a door in the middle indicates ruin of the fumily"
+  book_rationale: "BK-01 quotes Samarangana Sutradhara warning against a centered main door."
+
+- rule_id: "RULE-BK01-0106"
+  title: "Flight of steps at main door"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.has_steps"
+  condition_expression: "IF openings.main_door.has_steps == true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "A flight of steps is recommended for the main door (Fig 16.08)."
+  recommendations:
+    allowed_values: ["has_steps == true"]
+    forbidden_values: ["NONE"]
+    remedies: ["Provide entrance steps leading to the main door"]
+  exceptions: ["NONE"]
+  source_page: 79
+  citation: "[BK-01 | p.079]"
+  verbatim_quote: "A flight of steps is normally recommended for the main door."
+  book_rationale: "BK-01 recommends a flight of steps at the main entrance."
+
+- rule_id: "RULE-BK01-0107"
+  title: "Two-leaf main door preference and Manasara right-leaf width differential"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.leaf_count"
+    - "openings.main_door.right_leaf_width_angula"
+    - "openings.main_door.left_leaf_width_angula"
+  condition_expression: "IF leaf_count == 2 AND (right_leaf_width_angula - left_leaf_width_angula) IN [1, 2, 3] THEN IDEAL ELSE IF leaf_count == 1 THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "diff_angula = right_leaf_width_angula - left_leaf_width_angula IN {1, 2, 3} (0.75 in, 1.5 in, 2.25 in)"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Two-leaf shutters are preferred (single leaf not prohibited). Under Manasara, the right leaf is wider than the left leaf by 1, 2, or 3 angulas."
+  recommendations:
+    allowed_values: ["leaf_count == 2", "right_leaf - left_leaf IN [1, 2, 3] angulas", "leaf_count == 1 (permitted)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Single-leaf doors are not prohibited by classical texts"]
+  source_page: 79
+  citation: "[BK-01 | p.079]"
+  verbatim_quote: "recommends the right leaf to be wider in breadth and the left leaf less by one, two or three"
+  book_rationale: "BK-01 prefers two-leaf doors with the left leaf narrower than the right by 1, 2, or 3 angulas per Manasara."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0108"
+  title: "Master bedroom bed placement and sleeping head direction"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.bed.room_type"
+    - "fixtures.bed.zone_in_room"
+    - "fixtures.bed.touches_wall"
+    - "fixtures.bed.head_direction"
+  condition_expression: "IF room_type == 'MASTER_BEDROOM' AND zone_in_room == 'SW' AND touches_wall == false AND head_direction == 'S' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "In the SW master bedroom (occupied by father or eldest son), place the bed toward SW away from walls with head directed South; rock garden optional outside window."
+  recommendations:
+    allowed_values: ["zone_in_room == 'SW'", "touches_wall == false", "head_direction == 'S'"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 82
+  citation: "[BK-01 | p.082]"
+  verbatim_quote: "Sleep with your head to the south."
+  book_rationale: "BK-01 Ch.1 Section II prescribes sleeping with head South and placing the bed toward SW away from walls."
+
+- rule_id: "RULE-BK01-0109"
+  title: "Master bedroom valuables safe (SW opening N) and clothes cupboard (NW)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.safe.zone_in_room"
+    - "fixtures.safe.facing_open_direction"
+    - "fixtures.wardrobe.zone_in_room"
+  condition_expression: "IF fixtures.safe.zone_in_room == 'SW' AND fixtures.safe.facing_open_direction == 'N' AND fixtures.wardrobe.zone_in_room == 'NW' THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Master cupboard for valuables/cash/jewellery sits in SW opening North (Kubera region; North room also usable); clothes cupboards sit in NW (pp. 082-083)."
+  recommendations:
+    allowed_values: ["safe: SW opening N", "alternate valuables room: N", "clothes cupboard: NW"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["North room of the house may also store valuables, property papers, cash, and jewellery"]
+  source_page: 82
+  citation: "[BK-01 | p.082]"
+  verbatim_quote: "Master cupboards to contain valuable documents, cash, jewellery etc. should be in the South-west of the room"
+  book_rationale: "BK-01 specifies SW valuables cupboard opening North and NW clothes cupboards (pp. 082-083)."
+
+- rule_id: "RULE-BK01-0110"
+  title: "Master bedroom door direction (North or East)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.master_bedroom_door.wall_side"
+  condition_expression: "IF openings.master_bedroom_door.wall_side IN ['N', 'E'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Master bedroom door should be placed on the North or East wall."
+  recommendations:
+    allowed_values: ["N", "E"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 83
+  citation: "[BK-01 | p.083]"
+  verbatim_quote: "Cupboards for clothes can be in the north-west.(3) It is adviseable to have a north or east door"
+  book_rationale: "BK-01 advises a North or East door for the master bedroom."
+
+- rule_id: "RULE-BK01-0111"
+  title: "Master bedroom dressing table (E/N) and attached toilet (NW/SE)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.dressing_table.zone_in_room"
+    - "rooms.attached_toilet.zone_in_room"
+  condition_expression: "IF fixtures.dressing_table.zone_in_room IN ['E', 'N'] AND rooms.attached_toilet.zone_in_room IN ['NW', 'SE'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Master bedroom dressing table belongs in E or N; attached toilet belongs in NW or SE of the room."
+  recommendations:
+    allowed_values: ["dressing_table: E or N", "attached_toilet: NW or SE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 83
+  citation: "[BK-01 | p.083]"
+  verbatim_quote: "dressing table can be in east or north of the room.(5) If you wish to have"
+  book_rationale: "BK-01 places the dressing table in E/N and any attached toilet in NW/SE of the master bedroom."
+
+- rule_id: "RULE-BK01-0112"
+  title: "Bathroom East windows and N/E floor slope"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "bathrooms.window_wall"
+    - "bathrooms.floor_slope_direction"
+  condition_expression: "IF bathrooms.window_wall == 'E' AND bathrooms.floor_slope_direction IN ['N', 'E', 'NE'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "East-sector bathroom (Aditi block per Manasara) takes windows on the East wall and floor slope toward North and East."
+  recommendations:
+    allowed_values: ["window_wall: E", "floor_slope_direction: N, E, or NE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 84
+  citation: "[BK-01 | p.084]"
+  verbatim_quote: "The slopes within the bathroom can be towards north and east so"
+  book_rationale: "BK-01 recommends East privacy windows and N/E floor slopes for the East bathroom."
+
+- rule_id: "RULE-BK01-0113"
+  title: "Bathroom geyser / boiler placement in South-East"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "bathrooms.geyser_zone"
+  condition_expression: "IF bathrooms.geyser_zone == 'SE' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Place bathroom geyser or water boiler in the South-East corner of the bathroom."
+  recommendations:
+    allowed_values: ["SE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 85
+  citation: "[BK-01 | p.085]"
+  verbatim_quote: "ser or the boiler can be in the South-east of the bathroom."
+  book_rationale: "BK-01 places the bathroom geyser or boiler in the South-East."
+
+- rule_id: "RULE-BK01-0114"
+  title: "Bathroom interior fixtures (mirrors, taps/shower, tub, washing stone, flooring)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "bathrooms.mirror_wall"
+    - "bathrooms.tap_shower_zone"
+    - "bathrooms.drain_direction"
+    - "bathrooms.bathtub_side"
+    - "bathrooms.bathtub_head_direction"
+    - "bathrooms.washing_stone_zone"
+    - "bathrooms.floor_material"
+  condition_expression: "IF mirror_wall IN ['E','N'] AND tap_shower_zone == 'N' AND drain_direction == 'NE' AND bathtub_side == 'W' AND bathtub_head_direction == 'S' AND washing_stone_zone == 'NW' AND floor_material == 'STONE' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Mirrors on E/N walls, taps/shower in N draining to NE, bathtub on W with head S, washing stone in NW, and stone flooring for slip resistance."
+  recommendations:
+    allowed_values: ["mirror: E/N", "taps/shower: N", "drain: NE", "tub: W (head S)", "washing stone: NW", "floor: STONE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 85
+  citation: "[BK-01 | p.085]"
+  verbatim_quote: "Taps and shower can be in north so that the water drains to the north-east."
+  book_rationale: "BK-01 prescribes exact sub-zone locations for bathroom mirrors, taps, shower drain, bathtub, washing stone, and stone flooring."
+
+- rule_id: "RULE-BK01-0115"
+  title: "Avoid bathroom door on South-West"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "bathrooms.door_zone"
+  condition_expression: "IF bathrooms.door_zone == 'SW' THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "A door on the South-West side of the bathroom must be avoided."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["SW"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 85
+  citation: "[BK-01 | p.085]"
+  verbatim_quote: "Avoid a door on the south-west of the bathroom."
+  book_rationale: "BK-01 explicitly warns against placing a bathroom door in the South-West."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0116"
+  title: "Children's / study room placement in West or North"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['CHILDREN_ROOM', 'STUDY_ROOM'] AND room.zone IN ['W', 'N'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Children's / study rooms belong in the West or North sector of the building."
+  recommendations:
+    allowed_values: ["W", "N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 86
+  citation: "[BK-01 | p.086]"
+  verbatim_quote: "Children's rooms can be in the west or north of the building."
+  book_rationale: "BK-01 Sec II Ch.3 expands children's/study room placement to West or North."
+
+- rule_id: "RULE-BK01-0117"
+  title: "Children's / study room bed, desk, facing, and door placement"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "children_room.bed_zone"
+    - "children_room.bed_touches_wall"
+    - "children_room.bed_head_direction"
+    - "children_room.desk_zone"
+    - "children_room.study_facing_direction"
+    - "children_room.door_wall"
+  condition_expression: "IF bed_zone == 'SW' AND bed_touches_wall == false AND bed_head_direction == 'W' AND desk_zone IN ['E','N'] AND study_facing_direction == 'E' AND door_wall IN ['E','N'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Children sleep in SW detached bed with head West; desk on East or North facing East while studying; door on East or North."
+  recommendations:
+    allowed_values: ["bed: SW detached head W", "desk: E or N", "study facing: E", "door: E or N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 86
+  citation: "[BK-01 | p.086]"
+  verbatim_quote: "They can have their desks on the east or north and face east while studying."
+  book_rationale: "BK-01 specifies bed, desk, study orientation, and door directions for children's/study rooms."
+
+- rule_id: "RULE-BK01-0118"
+  title: "Green bulb color recommendation in children's / study room"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.children_room_bulb_color"
+  condition_expression: "IF colors.children_room_bulb_color == 'GREEN' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "A green bulb is prescribed for the children's/study room; exact wavelength or RGB/hex code is NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["GREEN"]
+    forbidden_values: ["NONE"]
+    remedies: ["Install a green bulb in the children's/study room"]
+  exceptions: ["NONE"]
+  source_page: 86
+  citation: "[BK-01 | p.086]"
+  verbatim_quote: "A green bulb will be effective in enhancing the intel- ligence of the child."
+  book_rationale: "BK-01 recommends a green bulb in children's rooms to support learning."
+
+- rule_id: "RULE-BK01-0119"
+  title: "Guest room in North-West; exclude children in formative years"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+    - "rooms.items[].primary_occupant_is_child"
+  condition_expression: "IF room.type IN ['GUEST_ROOM', 'NEWLYWEDS_ROOM'] AND room.zone == 'NW' THEN IDEAL; IF room.zone == 'NW' AND room.primary_occupant_is_child == true THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "NW (ruled by Vayu) is ideal for guests and newly-weds; children in their formative years must not occupy NW rooms."
+  recommendations:
+    allowed_values: ["NW: GUEST_ROOM, NEWLYWEDS_ROOM"]
+    forbidden_values: ["NW: primary occupant is child"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 87
+  citation: "[BK-01 | p.087]"
+  verbatim_quote: "North-west rooms are ideal for guests and newly weds."
+  book_rationale: "BK-01 assigns NW (Vayu) to guests and newly-weds and advises keeping young children out of NW rooms."
+
+- rule_id: "RULE-BK01-0120"
+  title: "Guest room bed and table placement"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "guest_room.bed_zone"
+    - "guest_room.bed_touches_wall"
+    - "guest_room.bed_head_direction"
+    - "guest_room.table_wall"
+  condition_expression: "IF bed_zone == 'SW' AND bed_touches_wall == false AND bed_head_direction == 'S' AND table_wall == 'E' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "In the guest room, place cot(s) in SW detached from walls with head South and place table on the East wall."
+  recommendations:
+    allowed_values: ["bed: SW detached head S", "table: E wall"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 87
+  citation: "[BK-01 | p.087]"
+  verbatim_quote: "cot/s can be in the south-west of the room without touching the walls and with the head"
+  book_rationale: "BK-01 specifies detached SW bed (head South) and East-wall table for guest rooms."
+
+- rule_id: "RULE-BK01-0121"
+  title: "Kitchen placement: South-East ideal, North-West acceptable fallback"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type == 'KITCHEN' THEN IF room.zone == 'SE' THEN IDEAL ELSE IF room.zone == 'NW' THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Kitchen is best in South-East (ruled by Agni); North-West is an acceptable fallback if SE is unavailable, retaining the same internal fixture rules (pp. 088-089)."
+  recommendations:
+    allowed_values: ["SE (best)", "NW (fallback)"]
+    forbidden_values: ["NE", "SW", "N", "E", "S", "W", "CENTER"]
+    remedies: ["NONE"]
+  exceptions: ["NW permitted when SE kitchen is not feasible"]
+  source_page: 88
+  citation: "[BK-01 | p.088]"
+  verbatim_quote: "South-east portion of the building is the place for your kitchen."
+  book_rationale: "BK-01 designates SE (Agni) as best for the kitchen and allows NW as a secondary alternative (pp. 088-089)."
+
+- rule_id: "RULE-BK01-0122"
+  title: "Kitchen internal layout (stove, sink, platform, openings, storage, mirror)"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "kitchen.platform_wall"
+    - "kitchen.platform_touches_e_or_s_wall"
+    - "kitchen.stove_zone"
+    - "kitchen.cook_facing_direction"
+    - "kitchen.sink_zone"
+    - "kitchen.drinking_water_zone"
+    - "kitchen.large_window_wall"
+    - "kitchen.small_window_wall"
+    - "kitchen.exhaust_fan_wall"
+    - "kitchen.door_sub_zone"
+    - "kitchen.loft_walls"
+    - "kitchen.mirror_wall"
+    - "kitchen.cleaning_materials_zone"
+    - "kitchen.heavy_grain_stock_zone"
+  condition_expression: "IF platform_wall=='E' AND platform_touches_e_or_s_wall==false AND stove_zone=='SE' AND cook_facing_direction=='E' AND sink_zone=='NE' AND drinking_water_zone=='NE' AND large_window_wall=='E' AND small_window_wall=='S' AND exhaust_fan_wall=='E' AND door_sub_zone IN ['N_OF_NE','W_OF_NW'] AND loft_walls SUBSET ['S','W'] AND mirror_wall=='E' AND cleaning_materials_zone=='NW' AND heavy_grain_stock_zone=='SW' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Prescribes complete kitchen ergonomics: East platform on supports clear of E/S walls, stove SE facing E, sink/drinking water NE, large E & small S windows, exhaust E toward SE, door N_OF_NE or W_OF_NW, lofts S/W, mirror E, brooms NW, heavy stocks SW (pp. 088-089)."
+  recommendations:
+    allowed_values: ["stove: SE facing E", "sink/water: NE", "door: N_OF_NE or W_OF_NW", "lofts: S/W", "brooms: NW", "heavy stocks: SW"]
+    forbidden_values: ["platform touching E/S walls"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 88
+  citation: "[BK-01 | p.088]"
+  verbatim_quote: "The sink for washing can be in the north-east corner of the kitchen."
+  book_rationale: "BK-01 specifies sub-zone placements for every functional fixture inside the kitchen (pp. 088-089)."
+
+- rule_id: "RULE-BK01-0123"
+  title: "Kitchen wall color recommendation (soft pink or orange)"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.kitchen_wall_color"
+  condition_expression: "IF colors.kitchen_wall_color IN ['SOFT_PINK', 'ORANGE'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Kitchen walls painted soft pink or orange stimulate appetite; exact RGB/hex values are NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["SOFT_PINK", "ORANGE"]
+    forbidden_values: ["NONE"]
+    remedies: ["Paint kitchen walls soft pink or orange"]
+  exceptions: ["NONE"]
+  source_page: 88
+  citation: "[BK-01 | p.088]"
+  verbatim_quote: "To stimulate appetite have your kitchen walls painted soft pink or orange."
+  book_rationale: "BK-01 prescribes soft pink or orange kitchen walls to stimulate appetite."
+
+- rule_id: "RULE-BK01-0124"
+  title: "Dining room placement paired with kitchen (East or West)"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+    - "kitchen.room_zone"
+  condition_expression: "IF room.type == 'DINING' THEN IF (kitchen.room_zone == 'SE' AND room.zone == 'E') OR (kitchen.room_zone == 'NW' AND room.zone == 'W') THEN IDEAL ELSE IF room.zone IN ['E', 'W'] THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dining room belongs in East (paired with SE kitchen) or West (paired with NW kitchen). INTERNAL_CONFLICT with Ch.15 p.069 listing E/S logged in OQ-034."
+  recommendations:
+    allowed_values: ["E (with SE kitchen)", "W (with NW kitchen)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Ch.15 overview (p.069) also cites South for dining (OQ-034)"]
+  source_page: 90
+  citation: "[BK-01 | p.090]"
+  verbatim_quote: "West or East rooms are for the dining hall."
+  book_rationale: "BK-01 Sec II Ch.6 assigns dining to East (near SE kitchen) or West (near NW kitchen)."
+
+- rule_id: "RULE-BK01-0125"
+  title: "Dining room table shape, seating, fridge, wash basin, and mirror"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "dining.table_shape"
+    - "dining.table_touches_wall"
+    - "dining.head_seat_sub_zone"
+    - "dining.fridge_zone"
+    - "dining.wash_basin_zone"
+    - "dining.drain_direction"
+    - "dining.mirror_wall"
+  condition_expression: "IF table_shape=='RECTANGLE' AND table_touches_wall==false AND head_seat_sub_zone IN ['S_OF_SW','W_OF_SW'] AND fridge_zone=='SE' AND wash_basin_zone IN ['N','E'] AND drain_direction=='NE' AND mirror_wall IN ['E','N'] THEN IDEAL; IF table_shape IN ['OVAL','EGG','IRREGULAR'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Rectangular dining table detached from walls (avoid egg/irregular); master/wife/eldest son sits at S_OF_SW or W_OF_SW; fridge SE; wash basin N/E draining NE; mirror E and/or N."
+  recommendations:
+    allowed_values: ["table: RECTANGLE detached", "head seat: S_OF_SW or W_OF_SW", "fridge: SE", "wash basin: N/E drain NE", "mirror: E/N"]
+    forbidden_values: ["EGG", "OVAL", "IRREGULAR table"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 90
+  citation: "[BK-01 | p.090]"
+  verbatim_quote: "Odd shapes like egg shaped or other irregular shapes are best avoided for dining tables."
+  book_rationale: "BK-01 specifies table shape, seating, fridge, wash basin, drainage, and mirror rules for the dining room."
+
+- rule_id: "RULE-BK01-0126"
+  title: "Dining room wall color recommendation (soft pink, orange, or cream)"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.dining_wall_color"
+  condition_expression: "IF colors.dining_wall_color IN ['SOFT_PINK', 'ORANGE', 'CREAM'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dining room walls painted soft pink, orange, or cream stimulate appetite; exact RGB/hex values are NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["SOFT_PINK", "ORANGE", "CREAM"]
+    forbidden_values: ["NONE"]
+    remedies: ["Paint dining room walls soft pink, orange, or cream"]
+  exceptions: ["NONE"]
+  source_page: 90
+  citation: "[BK-01 | p.090]"
+  verbatim_quote: "painting the walls soft pink or orange or cream and by installing a mirror on the east"
+  book_rationale: "BK-01 prescribes soft pink, orange, or cream dining-room walls alongside an East/North mirror."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0127"
+  title: "Dining room wall paintings theme"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "dining.wall_painting_subjects"
+  condition_expression: "IF dining.wall_painting_subjects SUBSET ['RISING_SUN', 'NATURE_CALM'] THEN IDEAL ELSE IF 'WILD_ANIMALS' IN dining.wall_painting_subjects THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Dining room paintings depicting rising Sun and calm nature are favoured; wild-animal imagery is excluded."
+  recommendations:
+    allowed_values: ["RISING_SUN", "NATURE_CALM"]
+    forbidden_values: ["WILD_ANIMALS"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 91
+  citation: "[BK-01 | p.091]"
+  verbatim_quote: "Wall paintings depicting the rising Sun, and the beauty of nature (without its wild inhabitants)"
+  book_rationale: "BK-01 recommends rising Sun and peaceful nature paintings in the dining room without wild animals."
+
+- rule_id: "RULE-BK01-0128"
+  title: "Living room placement (N, E, or NE) and Konasutra wall clearance"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+    - "living_room.inner_wall_on_konasutra"
+  condition_expression: "IF room.type == 'LIVING_ROOM' AND room.zone IN ['N', 'E', 'NE'] AND living_room.inner_wall_on_konasutra == false THEN IDEAL ELSE IF living_room.inner_wall_on_konasutra == true THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Living room belongs in North, East, or North-East; inner walls must not coincide with Konasutra diagonals."
+  recommendations:
+    allowed_values: ["N", "E", "NE", "inner_wall_on_konasutra == false"]
+    forbidden_values: ["inner_wall_on_konasutra == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 92
+  citation: "[BK-01 | p.092]"
+  verbatim_quote: "These can be the north, east or north-east sector of the build- ing."
+  book_rationale: "BK-01 Sec II Ch.7 places the living room in N, E, or NE and forbids placing its inner walls on Konasutras."
+
+- rule_id: "RULE-BK01-0129"
+  title: "Living room door, furniture loads, master seat, mirrors, deity photo, center clearance"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "living_room.door_sub_zone"
+    - "living_room.spacious_on_right_at_entry"
+    - "living_room.heavy_furniture_zones"
+    - "living_room.light_furniture_zones"
+    - "living_room.master_seat_zone"
+    - "living_room.master_seat_facing"
+    - "living_room.mirror_and_scenery_walls"
+    - "living_room.heavy_plants_zones"
+    - "living_room.deity_photo_zone"
+    - "living_room.center_has_heavy_loads"
+  condition_expression: "IF door_sub_zone=='E_OF_NE' AND spacious_on_right_at_entry==true AND heavy_furniture_zones SUBSET ['S','W'] AND light_furniture_zones SUBSET ['E','N'] AND master_seat_zone=='SW' AND master_seat_facing IN ['E','N'] AND mirror_and_scenery_walls SUBSET ['N','E'] AND heavy_plants_zones SUBSET ['S','W'] AND deity_photo_zone=='NE' AND center_has_heavy_loads==false THEN IDEAL; IF center_has_heavy_loads==true THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Prescribes E_OF_NE door, space on right on direct entry, heavy items/plants in S/W, light furniture in E/N, master sofa in SW facing E/N, mirrors/scenery on N/E, deity photo in NE, and no loads in center (pp. 092-093)."
+  recommendations:
+    allowed_values: ["door: E_OF_NE", "heavy furniture/plants: S/W", "light furniture: E/N", "master sofa: SW facing E/N", "mirrors: N/E", "deity photo: NE"]
+    forbidden_values: ["heavy loads in center"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 92
+  citation: "[BK-01 | p.092]"
+  verbatim_quote: "The master can occupy the south-west corner sofa facing either the east or the north."
+  book_rationale: "BK-01 specifies living-room seating, load distribution, mirrors, plants, deity picture, and central clearance (pp. 092-093)."
+
+- rule_id: "RULE-BK01-0130"
+  title: "Living room color recommendation (white, soft blue, soft green)"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.living_room_wall_color"
+  condition_expression: "IF colors.living_room_wall_color IN ['WHITE', 'SOFT_BLUE', 'SOFT_GREEN'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "White, soft blue, and soft green are recommended for living room walls; exact RGB/hex values are NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["WHITE", "SOFT_BLUE", "SOFT_GREEN"]
+    forbidden_values: ["NONE"]
+    remedies: ["Paint living room walls white, soft blue, or soft green"]
+  exceptions: ["NONE"]
+  source_page: 93
+  citation: "[BK-01 | p.093]"
+  verbatim_quote: "White, soft blue and soft green are the colours recommended."
+  book_rationale: "BK-01 prescribes white, soft blue, and soft green for the living room."
+
+- rule_id: "RULE-BK01-0131"
+  title: "Prayer (Pooja) room placement and bedroom prohibition"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+    - "pooja.inside_bedroom"
+    - "pooja.inside_kitchen"
+    - "pooja.sub_zone_in_kitchen"
+    - "pooja.deity_facing_direction"
+    - "plot.is_very_big_plot"
+  condition_expression: "IF pooja.inside_bedroom == true THEN DEFECT (CRITICAL); ELSE IF pooja.inside_kitchen == true THEN IF sub_zone_in_kitchen == 'NE' AND deity_facing_direction == 'W' THEN ACCEPTABLE ELSE DEFECT; ELSE IF plot.is_very_big_plot == true AND room.zone == 'CENTER' THEN IDEAL; ELSE IF room.zone IN ['NE', 'E', 'N'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "NE (or slightly E/N) is best for normal houses; Brahmasthana (CENTER) allowed on very big plots (threshold NOT_SPECIFIED_IN_BK01, OQ-035); fallback in kitchen NE facing W; never inside a bedroom (pp. 094-095)."
+  recommendations:
+    allowed_values: ["NE (normal)", "CENTER (very big plot)", "Kitchen NE facing W (fallback)"]
+    forbidden_values: ["inside bedroom"]
+    remedies: ["NONE"]
+  exceptions: ["Very big plot permits CENTER Brahmasthana pooja room; space constraint permits NE corner of kitchen facing West"]
+  source_page: 95
+  citation: "[BK-01 | p.095]"
+  verbatim_quote: "Never have the puja room in the bedroom."
+  book_rationale: "BK-01 forbids prayer rooms inside bedrooms and defines NE, CENTER (large plots), and kitchen NE fallback (pp. 094-095)."
+
+- rule_id: "RULE-BK01-0132"
+  title: "Prayer room internal rules (deity wall, pyramid roof, window, cupboards, restricted items)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "pooja.deity_wall"
+    - "pooja.worshipper_facing"
+    - "pooja.roof_shape"
+    - "pooja.has_east_window_above_deity"
+    - "pooja.cupboard_walls"
+    - "pooja.has_deceased_photos"
+    - "pooja.has_unmaintained_sacred_relics"
+    - "pooja.is_clean"
+  condition_expression: "IF deity_wall=='E' AND worshipper_facing=='E' AND roof_shape=='PYRAMID' AND has_east_window_above_deity==true AND cupboard_walls SUBSET ['S','W'] AND has_deceased_photos==false AND has_unmaintained_sacred_relics==false AND is_clean==true THEN IDEAL; IF has_deceased_photos==true OR is_clean==false THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Deity on East wall (worshipper facing East), pyramid roof, big East window above deity, cupboards on S/W walls, strict cleanliness, no deceased photos, and omit Srichakra/Saligramas/ancient temple idols unless daily systematic puja is maintained (pp. 094-095)."
+  recommendations:
+    allowed_values: ["deity: E wall", "worshipper facing: E", "roof: PYRAMID", "window: E above deity", "cupboards: S/W"]
+    forbidden_values: ["deceased photos alongside deity", "unclean puja room", "unmaintained Srichakra/Saligramas/ancient temple idols"]
+    remedies: ["NONE"]
+  exceptions: ["Srichakra, Saligramas, and ancient temple idols permitted only with systematic daily puja"]
+  source_page: 95
+  citation: "[BK-01 | p.095]"
+  verbatim_quote: "All cupboards in the prayer room can be in the south and west walls."
+  book_rationale: "BK-01 details prayer room orientation, roof shape, East window, cupboard placement, cleanliness, and prohibited items (pp. 094-095)."
+
+- rule_id: "RULE-BK01-0133"
+  title: "Prayer room wall color recommendation (white or soft blue)"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.pooja_room_wall_color"
+  condition_expression: "IF colors.pooja_room_wall_color IN ['WHITE', 'SOFT_BLUE'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "White or soft shades of blue are recommended for prayer room walls; exact RGB/hex values are NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["WHITE", "SOFT_BLUE"]
+    forbidden_values: ["NONE"]
+    remedies: ["Paint prayer room walls white or soft blue"]
+  exceptions: ["NONE"]
+  source_page: 95
+  citation: "[BK-01 | p.095]"
+  verbatim_quote: "White or soft shades of blue are recommended."
+  book_rationale: "BK-01 prescribes white or soft shades of blue for the prayer room."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0134"
+  title: "Store room / granary internal layout and window sizing"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "store_room.loft_walls"
+    - "store_room.oils_dairy_zone"
+    - "store_room.heavy_provisions_zone"
+    - "store_room.daily_grains_zone"
+    - "store_room.north_window_area"
+    - "store_room.west_window_area"
+  condition_expression: "IF loft_walls SUBSET ['S','W'] AND oils_dairy_zone=='SE' AND heavy_provisions_zone=='SW' AND daily_grains_zone=='NW' AND north_window_area > west_window_area THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "north_window_area > west_window_area > 0"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "In the NW store room: lofts/attics on S/W, oil/butter/milk in SE, heavy provisions in SW, daily grains in NW, and windows on N and W with N larger than W."
+  recommendations:
+    allowed_values: ["lofts: S/W", "oil/butter/milk: SE", "heavy provisions: SW", "daily grains: NW", "north_window > west_window"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 97
+  citation: "[BK-01 | p.097]"
+  verbatim_quote: "Oil, butter, milk, etc. can be kept in the south-east of the room."
+  book_rationale: "BK-01 Sec II Ch.9 assigns sub-zones for lofts, oils/dairy, heavy provisions, daily grains, and windows inside the NW store room."
+
+- rule_id: "RULE-BK01-0135"
+  title: "Toilet placement: NW ideal, SE alternate, NE/SW/CENTER forbidden"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+    - "toilets.detached_from_main_building"
+  condition_expression: "IF room.type == 'TOILET' THEN IF room.zone IN ['NE', 'SW', 'CENTER'] THEN DEFECT (CRITICAL) ELSE IF room.zone == 'NW' THEN IDEAL ELSE IF room.zone == 'SE' THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Toilets belong in NW (preferably detached outside main building); SE is an alternate; NE (Kubera-Indra confluence), SW, and CENTER (Brahmasthana) are strictly prohibited. Attached toilets use NW of room."
+  recommendations:
+    allowed_values: ["NW (best, detached preferred)", "SE (alternate)", "Attached toilet: NW of room"]
+    forbidden_values: ["NE", "SW", "CENTER"]
+    remedies: ["NONE"]
+  exceptions: ["Inside-building NW toilet permitted under security or space constraints"]
+  source_page: 98
+  citation: "[BK-01 | p.098]"
+  verbatim_quote: "The alternate place is the south-east, but avoid having the toilet either in the north-east or south-west."
+  book_rationale: "BK-01 Sec II Ch.10 prescribes NW (or alternate SE) and prohibits toilets in NE, SW, and Brahmasthana."
+
+- rule_id: "RULE-BK01-0136"
+  title: "Toilet interior fixtures (windows, seat axis, mirrors)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "toilets.north_window_area"
+    - "toilets.west_window_area"
+    - "toilets.seat_axis"
+    - "toilets.mirror_walls"
+  condition_expression: "IF north_window_area > west_window_area AND seat_axis == 'N_S' AND mirror_walls SUBSET ['N','E'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "north_window_area > west_window_area > 0"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Larger toilet window on North and smaller on West, toilet seat aligned North-South, and mirrors on North and East walls (pp. 098-099)."
+  recommendations:
+    allowed_values: ["north_window > west_window", "seat_axis: N_S", "mirror_walls: N/E"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 99
+  citation: "[BK-01 | p.099]"
+  verbatim_quote: "Toilet seats from north to south are generally approved. Mirrors in the toilet may be on"
+  book_rationale: "BK-01 specifies N/W window sizing, N-S seat axis, and N/E mirrors inside toilets (pp. 098-099)."
+
+- rule_id: "RULE-BK01-0137"
+  title: "Toilet wall color recommendation (light shades)"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.toilet_wall_shade"
+  condition_expression: "IF colors.toilet_wall_shade == 'LIGHT' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Light wall shades are recommended for toilets; exact luminance/RGB threshold is NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["LIGHT"]
+    forbidden_values: ["NONE"]
+    remedies: ["Use light shades for toilet walls"]
+  exceptions: ["NONE"]
+  source_page: 99
+  citation: "[BK-01 | p.099]"
+  verbatim_quote: "Let the walls be coloured using light shades to make your stay in the toilet comfortable!"
+  book_rationale: "BK-01 recommends light shades for toilet walls."
+
+- rule_id: "RULE-BK01-0138"
+  title: "Avoid bedrooms in South-East"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type IN ['BEDROOM', 'MASTER_BEDROOM'] AND room.zone == 'SE' THEN DEFECT ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "South-East bedrooms must be avoided; when occupied by couples they link to constant quarrels and excessive expenditure."
+  recommendations:
+    allowed_values: ["NONE"]
+    forbidden_values: ["SE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 100
+  citation: "[BK-01 | p.100]"
+  verbatim_quote: "Avoid bedrooms in the south-east. A south-east bedroom if occupied by couples"
+  book_rationale: "BK-01 Sec II Ch.11 warns against South-East bedrooms, especially for couples."
+
+- rule_id: "RULE-BK01-0139"
+  title: "General room bed, door, beam, head direction, and storage rules"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.general.bed_in_center"
+    - "rooms.general.door_zone"
+    - "rooms.general.sleep_head_direction"
+    - "rooms.general.bed_under_beam"
+    - "rooms.general.storage_walls"
+  condition_expression: "IF bed_in_center==true OR door_zone=='SW' OR sleep_head_direction=='N' OR bed_under_beam==true THEN DEFECT; IF storage_walls SUBSET ['S','W'] THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Prohibits beds in room center, room doors in SW, sleeping with head North, and beds under beams; places almirahs/lofts/wardrobes on S and W walls (NW wardrobe tension with p.083 logged in OQ-036)."
+  recommendations:
+    allowed_values: ["storage_walls: S/W", "sleep_head_direction != 'N'"]
+    forbidden_values: ["bed in room center", "SW room door", "head facing N", "bed under beam"]
+    remedies: ["Move bed out of center and away from overhead beams; avoid North head direction"]
+  exceptions: ["Master bedroom clothes cupboard rule p.083 mentions NW (OQ-036)"]
+  source_page: 100
+  citation: "[BK-01 | p.100]"
+  verbatim_quote: "avoid beds in the centre of the room; avoid a door in the south-west sector of the room;"
+  book_rationale: "BK-01 Sec II Ch.11 sets universal room prohibitions and S/W placement for almirahs, lofts, and wardrobes."
+
+- rule_id: "RULE-BK01-0140"
+  title: "General room color rules (blue sleep bulb/walls, soft green study walls)"
+  domain: "COLOR"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "colors.bedroom_bulb_color"
+    - "colors.bedroom_wall_color"
+    - "colors.study_room_wall_color"
+  condition_expression: "IF bedroom_bulb_color=='TRUE_BLUE' AND bedroom_wall_color=='BLUE' AND study_room_wall_color=='SOFT_GREEN' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Prescribes a true-blue zero-candle night bulb and blue wall hues for master/guest/couple bedrooms, and soft green walls for children's study rooms; exact RGB/hex codes NOT_SPECIFIED_IN_BK01 (OQ-033)."
+  recommendations:
+    allowed_values: ["bedroom bulb: TRUE_BLUE", "bedroom walls: BLUE", "study walls: SOFT_GREEN"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 100
+  citation: "[BK-01 | p.100]"
+  verbatim_quote: "Get a good night's sleep by burning a true blue zero candle bulb in your room."
+  book_rationale: "BK-01 links blue hues to sleep in bedrooms and soft green walls to concentration in study rooms."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0141"
+  title: "Agni (South-East corner) appeasement remedy"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].se_corner_appeasement_item"
+  condition_expression: "IF room.se_corner_appeasement_item IN ['WICK_LAMP_UPWARD', 'SPOTLIGHT_UPWARD', 'LANTERN', 'MIRROR_EAST_OF_SE', 'ELECTRICAL_GADGET'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Appease Agni in the SE corner of each room with an upward-pointing lamp/spotlight/lantern, a mirror on the eastern corner of SE, or an electrical gadget (TV, VCR, fridge, washing machine, radio)."
+  recommendations:
+    allowed_values: ["WICK_LAMP_UPWARD", "SPOTLIGHT_UPWARD", "LANTERN", "MIRROR_EAST_OF_SE", "ELECTRICAL_GADGET"]
+    forbidden_values: ["NONE"]
+    remedies: ["Place upward wick lamp/spotlight, east-of-SE mirror, or electrical appliance in the room SE corner"]
+  exceptions: ["NONE"]
+  source_page: 101
+  citation: "[BK-01 | p.101]"
+  verbatim_quote: "pacified by using a wick lamp or a spotlight or an electrical gadget or a mirror."
+  book_rationale: "BK-01 Sec II Ch.12 prescribes lamps, spotlights, east-of-SE mirrors, or electrical gadgets to pacify Agni in SE corners."
+
+- rule_id: "RULE-BK01-0142"
+  title: "Septic tank placement in NW detached from compound walls and foundation"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.septic_tank.zone"
+    - "fixtures.septic_tank.touches_compound_wall"
+    - "fixtures.septic_tank.touches_foundation"
+  condition_expression: "IF zone == 'NW' AND touches_compound_wall == false AND touches_foundation == false THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Septic tank belongs in NW (Vayuvya) without touching compound walls or the building foundation."
+  recommendations:
+    allowed_values: ["NW", "touches_compound_wall == false", "touches_foundation == false"]
+    forbidden_values: ["touches_compound_wall == true", "touches_foundation == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 102
+  citation: "[BK-01 | p.102]"
+  verbatim_quote: "The preferred place is north-west or vayuvya. Avoid touch- ing the compound walls or the foundation."
+  book_rationale: "BK-01 Sec II Ch.13 specifies NW placement for septic tanks clear of compound walls and foundations."
+
+- rule_id: "RULE-BK01-0143"
+  title: "Parking portico (N/E only, never NE/SW) and detached garage check"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "parking.portico_zone"
+    - "parking.car_facing_direction"
+    - "parking.portico_roof_drop_feet"
+    - "parking.portico_touches_main_building"
+  condition_expression: "IF portico_zone IN ['NE', 'SW'] THEN DEFECT (HIGH); ELSE IF portico_zone IN ['N', 'E'] AND car_facing_direction IN ['N', 'E'] AND portico_roof_drop_feet >= 1 AND portico_roof_drop_feet <= 2 AND portico_touches_main_building == false THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "1.0 <= (main_roof_height - portico_roof_height) <= 2.0 ft"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Parking portico belongs on N or E (never NE or SW), car facing N or E, roof 1-2 ft below main roof, detached from main building; general portico note in OQ-037."
+  recommendations:
+    allowed_values: ["portico: N or E", "car facing: N or E", "roof drop: 1-2 ft", "detached from main building"]
+    forbidden_values: ["parking portico in NE", "garage or portico in SW"]
+    remedies: ["NONE"]
+  exceptions: ["Ch.15 p.069 permits non-parking portico in NE (OQ-037)"]
+  source_page: 102
+  citation: "[BK-01 | p.102]"
+  verbatim_quote: "used for parking let it be on the north or east of the plot, never in north-east."
+  book_rationale: "BK-01 Sec II Ch.13 restricts parking porticos to N or E, forbids NE and SW, and sets 1-2 ft roof drop."
+
+- rule_id: "RULE-BK01-0144"
+  title: "Basement / cellar placement, height, and non-residential rule"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "basement.zone"
+    - "basement.is_residential_use"
+    - "basement.height"
+    - "building.ground_floor_height"
+  condition_expression: "IF basement.zone == 'SW' OR basement.is_residential_use == true THEN DEFECT (CRITICAL); ELSE IF basement.zone IN ['N', 'E', 'NE'] AND basement.height == building.ground_floor_height THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "basement.height == building.ground_floor_height"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Basements/cellars belong in N, E, or NE with height equal to ground floor height and are not meant for residing; SW cellars weaken master/eldest son and link to accidents."
+  recommendations:
+    allowed_values: ["N", "E", "NE", "height == ground_floor_height", "is_residential_use == false"]
+    forbidden_values: ["SW", "is_residential_use == true"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 103
+  citation: "[BK-01 | p.103]"
+  verbatim_quote: "The North, east and north east are ideal for basements. Avoid cellars in the south west."
+  book_rationale: "BK-01 Sec II Ch.14 assigns basements to N, E, or NE, forbids SW and residential use, and matches ground-floor height."
+
+- rule_id: "RULE-BK01-0145"
+  title: "Staircase rotation, start/end directions, entrance clearance, and under-stair use"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "staircase.start_direction"
+    - "staircase.end_direction"
+    - "staircase.rotation_direction"
+    - "staircase.internal_opposite_entrance"
+    - "staircase.external_crosses_main_door"
+    - "staircase.under_space_occupied"
+  condition_expression: "IF rotation_direction == 'CLOCKWISE' AND start_direction IN ['N', 'E'] AND end_direction IN ['S', 'W'] AND internal_opposite_entrance == false AND external_crosses_main_door == false AND under_space_occupied == false THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Staircase starts N or E, turns clockwise only, ends S or W, does not face/cross main entrance, and keeps under-stair space unoccupied (storage/lumber only)."
+  recommendations:
+    allowed_values: ["start: N or E", "rotation: CLOCKWISE", "end: S or W", "under-stair: LUMBER_STORAGE_ONLY"]
+    forbidden_values: ["ANTICLOCKWISE", "opposite main entrance", "crossing main door", "occupied under-stair space"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 104
+  citation: "[BK-01 | p.104]"
+  verbatim_quote: "step should begin either from the north or east. The turn- ing of the staircase has to be clockwise"
+  book_rationale: "BK-01 Sec II Ch.15 fixes clockwise rotation, N/E start, S/W end, entrance clearance, and unoccupied under-stair space."
+
+- rule_id: "RULE-BK01-0146"
+  title: "Staircase zone placement (S/W/SW ideal; NE and Brahmasthana forbidden)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "staircase.zone"
+    - "staircase.is_lightweight"
+  condition_expression: "IF staircase.zone IN ['NE', 'CENTER'] THEN DEFECT (CRITICAL); ELSE IF staircase.zone IN ['S', 'W', 'SW'] THEN IDEAL ELSE IF staircase.zone IN ['NW', 'SE'] AND staircase.is_lightweight == true THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Staircases belong in S, W, or SW; NE and Brahmasthana (CENTER) are strictly prohibited; mandatory NW or SE stairs must be lightweight."
+  recommendations:
+    allowed_values: ["S", "W", "SW", "NW/SE (lightweight only)"]
+    forbidden_values: ["NE", "CENTER"]
+    remedies: ["Keep mandatory NW/SE stairs as light as possible"]
+  exceptions: ["Mandatory NW/SE staircases permitted when built lightweight with N/E start, S/W end, clockwise turn"]
+  source_page: 104
+  citation: "[BK-01 | p.104]"
+  verbatim_quote: "Avoid placing the staircase in the centre of the house (in the Brahmasthana)."
+  book_rationale: "BK-01 Sec II Ch.15 prefers S/W/SW stairs, bans NE and Brahmasthana, and requires lightweight NW/SE fallbacks."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0147"
+  title: "Uniform floor level vs modern SW-raised rooms view"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.floor_level_authority"
+    - "building.sw_rooms_raised"
+    - "building.floor_level_uniform"
+  condition_expression: "IF engine_config.floor_level_authority == 'CLASSICAL_BK01' THEN IF floor_level_uniform == true AND sw_rooms_raised == false THEN IDEAL ELSE DEFECT ELSE IF engine_config.floor_level_authority == 'MODERN_SW_RAISED' THEN IF sw_rooms_raised == true THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Author affirms Brihat Samhita classical uniform floor level and explicitly rejects the modern scholarly view of raising SW rooms higher (INTERNAL_CONFLICT OQ-039)."
+  recommendations:
+    allowed_values: ["CLASSICAL_BK01: uniform floor level"]
+    forbidden_values: ["CLASSICAL_BK01: raised SW split level"]
+    remedies: ["NONE"]
+  exceptions: ["Some modern scholars recommend raising SW rooms (explicitly rejected by BK-01 author)"]
+  source_page: 106
+  citation: "[BK-01 | p.106]"
+  verbatim_quote: "However some scholars opine that to strengthen the niruti, the south-west rooms can be higher."
+  book_rationale: "BK-01 Sec II Ch.17 documents and rejects the modern SW-raised floor view in favor of uniform floor levels."
+
+- rule_id: "RULE-BK01-0148"
+  title: "Verandah (entry room) placement in East or North"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type == 'VERANDAH' AND room.zone IN ['E', 'N'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "The verandah (first room entered into the structure) belongs in the East or North of the building."
+  recommendations:
+    allowed_values: ["E", "N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Ch.15 overview p.069 also lists NE for verandah"]
+  source_page: 107
+  citation: "[BK-01 | p.107]"
+  verbatim_quote: "This room is preferred in the east or north of the building."
+  book_rationale: "BK-01 Sec II Ch.18 places the entry verandah on the East or North side of the building."
+
+- rule_id: "RULE-BK01-0149"
+  title: "Verandah interior layout (right expanse, mirror, furniture, shoe rack, windows)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "verandah.expanse_right_gt_left_at_entry"
+    - "verandah.mirror_walls"
+    - "verandah.furniture_zones"
+    - "verandah.shoe_rack_zone"
+    - "verandah.large_window_walls"
+  condition_expression: "IF expanse_right_gt_left_at_entry==true AND mirror_walls SUBSET ['E','N'] AND furniture_zones SUBSET ['S','W'] AND shoe_rack_zone=='NW' AND large_window_walls SUBSET ['N','E'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Verandah features more expanse on right than left at entry, mirror on E/N wall, furniture in S/W, shoe rack in NW, and large windows on N/E walls."
+  recommendations:
+    allowed_values: ["right expanse > left", "mirror: E/N", "furniture: S/W", "shoe rack: NW", "large windows: N/E"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 107
+  citation: "[BK-01 | p.107]"
+  verbatim_quote: "Let the shoe-rack be in the north-west of the verandah. Have large windows on the north and east"
+  book_rationale: "BK-01 Sec II Ch.18 assigns verandah expanse, mirrors, furniture, shoe rack, and large windows."
+
+- rule_id: "RULE-BK01-0150"
+  title: "Compound gate sub-zone rules by plot facing direction"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.facing_direction"
+    - "compound_wall.gate_sub_zone"
+  condition_expression: "IF gate_sub_zone IN ['S_OF_SW', 'W_OF_SW', 'N_OF_NW', 'E_OF_SE'] THEN DEFECT (CRITICAL); ELSE IF (facing_direction=='N' AND gate_sub_zone=='N_OF_NE') OR (facing_direction=='E' AND gate_sub_zone=='E_OF_NE') OR (facing_direction=='W' AND gate_sub_zone=='W_OF_NW') OR (facing_direction=='S' AND gate_sub_zone=='S_OF_SE') THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Exalted compound gates: N-facing -> N_OF_NE, E-facing -> E_OF_NE, W-facing -> W_OF_NW, S-facing -> S_OF_SE. Gates in S_OF_SW, W_OF_SW, N_OF_NW, and E_OF_SE are strictly forbidden (E_OF_SE: ill-health/burning problems; S/W_OF_SW: accidents, financial hardships, health setbacks)."
+  recommendations:
+    allowed_values: ["N facing: N_OF_NE", "E facing: E_OF_NE", "W facing: W_OF_NW", "S facing: S_OF_SE"]
+    forbidden_values: ["S_OF_SW", "W_OF_SW", "N_OF_NW", "E_OF_SE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 109
+  citation: "[BK-01 | p.109]"
+  verbatim_quote: "never have your gates on the south or west of south-west, north of north-west and east of"
+  book_rationale: "BK-01 Sec II Ch.19 maps favourable and forbidden compound gate sub-zones by plot facing direction."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0151"
+  title: "Compound landscaping: S/W trees, NE herbs, no thorny indoor plants, no door tree"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "landscaping.heavy_trees_zones"
+    - "landscaping.herbal_plants_zone"
+    - "landscaping.has_thorny_plants_indoors"
+    - "landscaping.tree_in_front_of_main_door"
+    - "landscaping.tree_roots_reach_foundation"
+  condition_expression: "IF has_thorny_plants_indoors==true OR tree_in_front_of_main_door==true OR tree_roots_reach_foundation==true THEN DEFECT; ELSE IF heavy_trees_zones SUBSET ['S','W'] AND herbal_plants_zone=='NE' THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Leaf-bearing trees (ashoka, neem, guava, coconut, banana) go in S/W with roots clear of foundations; herbs/flowers (tulsi, thumbe, darbhe grass) go in NE leaving corner free; forbid indoor thorny plants (cactus) and trees directly in front of main door (pp. 112-113)."
+  recommendations:
+    allowed_values: ["S/W: ashoka, neem, guava, coconut, banana", "NE: tulsi, thumbe, darbhe grass"]
+    forbidden_values: ["indoor thorny plants (cactus)", "tree in front of main door", "roots penetrating foundation"]
+    remedies: ["Remove thorny plants such as cactus from inside the house"]
+  exceptions: ["NONE"]
+  source_page: 112
+  citation: "[BK-01 | p.112]"
+  verbatim_quote: "Leaf bearing trees like ashoka, neem, guava, coconut, banana can be planted on the South and West"
+  book_rationale: "BK-01 Sec III Ch.1 assigns shading trees to S/W, healing herbs to NE, and bans indoor thorny plants and door-blocking trees (pp. 112-113)."
+
+- rule_id: "RULE-BK01-0152"
+  title: "Mezzanine floor placement in South or West"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF room.type == 'MEZZANINE' THEN IF room.zone IN ['S', 'W'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Mezzanine floors must be placed in the South or West sector of the building."
+  recommendations:
+    allowed_values: ["S", "W"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 113
+  citation: "[BK-01 | p.113]"
+  verbatim_quote: "Mezzanine floors if reguired should be in the south or west."
+  book_rationale: "BK-01 Sec III Ch.1 restricts mezzanine floors to South or West."
+
+- rule_id: "RULE-BK01-0153"
+  title: "Interior room door sub-zone rules"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].door_sub_zone"
+  condition_expression: "IF door_sub_zone IN ['E_OF_NE','N_OF_NE'] THEN IDEAL ELSE IF door_sub_zone IN ['S_OF_SE','W_OF_NW'] THEN ACCEPTABLE ELSE IF door_sub_zone IN ['S_OF_SW','W_OF_SW','N_OF_NW','E_OF_SE'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Interior doors prefer E_OF_NE or N_OF_NE (acceptable: S_OF_SE, W_OF_NW); avoid S_OF_SW, W_OF_SW, N_OF_NW, and E_OF_SE (pp. 113-114)."
+  recommendations:
+    allowed_values: ["E_OF_NE", "N_OF_NE", "S_OF_SE (fallback)", "W_OF_NW (fallback)"]
+    forbidden_values: ["S_OF_SW", "W_OF_SW", "N_OF_NW", "E_OF_SE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 114
+  citation: "[BK-01 | p.114]"
+  verbatim_quote: "Avoid doors in the south or west of south-west, north of north. west and east of south-east."
+  book_rationale: "BK-01 Sec III Ch.1 applies the exalted/forbidden sub-zone grid to interior room doors (pp. 113-114)."
+
+- rule_id: "RULE-BK01-0154"
+  title: "Window count rule (even, non-multiple of 10) and N+E vs S+W opening area"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.window_count"
+    - "openings.area_north"
+    - "openings.area_east"
+    - "openings.area_south"
+    - "openings.area_west"
+  condition_expression: "IF (window_count MOD 2 == 0 AND window_count MOD 10 != 0) AND ((area_north + area_east) > (area_south + area_west)) THEN IDEAL ELSE DEFECT"
+  formula_expression: "(window_count % 2 == 0) AND (window_count % 10 != 0) AND (A_N + A_E > A_S + A_W)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Total windows must be even and not end in 0 (excluding multiples of 10 such as 10, 20, 30); combined surface area of North + East openings must exceed South + West openings."
+  recommendations:
+    allowed_values: ["even window_count not divisible by 10", "A_N + A_E > A_S + A_W"]
+    forbidden_values: ["odd window_count", "window_count divisible by 10", "A_N + A_E <= A_S + A_W"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 114
+  citation: "[BK-01 | p.114]"
+  verbatim_quote: "See that the sur- face area of north+east openings are greater than surface area of south+west openings."
+  book_rationale: "BK-01 Sec III Ch.1 mandates even non-decade window counts and larger N+E opening area than S+W."
+
+- rule_id: "RULE-BK01-0155"
+  title: "General seating, NE load ban, storage, sleeping head direction by age"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.general.ne_corner_has_loads"
+    - "rooms.general.guest_seating_zone"
+    - "rooms.general.master_seating_zone"
+    - "rooms.general.master_seating_facing"
+    - "rooms.general.adult_sleep_head"
+    - "rooms.general.child_sleep_head"
+  condition_expression: "IF ne_corner_has_loads==true THEN DEFECT (CRITICAL); IF guest_seating_zone=='NW' AND master_seating_zone IN ['S','W'] AND master_seating_facing IN ['N','E'] AND adult_sleep_head=='S' AND child_sleep_head=='W' THEN IDEAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "No loads in NE corners; seating/lofts/attics in S/W (light items only if placed elsewhere); guests seated NW; master seated S/W facing N/E; adults sleep head S, children head W (pp. 114-115)."
+  recommendations:
+    allowed_values: ["guests: NW", "master seat: S/W facing N/E", "adult head: S", "child head: W"]
+    forbidden_values: ["loads in NE corners"]
+    remedies: ["Move heavy loads out of NE corners of all rooms"]
+  exceptions: ["Modern scholars place wardrobes/treasure chests in SW while classical texts place treasury room in N (noted p.114)"]
+  source_page: 115
+  citation: "[BK-01 | p.115]"
+  verbatim_quote: "in them. Never put any loads in the north-east corners of the"
+  book_rationale: "BK-01 Sec III Ch.1 consolidates room load, seating, storage, and age-specific sleep orientation rules (pp. 114-115)."
+
+- rule_id: "RULE-BK01-0156"
+  title: "Balcony placement (N/E ideal; SW forbidden with grill/curtain remedy)"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "balcony.zones"
+    - "balcony.sw_has_grills_and_curtains"
+  condition_expression: "IF balcony.zones SUBSET ['N', 'E'] THEN IDEAL ELSE IF 'SW' IN balcony.zones THEN IF balcony.sw_has_grills_and_curtains == true THEN CONDITIONAL (MITIGATED) ELSE DEFECT (HIGH) ELSE DEFECT (MEDIUM)"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Balconies belong on N and E; avoid S and W, especially SW. Existing SW balcony must be enclosed with grills and curtains."
+  recommendations:
+    allowed_values: ["N", "E"]
+    forbidden_values: ["S", "W", "SW (unscreened)"]
+    remedies: ["Cover existing SW balcony with grills and curtains"]
+  exceptions: ["Existing occupied SW balconies mitigated with grills and curtains"]
+  source_page: 115
+  citation: "[BK-01 | p.115]"
+  verbatim_quote: "If you are residing in a house which already has a south-west bal- cony, get it covered with grills"
+  book_rationale: "BK-01 Sec III Ch.1 prefers N/E balconies, forbids S/W/SW, and provides grill+curtain mitigation for existing SW balconies."
+
+- rule_id: "RULE-BK01-0157"
+  title: "Terrace (N/E) and partial upper-floor construction (SW only; forbid NE/SE)"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.terrace_zones"
+    - "building.partial_upper_floor_zone"
+  condition_expression: "IF terrace_zones SUBSET ['N','E'] AND (partial_upper_floor_zone == 'SW' OR partial_upper_floor_zone == 'NONE') THEN IDEAL ELSE IF partial_upper_floor_zone IN ['NE','SE'] THEN DEFECT (CRITICAL) ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Terraces belong on N and E. Partial construction on first/second floor belongs strictly in SW; NE first construction harms health/finances, SE causes family bitterness/irritation/tensions."
+  recommendations:
+    allowed_values: ["terraces: N, E", "partial upper floor: SW"]
+    forbidden_values: ["partial upper floor: NE, SE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 115
+  citation: "[BK-01 | p.115]"
+  verbatim_quote: "plan to have a part construction on the first floor or second floor, have it on the"
+  book_rationale: "BK-01 Sec III Ch.1 assigns terraces to N/E and partial upper-floor construction exclusively to SW."
+
+- rule_id: "RULE-BK01-0158"
+  title: "Progressive decrease in ceiling height on upper storeys"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.floor_heights_bottom_to_top"
+  condition_expression: "IF FOR ALL i: floor_heights_bottom_to_top[i+1] < floor_heights_bottom_to_top[i] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "h_0 > h_1 > h_2 > ... > h_{k-1}"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Room heights on upper storeys should progressively decrease from lower to higher floors."
+  recommendations:
+    allowed_values: ["strictly decreasing heights bottom-to-top"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 115
+  citation: "[BK-01 | p.115]"
+  verbatim_quote: "Height of the rooms in the upper storeys can progressively decrease."
+  book_rationale: "BK-01 Sec III Ch.1 states upper-storey room heights may progressively decrease."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0159"
+  title: "Avoid shared well between two plots (exception: NE of both plots)"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "fixtures.well.is_shared_between_plots"
+    - "fixtures.well.in_ne_of_both_plots"
+  condition_expression: "IF is_shared_between_plots == true THEN IF in_ne_of_both_plots == true THEN CONDITIONAL ELSE DEFECT (MEDIUM) ELSE ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sharing a well between two houses is discouraged because one plot receives an unfavourable zone; acceptable exception noted in Fig C1.06 when well sits in NE of both plots (pp. 116-117)."
+  recommendations:
+    allowed_values: ["is_shared_between_plots == false", "in_ne_of_both_plots == true (exception)"]
+    forbidden_values: ["shared well outside NE of either plot"]
+    remedies: ["NONE"]
+  exceptions: ["Shared well situated in NE of both plots (Fig C1.06, p.117)"]
+  source_page: 116
+  citation: "[BK-01 | p.116]"
+  verbatim_quote: "It is not adviseable to share a well between two houses."
+  book_rationale: "BK-01 Sec III Ch.1 advises against sharing a well unless it falls in the NE corner of both plots (pp. 116-117)."
+
+- rule_id: "RULE-BK01-0160"
+  title: "Multistoreyed building floor-height reduction formulas (Veena vs 1/12th)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.storey_height_formula"
+    - "building.floor_heights_bottom_to_top"
+  condition_expression: "IF storey_height_formula == 'VEENA_SERIES' THEN h[k] = ((4+k)/(5+k)) * h[k-1] (5/6, 6/7, 7/8, ...); ELSE IF storey_height_formula == 'BRIHAT_MATSYA_1_12' THEN h[k] = (11/12) * h[k-1]"
+  formula_expression: "VEENA: h_1 = (5/6)*h_0, h_2 = (6/7)*h_1, h_3 = (7/8)*h_2; BRIHAT_MATSYA: h_k = (11/12)*h_{k-1}"
+  evaluation:
+    status: "FORMULA"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Two quantitative floor-height decay schedules: Veena series (5/6, 6/7, 7/8) and Brihat Samhita / Matsya Purana (-1/12 per floor). INTERNAL_CONFLICT logged in OQ-041."
+  recommendations:
+    allowed_values: ["VEENA_SERIES", "BRIHAT_MATSYA_1_12"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 119
+  citation: "[BK-01 | p.119]"
+  verbatim_quote: "First Floor 5/6 of Ground Floor Second Floor 6/7 of First Floor Third Floor 7/8 of Second Floor"
+  book_rationale: "BK-01 Sec III Ch.2 provides both the Veena fractional height schedule and the 1/12th reduction rule from Brihat Samhita and Matsya Purana (pp. 118-119)."
+
+- rule_id: "RULE-BK01-0161"
+  title: "Apartment selection priority hierarchy (4 ordered criteria)"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "apartment.master_bedroom_zone"
+    - "apartment.kitchen_zone"
+    - "apartment.entry_sub_zone"
+    - "apartment.openings_n_e_gt_s_w"
+  condition_expression: "Priority 1: master_bedroom_zone == 'SW'; Priority 2: kitchen_zone IN ['SE','NW']; Priority 3: entry_sub_zone == 'E_OF_NE'; Priority 4: openings_n_e_gt_s_w == true"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Ordered apartment-selection hierarchy: (1) SW Master Bedroom, (2) SE or NW Kitchen, (3) E_OF_NE entry, (4) more openings on N and E."
+  recommendations:
+    allowed_values: ["1: SW Master Bedroom", "2: SE/NW Kitchen", "3: E_OF_NE Entry", "4: More N+E openings"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 119
+  citation: "[BK-01 | p.119]"
+  verbatim_quote: "South West Master Bedroom 2. South East or North West Kitchen 3. An East of"
+  book_rationale: "BK-01 Sec III Ch.2 establishes an explicit four-step priority order for selecting pre-built apartments."
+
+- rule_id: "RULE-BK01-0162"
+  title: "Apartment interior strengthening (furniture clearance & wall artwork)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "apartment.furniture_clears_n_e_and_brahmasthana"
+    - "apartment.n_e_wall_art_themes"
+    - "apartment.has_negative_wall_art"
+  condition_expression: "IF furniture_clears_n_e_and_brahmasthana==true AND has_negative_wall_art==false AND n_e_wall_art_themes SUBSET ['DEPTH_SCENERY','DISTANT_SEAS','DEEP_GARDENS','INFANTS'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Keep N, E, and Brahmasthana of rooms free of furniture; place serene depth/garden/sea/infant scenery on N/E walls and exclude violence, terror, cruelty, stark poverty, or death scenes."
+  recommendations:
+    allowed_values: ["furniture clear of N/E/center", "N/E art: depth, distant seas, deep gardens, infants"]
+    forbidden_values: ["art depicting violence, terror, cruelty, stark poverty, death"]
+    remedies: ["Remove violence/terror/poverty/death artwork and clear furniture from N, E, and center"]
+  exceptions: ["NONE"]
+  source_page: 120
+  citation: "[BK-01 | p.120]"
+  verbatim_quote: "Arrange the furniture such that the north and east as well as the Brahmasthana of the rooms are free."
+  book_rationale: "BK-01 Sec III Ch.2 prescribes furniture clearance and artwork themes to strengthen apartment interiors."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0163"
+  title: "Garden zone (NW), planting nakshatras, and 4-cubit (6 ft) sapling spacing"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "landscaping.garden_zone"
+    - "landscaping.sapling_spacing_feet"
+    - "calendar.nakshatra"
+  condition_expression: "IF garden_zone == 'NW' AND ABS(sapling_spacing_feet - 6.0) <= 0.5 AND nakshatra IN ['ROHINI','UTTARAPHALGUNA','UTTARASHADA','UTTARABHADRAPADA','CHITRA','ANURADHA','MRIGASIRA','REVATI','MOOLA','VISAKHA','PUSHYA','SRAVANA','ASWINI','HASTA'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "sapling_spacing = 4 cubits = 6.0 ft (1 cubit = 1.5 ft = 18 in)"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Places garden in NW, sets sapling spacing to 4 cubits (6 ft), lists 14 planting nakshatras (printed as 'months', OQ-042), and recommends bilva, ashoka, nimbaa (lemon), and champaka."
+  recommendations:
+    allowed_values: ["garden: NW", "spacing: 4 cubits (6 ft)", "trees: bilva, ashoka, lemon, champaka"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 121
+  citation: "[BK-01 | p.121]"
+  verbatim_quote: "Saplings can be planted at a fair distance from each other --- about 4 cubits (6ft.) apart."
+  book_rationale: "BK-01 Sec III Ch.3 recommends NW gardens, 14 nakshatras, and 4-cubit (6 ft) spacing for saplings."
+
+- rule_id: "RULE-BK01-0164"
+  title: "SW heavy trees/rock garden and NE herbal garden rules (Brihat Samhita)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "landscaping.rock_garden_zone"
+    - "landscaping.heavy_trees_zones"
+    - "landscaping.herbal_plants_zone"
+    - "landscaping.trees_protected_with_walls"
+  condition_expression: "IF rock_garden_zone == 'SW' AND heavy_trees_zones SUBSET ['SW','S','W'] AND herbal_plants_zone == 'NE' AND trees_protected_with_walls == true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Heavy leaf-bearing trees (with fruit trees interspersed) and rock gardens belong in SW; tulsi/tumbe herbs belong in NE; soft soil and protective walls support trees (margosa/neem, ashoka, punnaga, sirisa)."
+  recommendations:
+    allowed_values: ["SW: heavy trees, fruit trees, rock garden", "NE: tulsi, tumbe", "protected tree walls"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 122
+  citation: "[BK-01 | p.122]"
+  verbatim_quote: "Heavy leaf bearing trees can be planted in the south west with fruit trees in between them."
+  book_rationale: "BK-01 Sec III Ch.3 cites Brihat Samhita assigning heavy trees and rock gardens to SW and herbs to NE."
+
+- rule_id: "RULE-BK01-0165"
+  title: "Tree grafting seasonal schedule and horticultural remedies"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "landscaping.plant_branch_stage"
+    - "landscaping.grafting_season"
+  condition_expression: "IF (plant_branch_stage=='NO_BRANCHES' AND grafting_season=='FEB_MAR') OR (plant_branch_stage=='GROWN_BRANCHES' AND grafting_season=='DEC_JAN') OR (plant_branch_stage=='LARGE_BRANCHES' AND grafting_season=='AUG_SEP') THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Matches plant branch stage to classical grafting season (no branches: Feb-Mar Sirisa; grown branches: Dec-Jan Hemanta; large branches: Aug-Sep Varsha), plus Vidanga/ghee/mud ulcer care and boiled-milk legume tonic for non-fruiting trees (pp. 122-123)."
+  recommendations:
+    allowed_values: ["NO_BRANCHES -> FEB_MAR", "GROWN_BRANCHES -> DEC_JAN", "LARGE_BRANCHES -> AUG_SEP"]
+    forbidden_values: ["NONE"]
+    remedies: ["Ulcer care: knife clean, Vidanga+ghee+mud paste, milk/water sprinkle", "Non-fruiting trees: cooled milk boiled with horse/black/green gram, barley, sesamum"]
+  exceptions: ["NONE"]
+  source_page: 122
+  citation: "[BK-01 | p.122]"
+  verbatim_quote: "Grafting is recommended for plants yet to grow branches in Sirisa (February-March), for plants that have grown branches"
+  book_rationale: "BK-01 reproduces classical grafting seasons and tree remedies from Brihat Samhita (pp. 122-123)."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0166"
+  title: "Tree balance in NE/SW and ritual felling direction (East or North)"
+  domain: "REMEDY"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "landscaping.trees_in_ne_count"
+    - "landscaping.tree_causes_vedha_to_main_door"
+    - "landscaping.tree_fall_direction"
+  condition_expression: "IF tree_causes_vedha_to_main_door == true THEN recommend felling after pooja with tree_fall_direction IN ['E','N']; ELSE IF trees_in_ne_count IN [1, 2] THEN recommend balancing with 1-2 trees in SW"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "One or two existing trees in N/E of NE can be balanced by adding 1-2 trees in SW; if a tree obstructs (Vedha) the main door, fell after pooja (previous night and morning) so it falls East or North."
+  recommendations:
+    allowed_values: ["SW counter-planting (1-2 trees)", "tree_fall_direction: E or N"]
+    forbidden_values: ["NONE"]
+    remedies: ["Perform pooja the night before and morning of felling, cutting tree to fall East or North"]
+  exceptions: ["NONE"]
+  source_page: 126
+  citation: "[BK-01 | p.126]"
+  verbatim_quote: "The tree may be so cut that it falls to its east or north."
+  book_rationale: "BK-01 Sec IV permits retaining 1-2 NE trees balanced with SW trees and specifies East/North felling direction for door-obstructing trees."
+
+- rule_id: "RULE-BK01-0167"
+  title: "Building length-to-breadth 1.25:1 ideal and 2:1 max (Brihat Samhita Table D1.01)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.length"
+    - "building.breadth"
+  condition_expression: "ratio = building.length / building.breadth; IF ratio == 1.0 OR ABS(ratio - 1.25) <= 0.01 THEN IDEAL ELSE IF ratio <= 2.0 THEN ACCEPTABLE ELSE DEFECT"
+  formula_expression: "ideal: L = B OR L = 1.25 * B; max: L <= 2.0 * B (Table D1.01: 18x22.5, 20x25, 25x31.25, 30x37.5, 45x56.25, 50x62.5, 80x100, 100x125 ft)"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Square (1:1) is best, Brihat Samhita rectangular ideal is 1.25:1 (length = 1.25 * breadth), and building length must not exceed 2 * breadth (pp. 127-128)."
+  recommendations:
+    allowed_values: ["L == B", "L == 1.25 * B", "L <= 2.0 * B"]
+    forbidden_values: ["L > 2.0 * B"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 128
+  citation: "[BK-01 | p.128]"
+  verbatim_quote: "Brihat Samhita states that the length of a king's dwelling should be greater than its breadth by a quarter."
+  book_rationale: "BK-01 Sec IV Table D1.01 sets 1.25:1 ideal building proportions and a strict 2:1 upper limit."
+
+- rule_id: "RULE-BK01-0168"
+  title: "Recommended building height equal to breadth (Brihat Samhita)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.height"
+    - "building.breadth"
+  condition_expression: "IF ABS(building.height - building.breadth) <= 0.01 * building.breadth THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "building.height == building.breadth"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Brihat Samhita recommends total building height equal to its breadth."
+  recommendations:
+    allowed_values: ["height == breadth"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 128
+  citation: "[BK-01 | p.128]"
+  verbatim_quote: "The Brihat Samhita recommends the height to be equal to its breadth."
+  book_rationale: "BK-01 Sec IV cites Brihat Samhita setting building height equal to breadth."
+
+- rule_id: "RULE-BK01-0169"
+  title: "Ayadi Shadvarga applicability scope (new large buildings vs finished homes)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "property.construction_status"
+    - "property.scale_class"
+  condition_expression: "IF construction_status == 'EXISTING_FINISHED' AND scale_class == 'STANDARD_HOME' THEN mark Ayadi OPTIONAL ELSE IF scale_class IN ['MANSION','LARGE_BUNGALOW','PUBLIC_BUILDING'] THEN mark Ayadi REQUIRED"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Retrofitting Ayadi Shadvarga on already-built standard homes is unnecessary; apply Ayadi primarily to mansions, huge bungalows, and public places."
+  recommendations:
+    allowed_values: ["MANSION", "LARGE_BUNGALOW", "PUBLIC_BUILDING"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Finished standard homes rely on overall merit > demerit balance (Manasara)"]
+  source_page: 129
+  citation: "[BK-01 | p.129]"
+  verbatim_quote: "I would recommend the application of ayadi shadvarga for man- sions, huge bungalows and public places."
+  book_rationale: "BK-01 Sec IV scopes Ayadi Shadvarga checks to mansions, huge bungalows, and public places rather than finished homes."
+
+- rule_id: "RULE-BK01-0170"
+  title: "Mirror shape and wall placement (square/rectangular on E and N)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "fixtures.mirrors[].shape"
+    - "fixtures.mirrors[].wall_side"
+  condition_expression: "IF mirror.shape IN ['SQUARE', 'RECTANGLE'] AND mirror.wall_side IN ['E', 'N'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "OCR literal '(l2b)' — likely l = 2b or l <= 2b (logged in OQ-043)"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Mirrors must be square or rectangular (OCR prints 'l2b', OQ-043) and mounted on East or North walls."
+  recommendations:
+    allowed_values: ["SQUARE", "RECTANGLE", "wall: E or N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 129
+  citation: "[BK-01 | p.129]"
+  verbatim_quote: "Always go in for square or rectangular (l2b) mirrors. They can be hung on east and north walls"
+  book_rationale: "BK-01 Sec IV recommends square or rectangular mirrors hung on East and North walls."
+
+- rule_id: "RULE-BK01-0171"
+  title: "Partial house rental rule: owner retains South-West, avoids retaining North-West"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "occupancy.is_partially_rented"
+    - "occupancy.owner_retained_zone"
+  condition_expression: "IF is_partially_rented == true THEN IF owner_retained_zone == 'SW' THEN IDEAL ELSE IF owner_retained_zone == 'NW' THEN DEFECT (HIGH) ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "When renting part of a house, the owner must retain SW and rent out the remainder; retaining NW while renting the rest risks bitter owner-tenant relations."
+  recommendations:
+    allowed_values: ["owner_retained_zone == 'SW'", "rent entire independent house"]
+    forbidden_values: ["owner_retained_zone == 'NW'"]
+    remedies: ["NONE"]
+  exceptions: ["Entire independent house may be rented out as a whole"]
+  source_page: 130
+  citation: "[BK-01 | p.130]"
+  verbatim_quote: "Retain the south-west portion of the house and rent out the rest."
+  book_rationale: "BK-01 Sec IV prescribes retaining SW and never retaining only NW when partially renting out a house."
+
+- rule_id: "RULE-BK01-0172"
+  title: "Hill station site selection (elevations S/W, slope N/E, river N/E/NE)"
+  domain: "SURROUNDINGS"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "surroundings.terrain_type"
+    - "surroundings.hill_mound_heavy_trees_side"
+    - "plot.slope_direction"
+    - "surroundings.stream_or_river_side"
+  condition_expression: "IF terrain_type == 'HILL_STATION' THEN IF hill_mound_heavy_trees_side SUBSET ['S','W','SW'] AND plot.slope_direction IN ['N','E','NE'] AND (stream_or_river_side IN ['N','E','NE','NONE']) THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On hill stations, select sites with elevations, rocks, mounds, and heavy trees to S/W, slope toward N/E, and any stream/river on N, E, or NE."
+  recommendations:
+    allowed_values: ["hills/rocks/trees: S/W", "slope: N/E", "river/stream: N/E/NE"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 130
+  citation: "[BK-01 | p.130]"
+  verbatim_quote: "Select a site where you have all elevations, rocks, mounds, heavy trees to the south and the west."
+  book_rationale: "BK-01 Sec IV Fig D1.04 defines ideal hill-station siting criteria."
+```
+
+```yaml
+- rule_id: "RULE-BK01-0173"
+  title: "Compound floor and main building plinth height above road level"
+  domain: "SLOPE_LEVEL"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.compound_floor_above_road_feet"
+    - "building.plinth_above_compound_feet"
+  condition_expression: "IF compound_floor_above_road_feet >= 2.0 AND building.plinth_above_compound_feet >= 2.0 THEN IDEAL ELSE DEFECT"
+  formula_expression: "compound_elev >= road_elev + 2.0 ft; plinth_elev >= compound_elev + 2.0 ft (2-3 ft recommended)"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Compound floor foundation must be at least 2 ft above road level, and the main building plinth at least 2-3 ft above compound ground level to prevent rainwater ingress over a 50-year lifespan."
+  recommendations:
+    allowed_values: ["compound >= road + 2 ft", "plinth >= compound + 2 to 3 ft"]
+    forbidden_values: ["compound < road + 2 ft", "plinth < compound + 2 ft"]
+    remedies: ["Raise compound floor and plinth elevations above road level"]
+  exceptions: ["NONE"]
+  source_page: 131
+  citation: "[BK-01 | p.131]"
+  verbatim_quote: "Let the foundation for the com- pound floor be at least two feet above road level."
+  book_rationale: "BK-01 Sec IV Fig D1.05 mandates compound floor >= 2 ft above road and building >= 2-3 ft above ground."
+
+- rule_id: "RULE-BK01-0174"
+  title: "Main door modern 8-sub-zone fallback table (Table D1.02)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "engine_config.main_door_authority"
+    - "openings.main_door.sub_zone"
+  condition_expression: "IF engine_config.main_door_authority == 'MODERN_8_SUBZONE' THEN IF sub_zone IN ['N_OF_NE','E_OF_NE','S_OF_SE','W_OF_NW'] THEN IDEAL ELSE IF sub_zone IN ['E_OF_SE','W_OF_SW','S_OF_SW','N_OF_NW'] THEN DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Under building constraints, modern scholars accept N_OF_NE, E_OF_NE, S_OF_SE, and W_OF_NW for main doors, and forbid E_OF_SE, W_OF_SW, S_OF_SW, and N_OF_NW."
+  recommendations:
+    allowed_values: ["N_OF_NE", "E_OF_NE", "S_OF_SE", "W_OF_NW"]
+    forbidden_values: ["E_OF_SE", "W_OF_SW", "S_OF_SW", "N_OF_NW"]
+    remedies: ["NONE"]
+  exceptions: ["Author prefers classical 9-part zones (Ch.16) when site allows"]
+  source_page: 132
+  citation: "[BK-01 | p.132]"
+  verbatim_quote: "Favourable in N-NE E-NE S-SE W-Nw Unfavourable in E-SE w-sw s-sw N-NW"
+  book_rationale: "BK-01 Sec IV Table D1.02 provides modern scholars' sub-zone guidelines when classical 9-part door rules are constrained."
+
+- rule_id: "RULE-BK01-0175"
+  title: "Viewing window beside main door (instead of peephole)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.has_side_viewing_window"
+  condition_expression: "IF openings.main_door.has_side_viewing_window == true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "INFO"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Provide a small viewing window between the main door and the wall to see visitors."
+  recommendations:
+    allowed_values: ["has_side_viewing_window == true"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 132
+  citation: "[BK-01 | p.132]"
+  verbatim_quote: "As a rule have a small window between the main door and the wall."
+  book_rationale: "BK-01 Sec IV Fig D1.06 recommends a small side window adjacent to the main door."
+
+- rule_id: "RULE-BK01-0176"
+  title: "No pillar or load in North-East portico corner (cantilever recommended)"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "parking.portico_has_ne_pillar"
+    - "parking.portico_touches_compound_wall"
+    - "parking.portico_is_cantilever"
+  condition_expression: "IF parking.portico_has_ne_pillar == true THEN DEFECT (HIGH); ELSE IF portico_is_cantilever == true AND portico_touches_compound_wall == false THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "DEFECT"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Avoid placing a pillar or load on the NE corner (Vastu Purusha head / Konasutra); use a slightly lower cantilever roof clear of compound walls (pp. 132-133)."
+  recommendations:
+    allowed_values: ["cantilever roof lower than main roof", "clear of compound walls"]
+    forbidden_values: ["pillar/load at NE corner", "portico roof touching compound wall"]
+    remedies: ["Replace NE corner portico pillar with cantilever support clear of compound wall"]
+  exceptions: ["NONE"]
+  source_page: 133
+  citation: "[BK-01 | p.133]"
+  verbatim_quote: "a pillar or a load in this corner is better avoided."
+  book_rationale: "BK-01 Sec IV Fig D1.07 forbids loading Vastu Purusha's head / Konasutra at the NE corner."
+
+- rule_id: "RULE-BK01-0177"
+  title: "Door swing direction: clockwise / left when standing inside"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.swing_direction_from_inside"
+    - "openings.doors[].swing_direction_from_inside"
+  condition_expression: "IF main_door.swing_direction_from_inside == 'LEFT_CLOCKWISE' THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Standing inside the house, the main door (and interior doors) must open to the left in the clockwise (pradakshina) direction."
+  recommendations:
+    allowed_values: ["LEFT_CLOCKWISE"]
+    forbidden_values: ["RIGHT_ANTICLOCKWISE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 133
+  citation: "[BK-01 | p.133]"
+  verbatim_quote: "when you stand inside the house, the main door should open towards your left, in 'the clockwise direction."
+  book_rationale: "BK-01 Sec IV Fig D1.08 aligns door opening swing with clockwise pradakshina."
+
+- rule_id: "RULE-BK01-0178"
+  title: "Master and family seating sub-zones and facing direction"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.general.master_seating_sub_zone"
+    - "rooms.general.family_seating_facing"
+  condition_expression: "IF master_seating_sub_zone IN ['S_OF_SW', 'W_OF_SW'] AND family_seating_facing IN ['E', 'N'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Master sits in S_OF_SW or W_OF_SW in living/kitchen/drawing rooms facing E or N; other family members also face E or N."
+  recommendations:
+    allowed_values: ["master: S_OF_SW or W_OF_SW", "all family facing: E or N"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 134
+  citation: "[BK-01 | p.134]"
+  verbatim_quote: "Always occupy the south or west of the south-west of any room--living, kitchen or drawing for your seating."
+  book_rationale: "BK-01 Sec IV Fig D1.09 specifies S/W of SW master seating and E/N facing for family members."
+
+- rule_id: "RULE-BK01-0179"
+  title: "Drawing room artwork and departed-souls photo wall (South)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "drawing_room.n_e_art_subjects"
+    - "drawing_room.has_prohibited_art"
+    - "drawing_room.deceased_photos_wall"
+  condition_expression: "IF has_prohibited_art==true THEN DEFECT (LOW); IF deceased_photos_wall IN ['S','NONE'] AND n_e_art_subjects SUBSET ['NATURAL_SCENERY','SMILING_CHILDREN'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Pleasing natural scenery and smiling children belong on N/E walls; photos of departed souls belong on South walls; avoid violence, wild beasts, sickly people, burning forests, or fires."
+  recommendations:
+    allowed_values: ["N/E: natural scenery, smiling children", "S: departed souls photos"]
+    forbidden_values: ["violence", "wild beasts", "sickly people", "burning forests", "fires"]
+    remedies: ["Relocate photos of departed souls to South wall and remove violent/fire artwork"]
+  exceptions: ["NONE"]
+  source_page: 134
+  citation: "[BK-01 | p.134]"
+  verbatim_quote: "Photos of departed souls can be hung on the south walls."
+  book_rationale: "BK-01 Sec IV assigns pleasing art to N/E, deceased family photos to South walls, and bans distressing imagery."
+
+- rule_id: "RULE-BK01-0180"
+  title: "Tilted-plot main-door 9-grid projection method (20° example)"
+  domain: "ORIENTATION"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.tilt_angle_deg"
+    - "building.east_wall_segment"
+  condition_expression: "Find midpoint M of tilted East wall; construct true N-S line passing through M; divide projected N-S wall span into 9 equal parts; intersect grid boundary lines for parts 2, 3, and 4 with the tilted East wall to obtain exalted door zone"
+  formula_expression: "exalted_segment = intersect(tilted_wall, true_NS_grid_lines[2..4])"
+  evaluation:
+    status: "FORMULA"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Determines exact main-door placement on sites tilted off the cardinal axes (e.g., 20°) by projecting 9 true-cardinal grid divisions through the wall midpoint (pp. 134-135)."
+  recommendations:
+    allowed_values: ["Parts 2, 3, 4 projected onto East wall"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 135
+  citation: "[BK-01 | p.135]"
+  verbatim_quote: "Find out the centre point of the eastern wall on the plan. Tilt the plan to the direction"
+  book_rationale: "BK-01 Sec IV Fig D1.10 provides the geometric projection algorithm for main doors on tilted plots."
+
+- rule_id: "RULE-BK01-0181"
+  title: "Brick building wall thickness equal to 1/16th of breadth (Brihat Samhita)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.wall_material"
+    - "building.wall_thickness"
+    - "building.breadth"
+  condition_expression: "IF building.wall_material == 'BRICK' THEN IF ABS(building.wall_thickness - (building.breadth / 16.0)) <= 0.05 * (building.breadth / 16.0) THEN IDEAL ELSE CONDITIONAL ELSE IF building.wall_material == 'WOOD' THEN ACCEPTABLE"
+  formula_expression: "wall_thickness_brick = building.breadth / 16.0"
+  evaluation:
+    status: "FORMULA"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Brihat Samhita prescribes brick building wall thickness equal to 1/16th of building breadth; no restriction applies to wooden houses."
+  recommendations:
+    allowed_values: ["BRICK: wall_thickness = breadth / 16", "WOOD: unrestricted"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Wooden houses carry no thickness restriction"]
+  source_page: 135
+  citation: "[BK-01 | p.135]"
+  verbatim_quote: "Brihat Samhita categorically mentions that the wall thick- ness should be 1/16th of the breadth of a building"
+  book_rationale: "BK-01 Sec IV Fig D1.11 states Brihat Samhita's 1/16th breadth rule for brick wall thickness."
+```
+
+
+```yaml
+- rule_id: "RULE-BK01-0182"
+  title: "Pathway around the house breadth (1/3 of hall breadth) and 4 Brihat Samhita types"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "pathway.type"
+    - "pathway.breadth"
+    - "living_room.breadth"
+  condition_expression: "IF pathway.type IN ['SOSNISA','SAAYAASRAYA','SAAVASTAMBA','SUSTHITA'] AND ABS(pathway.breadth - (living_room.breadth / 3.0)) <= 0.05 * (living_room.breadth / 3.0) THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "pathway.breadth = living_room.breadth / 3.0"
+  evaluation:
+    status: "FORMULA"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Brihat Samhita prescribes pathway breadth equal to 1/3 of living room (hall) breadth; approves Sosnisa (front), Saayaasraya (behind), Saavastamba (two sides), and Susthita (all four sides)."
+  recommendations:
+    allowed_values: ["SOSNISA (front)", "SAAYAASRAYA (back)", "SAAVASTAMBA (two sides)", "SUSTHITA (all four sides)", "breadth = hall_breadth / 3"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 136
+  citation: "[BK-01 | p.136]"
+  verbatim_quote: "a pathway around the house and prescribes its breadth as.equal to one-third of the breadth"
+  book_rationale: "BK-01 Sec IV cites Brihat Samhita approving four surrounding pathway layouts sized at one-third of the hall breadth."
+
+- rule_id: "RULE-BK01-0183"
+  title: "Classical verandah typologies: Sarvatobhadra, Nandyavarta, and Vardhamana"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.verandah_typology"
+    - "openings.door_sides"
+  condition_expression: "IF (verandah_typology=='SARVATOBHADRA' AND SET(door_sides)=={'N','E','S','W'}) OR (verandah_typology=='NANDYAVARTA' AND SET(door_sides)=={'N','E','S'}) OR (verandah_typology=='VARDHAMANA' AND 'S' NOT IN door_sides) THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sarvatobhadra has unbroken all-round verandah with 4 doors; Nandyavarta has separate left-to-right verandahs with 3 doors (no West door, see OQ-045 for Fig D 1.11b OCR mismatch); Vardhamana has 3 left-to-right verandahs with no South entrance."
+  recommendations:
+    allowed_values: ["SARVATOBHADRA: N/E/S/W", "NANDYAVARTA: N/E/S", "VARDHAMANA: no S entrance"]
+    forbidden_values: ["NANDYAVARTA: W entrance", "VARDHAMANA: S entrance"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 136
+  citation: "[BK-01 | p.136]"
+  verbatim_quote: "the classical works recommend an unbroken verandah all round the house provided they have 4 doors"
+  book_rationale: "BK-01 Sec IV defines Sarvatobhadra, Nandyavarta, and Vardhamana verandah layouts and permitted entrance sides."
+
+- rule_id: "RULE-BK01-0184"
+  title: "Classical verandah typologies: Swastika, Ruchaka, and preference ranking"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "building.verandah_typology"
+    - "openings.door_sides"
+  condition_expression: "IF (verandah_typology=='SWASTIKA' AND SET(door_sides)=={'E'}) OR (verandah_typology=='RUCHAKA' AND 'N' NOT IN door_sides) THEN IDEAL ELSE DEFECT"
+  formula_expression: "rank: {SARVATOBHADRA, NANDYAVARTA, VARDHAMANA} > {SWASTIKA, RUCHAKA}"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Swastika places its entrance in East; Ruchaka allows entrances in all directions except North; Nandyavarta and Vardhamana rank best apart from Sarvatobhadra."
+  recommendations:
+    allowed_values: ["SWASTIKA: E entrance", "RUCHAKA: E/S/W (no N)"]
+    forbidden_values: ["RUCHAKA: N entrance"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 137
+  citation: "[BK-01 | p.137]"
+  verbatim_quote: "The Nandyavarta and Vardhamana are said to be the best apart from Sarvatobhadra."
+  book_rationale: "BK-01 Sec IV completes Swastika and Ruchaka door rules and ranks Sarvatobhadra, Nandyavarta, and Vardhamana highest."
+
+- rule_id: "RULE-BK01-0185"
+  title: "Summary general room arrangement (Fig D 1.12)"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF (type=='DINING' AND zone=='S') OR (type=='TREASURY' AND zone=='N') OR (type=='KITCHEN' AND zone=='SE') OR (type=='GRANARY' AND zone=='NW') OR (type IN ['POOJA','WELL'] AND zone=='NE') OR (type=='BATH' AND zone=='E') OR (type=='MASTER_BEDROOM' AND zone=='SW') OR (type=='CHILDREN_ROOM' AND zone=='W') OR (type=='HALL' AND zone=='CENTER') THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Fig D 1.12 assigns Central S Dining, Central N Money Store, SE Kitchen, NW Granary, NE Prayer+Well, E Baths, SW Master, W Children, and Center Hall (Dining S vs E/W tracked in OQ-034)."
+  recommendations:
+    allowed_values: ["S: Dining", "N: Treasury", "SE: Kitchen", "NW: Granary", "NE: Pooja+Well", "E: Bath", "SW: Master", "W: Children", "CENTER: Hall"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Sec II Ch.6 p.090 assigns Dining to E or W (OQ-034)"]
+  source_page: 138
+  citation: "[BK-01 | p.138]"
+  verbatim_quote: "The central South is for dining; the central North is for stor- ing money; the South-east corner"
+  book_rationale: "BK-01 Sec IV Fig D 1.12 presents a consolidated nine-zone room placement diagram."
+
+- rule_id: "RULE-BK01-0186"
+  title: "Auspicious main entrance mandala squares (Fig D 1.13)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.mandala_square"
+  condition_expression: "IF openings.main_door.mandala_square IN ['RAKSHASA','PUSHPADANTA','BHALLATA','MAHENDRA'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Fig D 1.13 lists Rakshasa, Pushpadanta, Bhallata, and Mahendra as auspicious main-entrance squares; exact mapping vs Ch.16 Brihatakshata/Kusumadanta logged in OQ-044."
+  recommendations:
+    allowed_values: ["RAKSHASA", "PUSHPADANTA", "BHALLATA", "MAHENDRA"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 139
+  citation: "[BK-01 | p.139]"
+  verbatim_quote: "The main entrance of the house, to be auspicious, should be on the square of Rakshasa, Pushpadanta,"
+  book_rationale: "BK-01 Sec IV Fig D 1.13 specifies four auspicious main-entrance squares on the mandala."
+
+- rule_id: "RULE-BK01-0187"
+  title: "Cot width-to-length ratio (3:5) and leg height (1 to 1.5 hasta)"
+  domain: "PROPORTION_AYADI"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "furniture.cot.width"
+    - "furniture.cot.length"
+    - "furniture.cot.leg_height_inches"
+    - "furniture.cot.legs_straight"
+    - "furniture.cot.foot_shape"
+  condition_expression: "IF ABS((width / length) - (3.0 / 5.0)) <= 0.02 AND leg_height_inches > 18.0 AND leg_height_inches < 27.0 AND legs_straight == true AND foot_shape IN ['TIGER_FOOT','DEER_FOOT','PLAIN'] THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "width / length = 3 / 5; 1 hasta (18 in) < leg_height < 1.5 hasta (27 in)"
+  evaluation:
+    status: "FORMULA"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Classical cot uses 3:5 width:length (book example: 4 ft wide -> 6.6 ft long, exact 6.667 ft); straight legs exceed 1 hasta (18 in) and stay under 1.5 hasta (27 in), with optional tiger-foot or deer-foot bases."
+  recommendations:
+    allowed_values: ["width:length = 3:5", "18 in < leg_height < 27 in", "straight legs", "foot_shape: TIGER_FOOT or DEER_FOOT"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 139
+  citation: "[BK-01 | p.139]"
+  verbatim_quote: "The ratio recommended for a cot is 3:5. Suppose the Width of the cot is 4 ft.,"
+  book_rationale: "BK-01 Sec IV prescribes 3:5 cot proportions, 1 to 1.5 hasta straight legs, and tiger/deer-foot bases."
+```
+
+
+```yaml
+- rule_id: "RULE-BK01-0188"
+  title: "Small plot (20 ft x 30 ft) asymmetric setback guideline"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "building.setback_east"
+    - "building.setback_north"
+    - "building.setback_west"
+    - "building.setback_south"
+  condition_expression: "IF (plot.length * plot.width) <= 600 AND ((setback_east >= 3 AND setback_north >= 3 AND setback_west >= 2 AND setback_south >= 2) OR (setback_east == 0 AND setback_north == 0 AND setback_west == 0 AND setback_south == 0)) THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "small_plot_setbacks_ft = {E: 3, N: 3, W: 2, S: 2}"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On a 20' x 30' (600 sq.ft) plot, full-plot construction is tolerated when space is tight; preferred optional setbacks reserve 3 ft on E and N and 2 ft on W and S."
+  recommendations:
+    allowed_values: ["E >= 3 ft", "N >= 3 ft", "W >= 2 ft", "S >= 2 ft"]
+    forbidden_values: ["NONE"]
+    remedies: ["Reduce inner room dimensions to preserve E/N 3 ft and W/S 2 ft setbacks"]
+  exceptions: ["Full-plot construction permitted when plot is too small (20' x 30' example)"]
+  source_page: 144
+  citation: "[BK-01 | p.144]"
+  verbatim_quote: "you may allow 3' of space on the east and the northern sides and 2' of space"
+  book_rationale: "BK-01 Sec V provides practical 3 ft E/N and 2 ft W/S setback guidance for a 20' x 30' plot."
+
+- rule_id: "RULE-BK01-0189"
+  title: "Brahmasthana central 9-of-81 cells kept free of beams and pillars"
+  domain: "MANDALA"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "mandala.grid_size"
+    - "brahmasthana.has_beams_or_pillars"
+    - "brahmasthana.usage"
+  condition_expression: "IF mandala.grid_size == 9 AND brahmasthana.has_beams_or_pillars == false AND brahmasthana.usage IN ['OPEN','COURTYARD','LOUNGE'] THEN IDEAL ELSE DEFECT"
+  formula_expression: "brahmasthana = central 9 cells of 9x9 (81-cell) grid"
+  evaluation:
+    status: "DEFECT"
+    severity: "CRITICAL"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Divides building area into 81 cells with the central 9 cells as Brahmasthana (usable as a general lounge area) and prohibits beams and pillars inside those central 9 grids."
+  recommendations:
+    allowed_values: ["OPEN", "COURTYARD", "LOUNGE", "has_beams_or_pillars == false"]
+    forbidden_values: ["beams in central 9 grids", "pillars in central 9 grids"]
+    remedies: ["NONE"]
+  exceptions: ["General lounge seating area permitted in Brahmasthana"]
+  source_page: 144
+  citation: "[BK-01 | p.144]"
+  verbatim_quote: "No beams or pillars should come in the central nine grids."
+  book_rationale: "BK-01 Sec V explicitly forbids beams and pillars inside the central 9 of 81 cells of the building."
+
+- rule_id: "RULE-BK01-0190"
+  title: "East-facing plan entry (E grids 3-4 from N) and cross-ventilation exit (N grid 4 from W)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.reference_corner"
+    - "openings.main_door.segment_index_1_to_9"
+    - "openings.exit_door.wall_side"
+    - "openings.exit_door.reference_corner"
+    - "openings.exit_door.segment_index_1_to_9"
+  condition_expression: "IF main_door.wall_side=='E' AND main_door.reference_corner=='N' AND main_door.segment_index_1_to_9 IN [3,4] AND exit_door.wall_side=='N' AND exit_door.reference_corner=='W' AND exit_door.segment_index_1_to_9==4 THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "E_entry = grids [3,4]/9 from N; N_exit = grid 4/9 from W"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Places East main entry on grids 3 and 4 counted from North side and North cross-ventilation exit door on grid 4 counted from West side (partially clarifies OQ-031 for E and N walls)."
+  recommendations:
+    allowed_values: ["E main entry: grids 3, 4 from N", "N exit door: grid 4 from W"]
+    forbidden_values: ["NONE"]
+    remedies: ["Provide cross-ventilation exit door in N grid 4 from W"]
+  exceptions: ["NONE"]
+  source_page: 144
+  citation: "[BK-01 | p.144]"
+  verbatim_quote: "The main entry in the east is given on the third and fourth grids from the north side."
+  book_rationale: "BK-01 Sec V explicitly fixes counting origin N for the East wall and W for the North wall on the 81-cell plan."
+```
+
+
+```yaml
+- rule_id: "RULE-BK01-0191"
+  title: "Paisacha zone outer free space around building (40 ft x 60 ft example)"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "building.setback_north"
+    - "building.setback_south"
+    - "building.setback_east"
+    - "building.setback_west"
+    - "mandala.paisacha_free_all_round"
+  condition_expression: "IF plot.length == 60 AND plot.width == 40 THEN IF setback_north >= 6.5 AND setback_south >= 6.5 AND setback_east >= (5 + 5/12) AND setback_west >= (5 + 5/12) AND paisacha_free_all_round == true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "example_40x60_ft_paisacha_setbacks = {N: 6.5, S: 6.5, E: 5.417, W: 5.417} ft"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Classifies the peripheral free space surrounding the building as the Paisacha zone (6.5 ft N/S and 5'5\" E/W on the 40' x 60' sample plot; partially clarifies OQ-029)."
+  recommendations:
+    allowed_values: ["paisacha_free_all_round == true", "N/S >= 6.5 ft (40x60)", "E/W >= 5'5\" (40x60)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 146
+  citation: "[BK-01 | p.146]"
+  verbatim_quote: "a minimum of 6 and a half feet on the north and south sides and 5 feet 5inches"
+  book_rationale: "BK-01 Sec V explicitly identifies the perimeter free-space setbacks on the 40' x 60' plan as the Paisacha zone."
+
+- rule_id: "RULE-BK01-0192"
+  title: "East main entry (4th grid from N) with directly opposite West exit door"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.reference_corner"
+    - "openings.main_door.segment_index_1_to_9"
+    - "openings.exit_door.wall_side"
+    - "openings.exit_door.directly_opposite_main_door"
+  condition_expression: "IF main_door.wall_side=='E' AND main_door.reference_corner=='N' AND main_door.segment_index_1_to_9==4 AND exit_door.wall_side=='W' AND exit_door.directly_opposite_main_door==true THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "E_entry = grid 4/9 from N; W_exit aligned collinearly opposite E_entry"
+  evaluation:
+    status: "IDEAL"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Places East main entry on the 4th grid counted from North and aligns the West exit door directly opposite for cross ventilation (further confirming E counts from N in OQ-031)."
+  recommendations:
+    allowed_values: ["E grid 4 from N", "W exit directly opposite entry"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 146
+  citation: "[BK-01 | p.146]"
+  verbatim_quote: "The main entry in the east falls in the fourth grid from the north side. A corresponding exit door"
+  book_rationale: "BK-01 Sec V pairs the East 4th-grid-from-North entry with a directly opposite West cross-ventilation exit."
+
+- rule_id: "RULE-BK01-0193"
+  title: "1/9th plot setback applied per side (33 ft x 50 ft example) and center skylight"
+  domain: "PLOT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "building.setback_north"
+    - "building.setback_south"
+    - "building.setback_east"
+    - "building.setback_west"
+    - "brahmasthana.has_skylight"
+  condition_expression: "IF MIN(setback_east, setback_west) >= (plot.width / 9.0) AND MIN(setback_north, setback_south) >= (plot.length / 9.0) THEN IDEAL ELSE CONDITIONAL"
+  formula_expression: "per_side_setback_width = plot.width / 9.0; per_side_setback_length = plot.length / 9.0 (33'/9 ≈ 3'9\", 50'/9 ≈ 5'6\")"
+  evaluation:
+    status: "FORMULA"
+    severity: "HIGH"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Demonstrates 1/9th setback applies per side (3'9\" and 5'6\" on 33' x 50' plot, resolving OQ-027) and permits a skylight at the building center (Brahmasthana) for sunlight."
+  recommendations:
+    allowed_values: ["per-side setback >= 1/9 of axis dimension", "center skylight permitted"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 148
+  citation: "[BK-01 | p.148]"
+  verbatim_quote: "is left open all around. The centre of the building has a skylight"
+  book_rationale: "BK-01 Sec V operationalizes the 1/9th setback rule numerically on a 33' x 50' plot and features a central skylight."
+
+- rule_id: "RULE-BK01-0194"
+  title: "Sample 33 ft x 50 ft plan: NE cellar car parking and NW circular staircase"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "parking.in_cellar_ne"
+    - "staircase.zone"
+    - "staircase.shape"
+  condition_expression: "IF parking.in_cellar_ne == true THEN FLAG_INTERNAL_CONFLICT('OQ-046'); IF staircase.zone == 'NW' AND staircase.shape == 'CIRCULAR' THEN ACCEPTABLE"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sample 33' x 50' north-road plan places a circular staircase in NW and car parking in the NE cellar below the verandah/living area (conflicts with RULE-BK01-0143 forbidding NE parking portico, logged as OQ-046)."
+  recommendations:
+    allowed_values: ["NW circular staircase (sample plan)", "NE cellar parking (conflicts with p.102)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Contradicts Sec II Ch.13 p.102 parking portico NE prohibition (OQ-046)"]
+  source_page: 148
+  citation: "[BK-01 | p.148]"
+  verbatim_quote: "The car parking is in the cellar in the north-east sector (below the verandah and living)."
+  book_rationale: "BK-01 Sec V sample plan places car parking in an NE cellar and a circular stair in NW."
+
+- rule_id: "RULE-BK01-0195"
+  title: "Sample 30 ft x 60 ft east-road plan: SE parking, SE internal stair, N_OF_NE sump"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "parking.portico_zone"
+    - "staircase.zone"
+    - "fixtures.sump.sub_zone"
+  condition_expression: "IF parking.portico_zone == 'SE' AND staircase.zone == 'SE' AND fixtures.sump.sub_zone == 'N_OF_NE' THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sample 30' x 60' east-road plan leaves 1/9th open space all around, places internal staircase and car parking in SE, and locates the sump in N_OF_NE."
+  recommendations:
+    allowed_values: ["SE parking", "SE internal staircase", "N_OF_NE sump"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 150
+  citation: "[BK-01 | p.150]"
+  verbatim_quote: "An internal staircase is provided in the south east. The car parking is in the south-east sector."
+  book_rationale: "BK-01 Sec V sample plan exemplifies SE internal stair, SE parking, and N_OF_NE sump with 1/9th perimeter setback."
+```
+
+
+```yaml
+- rule_id: "RULE-BK01-0196"
+  title: "Bathrooms and toilets use ventilators instead of windows"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].has_window"
+    - "rooms.items[].has_ventilator"
+  condition_expression: "IF room.type IN ['BATH','TOILET'] THEN IF has_window == false AND has_ventilator == true THEN IDEAL ELSE DEFECT"
+  formula_expression: "NONE"
+  evaluation:
+    status: "IDEAL"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plan annotation specifies avoiding windows in bathrooms and toilets and providing ventilators instead for privacy, light, and ventilation (interleaved diagram OCR logged in OQ-048)."
+  recommendations:
+    allowed_values: ["has_ventilator == true", "has_window == false"]
+    forbidden_values: ["windows in bathrooms or toilets"]
+    remedies: ["Replace bathroom/toilet windows with high ventilators"]
+  exceptions: ["NONE"]
+  source_page: 151
+  citation: "[BK-01 | p.151]"
+  verbatim_quote: "For bathroons Sleep with and toilet avoid D5"
+  book_rationale: "BK-01 Sec V p.151 diagram callout advises ventilators rather than windows in bathrooms and toilets (adjacent column OCR interleaving noted in OQ-048)."
+
+- rule_id: "RULE-BK01-0197"
+  title: "Detached external staircase running North to South (2 ft 6 in width)"
+  domain: "FIXTURE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "staircase.is_external"
+    - "staircase.touches_main_building"
+    - "staircase.start_direction"
+    - "staircase.end_direction"
+    - "staircase.width_feet"
+  condition_expression: "IF is_external == true THEN IF touches_main_building == false AND start_direction == 'N' AND end_direction == 'S' AND width_feet >= 2.5 THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "sample_external_stair_width = 2.5 ft (2'6\")"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Plan annotation places an external detached staircase running upwards N to S without touching the main building, width 2'6\" (interleaved diagram OCR logged in OQ-048)."
+  recommendations:
+    allowed_values: ["touches_main_building == false", "start: N, end: S", "width: 2.5 ft"]
+    forbidden_values: ["external stair touching main building"]
+    remedies: ["NONE"]
+  exceptions: ["NONE"]
+  source_page: 151
+  citation: "[BK-01 | p.151]"
+  verbatim_quote: "privacy and at from north to the same time? south withou! gcod light and touching the"
+  book_rationale: "BK-01 Sec V p.151 diagram callout specifies a detached N-to-S external stair of 2'6\" width (OCR interleaving noted in OQ-048)."
+
+- rule_id: "RULE-BK01-0198"
+  title: "Small-plot indoor underground sump exception in N_OF_NE"
+  domain: "WATER_FIRE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "fixtures.sump.sub_zone"
+    - "fixtures.sump.is_inside_building"
+  condition_expression: "IF (plot.length * plot.width) <= 600 AND fixtures.sump.sub_zone == 'N_OF_NE' AND fixtures.sump.is_inside_building == true THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "On small plots (20' x 30' west-road plan, 600 sq.ft), an underground water sump (4' x 5' shown on p.151) is permitted inside the house in the N_OF_NE sector."
+  recommendations:
+    allowed_values: ["indoor N_OF_NE sump (small plots <= 600 sq.ft)"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Applies only when plot dimensions are small (20' x 30' example)"]
+  source_page: 152
+  citation: "[BK-01 | p.152]"
+  verbatim_quote: "a sump (underground) tank is provided in the north of north-east inside the house."
+  book_rationale: "BK-01 Sec V allows placing an underground sump inside the N_OF_NE zone on small plots."
+
+- rule_id: "RULE-BK01-0199"
+  title: "Sample plans citing Kusumadanta on the northern wall (INTERNAL_CONFLICT)"
+  domain: "ENTRANCE"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "NEEDS_QUANTIFICATION"
+  inputs_required:
+    - "openings.main_door.wall_side"
+    - "openings.main_door.mandala_square"
+  condition_expression: "IF openings.main_door.wall_side == 'N' AND openings.main_door.mandala_square == 'KUSUMADANTA' THEN FLAG_INTERNAL_CONFLICT('OQ-047')"
+  formula_expression: "NONE"
+  evaluation:
+    status: "CONDITIONAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sec V plans on pp.152, 154, and 155 place the North-wall entrance in Kusumadanta, conflicting with Ch.16 p.075 which assigns Kusumadanta to the West wall (Mukhya/Bhallata/Soma on North); logged in OQ-047."
+  recommendations:
+    allowed_values: ["Ch.16 N wall: Mukhya, Bhallata, Soma"]
+    forbidden_values: ["NONE"]
+    remedies: ["Resolve Kusumadanta wall assignment via human review (OQ-047)"]
+  exceptions: ["Contradicts Ch.16 p.075 (OQ-047)"]
+  source_page: 152
+  citation: "[BK-01 | p.152]"
+  verbatim_quote: "The entrance to the house is on the northern wall in the prescribed zone' viz., Kusumadanta."
+  book_rationale: "BK-01 Sec V repeats Kusumadanta for North-wall entries on pp.152, 154, and 155 contrary to Ch.16 p.075."
+
+- rule_id: "RULE-BK01-0200"
+  title: "Flexible northern room (treasury/study) and South music/dining room"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF (type IN ['TREASURY','STUDY_ROOM'] AND zone == 'N') OR (type IN ['MUSIC_ROOM','DINING'] AND zone == 'S') THEN ACCEPTABLE ELSE CONDITIONAL"
+  formula_expression: "NONE"
+  evaluation:
+    status: "ACCEPTABLE"
+    severity: "LOW"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Sample 28' x 36' north-road plan pairs a small northern room as treasury or study room and places a dual-use music/dining room on the South side (Dining S vs E/W tracked in OQ-034)."
+  recommendations:
+    allowed_values: ["N: TREASURY or STUDY_ROOM", "S: MUSIC_ROOM or DINING"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Sec II Ch.6 p.090 assigns Dining to E or W (OQ-034)"]
+  source_page: 154
+  citation: "[BK-01 | p.154]"
+  verbatim_quote: "On the south you have a music room which'can also be your dining."
+  book_rationale: "BK-01 Sec V 28' x 36' plan models dual-use northern treasury/study and southern music/dining rooms."
+
+- rule_id: "RULE-BK01-0201"
+  title: "Large 100 ft x 100 ft plot: central Brahmasthana prayer room and zoned layout"
+  domain: "ROOM_PLACEMENT"
+  tradition_profile: "BK-01:Classical_8Dir_NiranjanBabu"
+  determinism_status: "FULLY_DETERMINISTIC"
+  inputs_required:
+    - "plot.length"
+    - "plot.width"
+    - "rooms.items[].type"
+    - "rooms.items[].zone"
+  condition_expression: "IF (plot.length * plot.width) >= 10000 THEN IF (type=='POOJA' AND zone=='CENTER') AND (type=='MASTER_BEDROOM' AND zone=='SW') AND (type=='STUDY_ROOM' AND zone=='NE') AND (type=='GARAGE' AND zone=='NW') THEN IDEAL"
+  formula_expression: "large_plot_example_area = 100 * 100 = 10000 sq.ft; house = 63 * 72 ft (per-side setback >= 1/9)"
+  evaluation:
+    status: "IDEAL"
+    severity: "MEDIUM"
+    score_delta: "NOT_SPECIFIED_IN_BK01"
+    effect_summary: "Demonstrates the 'very big plot' allowance (100' x 100' = 10,000 sq.ft, exemplifying OQ-035) with prayer room in the central Brahmasthana, SW master, NE study, NW garage with store, and Brahatakshata backyard exit."
+  recommendations:
+    allowed_values: ["CENTER: Pooja (10,000 sq.ft plot)", "SW: Master", "NE: Study", "NW: Garage+Store", "Brahatakshata backyard exit"]
+    forbidden_values: ["NONE"]
+    remedies: ["NONE"]
+  exceptions: ["Central prayer room example uses a 100' x 100' plot (OQ-035)"]
+  source_page: 155
+  citation: "[BK-01 | p.155]"
+  verbatim_quote: "The prayer room is situated in the centre (in the Brahmasthana)."
+  book_rationale: "BK-01 Sec V provides the 100' x 100' plan placing the prayer room inside the Brahmasthana."
+```
