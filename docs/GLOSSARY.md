@@ -87,3 +87,11 @@
 | `Swastika` | House where western verandah runs left-to-right, southern and northern verandahs touch eastern ends, eastern verandah lies between them, and entrance is in the East. | `[BK-01 | p.136]`, `[BK-01 | p.137]` |
 | `Ruchaka` | House where eastern and western verandahs touch southern and northern ends with two internal verandahs; entrances in all directions except North. | `[BK-01 | p.137]` |
 | `Pancha Mahabhootas` | The five classical elements balanced in Ayurveda and Vastu: `Prithvi` (Earth), `Apa` (water), `Agni` (Fire), `Vayu` (Air), and `Akasha` (sky or space). | `[BK-01 | p.140]` |
+
+| `MV Shakti Chakra` | Concentric 16-zone diagram from plot centroid aligned to measured North containing Brahma + 44 devtas (45 total), 32 entrance padas (`N4` and `N5` meeting at North), 16 zones, and a degree ring. | `[BK-02 | p.005]` |
+| `Lines of Balance` | Dynamic thresholds halfway between the ideal mean (`6.25%`) and the smallest or largest 16-zone area share; below the lower line is a `Cut`, above the upper line is an `Extension`. | `[BK-02 | p.004]` |
+
+| `Building Prakriti` | Dominant two-element nature of a building obtained by summing Fire (`E` to `SSW`), Air (`SW` to `NW`), and Water (`NNW` to `ENE`) zone area shares and taking the two strongest groups. | `[BK-02 | p.006]` |
+| `45 Devtas` | Concentric plot energy-field model consisting of `32` outer-ring Devtas (`Roga` through `Papayakshma`), `12` inner-ring Devtas (`Prithvidhara` through `Rajayakshma`), and `Brahma` at the Centre. | `[BK-02 | p.007]`, `[BK-02 | p.008]` |
+
+| `Astro-Vastu` | Twelve-house Placidus sidereal (Lahiri) mapping linking zodiac signs on house cusps to 12 Vastu zones, evaluated via directed forward planetary hit angles (`±5°` orb). | `[BK-02 | p.011]`, `[BK-02 | p.014]`, `[BK-02 | p.015]` |

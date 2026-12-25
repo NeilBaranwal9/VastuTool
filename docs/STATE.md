@@ -36,3 +36,28 @@ Source PDF: `books/BK-01_handbook_of_vastu.pdf` (80 landscape PDF pages -> 160 s
 | Batch 30 | p.146-p.150 | DONE | 5 | 4 | Sec V plans: 40x60 S-road (p.146: Paisacha free space, E grid 4 from N + W opposite exit), 33x50 N-road (p.147-148: 1/9 per-side setback resolves OQ-027, center skylight, NW circular stair, NE cellar parking OQ-046), 30x60 E-road (p.149-150: SE stair/parking, N_OF_NE sump); extracted RULE-BK01-0191..0195 |
 | Batch 31 | p.151-p.155 | DONE | 6 | 6 | Sec V plans: 20x30 W-road (p.151-152: bath ventilators, external N-S 2'6" stair, indoor N_OF_NE sump, OQ-048), 28x36 N-road (p.153-154: N treasury/study, S music/dining), 100x100 N-road (p.155: central pooja OQ-035); INTERNAL_CONFLICT Kusumadanta N vs W (OQ-047); extracted RULE-BK01-0196..0201 |
 | Batch 32 | p.156-p.160 | DONE | 0 | 0 | NO_RULES (Index p.156-157 confirming Overhead tank printed p.97 missing from PDF, References p.158, publisher catalog p.159, blank back cover p.160; logged truncated p.155 end in OQ-049) |
+
+
+## Stage 2 Batches — BK-02
+
+Source PDF: `books/BK-02_16zone_vastu_reference.pdf` (83 portrait A4 PDF pages -> 83 sequential native-text pages, `ocr=0`, `low_text=0`).
+
+| Batch | Page Range | Status | New Rules Count | New Conflicts | New FR Count | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| S2-B01 | p.001-p.005 | DONE | 6 | 5 | 5 | p.001-002 SAMPLE_INSTANCE_ONLY; p.003-005 centroid+declination (OQ-014 answered in BK-02), 6.25% mean + Lines of Balance formula, 16-zone 5-element map, 16-zone Tradition Suits matrix, MV Shakti Chakra (N4/N5 at North); RULE-BK02-0001..0006, CONFLICT-001..005 |
+| S2-B02 | p.006-p.010 | DONE | 6 | 1 | 3 | p.006 16 MV themes + balance action + Building Prakriti formula; p.007-008 complete 45 Devtas (1..45) + care trigger; p.009-010 zone Use/Avoid palettes, metal strips, SSW 3-in tape, object remedies (OQ-050 E/W, OQ-051 tie, OQ-052 RGB); RULE-BK02-0007..0012, CONFLICT-006 |
+| S2-B03 | p.011-p.015 | DONE | 4 | 0 | 1 | Astro-Vastu universal rules (client charts quarantined): 12 sign->zone map, positive/hard-hit angles ±5° orb, Placidus Lahiri rule, directed forward hit formula (p.012-013 SAMPLE_INSTANCE_ONLY repeating p.011); RULE-BK02-0013..0016 |
+| S2-B04 | p.016-p.020 | DONE | 1 | 0 | 0 | p.016 sign-lordship wheel lookup (reusing astro.sign/caster_planet & FR-BK02-009); p.017-020 SAMPLE_INSTANCE_ONLY (sample owner/spouse hit tables); RULE-BK02-0017 |
+| S2-B05 | p.021-p.025 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Spouse Astro Script and planetary hit wheels; repeats RULE-BK02-0014..0017) |
+| S2-B06 | p.026-p.030 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Child cusp chart, Astro Script, and hit wheels; repeats RULE-BK02-0014..0017) |
+| S2-B07 | p.031-p.035 | DONE | 2 | 0 | 1 | p.032 Rahu/Ketu 4-source footnote + p.033 combustion orbs footnote; p.031/034/035 SAMPLE_INSTANCE_ONLY; RULE-BK02-0018..0019 |
+| S2-B08 | p.036-p.040 | DONE | 1 | 0 | 0 | p.038 Vimshottari mahadasha durations + 365.25-day year constant (client dates quarantined); p.036-037/039-040 SAMPLE_INSTANCE_ONLY; RULE-BK02-0020 |
+| S2-B09 | p.041-p.045 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (pratyantardasha/sookshma tables and sample aspect matrices; repeats RULE-BK02-0014..0016 & RULE-BK02-0020) |
+| S2-B10 | p.046-p.050 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Child aspects + Sample Owner house detailing 1-8; repeats RULE-BK02-0014..0016) |
+| S2-B11 | p.051-p.055 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Owner houses 9-12 + Sample Spouse houses 1-6; repeats RULE-BK02-0014..0016) |
+| S2-B12 | p.056-p.060 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Spouse houses 7-12 + Sample Child houses 1-4; repeats RULE-BK02-0014..0016) |
+| S2-B13 | p.061-p.065 | DONE | 2 | 0 | 1 | p.061-064 SAMPLE_INSTANCE_ONLY (Sample Child houses 5-12); p.065 universal 9-planet object/trait catalog + 4° sign-boundary dual-sign rule & 8 sign->pada links (E6,E7,S2,S3,S6,S7,W6,W7); RULE-BK02-0021..0022 |
+| S2-B14 | p.066-p.070 | DONE | 1 | 0 | 0 | p.066 6-tier hit-angle action semantics (assisting/supportive/very essential/pausing/stopping/blocking); p.067-070 SAMPLE_INSTANCE_ONLY (client object checklists); RULE-BK02-0023 |
+| S2-B15 | p.071-p.075 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Child object identification & zone checklists; repeats RULE-BK02-0021..0023) |
+| S2-B16 | p.076-p.080 | DONE | 3 | 1 | 1 | Universal dasha planet->direction map + 90°/180° shift rule, owned-property H1..H12 room/floor map (CONFLICT-007), optional symbols for Ve/Sa/Me/Ju (OQ-053); client periods quarantined; RULE-BK02-0024..0026 |
+| S2-B17 | p.081-p.083 | DONE | 1 | 0 | 1 | p.081 SAMPLE_INSTANCE_ONLY (Child H1-H12 rooms); p.082-083 universal reversible Devta marker guide (1.4-1.6 m, no nails/screws); logged missing 32-pada verdicts (OQ-055), 5-element cycle (OQ-056), arc derivations (OQ-054); RULE-BK02-0027 |

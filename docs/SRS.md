@@ -1,8 +1,8 @@
-# Software Requirements Specification (SRS) — VastuTool v0.1
+# Software Requirements Specification (SRS) — VastuTool v0.2
 
 Standard: IEEE 830 / ISO/IEC/IEEE 29148  
-Version: `0.1 — Stage 1 (BK-01)`  
-Source Material: *Handbook of Vastu* by B. Niranjan Babu (`BK-01`), Tradition Profile `BK-01:Classical_8Dir_NiranjanBabu`
+Version: `0.2 — Stage 2 (BK-01 + BK-02)`  
+Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`)
 
 ---
 
@@ -429,6 +429,40 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
 | `engine_config.ayadi_variant` | `enum` | none | `["MANASARA", "BRIHAT_SAMHITA"]` | Yes | `RULE-BK01-0057` |
 
 *(All 374 unique `inputs_required` fields across `RULE-BK01-0001` through `RULE-BK01-0201` are declared in Section 3.)*
+
+### 3.2 Stage 2 — BK-02 Additional Canonical Input Fields
+
+*(Stage 1 fields above are reused verbatim wherever concepts match; only genuinely new `BK-02` fields are added below.)*
+
+| Field Path | Type | Unit | Allowed Values / Range | Required | Used By Rules |
+| --- | --- | --- | --- | --- | --- |
+| `engine_config.zone_model` | `enum` | none | `["CLASSICAL_8DIR", "MODERN_16ZONE_32ENTRANCE"]` | Yes | `RULE-BK02-0002`, `RULE-BK02-0006` |
+| `orientation.compass_top_edge_deg` | `number` | `degrees` | `[0, 360)` | Yes | `RULE-BK02-0001`, `RULE-BK02-0006` |
+| `orientation.magnetic_declination_deg` | `number` | `degrees` | `[-180, 180]` | Yes | `RULE-BK02-0001`, `RULE-BK02-0006` |
+| `zone.code_16` | `enum` | none | `["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"]` | Yes | `RULE-BK02-0003`, `RULE-BK02-0004` |
+| `zone.area_share_pct` | `number` | `percent` | `[0, 100]` | Yes | `RULE-BK02-0003` |
+| `zone.all_16_area_shares_pct` | `array<number>` | `percent` | Length `16`, sum `100 ± 0.1` | Yes | `RULE-BK02-0002`, `RULE-BK02-0003` |
+| `zone.element_5` | `enum` | none | `["WATER","AIR","FIRE","EARTH","SPACE"]` | Derived | `RULE-BK02-0004` |
+| `rooms.items[].zone_16` | `enum` | none | `["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"]` | No | `RULE-BK02-0005` |
+| `engine_config.allow_zero_demolition_remedies` | `boolean` | none | `true / false` | Yes | `RULE-BK02-0007`, `RULE-BK02-0010`–`RULE-BK02-0012` |
+| `zone.balance_status` | `enum` | none | `["CUT","BALANCED","EXTENSION"]` | Derived | `RULE-BK02-0007`, `RULE-BK02-0010` |
+| `building.prakriti` | `enum` | none | `["FIRE_AIR","AIR_FIRE","FIRE_WATER","WATER_FIRE","AIR_WATER","WATER_AIR"]` | Derived | `RULE-BK02-0008` |
+| `devta.name` | `enum` | none | 45 MV Devtas (`ROGA`..`BRAHMA`, Table 2.8) | No | `RULE-BK02-0009`, `RULE-BK02-0010` |
+| `devta.element_clashes_with_zone` | `boolean` | none | `true / false` | No | `RULE-BK02-0010` |
+| `remedy.strip_color` | `string` | none | Palette name per Table 2.11 (`OQ-052`) | No | `RULE-BK02-0011`, `RULE-BK02-0012` |
+| `remedy.metal_type` | `enum` | none | `["STAINLESS_STEEL_ALUMINUM","BRASS","COPPER","IRON_LEAD","NONE"]` | No | `RULE-BK02-0011`, `RULE-BK02-0012` |
+| `remedy.object_name` | `string` | none | Placement object per Table 2.11 | No | `RULE-BK02-0011`, `RULE-BK02-0012` |
+| `astro.sign` | `enum` | none | `["ARIES","TAURUS","GEMINI","CANCER","LEO","VIRGO","LIBRA","SCORPIO","SAGITTARIUS","CAPRICORN","AQUARIUS","PISCES"]` | No | `RULE-BK02-0013` |
+| `astro.house_system` | `enum` | none | `["PLACIDUS_SIDEREAL_LAHIRI"]` | No | `RULE-BK02-0015` |
+| `astro.aspect_angle_deg` | `number` | `degrees` | `[0, 360)` | No | `RULE-BK02-0014` |
+| `astro.caster_planet` | `enum` | none | `["SUN","MOON","MARS","MERCURY","JUPITER","VENUS","SATURN","RAHU","KETU"]` | No | `RULE-BK02-0014`, `RULE-BK02-0015`, `RULE-BK02-0016` |
+| `astro.caster_longitude_deg` | `number` | `degrees` | `[0, 360)` | No | `RULE-BK02-0016` |
+| `astro.target_longitude_deg` | `number` | `degrees` | `[0, 360)` | No | `RULE-BK02-0016` |
+| `astro.angular_distance_from_sun_deg` | `number` | `degrees` | `[0, 180]` | No | `RULE-BK02-0019` |
+| `astro.distance_to_sign_boundary_deg` | `number` | `degrees` | `[0, 15]` | No | `RULE-BK02-0022` |
+| `astro.house_number` | `integer` | house index | `1..12` | No | `RULE-BK02-0025` |
+| `remedy.mount_height_m` | `number` | `METERS` | `> 0` | No | `RULE-BK02-0027` |
+| `remedy.mounting_method` | `enum` | none | `["REMOVABLE_STRIP","MUSEUM_PUTTY","SHELF","NAIL_OR_SCREW"]` | No | `RULE-BK02-0027` |
 
 ---
 
@@ -1573,6 +1607,125 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
   - *Boundary/Edge:* Given an audit triggering `RULE-BK01-0199` (`Kusumadanta` on North wall), when serialized, then include `open_questions: ["OQ-047"]` inside that rule record.
 - **Linked Rules:** `[RULE-BK01-0004]`, `[RULE-BK01-0194]`, `[RULE-BK01-0199]`
 
+### 4.8 Stage 2 — BK-02 Functional Requirements (`FR-CFG`, `FR-Z16`, `FR-E32`, `FR-D45`, `FR-BAR`, `FR-ELM`, `FR-REM2`)
+
+#### `FR-BK02-001` — Multi-Tradition Profile & Zone-Model Selector (`FR-CFG`)
+- **Priority:** `P0`
+- **Exact Inputs:** `engine_config.tradition_profile`, `engine_config.zone_model`
+- **Exact Deterministic Logic / Math:** Gate rule dispatch strictly by `engine_config.tradition_profile` (`BK-01:Classical_8Dir_NiranjanBabu` vs `BK-02:Modern_16Zone_32Entrance`) and `engine_config.zone_model` (`CLASSICAL_8DIR` vs `MODERN_16ZONE_32ENTRANCE`). Emit cross-book conflict annotations (`CONFLICT-001`, `CONFLICT-002`, `CONFLICT-003`, `CONFLICT-004`, `CONFLICT-005`) whenever evaluated rooms diverge between `BK-01` and `BK-02`, without silently overwriting either tradition.
+- **Acceptance Tests:**
+  - *Normal:* Given `tradition_profile = "BK-02:Modern_16Zone_32Entrance"` and `zone_model = "MODERN_16ZONE_32ENTRANCE"`, when evaluated, then execute `RULE-BK02-*` rules exclusively and attach applicable `CONFLICT-*` IDs.
+  - *Boundary/Edge:* Given `tradition_profile = "BK-01:Classical_8Dir_NiranjanBabu"`, when evaluated, then `BK-02` rules are not active in scoring or defects.
+- **Linked Rules:** `[RULE-BK02-0002]`, `[RULE-BK02-0005]`, `[RULE-BK02-0006]`
+
+#### `FR-BK02-002` — True-North Declination & Shakti Chakra Alignment (`FR-Z16`)
+- **Priority:** `P0`
+- **Exact Inputs:** `plot.polygon_vertices`, `orientation.compass_top_edge_deg`, `orientation.magnetic_declination_deg`, `engine_config.zone_model`
+- **Exact Deterministic Logic / Math:** Compute polygon area centroid and `true_north_deg = (compass_top_edge_deg + magnetic_declination_deg) % 360.0` (`RULE-BK02-0001`). Anchor `MV Shakti Chakra` concentric rings (`45` devtas, `32` entrance padas with `N4`/`N5` meeting at `0.0°`, `16` zones, `360°` ring) at the centroid (`RULE-BK02-0006`).
+- **Acceptance Tests:**
+  - *Normal:* Given `compass_top_edge_deg = 12.5`, `magnetic_declination_deg = -1.5`, when computed, then `true_north_deg = 11.0°`.
+  - *Boundary/Edge:* Given `compass_top_edge_deg = 359.0`, `magnetic_declination_deg = 2.0`, when computed, then wrap to `true_north_deg = 1.0°`.
+- **Linked Rules:** `[RULE-BK02-0001]`, `[RULE-BK02-0006]`
+
+#### `FR-BK02-003` — Sixteen-Zone Lines-of-Balance Cut/Extension Bar Chart (`FR-BAR`)
+- **Priority:** `P0`
+- **Exact Inputs:** `zone.code_16`, `zone.area_share_pct`, `zone.all_16_area_shares_pct`, `engine_config.zone_model`
+- **Exact Deterministic Logic / Math:** Verify ideal mean `6.25%` (`RULE-BK02-0002`), compute `min_line = (6.25 + MIN(all_16_area_shares_pct)) / 2.0` and `max_line = (6.25 + MAX(all_16_area_shares_pct)) / 2.0`; classify `area_share_pct < min_line` as `CUT`, `> max_line` as `EXTENSION`, and remaining values as `BALANCED` (`RULE-BK02-0003`).
+- **Acceptance Tests:**
+  - *Normal:* Given synthetic shares with `MIN = 4.0`, `MAX = 8.0`, when computed, then `min_line = 5.125%`, `max_line = 7.125%`, `4.0%` -> `CUT`, `7.5%` -> `EXTENSION`, `6.5%` -> `BALANCED`.
+  - *Boundary/Edge:* Given all 16 zones equal `6.25%`, when computed, then `min_line = max_line = 6.25%` and every zone is `BALANCED`.
+- **Linked Rules:** `[RULE-BK02-0002]`, `[RULE-BK02-0003]`
+
+#### `FR-BK02-004` — Sixteen-Zone to Five-Element Assignment (`FR-ELM`)
+- **Priority:** `P0`
+- **Exact Inputs:** `zone.code_16`, `zone.element_5`
+- **Exact Deterministic Logic / Math:** Map `NNW`/`N`/`NNE`/`NE` -> `WATER`, `ENE`/`E`/`ESE` -> `AIR`, `SE`/`SSE`/`S` -> `FIRE`, `SSW`/`SW` -> `EARTH`, `WSW`/`W`/`WNW`/`NW` -> `SPACE`.
+- **Acceptance Tests:**
+  - *Normal:* Given `zone.code_16 = "SE"`, when mapped, then `zone.element_5 = "FIRE"`.
+  - *Boundary/Edge:* Given `zone.code_16 = "NNW"`, when mapped, then `zone.element_5 = "WATER"`.
+- **Linked Rules:** `[RULE-BK02-0004]`
+
+#### `FR-BK02-005` — Sixteen-Zone Tradition Suits Room Suitability Check (`FR-Z16`)
+- **Priority:** `P0`
+- **Exact Inputs:** `rooms.items[].type`, `rooms.items[].zone_16`, `engine_config.tradition_profile`
+- **Exact Deterministic Logic / Math:** Check membership of `rooms.items[].type` in the `BK-02` `p.004` `TRADITION SUITS` lookup table (Table 2.10) for `rooms.items[].zone_16`. Attach `CONFLICT-001`..`CONFLICT-005` when active rule diverges from `BK-01`.
+- **Acceptance Tests:**
+  - *Normal:* Given `type = "TOILET"`, `zone_16 = "SSW"`, when evaluated, then emit `IDEAL` with `CONFLICT-001`.
+  - *Boundary/Edge:* Given `zone_16 = "ESE"` and any room type, when evaluated, then emit `CONDITIONAL` (no listed ideal rooms).
+- **Linked Rules:** `[RULE-BK02-0005]`
+
+#### `FR-BK02-006` — Building Prakriti Classifier (`FR-BAR`)
+- **Priority:** `P1`
+- **Exact Inputs:** `zone.all_16_area_shares_pct`, `building.prakriti`
+- **Exact Deterministic Logic / Math:** Sum `fire = SUM(E,ESE,SE,SSE,S,SSW)`, `air = SUM(SW,WSW,W,WNW,NW)`, `water = SUM(NNW,N,NNE,NE,ENE)`. Rank descending and output the ordered top two groups (`OQ-051` attached on exact tie).
+- **Acceptance Tests:**
+  - *Normal:* Given `fire=34.0, air=38.0, water=28.0`, when computed, then `building.prakriti = "AIR_FIRE"`.
+  - *Boundary/Edge:* Given `fire=35.0, air=35.0, water=30.0`, when computed, then attach `OQ-051` tie-break notice.
+- **Linked Rules:** `[RULE-BK02-0008]`
+
+#### `FR-BK02-007` — 45-Devta Field Mapping & Imbalance Care Trigger (`FR-D45`)
+- **Priority:** `P1`
+- **Exact Inputs:** `devta.name`, `zone.code_16`, `zone.balance_status`, `devta.element_clashes_with_zone`, `engine_config.allow_zero_demolition_remedies`
+- **Exact Deterministic Logic / Math:** Map every Devta `1..45` to its exact `MV ROLE` and zone span (`Table 2.8`). Flag `devta_needs_care = true` whenever any spanned zone has `balance_status` in `["CUT","EXTENSION"]` or `element_clashes_with_zone == true`.
+- **Acceptance Tests:**
+  - *Normal:* Given `devta.name = "BRAHMA"`, when looked up, then return role `"The goal"` at `"Centre"`.
+  - *Boundary/Edge:* Given `devta.name = "BHRINGARAJA"` (`SSW`) and `zone.balance_status = "CUT"`, when evaluated, then flag `devta_needs_care = true` (`CONFLICT-006` gated by `allow_zero_demolition_remedies`).
+- **Linked Rules:** `[RULE-BK02-0009]`, `[RULE-BK02-0010]`
+
+#### `FR-BK02-008` — Zero-Demolition Balance Tape, Metal-Strip & Color Palette Engine (`FR-REM2`)
+- **Priority:** `P1`
+- **Exact Inputs:** `zone.code_16`, `zone.balance_status`, `remedy.strip_color`, `remedy.metal_type`, `remedy.object_name`, `engine_config.allow_zero_demolition_remedies`
+- **Exact Deterministic Logic / Math:** Execute only when `engine_config.allow_zero_demolition_remedies == true` (`CONFLICT-006`). For `CUT`, select strengthen action (feeding element); for `EXTENSION`, select calm action (fed element). Return zone palette, metal strip, 3-inch Yellow Tape / Brass Strip for `SSW` defects, and placement objects from `Table 2.11` (attaching `OQ-050` for `E`/`W` and `OQ-052` for RGB codes).
+- **Acceptance Tests:**
+  - *Normal:* Given `allow_zero_demolition_remedies = true`, `zone.code_16 = "SSW"`, `balance_status = "CUT"`, when evaluated, then return `3-inch Yellow Tape` / `Brass` strip and `Mustard Yellow, Warm Beige, Sand`.
+  - *Boundary/Edge:* Given `allow_zero_demolition_remedies = false`, when evaluated, then suppress all tape, metal-strip, and symbolic object remedies and emit `CONFLICT-006`.
+- **Linked Rules:** `[RULE-BK02-0007]`, `[RULE-BK02-0011]`, `[RULE-BK02-0012]`
+
+#### `FR-BK02-009` — Astro-Vastu Sign-to-Zone Mapping & Directed Hit Engine (`FR-Z16`)
+- **Priority:** `P2`
+- **Exact Inputs:** `astro.sign`, `zone.code_16`, `astro.house_system`, `astro.aspect_angle_deg`, `astro.caster_planet`, `astro.caster_longitude_deg`, `astro.target_longitude_deg`
+- **Exact Deterministic Logic / Math:** Compute Placidus cusps in sidereal Lahiri zodiac (`RULE-BK02-0015`), map each sign to its Vastu zone (`RULE-BK02-0013`), and evaluate forward zodiacal angle `delta = (target_longitude_deg - caster_longitude_deg) % 360.0` within `±5.0°` orb (`POSITIVE_FLOW` for `{30,60,120,150}°`, `HARD_HIT` for `{45,90,135,180}°`; `RAHU`/`KETU` receive only, `RULE-BK02-0014`, `RULE-BK02-0016`).
+- **Acceptance Tests:**
+  - *Normal:* Given `caster_planet = "MARS"`, `caster_longitude_deg = 100.0`, `target_longitude_deg = 282.0`, when evaluated, then `delta = 182.0°` -> `HARD_HIT` (`180°` within `±5°`).
+  - *Boundary/Edge:* Given `caster_planet = "RAHU"`, when evaluated, then return `NO_CAST` regardless of angle.
+- **Linked Rules:** `[RULE-BK02-0013]`, `[RULE-BK02-0014]`, `[RULE-BK02-0015]`, `[RULE-BK02-0016]`, `[RULE-BK02-0017]`, `[RULE-BK02-0023]`
+
+#### `FR-BK02-010` — Rahu/Ketu Result Hierarchy & Combustion Orb Check (`FR-Z16`)
+- **Priority:** `P2`
+- **Exact Inputs:** `astro.caster_planet`, `astro.angular_distance_from_sun_deg`
+- **Exact Deterministic Logic / Math:** For `RAHU`/`KETU`, emit the four result sources (`PLANETS_ASPECTING_NODE`, `PLANETS_AHEAD_IN_SAME_SIGN`, `STAR_LORD`, `SIGN_LORD`, `RULE-BK02-0018`). For `MOON`..`SATURN`, evaluate combustion against exact orbs (`Moon 12°`, `Mars 17°`, `Mercury 14°`, `Jupiter 11°`, `Venus 10°`, `Saturn 15°`, `RULE-BK02-0019`).
+- **Acceptance Tests:**
+  - *Normal:* Given `caster_planet = "VENUS"`, `angular_distance_from_sun_deg = 9.5`, when evaluated, then `COMBUST = true`.
+  - *Boundary/Edge:* Given `caster_planet = "VENUS"`, `angular_distance_from_sun_deg = 10.5`, when evaluated, then `COMBUST = false`.
+- **Linked Rules:** `[RULE-BK02-0018]`, `[RULE-BK02-0019]`, `[RULE-BK02-0020]`
+
+#### `FR-BK02-011` — Planetary Object Catalog & 4° Dual-Sign Boundary Rule (`FR-Z16`)
+- **Priority:** `P2`
+- **Exact Inputs:** `astro.caster_planet`, `astro.sign`, `astro.distance_to_sign_boundary_deg`, `zone.code_16`, `remedy.object_name`
+- **Exact Deterministic Logic / Math:** Map each of the 9 planets to its object family, material/metal, color, and geometric shape traits (`RULE-BK02-0021`). Flag dual-sign inclusion whenever `distance_to_sign_boundary_deg <= 4.0°` and map sign-to-pada links (`E6`, `E7`, `S2`, `S3`, `S6`, `S7`, `W6`, `W7`, `RULE-BK02-0022`).
+- **Acceptance Tests:**
+  - *Normal:* Given `distance_to_sign_boundary_deg = 3.5`, when evaluated, then `counts_in_both_adjacent_signs = true`.
+  - *Boundary/Edge:* Given `distance_to_sign_boundary_deg = 4.1`, when evaluated, then `counts_in_both_adjacent_signs = false`.
+- **Linked Rules:** `[RULE-BK02-0021]`, `[RULE-BK02-0022]`
+
+#### `FR-BK02-012` — Dasha Planetary Remedies & Owned-Property 12-House Room Mapper (`FR-REM2`)
+- **Priority:** `P2`
+- **Exact Inputs:** `astro.caster_planet`, `astro.aspect_angle_deg`, `astro.house_number`, `rooms.items[].type`, `zone.code_16`, `remedy.object_name`, `engine_config.allow_zero_demolition_remedies`, `engine_config.tradition_profile`
+- **Exact Deterministic Logic / Math:** Map running dasha planets to directions (`RULE-BK02-0024`), emit optional symbols when `allow_zero_demolition_remedies == true` (`RULE-BK02-0026`, `OQ-053` attached for unlisted planets), and assign owned-property rooms/floors from `H4` onward (`RULE-BK02-0025`, flagging `CONFLICT-007` against `BK-01` fixed rooms).
+- **Acceptance Tests:**
+  - *Normal:* Given `caster_planet = "JUPITER"`, `allow_zero_demolition_remedies = true`, when evaluated, then map direction `NE` and include optional `Brass Lion` / wisdom books suggestion.
+  - *Boundary/Edge:* Given `astro.house_number = 9` in owned-property mode, when evaluated, then map room family `KITCHEN` and attach `CONFLICT-007`.
+- **Linked Rules:** `[RULE-BK02-0024]`, `[RULE-BK02-0025]`, `[RULE-BK02-0026]`
+
+#### `FR-BK02-013` — Reversible Devta Wall-Marker Installation Validator (`FR-REM2`)
+- **Priority:** `P2`
+- **Exact Inputs:** `devta.name`, `remedy.mount_height_m`, `remedy.mounting_method`, `engine_config.allow_zero_demolition_remedies`
+- **Exact Deterministic Logic / Math:** When `allow_zero_demolition_remedies == true`, verify `1.4 <= mount_height_m <= 1.6` (`4.5 ft` to `5.5 ft`) and `mounting_method` in `["REMOVABLE_STRIP","MUSEUM_PUTTY","SHELF"]`; emit `DEFECT` on `NAIL_OR_SCREW` (no-nails rule aligns with `RULE-BK01-0066`).
+- **Acceptance Tests:**
+  - *Normal:* Given `allow_zero_demolition_remedies = true`, `mount_height_m = 1.5`, `mounting_method = "REMOVABLE_STRIP"`, when evaluated, then emit `IDEAL`.
+  - *Boundary/Edge:* Given `allow_zero_demolition_remedies = true`, `mount_height_m = 1.5`, `mounting_method = "NAIL_OR_SCREW"`, when evaluated, then emit `DEFECT`.
+- **Linked Rules:** `[RULE-BK02-0027]`
+
 ---
 
 ## 5. Non-Functional Requirements (NFR)
@@ -1613,6 +1766,24 @@ All gaps and internal contradictions below are grounded strictly in `BK-01` and 
    - OCR-flattened tables/callouts requiring visual spot-check: `Fig 2.01` (`OQ-004`), `Table 4.02` (`OQ-011`), `Uttama Sankhu` `4"` vs `4.5"` (`OQ-012`), `Fig 8.01` (`OQ-015`), `Tables 10.01–10.03` dropped left-column digits (`OQ-017`), `l2b` mirror ratio (`OQ-043`), `Fig D 1.11b` Nandyavarta caption (`OQ-045`), and `page_151.txt` interleaved diagram callouts (`OQ-048`).
    - Arithmetic discrepancies in source text: `Tithi` mod-30 vs 15-row table (`OQ-022`), worked example `h=13` vs `8` (`OQ-020`), and Manasara Ch. LXIV translation polarity (`OQ-023`).
 
+### 6.2 Stage 2 — BK-02 Edge Cases & Known Gaps
+
+1. **Angular Boundaries & `0°/360°` Wrap-Around:**
+   - `MV Shakti Chakra` anchors `N4` and `N5` directly at True North (`0.0°` / `360.0°`, `RULE-BK02-0006`); compass top-edge + magnetic declination wraps modulo `360.0°` (`RULE-BK02-0001`, answering `BK-01` `OQ-014` in the `BK-02` profile only).
+   - Literal arc strings (`22.5°`, `11.25°`) are absent from `BK-02` prose (`OQ-054`); uniform division (`360/16`, `360/32`) requires confirmation before freezing `FR-Z16` / `FR-E32`.
+2. **Bar-Chart Cut/Extension & `Building Prakriti` Boundaries:**
+   - When all 16 zone shares equal `6.25%`, `min_line = max_line = 6.25%` and every zone classifies as `BALANCED` (`RULE-BK02-0003`).
+   - Equal group sums in `Building Prakriti` (`Fire`, `Air`, `Water`) lack a tie-break rule (`OQ-051`).
+3. **Astro-Vastu Orbs & Boundary Rules:**
+   - Cusps or planets within `4.0°` of a zodiac sign boundary count in both adjacent signs (`RULE-BK02-0022`).
+   - Planetary hits use forward directed delta `(target_lon - caster_lon) % 360.0` within a `±5.0°` orb; `Rahu` and `Ketu` receive hits without casting (`RULE-BK02-0014`, `RULE-BK02-0016`).
+4. **Multi-Tradition Conflict Handling (`CONFLICT-001`–`CONFLICT-007`):**
+   - No cross-book conflict is silently resolved. Dual-profile execution gates `BK-01` vs `BK-02` via `engine_config.tradition_profile`, `engine_config.zone_model`, and `engine_config.allow_zero_demolition_remedies`, logging every applicable `CONFLICT-XXX` ID ([CONFLICTS_LOG.md](./CONFLICTS_LOG.md)).
+5. **Active `BK-02` `BLOCKER` Gaps (`2` added; `8` active total):**
+   - `OQ-055` (`BLOCKER`): `BK-02` omits 24 of the 32 entrance padas and omits entrance effect verdicts for all 8 sign-linked padas (`E6`, `E7`, `S2`, `S3`, `S6`, `S7`, `W6`, `W7`).
+   - `OQ-056` (`BLOCKER`): `BK-02` invokes the element-feeding cycle (`"element that feeds it"`) without publishing the explicit 5-element creation/destruction matrix or canonical element shapes/colors.
+   - Additional `BK-02` gaps: missing `E`/`W` color-and-metal remedy rows (`OQ-050`), missing RGB/hex codes (`OQ-052`), and missing dasha-period symbols for 5 planets (`Sun`, `Moon`, `Mars`, `Rahu`, `Ketu`, `OQ-053`).
+
 ---
 
 ## 7. Stage 1 Scope & Feasibility Assessment
@@ -1638,6 +1809,31 @@ Verified metrics computed directly by `python scripts/verify_stage1.py` across a
 | Layer C: Deterministic Rule Engine (`FR-RUL`, `FR-CLR`, `FR-REM`) | `MEDIUM` | `167 / 201` rules execute cleanly as pure boolean/lookup predicates, with explicit `EngineConfig` switches for major text conflicts; `34` rules need quantification (color RGB/hex `OQ-033`, distance/area thresholds `OQ-009`/`OQ-035`, missing OHT prose `OQ-038`), and numeric scoring cannot be enabled until `OQ-003` weights are supplied. |
 | Layer D: Audit Report & Citation Renderer (`FR-OUT`) | `HIGH` | Every rule carries `[BK-01 | p.XXX]`, exact verbatim evidence, and linked `OQ-*` identifiers; canonical sorted JSON guarantees byte-identical offline rendering (`NFR-001`, `NFR-007`). |
 
+### 7.2 Stage 2 — Combined Scope & Feasibility Audit (`BK-01 + BK-02`)
+
+Verified metrics computed by `python scripts/verify_stage2.py` across `BK-01` (`160` split OCR pages) and `BK-02` (`83` native-text pages):
+
+| Metric | Stage 1 (`BK-01`) | Stage 2 (`BK-02`) | Combined Total |
+| --- | --- | --- | --- |
+| Pages extracted & reviewed | `160 / 160` (OCR) | `83 / 83` (`native=83`, `ocr=0`) | `243 / 243` |
+| Atomic rules extracted | `201` (`0001`–`0201`) | `27` (`0001`–`0027`) | `228` |
+| `FULLY_DETERMINISTIC` rules | `167` (`83.08%`) | `24` (`88.89%`) | `191` (`83.77%`) |
+| `NEEDS_QUANTIFICATION` rules | `34` (`16.92%`) | `3` (`11.11%`) | `37` (`16.23%`) |
+| Verbatim quote verification | `201 / 201` exact | `27 / 27` exact | `228 / 228` exact |
+| Functional Requirements (`FR-*`) | `125` (`FR-BK01-001`–`125`) | `13` (`FR-BK02-001`–`013`) | `138` |
+| Cross-book conflicts (`CONFLICTS_LOG.md`) | — | `7` (`CONFLICT-001`–`007`) | `7` |
+| Unique `inputs_required` fields | `374` | `28` new (`2` reused + `engine_config.tradition_profile`) | `402` (`403` Sec 3 rows) |
+| Active `BLOCKER` open questions | `6` (+`1` resolved `OQ-016`) | `2` (`OQ-055`, `OQ-056`) | `8` active (`56` OQs total) |
+
+| Stage 2 Module | Feasibility Rating | Concrete Justification |
+| --- | --- | --- |
+| Profile Dispatch & Conflict Engine (`FR-CFG`) | `HIGH` | Explicit `engine_config.tradition_profile`, `engine_config.zone_model`, and `engine_config.allow_zero_demolition_remedies` flags isolate all `7` conflicts cleanly with zero silent overrides. |
+| 16-Zone Geometry, Bar Chart & Prakriti (`FR-Z16`, `FR-BAR`) | `HIGH` | Area centroid + magnetic declination, `6.25%` mean, halfway Lines of Balance, and Fire/Air/Water sums are exact closed-form math; pending minor confirmation of `22.5°` literal arc (`OQ-054`) and Prakriti ties (`OQ-051`). |
+| 45-Devta Field Mapping (`FR-D45`) | `HIGH` | All `45` Devtas (`1..45`), roles, and zone spans are completely specified in `BK-02` `p.007`–`p.008` with zero gaps. |
+| 32-Entrance Pada Verdicts (`FR-E32`) | `LOW` | Blocked by `OQ-055` (`BK-02` lacks 24 padas and entrance verdicts for all 8 listed padas); requires `BK-03` before coding verdict logic. |
+| 5-Element Cycle & Balance Remedies (`FR-ELM`, `FR-REM2`) | `MEDIUM` | Element assignments (`16` zones), metal strips (`14` zones), and reversible Devta markers (`1.4–1.6 m`, no nails) are deterministic; blocked on missing element creation/destruction cycle (`OQ-056`), missing `E`/`W` palettes (`OQ-050`), and RGB/hex bounds (`OQ-052`). |
+| Astro-Vastu Cusp & Hit Engine (`FR-Z16`, `FR-REM2`) | `HIGH` | Placidus sidereal Lahiri, sign→zone lookup, `4°` dual-sign orb, `±5°` directed forward hits, combustion orbs, and 12-house room mapping are 100% deterministic (requires local ephemeris integration during implementation). |
+
 ---
 
 ## 8. Traceability Matrix
@@ -1656,3 +1852,17 @@ Verified metrics computed directly by `python scripts/verify_stage1.py` across a
 | `SLOPE_LEVEL` | `FR-BK01-014`, `FR-BK01-020`, `FR-BK01-021`, `FR-BK01-054`, `FR-BK01-061`, `FR-BK01-080`, `FR-BK01-100` | `RULE-BK01-0017`, `RULE-BK01-0018`, `RULE-BK01-0023`, `RULE-BK01-0029`, `RULE-BK01-0030`, `RULE-BK01-0093`, `RULE-BK01-0112`, `RULE-BK01-0147`, `RULE-BK01-0173` | `[BK-01 | p.027]`, `[BK-01 | p.029]`, `[BK-01 | p.032]`, `[BK-01 | p.033]`, `[BK-01 | p.073]`, `[BK-01 | p.084]`, `[BK-01 | p.106]`, `[BK-01 | p.131]` |
 | `SURROUNDINGS` | `FR-BK01-015`, `FR-BK01-022`, `FR-BK01-026`, `FR-BK01-085`, `FR-BK01-091`, `FR-BK01-096` | `RULE-BK01-0019`, `RULE-BK01-0025`, `RULE-BK01-0031`–`RULE-BK01-0039`, `RULE-BK01-0151`, `RULE-BK01-0163`, `RULE-BK01-0164`, `RULE-BK01-0172` | `[BK-01 | p.027]`, `[BK-01 | p.030]`, `[BK-01 | p.034]`, `[BK-01 | p.036]`, `[BK-01 | p.112]`, `[BK-01 | p.113]`, `[BK-01 | p.121]`, `[BK-01 | p.122]`, `[BK-01 | p.130]` |
 | `REMEDY` | `FR-BK01-006`, `FR-BK01-017`, `FR-BK01-028`, `FR-BK01-031`, `FR-BK01-079`, `FR-BK01-087`, `FR-BK01-092`, `FR-BK01-097` | `RULE-BK01-0006`, `RULE-BK01-0021`, `RULE-BK01-0041`, `RULE-BK01-0048`, `RULE-BK01-0141`, `RULE-BK01-0156`, `RULE-BK01-0165`, `RULE-BK01-0166` | `[BK-01 | p.019]`, `[BK-01 | p.027]`, `[BK-01 | p.038]`, `[BK-01 | p.042]`, `[BK-01 | p.101]`, `[BK-01 | p.115]`, `[BK-01 | p.122]`, `[BK-01 | p.126]` |
+
+### 8.2 Stage 2 — BK-02 Traceability Matrix
+
+| Domain | FR IDs | Rule IDs | Conflicts | Source Pages |
+| --- | --- | --- | --- | --- |
+| `ORIENTATION` | `FR-BK02-001`, `FR-BK02-002`, `FR-BK02-009`, `FR-BK02-010` | `RULE-BK02-0001`, `RULE-BK02-0006`, `RULE-BK02-0015`, `RULE-BK02-0017`, `RULE-BK02-0018`, `RULE-BK02-0019`, `RULE-BK02-0020` | `NONE` | `[BK-02 | p.003]`, `[BK-02 | p.005]`, `[BK-02 | p.014]`, `[BK-02 | p.016]`, `[BK-02 | p.032]`, `[BK-02 | p.033]`, `[BK-02 | p.038]` |
+| `BAR_CHART` | `FR-BK02-001`, `FR-BK02-003` | `RULE-BK02-0002`, `RULE-BK02-0003` | `NONE` | `[BK-02 | p.003]`, `[BK-02 | p.004]` |
+| `PRAKRITI` | `FR-BK02-006` | `RULE-BK02-0008` | `NONE` | `[BK-02 | p.006]` |
+| `ZONE_16` | `FR-BK02-004`, `FR-BK02-008`, `FR-BK02-009`, `FR-BK02-011` | `RULE-BK02-0004`, `RULE-BK02-0007`, `RULE-BK02-0013`, `RULE-BK02-0014`, `RULE-BK02-0016`, `RULE-BK02-0021`, `RULE-BK02-0023` | `CONFLICT-006` | `[BK-02 | p.004]`, `[BK-02 | p.006]`, `[BK-02 | p.011]`, `[BK-02 | p.015]`, `[BK-02 | p.065]`, `[BK-02 | p.066]` |
+| `ENTRANCE_32` | `FR-BK02-011` | `RULE-BK02-0022` | `NONE` | `[BK-02 | p.065]` |
+| `DEVTA_45` | `FR-BK02-007` | `RULE-BK02-0009`, `RULE-BK02-0010` | `CONFLICT-006` | `[BK-02 | p.007]`, `[BK-02 | p.008]` |
+| `ROOM_PLACEMENT` | `FR-BK02-001`, `FR-BK02-005`, `FR-BK02-012` | `RULE-BK02-0005`, `RULE-BK02-0025` | `CONFLICT-001`, `CONFLICT-002`, `CONFLICT-003`, `CONFLICT-004`, `CONFLICT-005`, `CONFLICT-007` | `[BK-02 | p.004]`, `[BK-02 | p.077]` |
+| `COLOR` | `FR-BK02-008` | `RULE-BK02-0011` | `CONFLICT-006` | `[BK-02 | p.009]` |
+| `REMEDY` | `FR-BK02-008`, `FR-BK02-012`, `FR-BK02-013` | `RULE-BK02-0012`, `RULE-BK02-0024`, `RULE-BK02-0026`, `RULE-BK02-0027` | `CONFLICT-006` | `[BK-02 | p.010]`, `[BK-02 | p.076]`, `[BK-02 | p.082]` |
