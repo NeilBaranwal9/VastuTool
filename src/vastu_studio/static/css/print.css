@@ -1,24 +1,21 @@
-/* Clean @media print consultant PDF report layout. */
+/* Clean @media print consultant PDF report layout (single or active floor). */
 
 @media print {
   html, body {
     height: auto !important;
     overflow: visible !important;
-    background: #ffffff !important;
+    background: #FFFFFF !important;
     color: #111827 !important;
     font-size: 11px !important;
   }
 
-  .app-shell,
-  .drawer-backdrop {
-    display: none !important;
-  }
+  .app-shell, .drawer-backdrop { display: none !important; }
 
   .print-only {
     display: block !important;
     padding: 18px 22px;
     color: #111827;
-    background: #ffffff;
+    background: #FFFFFF;
   }
 
   .print-header {
@@ -30,23 +27,20 @@
     margin-bottom: 14px;
   }
 
-  .print-header h1 {
-    margin: 0;
-    font-size: 18px;
-  }
+  .print-header h1 { margin: 0; font-size: 18px; }
 
   .print-svg-wrap {
-    border: 1px solid #d1d5db;
+    border: 1px solid #D1D5DB;
     padding: 10px;
     margin: 12px 0;
     text-align: center;
-    background: #f9fafb;
+    background: #F9FAFB;
   }
 
   .print-svg-wrap svg {
     max-width: 100%;
     max-height: 360px;
-    background: #11161f;
+    background: #0D1014;
   }
 
   .print-table {
@@ -55,23 +49,18 @@
     margin: 10px 0 18px;
     font-size: 10px;
   }
-
-  .print-table th,
-  .print-table td {
-    border: 1px solid #d1d5db;
+  .print-table th, .print-table td {
+    border: 1px solid #D1D5DB;
     padding: 4px 6px;
     text-align: left;
     vertical-align: top;
   }
-
-  .print-table th {
-    background: #f3f4f6;
-  }
+  .print-table th { background: #F3F4F6; }
 
   h2 {
     font-size: 13px;
     margin: 14px 0 6px;
-    border-bottom: 1px solid #d1d5db;
+    border-bottom: 1px solid #D1D5DB;
     padding-bottom: 3px;
   }
 }

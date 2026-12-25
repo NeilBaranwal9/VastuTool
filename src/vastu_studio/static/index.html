@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VastuTool Studio — Deterministic Offline Workbench</title>
+  <title>VastuTool Studio — Obsidian Architectural Workbench</title>
   <link rel="stylesheet" href="/static/css/tokens.css">
   <link rel="stylesheet" href="/static/css/layout.css">
   <link rel="stylesheet" href="/static/css/components.css">
@@ -12,82 +12,98 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-          <path d="M12 3v18M3 12h18"></path>
-          <circle cx="12" cy="12" r="3.2"></circle>
-        </svg>
-        <span>VastuTool Studio</span>
-        <span class="brand-sub" id="health-sha">offline</span>
+      <div class="topbar-left">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <path d="M12 3v18M3 12h18"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>VastuTool Studio</span>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Workspace modes">
+          <button class="nav-tab active" data-view="studio" type="button">Studio</button>
+          <button class="nav-tab" data-view="compare" type="button">Compare</button>
+          <button class="nav-tab" data-view="ayadi" type="button">Ayadi</button>
+          <button class="nav-tab" data-view="guide" type="button">Guide</button>
+        </nav>
+
+        <div class="floor-pill" id="floor-switcher" aria-label="Multi-floor switcher">
+          <select id="floor-select" aria-label="Active floor"></select>
+          <button class="floor-pill-btn" id="btn-add-floor" type="button" title="Add floor">+</button>
+        </div>
       </div>
 
-      <nav class="nav-tabs" aria-label="Workspace modes">
-        <button class="nav-tab active" data-view="studio" type="button">Studio</button>
-        <button class="nav-tab" data-view="compare" type="button">Compare</button>
-        <button class="nav-tab" data-view="ayadi" type="button">Ayadi</button>
-        <button class="nav-tab" id="btn-open-settings" type="button">Settings</button>
-      </nav>
-
       <div class="topbar-actions">
-        <button class="btn btn-sm" id="btn-export-input" type="button">Save Input JSON</button>
-        <button class="btn btn-sm" id="btn-export-audit" type="button">Export Audit JSON</button>
-        <button class="btn btn-sm btn-primary" id="btn-print-report" type="button">Print / PDF</button>
+        <button class="btn btn-sm btn-ghost" id="btn-open-settings" type="button">Settings</button>
+        <div class="dropdown">
+          <button class="btn btn-sm" id="btn-export-menu" type="button">Export ▾</button>
+          <div class="dropdown-menu" id="export-dropdown">
+            <button class="dropdown-item" id="btn-save-project" type="button">Save Project (.vastu.json)</button>
+            <button class="dropdown-item" id="btn-export-input" type="button">Save Active Floor Input JSON</button>
+            <button class="dropdown-item" id="btn-export-audit" type="button">Export Audit JSON</button>
+            <button class="dropdown-item" id="btn-print-report" type="button">Print / PDF Report</button>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-accent" id="btn-ai-explain" type="button">AI Explain</button>
       </div>
     </header>
 
-    <!-- Primary 3-Pane Studio Workbench -->
+    <div class="hint-banner hidden" id="first-time-banner">
+      <span><strong>New to VastuTool?</strong> Click <strong>AI Explain</strong> for a plain-English summary of this floor plan, or open <strong>Guide</strong> for the 4-step walkthrough.</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" id="btn-banner-guide" type="button">Open Guide</button>
+        <button class="btn btn-sm btn-ghost" id="btn-banner-dismiss" type="button" aria-label="Dismiss hint">×</button>
+      </div>
+    </div>
+
     <main class="workspace-view active" id="view-studio">
       <div class="studio-grid">
-        <aside class="dock dock-left" id="left-dock" aria-label="Floor-plan builder"></aside>
+        <aside class="dock dock-left" id="left-dock" aria-label="Plan controls"></aside>
 
         <section class="viewport" aria-label="Interactive CAD canvas">
-          <div class="viewport-toolbar">
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="badge badge-accent" id="canvas-north-badge">True North 0.0°</span>
-              <span class="badge badge-neutral" id="canvas-grid-badge">SHAKTI_CHAKRA_EQUAL_ANGLE</span>
-              <span class="badge badge-defect hidden" id="centroid-warning-badge">Centroid outside polygon</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button class="btn btn-sm hidden" id="btn-finish-poly" type="button">Close Polygon</button>
-              <button class="btn btn-sm hidden" id="btn-undo-vertex" type="button">Undo</button>
-              <button class="btn btn-sm" id="btn-fit-view" type="button">Fit View</button>
-            </div>
-          </div>
-
+          <div class="cad-toolbar" id="cad-toolbar" role="toolbar" aria-label="CAD tools"></div>
           <div class="canvas-stage" id="canvas-stage">
             <svg id="cad-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive floor plan and Vastu overlay"></svg>
-            <div class="canvas-hint" id="canvas-hint">Drag to pan · Scroll to zoom · Click room/opening/fixture to edit</div>
-            <div class="selection-bar hidden" id="selection-bar"></div>
+            <div class="canvas-status mono" id="canvas-status">
+              <span id="status-north">N 0.0°</span>
+              <span>·</span>
+              <span id="status-coords">0.00, 0.00</span>
+              <span>·</span>
+              <span id="status-grid">Equal 16</span>
+              <span class="badge badge-defect hidden" id="centroid-warning-badge">Centroid outside</span>
+            </div>
+            <div class="canvas-poly-actions">
+              <button class="btn btn-sm btn-accent hidden" id="btn-finish-poly" type="button">Close Polygon</button>
+              <button class="btn btn-sm hidden" id="btn-cancel-poly" type="button">Cancel</button>
+            </div>
           </div>
         </section>
 
-        <aside class="dock dock-right" id="right-dock" aria-label="Deterministic audit inspector"></aside>
+        <aside class="dock dock-right" id="right-dock" aria-label="Audit inspector and explainer"></aside>
       </div>
     </main>
 
-    <!-- Multi-Tradition Compare Workbench -->
     <main class="workspace-view" id="view-compare">
-      <div class="page-scroll">
-        <div class="page-container" id="compare-root"></div>
-      </div>
+      <div class="page-scroll"><div class="page-container" id="compare-root"></div></div>
     </main>
 
-    <!-- Classical Ayadi Shadvarga Calculator -->
     <main class="workspace-view" id="view-ayadi">
-      <div class="page-scroll">
-        <div class="page-container" id="ayadi-root"></div>
-      </div>
+      <div class="page-scroll"><div class="page-container" id="ayadi-root"></div></div>
+    </main>
+
+    <main class="workspace-view" id="view-guide">
+      <div class="page-scroll"><div class="page-container" id="guide-root"></div></div>
     </main>
   </div>
 
-  <!-- Jagannatha Hora Tradition & ADR Settings Drawer -->
-  <div class="drawer-backdrop" id="settings-drawer" role="dialog" aria-modal="true" aria-label="Tradition and ADR settings">
+  <div class="drawer-backdrop" id="settings-drawer" role="dialog" aria-modal="true" aria-label="Settings">
     <div class="drawer-panel">
       <div class="drawer-header">
         <div>
-          <div style="font-size:14px;font-weight:500;">Tradition &amp; ADR Settings</div>
-          <div style="font-size:11px;color:var(--ink-muted);">Explicit toggles for CONFLICT-001..019 and ADR-001..007</div>
+          <div style="font-size:14px;font-weight:500;">Settings &amp; AI Provider</div>
+          <div style="font-size:11px;color:var(--text-secondary);">CONFLICT-001..019, ADR-001..007, and optional BYOK LLM</div>
         </div>
         <button class="btn btn-sm" id="btn-close-settings" type="button">Close</button>
       </div>
@@ -95,9 +111,7 @@
     </div>
   </div>
 
-  <!-- Dedicated Printable Consultant Report Container -->
   <section class="print-only" id="print-report" aria-hidden="true"></section>
-
   <script type="module" src="/static/js/app.js"></script>
 </body>
 </html>

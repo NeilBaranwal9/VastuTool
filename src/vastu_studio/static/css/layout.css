@@ -1,4 +1,4 @@
-/* Application shell, 3-pane Studio layout, drawer, and secondary views. */
+/* Clean spacious Studio layout: 48px header, floating CAD toolbar, 3-zone grid. */
 
 .app-shell {
   display: flex;
@@ -6,84 +6,172 @@
   height: 100vh;
   width: 100%;
   overflow: hidden;
+  background: var(--bg-app);
 }
 
+/* Slim 48px top header */
 .topbar {
   height: var(--topbar-h);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: 0 var(--space-4);
+  gap: 12px;
+  padding: 0 16px;
   background: var(--bg-panel);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 20;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: -0.01em;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
-.brand-mark {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-}
-
-.brand-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--ink-muted);
-  margin-left: 4px;
-}
+.brand-mark { width: 18px; height: 18px; flex-shrink: 0; }
 
 .nav-tabs {
   display: flex;
   align-items: center;
   gap: 2px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   padding: 3px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
 }
 
 .nav-tab {
   border: none;
   background: transparent;
-  color: var(--ink-secondary);
-  padding: 5px 12px;
+  color: var(--text-secondary);
+  padding: 4px 11px;
   border-radius: var(--radius-sm);
+  font-size: 12px;
   font-weight: 500;
-  transition: background 140ms var(--ease), color 140ms var(--ease);
   white-space: nowrap;
+  transition: background 120ms var(--ease), color 120ms var(--ease);
 }
 
-.nav-tab:hover {
-  color: var(--ink-primary);
-  background: var(--bg-hover);
-}
-
+.nav-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
 .nav-tab.active {
-  background: var(--bg-active);
-  color: var(--ink-primary);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-default);
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   flex-shrink: 0;
 }
 
-/* Main view container */
+/* Floor switcher pill */
+.floor-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.floor-pill select {
+  width: auto;
+  min-width: 112px;
+  max-width: 160px;
+  height: 24px;
+  padding: 0 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.floor-pill-btn {
+  height: 24px;
+  width: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.floor-pill-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* Dropdown menu (Export) */
+.dropdown { position: relative; }
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 35;
+}
+
+.dropdown-menu.open { display: flex; }
+
+.dropdown-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-size: 12px;
+  transition: background 110ms var(--ease);
+}
+
+.dropdown-item:hover { background: var(--bg-hover); }
+
+/* Subtle dismissible first-time beginner banner */
+.hint-banner {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  background: #141923;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.hint-banner strong { color: var(--text-primary); font-weight: 500; }
+
+/* Views */
 .workspace-view {
   display: none;
   flex: 1;
@@ -91,11 +179,9 @@
   overflow: hidden;
 }
 
-.workspace-view.active {
-  display: flex;
-}
+.workspace-view.active { display: flex; }
 
-/* 3-pane Studio workbench */
+/* 3-zone Studio grid (generous center canvas >= 52% at 1440px) */
 .studio-grid {
   display: grid;
   grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
@@ -113,33 +199,10 @@
   min-height: 0;
 }
 
-.dock-left {
-  border-right: 1px solid var(--border);
-}
+.dock-left { border-right: 1px solid var(--border-subtle); }
+.dock-right { border-left: 1px solid var(--border-subtle); }
 
-.dock-right {
-  border-left: 1px solid var(--border);
-}
-
-.dock-section {
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.dock-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ink-muted);
-  letter-spacing: 0.02em;
-}
-
-/* Center CAD viewport */
+/* Center drafting viewport */
 .viewport {
   position: relative;
   display: flex;
@@ -150,24 +213,13 @@
   overflow: hidden;
 }
 
-.viewport-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: 6px var(--space-3);
-  border-bottom: 1px solid var(--border);
-  background: rgba(17, 22, 31, 0.85);
-  flex-shrink: 0;
-}
-
 .canvas-stage {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background-image:
-    radial-gradient(circle, rgba(139, 148, 158, 0.14) 1px, transparent 1px);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -179,57 +231,104 @@
   cursor: grab;
 }
 
-#cad-svg.tool-draw {
-  cursor: crosshair;
-}
+#cad-svg.tool-draw { cursor: crosshair; }
+#cad-svg.panning { cursor: grabbing; }
 
-#cad-svg.panning {
-  cursor: grabbing;
-}
-
-.canvas-hint {
+/* Floating top-center CAD toolbar (Figma / Excalidraw style) */
+.cad-toolbar {
   position: absolute;
-  left: var(--space-3);
-  bottom: var(--space-3);
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(18, 21, 27, 0.94);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  z-index: 12;
+  max-width: calc(100% - 24px);
+  flex-wrap: nowrap;
+}
+
+.cad-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.cad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 110ms var(--ease), color 110ms var(--ease), border-color 110ms var(--ease);
+}
+
+.cad-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.cad-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.cad-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.cad-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Subtle bottom canvas readouts */
+.canvas-status {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 5px 10px;
-  background: rgba(17, 22, 31, 0.92);
-  border: 1px solid var(--border);
+  background: rgba(18, 21, 27, 0.90);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   font-size: 11px;
-  color: var(--ink-secondary);
+  color: var(--text-secondary);
   pointer-events: none;
+  z-index: 10;
 }
 
-.selection-bar {
+.canvas-poly-actions {
   position: absolute;
-  right: var(--space-3);
-  bottom: var(--space-3);
-  width: 248px;
-  max-width: calc(100% - 24px);
-  padding: var(--space-3);
-  background: rgba(17, 22, 31, 0.96);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  right: 12px;
+  bottom: 12px;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  gap: 6px;
+  z-index: 11;
 }
 
-/* Secondary scrollable full-page views (Compare & Ayadi) */
+/* Scrollable full-page views (Compare, Ayadi, Guide) */
 .page-scroll {
   width: 100%;
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: var(--space-5) var(--space-6);
+  padding: 24px;
 }
 
 .page-container {
-  max-width: 1320px;
+  max-width: 1260px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 20px;
 }
 
 .page-header {
@@ -237,85 +336,69 @@
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .page-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
-.page-desc {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: var(--ink-muted);
-}
+.page-desc { margin: 4px 0 0; font-size: 12px; color: var(--text-secondary); }
 
 /* Settings Drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.56);
-  z-index: 40;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 50;
   display: none;
   justify-content: flex-end;
 }
 
-.drawer-backdrop.open {
-  display: flex;
-}
+.drawer-backdrop.open { display: flex; }
 
 .drawer-panel {
   width: 440px;
   max-width: 100vw;
   height: 100vh;
   background: var(--bg-panel);
-  border-left: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-default);
+  box-shadow: var(--shadow-float);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4);
-  border-bottom: 1px solid var(--border);
+  padding: 16px;
+  border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
 
 .drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-4);
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 12px;
 }
 
-.print-only {
-  display: none;
-}
+.print-only { display: none; }
+.hidden { display: none !important; }
 
-/* Compact 1280px adjustments */
+/* Compact desktop 1280px tuning */
 @media (max-width: 1320px) {
-  :root {
-    --left-w: 248px;
-    --right-w: 344px;
-  }
-  .brand-sub {
-    display: none;
-  }
-  .topbar {
-    padding: 0 var(--space-3);
-  }
-}
-
-.hidden {
-  display: none !important;
+  :root { --left-w: 228px; --right-w: 356px; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .cad-btn { padding: 0 6px; font-size: 10px; }
+  .floor-pill select { min-width: 96px; }
 }

@@ -43,17 +43,21 @@ export const api = {
   whatIf: (propertyInput, mutations, engineConfig = null, preset = null) =>
     requestJson("/api/what-if", {
       method: "POST",
-      body: JSON.stringify({
-        property_input: propertyInput,
-        mutations,
-        engine_config: engineConfig,
-        preset,
-      }),
+      body: JSON.stringify({ property_input: propertyInput, mutations, engine_config: engineConfig, preset }),
     }),
-  ayadi: (payload) =>
-    requestJson("/api/ayadi", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }),
+  ayadi: (payload) => requestJson("/api/ayadi", { method: "POST", body: JSON.stringify(payload) }),
   ruleDetail: (ruleId) => requestJson(`/api/rules/${encodeURIComponent(ruleId)}`),
+  explainAudit: (auditReport, focusType = null, focusId = null) =>
+    requestJson("/api/explain", {
+      method: "POST",
+      body: JSON.stringify({ audit_report: auditReport, focus_type: focusType, focus_id: focusId }),
+    }),
+  explainChat: (question, auditReport, llmConfig = null) =>
+    requestJson("/api/explain/chat", {
+      method: "POST",
+      body: JSON.stringify({ question, audit_report: auditReport, llm_config: llmConfig }),
+    }),
+  fetchGlossary: () => requestJson("/api/glossary"),
+  validateProject: (project) =>
+    requestJson("/api/projects/validate", { method: "POST", body: JSON.stringify({ project }) }),
 };

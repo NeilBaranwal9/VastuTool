@@ -1,11 +1,15 @@
-// App bootstrap, live debounced audit loop, tool handlers, and keyboard shortcuts.
+// App bootstrap: multi-floor projects, CAD Undo/Redo/Snap/Ortho, Explain tab, Guide view.
 
 import { api } from "./api.js";
 import { renderAyadi } from "./ayadi.js";
 import { renderBuilder } from "./builder.js";
+import { renderCadToolbar } from "./cad_tools.js";
 import { fitCanvasToPlot, initCanvas, renderCanvas } from "./canvas.js";
 import { renderCompare } from "./compare.js";
-import { exportAuditJson, exportInputJson, printConsultantReport } from "./export.js";
+import { exportAuditJson, exportInputJson, printConsultantReport, saveProjectJson } from "./export.js";
+import { addFloorFromCurrent, initProjectFromSingleFloor, loadProjectEnvelope, renderFloorSwitcher, switchToFloor } from "./floors.js";
+import { renderGuide } from "./guide.js";
+import { pushSnapshot, redoSnapshot, undoSnapshot } from "./history.js";
 import { renderInspector } from "./inspector.js";
 import { closeSettingsDrawer, openSettingsDrawer, renderSettings } from "./settings.js";
 import { state } from "./state.js";
@@ -13,12 +17,25 @@ import { state } from "./state.js";
 let auditTimer = null;
 
 function renderAll() {
+  renderFloorSwitcher(actions);
+  renderCadToolbar(actions);
   renderBuilder(actions);
   renderCanvas();
   renderInspector(actions);
   renderSettings(actions);
   if (state.activeView === "compare") renderCompare(actions);
   if (state.activeView === "ayadi") renderAyadi(actions);
+  if (state.activeView === "guide") renderGuide(actions);
+}
+
+async function refreshExplanation() {
+  if (!state.report) return;
+  try {
+    const f = state.explainFocus;
+    state.explanation = await api.explainAudit(state.report, f?.type || null, f?.id || null);
+  } catch {
+    state.explanation = null;
+  }
 }
 
 async function runLiveAudit() {
@@ -30,6 +47,7 @@ async function runLiveAudit() {
     state.overlay = res.overlay_geometry;
     state.elapsedMs = res.elapsed_ms;
     state.engineConfig = res.report.active_config;
+    await refreshExplanation();
   } catch (err) {
     state.lastError = err.message || "Audit failed";
   }
@@ -43,29 +61,27 @@ function scheduleAudit(delay = 80) {
 
 function switchView(view) {
   state.activeView = view;
-  document.querySelectorAll(".nav-tab[data-view]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.view === view);
-  });
-  document.querySelectorAll(".workspace-view").forEach((el) => {
-    el.classList.toggle("active", el.id === `view-${view}`);
-  });
-  if (view === "studio") {
-    fitCanvasToPlot();
-    renderCanvas();
-  } else if (view === "compare") {
-    renderCompare(actions);
-  } else if (view === "ayadi") {
-    renderAyadi(actions);
-  }
+  document.querySelectorAll(".nav-tab[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+  document.querySelectorAll(".workspace-view").forEach((el) => el.classList.toggle("active", el.id === `view-${view}`));
+  if (view === "studio") { fitCanvasToPlot(); renderCanvas(); }
+  else if (view === "compare") renderCompare(actions);
+  else if (view === "ayadi") renderAyadi(actions);
+  else if (view === "guide") renderGuide(actions);
+}
+
+function commitMutation() {
+  pushSnapshot(state.propertyInput);
+  state.floors[state.activeFloorIdx].property_input = state.propertyInput;
 }
 
 const actions = {
   async loadFixture(name) {
     const res = await api.loadFixture(name);
     state.activeFixtureName = res.name;
-    state.propertyInput = res.property_input;
+    initProjectFromSingleFloor(res.name, res.property_input);
     state.selected = null;
     state.whatIfPreview = null;
+    state.explainFocus = null;
     state.draftVertices = [];
     await runLiveAudit();
     fitCanvasToPlot();
@@ -75,9 +91,9 @@ const actions = {
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      await api.validate(parsed);
-      state.activeFixtureName = file.name.replace(/\.json$/i, "");
-      state.propertyInput = parsed;
+      const res = await api.validateProject(parsed);
+      state.activeFixtureName = file.name.replace(/(\.vastu)?\.json$/i, "");
+      loadProjectEnvelope(res.project);
       state.selected = null;
       await runLiveAudit();
       fitCanvasToPlot();
@@ -87,178 +103,192 @@ const actions = {
       renderInspector(actions);
     }
   },
+  async switchFloor(idx) {
+    if (!switchToFloor(idx)) return;
+    state.explainFocus = null;
+    await runLiveAudit();
+    fitCanvasToPlot();
+    renderCanvas();
+  },
+  async addFloor() {
+    addFloorFromCurrent();
+    state.explainFocus = null;
+    await runLiveAudit();
+    fitCanvasToPlot();
+    renderCanvas();
+  },
   uploadBlueprint(file) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      state.blueprint.dataUrl = reader.result;
-      renderBuilder(actions);
-      renderCanvas();
-    };
+    reader.onload = () => { state.blueprint.dataUrl = reader.result; renderBuilder(actions); renderCanvas(); };
     reader.readAsDataURL(file);
   },
-  setBlueprintOpacity(val) {
-    state.blueprint.opacity = val;
-    renderCanvas();
+  setBlueprintOpacity(val) { state.blueprint.opacity = val; renderCanvas(); },
+  clearBlueprint() { state.blueprint.dataUrl = null; renderBuilder(actions); renderCanvas(); },
+  setTool(tool) { state.tool = tool; state.draftVertices = []; renderCadToolbar(actions); renderBuilder(actions); renderCanvas(); },
+  toggleSnap() { state.snapEnabled = !state.snapEnabled; renderCadToolbar(actions); },
+  toggleOrtho() { state.orthoEnabled = !state.orthoEnabled; renderCadToolbar(actions); },
+  fitView() { fitCanvasToPlot(); renderCanvas(); },
+  async undo() {
+    const prev = undoSnapshot(state.propertyInput);
+    if (!prev) return;
+    state.floors[state.activeFloorIdx].property_input = prev;
+    state.propertyInput = prev;
+    await runLiveAudit();
   },
-  toggleBlueprintLock() {
-    state.blueprint.locked = !state.blueprint.locked;
-    renderBuilder(actions);
+  async redo() {
+    const next = redoSnapshot(state.propertyInput);
+    if (!next) return;
+    state.floors[state.activeFloorIdx].property_input = next;
+    state.propertyInput = next;
+    await runLiveAudit();
   },
-  clearBlueprint() {
-    state.blueprint.dataUrl = null;
-    renderBuilder(actions);
-    renderCanvas();
-  },
-  setTool(tool) {
-    state.tool = tool;
-    state.draftVertices = [];
-    renderBuilder(actions);
-    renderCanvas();
-  },
-  toggleOverlay(key, checked) {
-    state.overlays[key] = checked;
-    renderCanvas();
-  },
+  toggleOverlay(key, checked) { state.overlays[key] = checked; renderCanvas(); },
   setNorthAngle(deg) {
-    const norm = ((Number(deg) || 0) % 360 + 360) % 360;
-    state.propertyInput.orientation.north_angle_deg = Number(norm.toFixed(2));
+    commitMutation();
+    state.propertyInput.orientation.north_angle_deg = Number((((Number(deg) || 0) % 360) + 360) % 360);
     renderBuilder(actions);
     scheduleAudit(60);
   },
-  setDeclination(deg) {
-    state.propertyInput.orientation.magnetic_declination_deg = Number(deg) || 0;
-    scheduleAudit(60);
+  setDeclination(deg) { commitMutation(); state.propertyInput.orientation.magnetic_declination_deg = Number(deg) || 0; scheduleAudit(60); },
+  selectEntity(sel) { state.selected = sel; renderBuilder(actions); renderCanvas(); },
+  async deleteSelected() {
+    if (!state.selected) return;
+    commitMutation();
+    const key = state.selected.kind === "room" ? "rooms" : state.selected.kind === "opening" ? "openings" : "fixtures";
+    state.propertyInput[key] = (state.propertyInput[key] || []).filter((x) => x.id !== state.selected.id);
+    state.selected = null;
+    await runLiveAudit();
   },
-  openSettings() {
-    renderSettings(actions);
-    openSettingsDrawer();
+  async editRoomColor(roomId, color) {
+    commitMutation();
+    const room = (state.propertyInput.rooms || []).find((r) => r.id === roomId);
+    if (room) room.wall_colors = [color];
+    await runLiveAudit();
   },
   async selectPreset(preset) {
-    if (preset === "CUSTOM") {
-      state.engineConfig = { ...state.engineConfig, preset: "CUSTOM" };
-    } else if (state.presets[preset]) {
-      state.engineConfig = { ...state.presets[preset] };
-    }
+    if (preset === "CUSTOM") state.engineConfig = { ...state.engineConfig, preset: "CUSTOM" };
+    else if (state.presets[preset]) state.engineConfig = { ...state.presets[preset] };
     await runLiveAudit();
   },
   async updateConfigField(key, value) {
     state.engineConfig = { ...state.engineConfig, [key]: value };
-    if (key === "hasta_standard" && value === "CUSTOM_CM" && !state.engineConfig.custom_hasta_cm) {
-      state.engineConfig.custom_hasta_cm = 48.0;
-    }
+    if (key === "hasta_standard" && value === "CUSTOM_CM" && !state.engineConfig.custom_hasta_cm) state.engineConfig.custom_hasta_cm = 48.0;
     await runLiveAudit();
   },
-  setInspectorTab(tab) {
-    state.inspectorTab = tab;
+  setInspectorTab(tab) { state.inspectorTab = tab; renderInspector(actions); },
+  setVerdictFilter(key, value) { state.verdictFilter[key] = value; renderInspector(actions); },
+  toggleRuleExpand(id) {
+    if (state.expandedRules.has(id)) state.expandedRules.delete(id);
+    else state.expandedRules.add(id);
     renderInspector(actions);
   },
-  setVerdictFilter(key, value) {
-    state.verdictFilter[key] = value;
+  async explainFocus(type, id) {
+    switchView("studio");
+    state.inspectorTab = "explain";
+    state.explainFocus = type ? { type, id } : null;
+    await refreshExplanation();
     renderInspector(actions);
   },
-  toggleRuleExpand(ruleId) {
-    if (state.expandedRules.has(ruleId)) state.expandedRules.delete(ruleId);
-    else state.expandedRules.add(ruleId);
+  refreshExplainUi() { renderInspector(actions); },
+  async askExplainer(question) {
+    if (!state.report) return;
+    state.chatLog.push({ role: "user", text: question });
     renderInspector(actions);
+    const llmCfg = state.llmConfig.base_url?.trim() ? state.llmConfig : null;
+    const res = await api.explainChat(question, state.report, llmCfg);
+    state.chatLog.push({ role: "assistant", text: res.answer, mode: res.mode, cited_rule_ids: res.cited_rule_ids || [], notice: res.notice });
+    renderInspector(actions);
+    const body = document.querySelector("#right-dock .inspector-body");
+    if (body) body.scrollTop = body.scrollHeight;
   },
   async previewColorWhatIf(roomId, color) {
-    const muts = [{ op: "set_room_color", room_id: roomId, slot: "wall_colors", value: [color] }];
-    const delta = await api.whatIf(state.propertyInput, muts, state.engineConfig);
-    state.whatIfPreview = { roomId, slot: "wall_colors", value: color, delta };
+    const delta = await api.whatIf(state.propertyInput, [{ op: "set_room_color", room_id: roomId, slot: "wall_colors", value: [color] }], state.engineConfig);
+    state.whatIfPreview = { roomId, value: color, delta };
     renderInspector(actions);
   },
   async applyWhatIfPreview() {
     if (!state.whatIfPreview) return;
-    const { roomId, value } = state.whatIfPreview;
-    const room = (state.propertyInput.rooms || []).find((r) => r.id === roomId);
-    if (room) room.wall_colors = [value];
+    commitMutation();
+    const room = (state.propertyInput.rooms || []).find((r) => r.id === state.whatIfPreview.roomId);
+    if (room) room.wall_colors = [state.whatIfPreview.value];
     state.whatIfPreview = null;
     await runLiveAudit();
   },
-  revertWhatIfPreview() {
-    state.whatIfPreview = null;
-    renderInspector(actions);
-  },
-  async runCompare() {
-    if (state.comparePresets.length < 2) return;
-    state.compareResult = await api.compare(state.propertyInput, state.comparePresets);
-    renderCompare(actions);
-  },
+  revertWhatIfPreview() { state.whatIfPreview = null; renderInspector(actions); },
+  async runCompare() { if (state.comparePresets.length >= 2) { state.compareResult = await api.compare(state.propertyInput, state.comparePresets); renderCompare(actions); } },
   syncAyadiFromPlot() {
     const pl = state.propertyInput?.plot;
     if (!pl) return;
-    state.ayadiForm.length = pl.length || 10;
-    state.ayadiForm.width = pl.width || 10;
-    state.ayadiForm.unit = pl.unit || "FEET";
-    state.ayadiForm.height = pl.height || "";
-    state.ayadiForm.thickness = pl.thickness || "";
+    Object.assign(state.ayadiForm, { length: pl.length || 10, width: pl.width || 10, unit: pl.unit || "FEET", height: pl.height || "", thickness: pl.thickness || "" });
     renderAyadi(actions);
   },
   async runAyadi() {
     const f = state.ayadiForm;
-    const payload = {
-      length: Number(f.length),
-      width: Number(f.width),
-      unit: f.unit,
-      hasta_standard: f.hasta_standard,
-      custom_hasta_cm: f.hasta_standard === "CUSTOM_CM" ? Number(f.custom_hasta_cm) : null,
-      ayadi_c_parameter: f.ayadi_c_parameter,
-      ayadi_variant: f.ayadi_variant,
-      height: f.height === "" ? null : Number(f.height),
-      thickness: f.thickness === "" ? null : Number(f.thickness),
-    };
-    state.ayadiResult = await api.ayadi(payload);
+    state.ayadiResult = await api.ayadi({
+      length: Number(f.length), width: Number(f.width), unit: f.unit,
+      hasta_standard: f.hasta_standard, custom_hasta_cm: f.hasta_standard === "CUSTOM_CM" ? Number(f.custom_hasta_cm) : null,
+      ayadi_c_parameter: f.ayadi_c_parameter, ayadi_variant: f.ayadi_variant,
+      height: f.height === "" ? null : Number(f.height), thickness: f.thickness === "" ? null : Number(f.thickness),
+    });
     renderAyadi(actions);
   },
+  launchSampleFromGuide() { switchView("studio"); actions.loadFixture("square_10x10_north0"); },
 };
 
-function wireCanvasCallbacks() {
+function bindGlobalUi() {
+  document.querySelectorAll(".nav-tab[data-view]").forEach((b) => { b.onclick = () => switchView(b.dataset.view); });
+  document.getElementById("btn-add-floor").onclick = () => actions.addFloor();
+  document.getElementById("btn-open-settings").onclick = () => { renderSettings(actions); openSettingsDrawer(); };
+  document.getElementById("btn-close-settings").onclick = closeSettingsDrawer;
+  document.getElementById("settings-drawer").addEventListener("click", (e) => { if (e.target.id === "settings-drawer") closeSettingsDrawer(); });
+  document.getElementById("btn-ai-explain").onclick = () => actions.explainFocus(null, null);
+
+  const expMenu = document.getElementById("export-dropdown");
+  document.getElementById("btn-export-menu").onclick = (e) => { e.stopPropagation(); expMenu.classList.toggle("open"); };
+  window.addEventListener("click", () => expMenu.classList.remove("open"));
+  document.getElementById("btn-save-project").onclick = saveProjectJson;
+  document.getElementById("btn-export-input").onclick = exportInputJson;
+  document.getElementById("btn-export-audit").onclick = exportAuditJson;
+  document.getElementById("btn-print-report").onclick = printConsultantReport;
+
+  document.getElementById("btn-finish-poly").onclick = () => { if (state.draftVertices.length >= 3) document.getElementById("cad-svg").dispatchEvent(new MouseEvent("dblclick")); };
+  document.getElementById("btn-cancel-poly").onclick = () => { state.draftVertices = []; renderCanvas(); };
+
+  const banner = document.getElementById("first-time-banner");
+  if (!localStorage.getItem("vastu_hint_dismissed")) banner.classList.remove("hidden");
+  document.getElementById("btn-banner-guide").onclick = () => switchView("guide");
+  document.getElementById("btn-banner-dismiss").onclick = () => { localStorage.setItem("vastu_hint_dismissed", "1"); banner.classList.add("hidden"); };
+
+  window.addEventListener("keydown", (e) => {
+    const inInput = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+    if (e.key === "Shift") state.shiftHeld = true;
+    if (e.key === "Escape") { closeSettingsDrawer(); state.draftVertices = []; renderCanvas(); }
+    if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? actions.redo() : actions.undo(); }
+    else if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); actions.redo(); }
+    else if (!inInput && e.key.toLowerCase() === "g") { actions.toggleSnap(); }
+    else if (!inInput && e.key.toLowerCase() === "f") { actions.fitView(); }
+  });
+  window.addEventListener("keyup", (e) => { if (e.key === "Shift") state.shiftHeld = false; });
+}
+
+function wireCanvas() {
   initCanvas({
-    onSelect(sel) {
-      state.selected = sel;
-      renderCanvas();
-    },
-    async onDeleteSelected() {
-      if (!state.selected) return;
-      const { kind, id } = state.selected;
-      const key = kind === "room" ? "rooms" : kind === "opening" ? "openings" : "fixtures";
-      state.propertyInput[key] = (state.propertyInput[key] || []).filter((x) => x.id !== id);
-      state.selected = null;
-      await runLiveAudit();
-    },
-    async onEditRoomColor(roomId, color) {
-      const room = (state.propertyInput.rooms || []).find((r) => r.id === roomId);
-      if (room) room.wall_colors = [color];
-      await runLiveAudit();
-    },
+    onSelect: (sel) => actions.selectEntity(sel),
+    onBeforeMutate: () => commitMutation(),
+    onVertexDragEnd: () => runLiveAudit(),
     async onCanvasClick(pt) {
-      if (state.tool === "plot" || state.tool === "room") {
-        state.draftVertices.push(pt);
-        renderCanvas();
-      } else if (state.tool === "opening") {
-        const id = `op_${Date.now().toString(36)}`;
-        state.propertyInput.openings = state.propertyInput.openings || [];
-        state.propertyInput.openings.push({ id, kind: "DOOR", is_main_entrance: false, midpoint_xy: pt });
-        await runLiveAudit();
-      } else if (state.tool === "fixture") {
-        const id = `fx_${Date.now().toString(36)}`;
-        state.propertyInput.fixtures = state.propertyInput.fixtures || [];
-        state.propertyInput.fixtures.push({ id, type: state.drawFixtureType, position_xy: pt });
-        await runLiveAudit();
-      }
+      if (state.tool === "plot" || state.tool === "room") { state.draftVertices.push(pt); renderCanvas(); }
+      else if (state.tool === "opening") { commitMutation(); state.propertyInput.openings = [...(state.propertyInput.openings || []), { id: `op_${Date.now().toString(36)}`, kind: "DOOR", is_main_entrance: false, midpoint_xy: pt }]; await runLiveAudit(); }
+      else if (state.tool === "fixture") { commitMutation(); state.propertyInput.fixtures = [...(state.propertyInput.fixtures || []), { id: `fx_${Date.now().toString(36)}`, type: state.drawFixtureType, position_xy: pt }]; await runLiveAudit(); }
     },
     async onFinishPolygon() {
       if (state.draftVertices.length < 3) return;
-      if (state.tool === "plot") {
-        state.propertyInput.plot.polygon_vertices = state.draftVertices.slice();
-      } else if (state.tool === "room") {
-        const id = `r_${Date.now().toString(36)}`;
+      commitMutation();
+      if (state.tool === "plot") state.propertyInput.plot.polygon_vertices = state.draftVertices.slice();
+      else {
         state.propertyInput.rooms = state.propertyInput.rooms || [];
-        state.propertyInput.rooms.push({
-          id, name: state.drawRoomType, type: state.drawRoomType,
-          polygon_vertices: state.draftVertices.slice(), wall_colors: [state.drawRoomColor],
-        });
+        state.propertyInput.rooms.push({ id: `r_${Date.now().toString(36)}`, name: state.drawRoomType, type: state.drawRoomType, polygon_vertices: state.draftVertices.slice(), wall_colors: [state.drawRoomColor] });
       }
       state.draftVertices = [];
       state.tool = "select";
@@ -268,48 +298,18 @@ function wireCanvasCallbacks() {
 }
 
 async function bootstrap() {
-  document.querySelectorAll(".nav-tab[data-view]").forEach((b) => {
-    b.onclick = () => switchView(b.dataset.view);
-  });
-  document.getElementById("btn-open-settings").onclick = () => actions.openSettings();
-  document.getElementById("btn-close-settings").onclick = () => closeSettingsDrawer();
-  document.getElementById("settings-drawer").addEventListener("click", (e) => {
-    if (e.target.id === "settings-drawer") closeSettingsDrawer();
-  });
-  document.getElementById("btn-fit-view").onclick = () => { fitCanvasToPlot(); renderCanvas(); };
-  document.getElementById("btn-finish-poly").onclick = () => {
-    if (state.draftVertices.length >= 3) {
-      document.getElementById("cad-svg").dispatchEvent(new MouseEvent("dblclick"));
-    }
-  };
-  document.getElementById("btn-undo-vertex").onclick = () => { state.draftVertices.pop(); renderCanvas(); };
-  document.getElementById("btn-export-input").onclick = exportInputJson;
-  document.getElementById("btn-export-audit").onclick = exportAuditJson;
-  document.getElementById("btn-print-report").onclick = printConsultantReport;
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeSettingsDrawer();
-      if (state.draftVertices.length) { state.draftVertices = []; renderCanvas(); }
-    } else if (e.key === "f" && document.activeElement.tagName !== "INPUT") {
-      fitCanvasToPlot();
-      renderCanvas();
-    }
-  });
-
-  wireCanvasCallbacks();
-
-  const [health, presetData, fixData] = await Promise.all([api.health(), api.presets(), api.listFixtures()]);
+  bindGlobalUi();
+  wireCanvas();
+  const [health, presetData, fixData, glossData] = await Promise.all([
+    api.health(), api.presets(), api.listFixtures(), api.fetchGlossary(),
+  ]);
   state.health = health;
   state.presets = presetData.presets;
   state.schemaMeta = presetData.schema_metadata;
   state.fixtures = fixData.fixtures;
+  state.glossary = glossData.terms || [];
   state.engineConfig = { ...state.presets.MODERN_16ZONE_DEFAULT };
-  document.getElementById("health-sha").textContent = `${health.rules_count} rules · sha ${health.rules_registry_sha256.slice(0, 8)}`;
   await actions.loadFixture("square_10x10_north0");
 }
 
-bootstrap().catch((err) => {
-  state.lastError = `Bootstrap failed: ${err.message}`;
-  renderInspector(actions);
-});
+bootstrap().catch((err) => { state.lastError = `Bootstrap failed: ${err.message}`; renderInspector(actions); });

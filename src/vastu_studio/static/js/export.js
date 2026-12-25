@@ -1,5 +1,6 @@
-// Export JSON downloads and clean printable consultant PDF report builder.
+// Export actions: Save .vastu.json project, active floor JSON, Audit JSON, and Print/PDF report.
 
+import { buildProjectEnvelope } from "./floors.js";
 import { escapeHtml, state } from "./state.js";
 
 function downloadJson(filename, obj) {
@@ -14,14 +15,19 @@ function downloadJson(filename, obj) {
   URL.revokeObjectURL(url);
 }
 
+export function saveProjectJson() {
+  if (!state.floors.length) return;
+  downloadJson(`${state.activeFixtureName || "vastutool"}.vastu.json`, buildProjectEnvelope());
+}
+
 export function exportInputJson() {
   if (!state.propertyInput) return;
-  downloadJson(`${state.activeFixtureName || "property"}_input.json`, state.propertyInput);
+  downloadJson(`${state.activeFixtureName || "floor"}_input.json`, state.propertyInput);
 }
 
 export function exportAuditJson() {
   if (!state.report) return;
-  downloadJson(`${state.activeFixtureName || "property"}_audit_report.json`, state.report);
+  downloadJson(`${state.activeFixtureName || "floor"}_audit_report.json`, state.report);
 }
 
 export function printConsultantReport() {
@@ -29,11 +35,10 @@ export function printConsultantReport() {
   if (!rep) return;
   const host = document.getElementById("print-report");
   const svgClone = document.getElementById("cad-svg")?.cloneNode(true);
-  if (svgClone) {
-    svgClone.removeAttribute("id");
-  }
+  if (svgClone) svgClone.removeAttribute("id");
   const m = rep.summary_metrics;
   const cfg = rep.active_config;
+  const flLabel = state.floors[state.activeFloorIdx]?.label || "Ground Floor";
 
   const colorRows = (rep.room_color_recommendations || []).map((r) => `
     <tr>
@@ -53,27 +58,24 @@ export function printConsultantReport() {
       <td>${escapeHtml((r.rule_citations || []).join(" "))}</td>
     </tr>`).join("");
 
-  const verdictRows = (rep.rule_verdicts || [])
-    .filter((v) => v.status !== "NOT_APPLICABLE")
-    .slice(0, 80)
-    .map((v) => `
-      <tr>
-        <td>${escapeHtml(v.rule_id)}</td>
-        <td>${escapeHtml(v.status)}</td>
-        <td>${escapeHtml(v.severity)}</td>
-        <td>${escapeHtml(v.effect_summary)}</td>
-        <td>${escapeHtml(v.citation)}</td>
-      </tr>`).join("");
+  const verdictRows = (rep.rule_verdicts || []).filter((v) => v.status !== "NOT_APPLICABLE").slice(0, 80).map((v) => `
+    <tr>
+      <td>${escapeHtml(v.rule_id)}</td>
+      <td>${escapeHtml(v.status)}</td>
+      <td>${escapeHtml(v.severity)}</td>
+      <td>${escapeHtml(v.effect_summary)}</td>
+      <td>${escapeHtml(v.citation)}</td>
+    </tr>`).join("");
 
   host.innerHTML = `
     <div class="print-header">
       <div>
         <h1>VastuTool Deterministic Audit Report</h1>
-        <div>Plan: ${escapeHtml(state.activeFixtureName)} · Preset: ${escapeHtml(cfg.preset)} · Profile: ${escapeHtml(cfg.tradition_profile)}</div>
+        <div>Project: ${escapeHtml(state.projectName)} · Floor: ${escapeHtml(flLabel)} (${state.floors.length} total) · Preset: ${escapeHtml(cfg.preset)}</div>
       </div>
       <div class="mono">SHA: ${escapeHtml(rep.rules_registry_sha256.slice(0, 12))}</div>
     </div>
-    <p>Balance: <strong>${escapeHtml(m.balance_verdict)}</strong> | Merit: ${m.merit_count} | Demerit: ${m.demerit_count} | Critical: ${m.severity_counts.CRITICAL} | High: ${m.severity_counts.HIGH} | Medium: ${m.severity_counts.MEDIUM}</p>
+    <p>Balance: <strong>${escapeHtml(m.balance_verdict)}</strong> | Merit: ${m.merit_count} | Demerit: ${m.demerit_count} | Crit: ${m.severity_counts.CRITICAL} | High: ${m.severity_counts.HIGH} | Med: ${m.severity_counts.MEDIUM}</p>
     <p class="mono">Gridding: ${escapeHtml(cfg.gridding_method)} | Anchor: ${escapeHtml(cfg.north_anchor_mode)} | Colors: ${escapeHtml(cfg.color_precedence_mode)} | Well: ${escapeHtml(cfg.well_authority)} | Hasta: ${escapeHtml(cfg.hasta_standard)} | c: ${escapeHtml(cfg.ayadi_c_parameter)}</p>
     <div class="print-svg-wrap" id="print-svg-slot"></div>
     <h2>Room Color Recommendations</h2>

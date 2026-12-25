@@ -42,3 +42,25 @@ class AyadiRequest(BaseModel):
     tithi_pournima_mode: str = "MOD_30_TABLE"
     height: Optional[float] = Field(default=None, gt=0)
     thickness: Optional[float] = Field(default=None, gt=0)
+
+
+class ExplainRequest(BaseModel):
+    audit_report: Dict[str, Any]
+    focus_type: Optional[str] = None
+    focus_id: Optional[str] = None
+
+
+class LLMConfigModel(BaseModel):
+    base_url: Optional[str] = None
+    api_key: Optional[str] = None
+    model: Optional[str] = None
+
+
+class ExplainChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=1200)
+    audit_report: Dict[str, Any]
+    llm_config: Optional[LLMConfigModel] = None
+
+
+class ProjectValidateRequest(BaseModel):
+    project: Dict[str, Any]

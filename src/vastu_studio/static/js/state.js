@@ -1,24 +1,11 @@
-// Single source of truth state store for VastuTool Studio.
+// Single source of truth state store (supports multi-floor projects, CAD flags, explainer).
 
 export const COLOR_SWATCHES = {
-  RED: "#dc2626",
-  ORANGE: "#ea580c",
-  YELLOW: "#eab308",
-  GREEN: "#16a34a",
-  BLUE: "#2563eb",
-  INDIGO: "#4f46e5",
-  VIOLET: "#7c3aed",
-  WHITE: "#f8fafc",
-  CREAM: "#f5e6c8",
-  OFF_WHITE: "#e5e7eb",
-  BLACK: "#111827",
-  GREY: "#6b7280",
-  BROWN: "#92400e",
-  PINK: "#ec4899",
-  METALLIC_GOLD: "#ca8a04",
-  METALLIC_SILVER: "#cbd5e1",
-  METALLIC_COPPER: "#b45309",
-  OTHER: "#64748b",
+  RED: "#dc2626", ORANGE: "#ea580c", YELLOW: "#eab308", GREEN: "#16a34a",
+  BLUE: "#2563eb", INDIGO: "#4f46e5", VIOLET: "#7c3aed", WHITE: "#f8fafc",
+  CREAM: "#f5e6c8", OFF_WHITE: "#e5e7eb", BLACK: "#111827", GREY: "#6b7280",
+  BROWN: "#92400e", PINK: "#ec4899", METALLIC_GOLD: "#ca8a04",
+  METALLIC_SILVER: "#cbd5e1", METALLIC_COPPER: "#b45309", OTHER: "#64748b",
 };
 
 export const ROOM_TYPES = [
@@ -39,19 +26,27 @@ export const state = {
   fixtures: [],
   activeFixtureName: "square_10x10_north0",
   activeView: "studio",
-  inspectorTab: "verdicts",
-  propertyInput: null,
+  inspectorTab: "explain",
+  projectName: "VastuTool Project",
+  floors: [], // [{ id, label, floor_number, property_input }]
+  activeFloorIdx: 0,
+  propertyInput: null, // always points to active floor's property_input
   engineConfig: null,
   report: null,
   overlay: null,
   elapsedMs: 0,
   lastError: null,
   tool: "select",
+  snapEnabled: true,
+  snapStep: 0.5,
+  orthoEnabled: false,
+  shiftHeld: false,
   drawRoomType: "BEDROOM",
   drawRoomColor: "CREAM",
   drawFixtureType: "STOVE",
   draftVertices: [],
-  selected: null, // { kind: "room" | "opening" | "fixture", id }
+  cursorPlanPt: [0, 0],
+  selected: null,
   overlays: {
     shaktiChakra: true,
     padas32: true,
@@ -60,47 +55,37 @@ export const state = {
     devtas45: false,
     roomLabels: true,
   },
-  blueprint: {
-    dataUrl: null,
-    opacity: 0.45,
-    scalePxPerUnit: 1,
-    locked: false,
+  accordions: {
+    plan: true,
+    compass: false,
+    overlays: true,
   },
-  verdictFilter: {
-    status: "ALL",
-    severity: "ALL",
-    book: "ALL",
-    search: "",
-  },
+  blueprint: { dataUrl: null, opacity: 0.4, locked: false },
+  verdictFilter: { status: "ALL", severity: "ALL", book: "ALL", search: "" },
   expandedRules: new Set(),
-  whatIfPreview: null, // { roomId, slot, value, delta }
+  whatIfPreview: null,
+  explanation: null,
+  explainFocus: null, // { type, id }
+  chatLog: [], // [{ role, text, mode, cited_rule_ids, notice }]
+  llmConfig: { base_url: "", model: "llama3.2", api_key: "" },
+  glossary: [],
+  glossaryQuery: "",
   comparePresets: ["MODERN_16ZONE_DEFAULT", "CLASSICAL_NIRANJAN_BABU"],
   compareResult: null,
   ayadiForm: {
-    length: 40,
-    width: 30,
-    height: "",
-    thickness: "",
-    unit: "FEET",
-    hasta_standard: "ACHARYA_18IN",
-    custom_hasta_cm: 48,
-    ayadi_c_parameter: "CIRCUMFERENCE",
-    ayadi_variant: "MANASARA",
+    length: 40, width: 30, height: "", thickness: "", unit: "FEET",
+    hasta_standard: "ACHARYA_18IN", custom_hasta_cm: 48,
+    ayadi_c_parameter: "CIRCUMFERENCE", ayadi_variant: "MANASARA",
   },
   ayadiResult: null,
 };
 
-const listeners = new Set();
-
-export function subscribe(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
-}
-
-export function notify(reason = "state") {
-  for (const fn of listeners) {
-    fn(reason, state);
+export function syncActiveFloorPointer() {
+  if (!state.floors.length) return;
+  if (state.activeFloorIdx < 0 || state.activeFloorIdx >= state.floors.length) {
+    state.activeFloorIdx = 0;
   }
+  state.propertyInput = state.floors[state.activeFloorIdx].property_input;
 }
 
 export function escapeHtml(val) {

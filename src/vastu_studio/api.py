@@ -21,11 +21,16 @@ from vastu_core.registry import load_registry
 from vastu_core.simulator import run_what_if
 from vastu_core.validation import SchemaValidationError, validate_property_input
 
+from .explainer import answer_question, explain_audit_offline, load_glossary
 from .fixtures_loader import list_fixtures, load_fixture
+from .projects import validate_project_envelope
 from .schemas_api import (
     AuditRequest,
     AyadiRequest,
     CompareRequest,
+    ExplainChatRequest,
+    ExplainRequest,
+    ProjectValidateRequest,
     ValidateRequest,
     WhatIfRequest,
 )
@@ -134,6 +139,11 @@ def _register_meta_routes(app: FastAPI) -> None:
             raise HTTPException(status_code=404, detail=f"Rule not found: {rule_id}")
         return dict(reg.get(rule_id))
 
+    @app.get("/api/glossary")
+    def api_glossary() -> Dict[str, Any]:
+        terms = load_glossary()
+        return {"count": len(terms), "terms": terms}
+
 
 def _register_compute_routes(app: FastAPI) -> None:
     @app.post("/api/validate")
@@ -185,6 +195,19 @@ def _register_compute_routes(app: FastAPI) -> None:
             height=req.height, thickness=req.thickness,
         )
         return {"primary": primary, "comparison": {"ACHARYA_18IN": ach_cmp, "MAYAMATA_72CM": may_cmp}}
+
+    @app.post("/api/explain")
+    def api_explain(req: ExplainRequest) -> Dict[str, Any]:
+        return explain_audit_offline(req.audit_report, req.focus_type, req.focus_id)
+
+    @app.post("/api/explain/chat")
+    def api_explain_chat(req: ExplainChatRequest) -> Dict[str, Any]:
+        llm_dict = req.llm_config.model_dump() if req.llm_config is not None else None
+        return answer_question(req.question, req.audit_report, llm_dict)
+
+    @app.post("/api/projects/validate")
+    def api_projects_validate(req: ProjectValidateRequest) -> Dict[str, Any]:
+        return validate_project_envelope(req.project)
 
 
 def create_app() -> FastAPI:
