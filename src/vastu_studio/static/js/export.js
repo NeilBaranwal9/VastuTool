@@ -1,27 +1,36 @@
 // Export actions: .vastu.json project, active floor JSON, audit JSON, and white-paper Print/PDF.
 
 import { getSwatchMeta } from "./color_swatches.js";
-import { escapeHtml, replaceHtml } from "./dom.js";
+import { el, mount } from "./dom.js";
 import { buildProjectEnvelope } from "./floors.js";
 import { state } from "./state.js";
 
 function downloadJson(filename, obj) {
   const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
+  const a = el("a", { href: url, download: filename });
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
 }
 
-function fmtSwatches(list) {
-  return (list || []).map((c) => {
+function swatchCellEl(list) {
+  const items = list || [];
+  if (!items.length) return el("td", { text: "None" });
+  const nodes = [];
+  items.forEach((c, idx) => {
     const m = getSwatchMeta(c);
-    return `<span class="print-swatch" style="background:${m.hex};"></span>${escapeHtml(m.name)} (${escapeHtml(m.hex)})`;
-  }).join(", ") || "None";
+    if (idx > 0) nodes.push(", ");
+    nodes.push(el("span", { class: "print-swatch", style: `background:${m.hex};` }), `${m.name} (${m.hex})`);
+  });
+  return el("td", {}, nodes);
+}
+
+function printTableEl(headers, rows) {
+  return el("table", { class: "print-table" },
+    el("thead", {}, el("tr", {}, headers.map((h) => el("th", { text: h })))),
+    el("tbody", {}, rows));
 }
 
 export function saveProjectJson() {
@@ -36,38 +45,53 @@ export function exportAuditJson() {
   if (state.report) downloadJson(`${state.activeFixtureName || "floor"}_audit_report.json`, state.report);
 }
 
+function printSummaryNodes(rep) {
+  const m = rep.summary_metrics;
+  const cfg = rep.active_config;
+  const flLabel = state.floors[state.activeFloorIdx]?.label || "Ground Floor";
+  return [
+    el("div", { class: "print-header" },
+      el("div", {}, el("h1", { text: "VastuTool Deterministic Audit Report" }), el("div", { text: `Project: ${state.projectName} | Floor: ${flLabel} (${state.floors.length} total) | Preset: ${cfg.preset}` })),
+      el("div", { class: "mono", text: `SHA: ${rep.rules_registry_sha256.slice(0, 12)}` })),
+    el("p", {}, "Balance: ", el("strong", { text: m.balance_verdict }), ` | Merit: ${m.merit_count} | Demerit: ${m.demerit_count} | Crit: ${m.severity_counts.CRITICAL} | High: ${m.severity_counts.HIGH} | Med: ${m.severity_counts.MEDIUM}`),
+    el("p", { class: "mono", text: `Gridding: ${cfg.gridding_method} | Anchor: ${cfg.north_anchor_mode} | Colors: ${cfg.color_precedence_mode} | Well: ${cfg.well_authority} | Hasta: ${cfg.hasta_standard}` }),
+  ];
+}
+
+function printColorRows(rep) {
+  return (rep.room_color_recommendations || []).map((r) => el("tr", {},
+    el("td", { text: r.room_id }), el("td", { text: `${r.zone_16} (${r.element_5})` }),
+    swatchCellEl(r.allowed_colors), swatchCellEl(r.forbidden_colors),
+    el("td", { text: (r.active_defects || []).join("; ") || "None" })));
+}
+
+function printRemedyRows(rep) {
+  const items = rep.remedy_plan || [];
+  if (!items.length) return [el("tr", {}, el("td", { colspan: 5, text: "No active remedies." }))];
+  return items.map((r) => el("tr", {},
+    el("td", { text: `P${r.priority}` }), el("td", { text: r.remedy_type }), el("td", { text: r.description }),
+    el("td", { text: r.cross_rule_conflict_flag ? "YES" : "No" }), el("td", { text: (r.rule_citations || []).join(" ") })));
+}
+
+function printVerdictRows(rep) {
+  return (rep.rule_verdicts || []).filter((v) => v.status !== "NOT_APPLICABLE").slice(0, 80).map((v) => el("tr", {},
+    el("td", { text: v.rule_id }), el("td", { text: v.status }), el("td", { text: v.severity }), el("td", { text: v.effect_summary }), el("td", { text: v.citation })));
+}
+
+function printSectionRows(rep) {
+  return { colorRows: printColorRows(rep), remRows: printRemedyRows(rep), verdictRows: printVerdictRows(rep) };
+}
+
 export function printConsultantReport() {
   const rep = state.report;
   if (!rep) return;
   const host = document.getElementById("print-report");
   const svgClone = document.getElementById("cad-svg")?.cloneNode(true);
   if (svgClone) svgClone.removeAttribute("id");
-  const m = rep.summary_metrics;
-  const cfg = rep.active_config;
-  const flLabel = state.floors[state.activeFloorIdx]?.label || "Ground Floor";
-
-  const colorRows = (rep.room_color_recommendations || []).map((r) => `
-    <tr><td>${escapeHtml(r.room_id)}</td><td>${escapeHtml(r.zone_16)} (${escapeHtml(r.element_5)})</td><td>${fmtSwatches(r.allowed_colors)}</td><td>${fmtSwatches(r.forbidden_colors)}</td><td>${escapeHtml((r.active_defects || []).join("; ") || "None")}</td></tr>`).join("");
-  const remRows = (rep.remedy_plan || []).map((r) => `
-    <tr><td>P${r.priority}</td><td>${escapeHtml(r.remedy_type)}</td><td>${escapeHtml(r.description)}</td><td>${r.cross_rule_conflict_flag ? "YES" : "No"}</td><td>${escapeHtml((r.rule_citations || []).join(" "))}</td></tr>`).join("");
-  const verdictRows = (rep.rule_verdicts || []).filter((v) => v.status !== "NOT_APPLICABLE").slice(0, 80).map((v) => `
-    <tr><td>${escapeHtml(v.rule_id)}</td><td>${escapeHtml(v.status)}</td><td>${escapeHtml(v.severity)}</td><td>${escapeHtml(v.effect_summary)}</td><td>${escapeHtml(v.citation)}</td></tr>`).join("");
-
-  replaceHtml(host, `
-    <div class="print-header">
-      <div><h1>VastuTool Deterministic Audit Report</h1><div>Project: ${escapeHtml(state.projectName)} | Floor: ${escapeHtml(flLabel)} (${state.floors.length} total) | Preset: ${escapeHtml(cfg.preset)}</div></div>
-      <div class="mono">SHA: ${escapeHtml(rep.rules_registry_sha256.slice(0, 12))}</div>
-    </div>
-    <p>Balance: <strong>${escapeHtml(m.balance_verdict)}</strong> | Merit: ${m.merit_count} | Demerit: ${m.demerit_count} | Crit: ${m.severity_counts.CRITICAL} | High: ${m.severity_counts.HIGH} | Med: ${m.severity_counts.MEDIUM}</p>
-    <p class="mono">Gridding: ${escapeHtml(cfg.gridding_method)} | Anchor: ${escapeHtml(cfg.north_anchor_mode)} | Colors: ${escapeHtml(cfg.color_precedence_mode)} | Well: ${escapeHtml(cfg.well_authority)} | Hasta: ${escapeHtml(cfg.hasta_standard)}</p>
-    <div class="print-svg-wrap" id="print-svg-slot"></div>
-    <h2>Room Colour Recommendations</h2>
-    <table class="print-table"><thead><tr><th>Room</th><th>Zone</th><th>Allowed</th><th>Incompatible</th><th>Defects</th></tr></thead><tbody>${colorRows}</tbody></table>
-    <h2>Prioritized Remedies</h2>
-    <table class="print-table"><thead><tr><th>Priority</th><th>Type</th><th>Description</th><th>Conflict</th><th>Citation</th></tr></thead><tbody>${remRows || `<tr><td colspan="5">No active remedies.</td></tr>`}</tbody></table>
-    <h2>Cited Rule Verdicts</h2>
-    <table class="print-table"><thead><tr><th>Rule</th><th>Status</th><th>Severity</th><th>Summary</th><th>Citation</th></tr></thead><tbody>${verdictRows}</tbody></table>
-  `);
-  if (svgClone) host.querySelector("#print-svg-slot").appendChild(svgClone);
+  const { colorRows, remRows, verdictRows } = printSectionRows(rep);
+  mount(host, printSummaryNodes(rep), el("div", { class: "print-svg-wrap" }, svgClone),
+    el("h2", { text: "Room Colour Recommendations" }), printTableEl(["Room", "Zone", "Allowed", "Incompatible", "Defects"], colorRows),
+    el("h2", { text: "Prioritized Remedies" }), printTableEl(["Priority", "Type", "Description", "Conflict", "Citation"], remRows),
+    el("h2", { text: "Cited Rule Verdicts" }), printTableEl(["Rule", "Status", "Severity", "Summary", "Citation"], verdictRows));
   window.print();
 }

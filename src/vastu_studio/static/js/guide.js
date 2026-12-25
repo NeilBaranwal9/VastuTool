@@ -1,7 +1,8 @@
 // Beginner Guide & searchable source-grounded Glossary (/api/glossary).
 
-import { escapeHtml, replaceHtml } from "./dom.js";
+import { el, mount } from "./dom.js";
 import { state } from "./state.js";
+import { badgeEl, dataTableEl } from "./ui_kit.js";
 
 const STEPS = [
   ["01", "Load or trace the floor plan", "Select a sample fixture in Plan & Blueprint, import a JSON/blueprint image, or use the floating drafting toolbar to trace plot and room polygons."],
@@ -19,43 +20,50 @@ const SHORTCUTS = [
   ["Esc", "Close drawer or cancel active polygon draft"],
 ];
 
+function glossaryRows(query) {
+  const q = query.trim().toLowerCase();
+  const filtered = (state.glossary || []).filter((item) => !q || `${item.term} ${item.definition} ${item.citation}`.toLowerCase().includes(q));
+  const rows = filtered.length
+    ? filtered.slice(0, 60).map((g) => el("tr", {},
+      el("td", { class: "mono", style: "white-space:nowrap;color:var(--text-primary);", text: g.term }),
+      el("td", { style: "color:var(--text-secondary);", text: g.definition }),
+      el("td", { class: "mono", style: "white-space:nowrap;color:var(--accent-secondary);font-size:11px;", text: g.citation })))
+    : [el("tr", {}, el("td", { colspan: 3, text: "No glossary terms matched." }))];
+  return { count: filtered.length, rows };
+}
+
 export function renderGuide(actions) {
   const root = document.getElementById("guide-root");
   if (!root) return;
-  const q = (state.glossaryQuery || "").trim().toLowerCase();
-  const filtered = (state.glossary || []).filter((item) => !q || `${item.term} ${item.definition} ${item.citation}`.toLowerCase().includes(q));
-  const stepCards = STEPS.map(([num, title, desc]) => `
-    <div class="card"><div class="step-num">Step ${num}</div><h3 class="card-title">${escapeHtml(title)}</h3><div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(desc)}</div></div>`).join("");
-  const kbdRows = SHORTCUTS.map(([k, d]) => `<tr><td style="width:136px;"><span class="kbd">${escapeHtml(k)}</span></td><td>${escapeHtml(d)}</td></tr>`).join("");
-  const glossRows = filtered.slice(0, 60).map((g) => `
-    <tr><td class="mono" style="white-space:nowrap;color:var(--text-primary);">${escapeHtml(g.term)}</td><td style="color:var(--text-secondary);">${escapeHtml(g.definition)}</td><td class="mono" style="white-space:nowrap;color:var(--accent-secondary);font-size:11px;">${escapeHtml(g.citation)}</td></tr>`).join("");
-
-  replaceHtml(root, `
-    <div class="page-header">
-      <div><h1 class="page-title">Beginner Guide &amp; Glossary</h1><p class="page-desc">Every verdict is deterministic and cited from BK-01 through BK-06 with zero external dependencies.</p></div>
-      <button class="btn btn-primary" id="btn-guide-launch" type="button">Launch Studio</button>
-    </div>
-    <div class="guide-steps">${stepCards}</div>
-    <div class="two-col-split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);">
-      <div class="card">
-        <h3 class="card-title">CAD Keyboard Shortcuts</h3>
-        <div class="table-wrap"><table class="data-table"><tbody>${kbdRows}</tbody></table></div>
-        <div class="status-banner">Full manual located at repo root in <span class="mono">USER_GUIDE.md</span></div>
-      </div>
-      <div class="card">
-        <div class="field-label"><h3 class="card-title">Source-Grounded Glossary</h3><span class="badge badge-champagne">${filtered.length} terms</span></div>
-        <input type="text" id="glossary-search" aria-label="Search glossary terms" placeholder="Search Brahmasthan, Ayadi, Shailya, Hasta" value="${escapeHtml(state.glossaryQuery)}">
-        <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
-          <table class="data-table"><thead><tr><th>Term</th><th>Definition</th><th>Source</th></tr></thead><tbody>${glossRows || `<tr><td colspan="3">No glossary terms matched.</td></tr>`}</tbody></table>
-        </div>
-      </div>
-    </div>`);
-
-  root.querySelector("#btn-guide-launch").onclick = () => actions.launchSampleFromGuide();
-  root.querySelector("#glossary-search").addEventListener("input", (e) => {
-    state.glossaryQuery = e.target.value;
-    renderGuide(actions);
-    const nextInp = document.getElementById("glossary-search");
-    if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(state.glossaryQuery.length, state.glossaryQuery.length); }
+  const { count, rows } = glossaryRows(state.glossaryQuery || "");
+  const stepCards = STEPS.map(([num, title, desc]) => el("div", { class: "card" },
+    el("div", { class: "step-num", text: `Step ${num}` }),
+    el("h3", { class: "card-title", text: title }),
+    el("div", { style: "font-size:12px;color:var(--text-secondary);", text: desc })));
+  const kbdRows = SHORTCUTS.map(([k, d]) => el("tr", {}, el("td", { style: "width:136px;" }, el("span", { class: "kbd", text: k })), el("td", { text: d })));
+  const search = el("input", {
+    type: "text", id: "glossary-search", "aria-label": "Search glossary terms",
+    placeholder: "Search Brahmasthan, Ayadi, Shailya, Hasta", value: state.glossaryQuery,
+    on: {
+      input: (e) => {
+        state.glossaryQuery = e.target.value;
+        renderGuide(actions);
+        const nextInp = document.getElementById("glossary-search");
+        if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(state.glossaryQuery.length, state.glossaryQuery.length); }
+      },
+    },
   });
+  mount(root,
+    el("div", { class: "page-header" },
+      el("div", {}, el("h1", { class: "page-title", text: "Beginner Guide & Glossary" }), el("p", { class: "page-desc", text: "Every verdict is deterministic and cited from BK-01 through BK-06 with zero external dependencies." })),
+      el("button", { class: "btn btn-primary", id: "btn-guide-launch", type: "button", text: "Launch Studio", on: { click: () => actions.launchSampleFromGuide() } })),
+    el("div", { class: "guide-steps" }, stepCards),
+    el("div", { class: "two-col-split", style: "grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);" },
+      el("div", { class: "card" },
+        el("h3", { class: "card-title", text: "CAD Keyboard Shortcuts" }),
+        dataTableEl(null, kbdRows),
+        el("div", { class: "status-banner" }, "Full manual located at repo root in ", el("span", { class: "mono", text: "USER_GUIDE.md" }))),
+      el("div", { class: "card" },
+        el("div", { class: "field-label" }, el("h3", { class: "card-title", text: "Source-Grounded Glossary" }), badgeEl(`${count} terms`, "badge-champagne")),
+        search, dataTableEl(["Term", "Definition", "Source"], rows, "360px"))));
 }

@@ -71,27 +71,29 @@ def load_handbook_rules(errors: List[str]) -> Tuple[List[dict], int, Dict[str, i
     return all_rules, len(fences), dict(sorted(by_book.items()))
 
 
+def _rule_scan_text(rule: dict) -> str:
+    recs = rule.get("recommendations", {})
+    return " ".join([
+        str(rule.get("condition_expression", "")),
+        str(rule.get("evaluation", {}).get("effect_summary", "")),
+        " ".join(str(x) for x in recs.get("allowed_values", [])),
+        " ".join(str(x) for x in recs.get("forbidden_values", [])),
+        " ".join(str(x) for x in recs.get("remedies", [])),
+    ])
+
+
 def verify_rule_quotes_and_banned(all_rules: List[dict], banned_books: Set[str], errors: List[str]) -> None:
     """Verify verbatim quotes exist on page +/- 1 across workspace/bk0*_pages."""
     cache: Dict[Tuple[str, int], str] = {}
     for rule in all_rules:
-        rid = str(rule["rule_id"])
+        rid, pg = str(rule["rule_id"]), int(rule["source_page"])
         bk_code = rid.split("-")[1]
         bk_key = f"BK-{bk_code[2:]}"
-        pg = int(rule["source_page"])
         quote = norm_ws(str(rule.get("verbatim_quote", "")))
         if not quote or not any(quote in _load_page_norm(cache, bk_key, adj) for adj in (pg, pg - 1, pg + 1)):
             errors.append(f"Verbatim quote mismatch for {rid} ({bk_key} p.{pg})")
         if bk_code in banned_books:
-            recs = rule.get("recommendations", {})
-            scan = " ".join([
-                str(rule.get("condition_expression", "")),
-                str(rule.get("evaluation", {}).get("effect_summary", "")),
-                " ".join(str(x) for x in recs.get("allowed_values", [])),
-                " ".join(str(x) for x in recs.get("forbidden_values", [])),
-                " ".join(str(x) for x in recs.get("remedies", [])),
-            ])
-            check_banned(scan, rid, errors)
+            check_banned(_rule_scan_text(rule), rid, errors)
 
 
 def verify_state_pending_empty(errors: List[str]) -> str:
@@ -102,23 +104,21 @@ def verify_state_pending_empty(errors: List[str]) -> str:
     return st_txt
 
 
+def _section_max_page(text: str) -> int:
+    nums = [int(n) for ln in text.splitlines() if ln.startswith("|") for n in re.findall(r"p\.(\d{3,4})", ln)]
+    return max(nums, default=0)
+
+
 def verify_state_max_pages(expected_pages: Dict[str, int], errors: List[str]) -> Dict[str, int]:
     st_txt = verify_state_pending_empty(errors)
     sections: Dict[str, str] = {}
     cur = "BK-01"
     markers = {"## Stage 2": "BK-02", "## Stage 3": "BK-03", "## Stage 4": "BK-04", "## Stage 5": "BK-05", "## Stage 12A": "BK-06"}
     for line in st_txt.splitlines():
-        for prefix, label in markers.items():
-            if line.startswith(prefix):
-                cur = label
+        cur = next((lbl for pfx, lbl in markers.items() if line.startswith(pfx)), cur)
         sections[cur] = sections.get(cur, "") + line + "\n"
-    found_max: Dict[str, int] = {}
-    for bk, exp_p in expected_pages.items():
-        nums = [int(n) for ln in sections.get(bk, "").splitlines() if ln.startswith("|") for n in re.findall(r"p\.(\d{3,4})", ln)]
-        mp = max(nums) if nums else 0
-        found_max[bk] = mp
-        if mp != exp_p:
-            errors.append(f"STATE.md {bk} max page {mp} != expected {exp_p}")
+    found_max = {bk: _section_max_page(sections.get(bk, "")) for bk in expected_pages}
+    errors.extend(f"STATE.md {bk} max page {found_max[bk]} != expected {exp_p}" for bk, exp_p in expected_pages.items() if found_max[bk] != exp_p)
     return found_max
 
 

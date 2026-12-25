@@ -25,16 +25,19 @@ def normalize_to_project(payload: Dict[str, Any]) -> Dict[str, Any]:
     raise ValueError("Payload is neither a valid .vastu.json project nor a property_input.json")
 
 
-def _validate_one_floor(floor: object, idx: int, seen_ids: set[str], errors: List[str]) -> None:
-    if not isinstance(floor, dict):
-        errors.append(f"floors[{idx}]: must be an object")
-        return
-    fid = str(floor.get("id") or "")
+def _check_floor_id(fid: str, idx: int, seen_ids: set[str], errors: List[str]) -> None:
     if not fid:
         errors.append(f"floors[{idx}].id: required non-empty string")
     elif fid in seen_ids:
         errors.append(f"floors[{idx}].id: duplicate floor id '{fid}'")
     seen_ids.add(fid)
+
+
+def _validate_one_floor(floor: object, idx: int, seen_ids: set[str], errors: List[str]) -> None:
+    if not isinstance(floor, dict):
+        errors.append(f"floors[{idx}]: must be an object")
+        return
+    _check_floor_id(str(floor.get("id") or ""), idx, seen_ids, errors)
     if not floor.get("label"):
         errors.append(f"floors[{idx}].label: required non-empty string")
     prop = floor.get("property_input")

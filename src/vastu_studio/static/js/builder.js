@@ -1,115 +1,132 @@
 // Left dock (252px): collapsible architectural accordions + contextual Selected Element panel.
 
 import { PAINT_CATALOG, getSwatchHex } from "./color_swatches.js";
-import { escapeHtml, replaceHtml } from "./dom.js";
+import { el, mount, svgEl } from "./dom.js";
 import { FIXTURE_TYPES, ROOM_TYPES, state } from "./state.js";
+import { fieldGroupEl, selectEl } from "./ui_kit.js";
 
-function renderCompassSvg(deg) {
+const OVERLAY_ITEMS = [
+  ["shaktiChakra", "16-Zone Shakti Chakra"], ["padas32", "32 Entrance Padas"], ["padvinyaas81", "81-Padvinyaas Overlay"],
+  ["brahmasthan", "Brahmasthan Centroid"], ["devtas45", "45 Devtas Ring"], ["roomLabels", "Room Labels"],
+];
+
+function paintOptions(includeCode = false) {
+  return Object.keys(PAINT_CATALOG).map((c) => ({
+    value: c,
+    label: includeCode ? `${PAINT_CATALOG[c].name} (${c})` : PAINT_CATALOG[c].name,
+  }));
+}
+
+function compassSvgEl(deg, actions) {
   const rad = (deg * Math.PI) / 180;
-  const nx = 32 + 21 * Math.sin(rad);
-  const ny = 32 - 21 * Math.cos(rad);
-  return `
-    <svg class="compass-dial" id="compass-dial-svg" viewBox="0 0 64 64" role="slider" aria-label="True North dial" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${Math.round(deg)}">
-      <circle cx="32" cy="32" r="28" fill="var(--bg-app)" stroke="var(--border-default)" stroke-width="1.25"></circle>
-      <circle cx="32" cy="32" r="21" fill="none" stroke="var(--border-subtle)" stroke-width="1"></circle>
-      <line x1="32" y1="32" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--accent-secondary)" stroke-width="1.6"></line>
-      <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="4" fill="var(--accent-secondary)"></circle>
-      <circle cx="32" cy="32" r="2.5" fill="var(--text-primary)"></circle>
-    </svg>`;
+  const nx = (32 + 21 * Math.sin(rad)).toFixed(1);
+  const ny = (32 - 21 * Math.cos(rad)).toFixed(1);
+  const svg = svgEl("svg", {
+    class: "compass-dial", id: "compass-dial-svg", viewBox: "0 0 64 64",
+    role: "slider", "aria-label": "True North dial", "aria-valuemin": 0, "aria-valuemax": 359, "aria-valuenow": Math.round(deg),
+  });
+  svgEl("circle", { cx: 32, cy: 32, r: 28, fill: "var(--bg-app)", stroke: "var(--border-default)", "stroke-width": 1.25 }, svg);
+  svgEl("circle", { cx: 32, cy: 32, r: 21, fill: "none", stroke: "var(--border-subtle)", "stroke-width": 1 }, svg);
+  svgEl("line", { x1: 32, y1: 32, x2: nx, y2: ny, stroke: "var(--accent-secondary)", "stroke-width": 1.6 }, svg);
+  svgEl("circle", { cx: nx, cy: ny, r: 4, fill: "var(--accent-secondary)" }, svg);
+  svgEl("circle", { cx: 32, cy: 32, r: 2.5, fill: "var(--text-primary)" }, svg);
+  svg.addEventListener("pointerdown", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const angle = ((Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180) / Math.PI + 360) % 360;
+    actions.setNorthAngle(Math.round(angle * 2) / 2);
+  });
+  return svg;
 }
 
-function accordion(id, title, bodyHtml) {
+function accordionEl(id, title, bodyChildren, actions) {
   const open = Boolean(state.accordions[id]);
-  return `
-    <div class="accordion ${open ? "" : "collapsed"}" data-acc="${id}">
-      <button class="accordion-head" type="button" data-acc-btn="${id}" aria-expanded="${open}">
-        <span>${title}</span><span class="accordion-chevron" aria-hidden="true">▾</span>
-      </button>
-      <div class="accordion-body">${bodyHtml}</div>
-    </div>`;
+  const head = el("button", {
+    class: "accordion-head", type: "button", "aria-expanded": String(open), data: { accBtn: id },
+    on: { click: () => { state.accordions[id] = !state.accordions[id]; renderBuilder(actions); } },
+  }, el("span", { text: title }), el("span", { class: "accordion-chevron", "aria-hidden": "true", text: "▾" }));
+  return el("div", { class: open ? "accordion" : "accordion collapsed", data: { acc: id } }, head, el("div", { class: "accordion-body" }, bodyChildren));
 }
 
-function selectedCardHtml() {
-  if (!state.selected || !state.propertyInput) return "";
+function findSelectedItem() {
+  if (!state.selected || !state.propertyInput) return null;
+  const key = state.selected.kind === "room" ? "rooms" : state.selected.kind === "opening" ? "openings" : "fixtures";
+  return (state.propertyInput[key] || []).find((x) => x.id === state.selected.id) || null;
+}
+
+function selectedCardEl(actions) {
+  const item = findSelectedItem();
+  if (!item) return null;
   const { kind, id } = state.selected;
-  const arr = kind === "room" ? state.propertyInput.rooms : kind === "opening" ? state.propertyInput.openings : state.propertyInput.fixtures;
-  const item = (arr || []).find((x) => x.id === id);
-  if (!item) return "";
-  const colorSel = kind === "room"
-    ? `<div class="field-group"><label class="field-label" for="sel-color"><span>Wall paint</span><span class="swatch-current-dot" style="background:${getSwatchHex(item.wall_colors?.[0])};"></span></label><select id="sel-color">${Object.keys(PAINT_CATALOG).map((c) => `<option value="${c}" ${(item.wall_colors?.[0] || "") === c ? "selected" : ""}>${escapeHtml(PAINT_CATALOG[c].name)} (${c})</option>`).join("")}</select></div>`
-    : "";
-  return `
-    <div class="selected-panel">
-      <div class="field-label">
-        <span style="color:var(--accent-primary);font-weight:500;">Selected ${escapeHtml(kind)}</span>
-        <button class="btn btn-sm btn-ghost" id="sel-clear" type="button" aria-label="Deselect">Clear</button>
-      </div>
-      <div style="font-weight:500;font-size:12px;">${escapeHtml(item.name || item.type || item.id)}</div>
-      <div class="mono" style="font-size:10px;color:var(--text-secondary);">${escapeHtml(id)}</div>
-      ${colorSel}
-      <div class="row-2">
-        ${kind === "room" ? `<button class="btn btn-sm btn-accent" id="sel-explain" type="button">Explain</button>` : `<span></span>`}
-        <button class="btn btn-sm btn-danger" id="sel-delete" type="button">Delete</button>
-      </div>
-    </div>`;
+  const dot = el("span", { class: "swatch-current-dot", style: `background:${getSwatchHex(item.wall_colors?.[0])};` });
+  const colorControl = kind === "room" ? fieldGroupEl({
+    label: "Wall paint", forId: "sel-color", rightNode: dot,
+    control: selectEl({ id: "sel-color", value: item.wall_colors?.[0] || "", options: paintOptions(true), onChange: (e) => actions.editRoomColor(id, e.target.value) }),
+  }) : null;
+  const explainBtn = kind === "room"
+    ? el("button", { class: "btn btn-sm btn-accent", id: "sel-explain", type: "button", text: "Explain", on: { click: () => actions.explainFocus("room", id) } })
+    : el("span");
+  return el("div", { class: "selected-panel" },
+    el("div", { class: "field-label" },
+      el("span", { style: "color:var(--accent-primary);font-weight:500;", text: `Selected ${kind}` }),
+      el("button", { class: "btn btn-sm btn-ghost", id: "sel-clear", type: "button", "aria-label": "Deselect", text: "Clear", on: { click: () => actions.selectEntity(null) } })),
+    el("div", { style: "font-weight:500;font-size:12px;", text: item.name || item.type || id }),
+    el("div", { class: "mono", style: "font-size:10px;color:var(--text-secondary);", text: id }),
+    colorControl,
+    el("div", { class: "row-2" }, explainBtn, el("button", { class: "btn btn-sm btn-danger", id: "sel-delete", type: "button", text: "Delete", on: { click: () => actions.deleteSelected() } })),
+  );
+}
+
+function drawToolControlsEl() {
+  if (state.tool === "room") {
+    return el("div", { class: "row-2" },
+      selectEl({ id: "draw-room-type", value: state.drawRoomType, options: ROOM_TYPES, ariaLabel: "Room type", onChange: (e) => { state.drawRoomType = e.target.value; } }),
+      selectEl({ id: "draw-room-color", value: state.drawRoomColor, options: paintOptions(false), ariaLabel: "Initial wall colour", onChange: (e) => { state.drawRoomColor = e.target.value; } }));
+  }
+  if (state.tool === "fixture") {
+    return selectEl({ id: "draw-fixture-type", value: state.drawFixtureType, options: FIXTURE_TYPES, ariaLabel: "Fixture type", onChange: (e) => { state.drawFixtureType = e.target.value; } });
+  }
+  return null;
+}
+
+function planBodyEls(actions) {
+  const fixtureOpts = state.fixtures.map((f) => ({ value: f.name, label: `${f.label}${f.category === "BENCHMARK" ? " [Bench]" : ""}` }));
+  const bpCtrl = state.blueprint.dataUrl ? el("div", { class: "field-group" },
+    el("span", { class: "field-label" }, el("span", { text: "Underlay opacity" }), el("span", { class: "mono", text: `${Math.round(state.blueprint.opacity * 100)}%` })),
+    el("input", { type: "range", id: "bp-opacity", min: 0.05, max: 1, step: 0.05, value: state.blueprint.opacity, "aria-label": "Blueprint opacity", on: { input: (e) => actions.setBlueprintOpacity(Number(e.target.value)) } }),
+    el("button", { class: "btn btn-sm btn-danger", id: "bp-clear", type: "button", text: "Clear blueprint", on: { click: () => actions.clearBlueprint() } }),
+  ) : null;
+  return [
+    fieldGroupEl({ label: "Sample fixture", forId: "fixture-select", control: selectEl({ id: "fixture-select", value: state.activeFixtureName, options: fixtureOpts, onChange: (e) => actions.loadFixture(e.target.value) }) }),
+    el("div", { class: "row-2" },
+      el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Import JSON", el("input", { type: "file", id: "import-json-input", accept: ".json,application/json", hidden: true, on: { change: (e) => actions.importJson(e.target.files?.[0]) } })),
+      el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Blueprint", el("input", { type: "file", id: "blueprint-input", accept: "image/png,image/jpeg,image/webp", hidden: true, on: { change: (e) => actions.uploadBlueprint(e.target.files?.[0]) } }))),
+    drawToolControlsEl(),
+    bpCtrl,
+  ];
+}
+
+function compassBodyEls(actions) {
+  const northDeg = Number(state.propertyInput.orientation?.north_angle_deg ?? 0);
+  const declDeg = Number(state.propertyInput.orientation?.magnetic_declination_deg ?? 0);
+  return el("div", { class: "compass-row" },
+    compassSvgEl(northDeg, actions),
+    el("div", { class: "compass-inputs" },
+      el("label", { class: "field-label", for: "north-angle-input", text: "North (deg)" }),
+      el("input", { type: "number", id: "north-angle-input", class: "mono", min: 0, max: 359.9, step: 0.5, value: northDeg, on: { change: (e) => actions.setNorthAngle(Number(e.target.value)) } }),
+      el("label", { class: "field-label", for: "decl-angle-input", text: "Declination" }),
+      el("input", { type: "number", id: "decl-angle-input", class: "mono", min: -180, max: 180, step: 0.5, value: declDeg, on: { change: (e) => actions.setDeclination(Number(e.target.value)) } }),
+    ));
 }
 
 export function renderBuilder(actions) {
   const dock = document.getElementById("left-dock");
   if (!dock || !state.propertyInput) return;
-  const northDeg = Number(state.propertyInput.orientation?.north_angle_deg ?? 0);
-  const declDeg = Number(state.propertyInput.orientation?.magnetic_declination_deg ?? 0);
-  const fixtureOpts = state.fixtures
-    .map((f) => `<option value="${escapeHtml(f.name)}" ${state.activeFixtureName === f.name ? "selected" : ""}>${escapeHtml(f.label)}${f.category === "BENCHMARK" ? " [Bench]" : ""}</option>`)
-    .join("");
-  const drawOpts = state.tool === "room"
-    ? `<div class="row-2"><select id="draw-room-type" aria-label="Room type">${ROOM_TYPES.map((t) => `<option value="${t}" ${state.drawRoomType === t ? "selected" : ""}>${t}</option>`).join("")}</select><select id="draw-room-color" aria-label="Initial wall colour">${Object.keys(PAINT_CATALOG).map((c) => `<option value="${c}" ${state.drawRoomColor === c ? "selected" : ""}>${escapeHtml(PAINT_CATALOG[c].name)}</option>`).join("")}</select></div>`
-    : state.tool === "fixture"
-      ? `<select id="draw-fixture-type" aria-label="Fixture type">${FIXTURE_TYPES.map((t) => `<option value="${t}" ${state.drawFixtureType === t ? "selected" : ""}>${t}</option>`).join("")}</select>`
-      : "";
-  const planBody = `
-    <div class="field-group"><label class="field-label" for="fixture-select">Sample fixture</label><select id="fixture-select">${fixtureOpts}</select></div>
-    <div class="row-2">
-      <label class="btn btn-sm" style="cursor:pointer;">Import JSON<input type="file" id="import-json-input" accept=".json,application/json" hidden></label>
-      <label class="btn btn-sm" style="cursor:pointer;">Blueprint<input type="file" id="blueprint-input" accept="image/png,image/jpeg,image/webp" hidden></label>
-    </div>
-    ${drawOpts}
-    ${state.blueprint.dataUrl ? `<div class="field-group"><span class="field-label"><span>Underlay opacity</span><span class="mono">${Math.round(state.blueprint.opacity * 100)}%</span></span><input type="range" id="bp-opacity" min="0.05" max="1" step="0.05" value="${state.blueprint.opacity}" aria-label="Blueprint opacity"><button class="btn btn-sm btn-danger" id="bp-clear" type="button">Clear blueprint</button></div>` : ""}`;
-  const compassBody = `
-    <div class="compass-row">${renderCompassSvg(northDeg)}
-      <div class="compass-inputs">
-        <label class="field-label" for="north-angle-input">North (deg)</label>
-        <input type="number" id="north-angle-input" class="mono" min="0" max="359.9" step="0.5" value="${northDeg}">
-        <label class="field-label" for="decl-angle-input">Declination</label>
-        <input type="number" id="decl-angle-input" class="mono" min="-180" max="180" step="0.5" value="${declDeg}">
-      </div>
-    </div>`;
-  const overlayBody = [
-    ["shaktiChakra", "16-Zone Shakti Chakra"], ["padas32", "32 Entrance Padas"], ["padvinyaas81", "81-Padvinyaas Overlay"],
-    ["brahmasthan", "Brahmasthan Centroid"], ["devtas45", "45 Devtas Ring"], ["roomLabels", "Room Labels"],
-  ].map(([k, lbl]) => `<label class="toggle-item"><span>${lbl}</span><input type="checkbox" data-overlay="${k}" ${state.overlays[k] ? "checked" : ""}></label>`).join("");
-
-  replaceHtml(dock, `${accordion("plan", "Plan & Blueprint", planBody)}${accordion("compass", "North & Compass", compassBody)}${accordion("overlays", "Overlays", overlayBody)}${selectedCardHtml()}`);
-
-  dock.querySelectorAll("[data-acc-btn]").forEach((b) => { b.onclick = () => { state.accordions[b.dataset.accBtn] = !state.accordions[b.dataset.accBtn]; renderBuilder(actions); }; });
-  dock.querySelector("#fixture-select").onchange = (e) => actions.loadFixture(e.target.value);
-  dock.querySelector("#import-json-input").onchange = (e) => actions.importJson(e.target.files?.[0]);
-  dock.querySelector("#blueprint-input").onchange = (e) => actions.uploadBlueprint(e.target.files?.[0]);
-  dock.querySelector("#bp-opacity")?.addEventListener("input", (e) => actions.setBlueprintOpacity(Number(e.target.value)));
-  dock.querySelector("#bp-clear")?.addEventListener("click", () => actions.clearBlueprint());
-  dock.querySelector("#draw-room-type")?.addEventListener("change", (e) => { state.drawRoomType = e.target.value; });
-  dock.querySelector("#draw-room-color")?.addEventListener("change", (e) => { state.drawRoomColor = e.target.value; });
-  dock.querySelector("#draw-fixture-type")?.addEventListener("change", (e) => { state.drawFixtureType = e.target.value; });
-  dock.querySelector("#north-angle-input")?.addEventListener("change", (e) => actions.setNorthAngle(Number(e.target.value)));
-  dock.querySelector("#decl-angle-input")?.addEventListener("change", (e) => actions.setDeclination(Number(e.target.value)));
-  dock.querySelectorAll("[data-overlay]").forEach((inp) => { inp.onchange = (e) => actions.toggleOverlay(inp.dataset.overlay, e.target.checked); });
-  dock.querySelector("#compass-dial-svg")?.addEventListener("pointerdown", (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const deg = ((Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180) / Math.PI + 360) % 360;
-    actions.setNorthAngle(Math.round(deg * 2) / 2);
-  });
-  dock.querySelector("#sel-clear")?.addEventListener("click", () => actions.selectEntity(null));
-  dock.querySelector("#sel-delete")?.addEventListener("click", () => actions.deleteSelected());
-  dock.querySelector("#sel-color")?.addEventListener("change", (e) => actions.editRoomColor(state.selected.id, e.target.value));
-  dock.querySelector("#sel-explain")?.addEventListener("click", () => actions.explainFocus("room", state.selected.id));
+  const overlays = OVERLAY_ITEMS.map(([k, lbl]) => el("label", { class: "toggle-item" },
+    el("span", { text: lbl }),
+    el("input", { type: "checkbox", checked: Boolean(state.overlays[k]), data: { overlay: k }, on: { change: (e) => actions.toggleOverlay(k, e.target.checked) } })));
+  mount(dock,
+    accordionEl("plan", "Plan & Blueprint", planBodyEls(actions), actions),
+    accordionEl("compass", "North & Compass", compassBodyEls(actions), actions),
+    accordionEl("overlays", "Overlays", overlays, actions),
+    selectedCardEl(actions));
 }

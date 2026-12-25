@@ -30,37 +30,36 @@ AIR_PRAKRITI_ZONES = ("SW", "WSW", "W", "WNW", "NW")
 WATER_PRAKRITI_ZONES = ("NNW", "N", "NNE", "NE", "ENE")
 
 
+def _edge_intersection(prev: Point2D, curr: Point2D, d_prev: float, d_curr: float) -> Point2D | None:
+    denom = d_prev - d_curr
+    if abs(denom) <= EPS:
+        return None
+    t = d_prev / denom
+    return (prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1]))
+
+
+def _clip_edge(prev: Point2D, curr: Point2D, origin: Point2D, normal: Point2D) -> list[Point2D]:
+    ox, oy = origin
+    nx, ny = normal
+    d_prev = (prev[0] - ox) * nx + (prev[1] - oy) * ny
+    d_curr = (curr[0] - ox) * nx + (curr[1] - oy) * ny
+    prev_in, curr_in = d_prev >= -EPS, d_curr >= -EPS
+    if prev_in == curr_in:
+        return [curr] if curr_in else []
+    hit = _edge_intersection(prev, curr, d_prev, d_curr)
+    pts = [hit] if hit is not None else []
+    return [*pts, curr] if curr_in else pts
+
+
 def _clip_half_plane(
     poly: Sequence[Point2D],
     origin: Point2D,
     normal: Point2D,
 ) -> list[Point2D]:
     """Clip arbitrary simple polygon against half-plane (P - origin) . normal >= 0."""
-    if not poly:
-        return []
-    ox, oy = origin
-    nx, ny = normal
     out: list[Point2D] = []
-    n = len(poly)
-    for i in range(n):
-        curr = poly[i]
-        prev = poly[i - 1]
-        d_curr = (curr[0] - ox) * nx + (curr[1] - oy) * ny
-        d_prev = (prev[0] - ox) * nx + (prev[1] - oy) * ny
-        curr_in = d_curr >= -EPS
-        prev_in = d_prev >= -EPS
-        if curr_in:
-            if not prev_in:
-                denom = d_prev - d_curr
-                if abs(denom) > EPS:
-                    t = d_prev / denom
-                    out.append((prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])))
-            out.append(curr)
-        elif prev_in:
-            denom = d_prev - d_curr
-            if abs(denom) > EPS:
-                t = d_prev / denom
-                out.append((prev[0] + t * (curr[0] - prev[0]), prev[1] + t * (curr[1] - prev[1])))
+    for i, curr in enumerate(poly):
+        out.extend(_clip_edge(poly[i - 1], curr, origin, normal))
     return out
 
 

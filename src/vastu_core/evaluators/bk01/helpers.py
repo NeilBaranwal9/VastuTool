@@ -183,10 +183,14 @@ def _proj_map(projs: Sequence[Any], key_attr: str) -> Dict[str, Any]:
     return {getattr(p, key_attr): p for p in projs}
 
 
+def _index_entities(prop: Mapping[str, Any]) -> tuple[Tuple[Mapping[str, Any], ...], Tuple[Mapping[str, Any], ...], Tuple[Mapping[str, Any], ...]]:
+    return tuple(prop.get("rooms") or ()), tuple(prop.get("fixtures") or ()), tuple(prop.get("openings") or ())
+
+
 def build_bk01_context(ctx: EvaluationContext) -> BK01Context:
     """Index property_input once for fast evaluation across all 201 BK-01 rules."""
     prop = ctx.property_input
-    rooms, fixtures, openings = tuple(prop.get("rooms") or ()), tuple(prop.get("fixtures") or ()), tuple(prop.get("openings") or ())
+    rooms, fixtures, openings = _index_entities(prop)
     return BK01Context(
         base=ctx, prop=prop, plot=prop.get("plot") or {}, brahma=prop.get("brahmasthana") or {},
         surr=prop.get("surroundings") or {}, occ=prop.get("occupants") or {}, config=ctx.config,

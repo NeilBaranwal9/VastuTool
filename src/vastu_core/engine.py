@@ -71,55 +71,50 @@ def _weighted_balance(verdicts: Sequence[Mapping[str, Any]], weights: Mapping[st
     return round(pos - neg, 4)
 
 
+def _balance_label(merit: int, demerit: int) -> str:
+    if merit == demerit:
+        return "BALANCED_TIE"
+    return "MERIT_EXCEEDS_DEMERIT" if merit > demerit else "DEMERIT_EXCEEDS_MERIT"
+
+
 def _compute_summary_metrics(verdicts: Sequence[Mapping[str, Any]], config: Mapping[str, Any]) -> Dict[str, Any]:
     sev_counts = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
+    merit = demerit = 0
     for v in verdicts:
         sev_counts[str(v["severity"])] += 1
-    merit = sum(1 for v in verdicts if v["status"] in ("IDEAL", "ACCEPTABLE"))
-    demerit = sum(1 for v in verdicts if v["status"] == "DEFECT")
-    balance = "MERIT_EXCEEDS_DEMERIT" if merit > demerit else ("DEMERIT_EXCEEDS_MERIT" if merit < demerit else "BALANCED_TIE")
+        merit += v["status"] in ("IDEAL", "ACCEPTABLE")
+        demerit += v["status"] == "DEFECT"
     use_weighted = config.get("scoring_mode") == "CONFIGURABLE_WEIGHTED"
     weighted_score = _weighted_balance(verdicts, config["severity_weights"]) if use_weighted else None
     disclaimer = "Engineering heuristic using caller-configured severity weights (ADR-001), not scriptural." if use_weighted else None
-    return {"severity_counts": sev_counts, "merit_count": merit, "demerit_count": demerit, "balance_verdict": balance, "weighted_score": weighted_score, "weighted_score_disclaimer": disclaimer}
+    return {"severity_counts": sev_counts, "merit_count": merit, "demerit_count": demerit, "balance_verdict": _balance_label(merit, demerit), "weighted_score": weighted_score, "weighted_score_disclaimer": disclaimer}
+
+
+def _entrance_dicts(geometry) -> list[Dict[str, Any]]:
+    return [
+        {"opening_id": ep.opening_id, "is_main_entrance": ep.is_main_entrance, "azimuth_deg": ep.azimuth_deg,
+         "pada_32": ep.pada_32, "straddles_boundary": ep.straddles_boundary, "boundary_delta_deg": ep.boundary_delta_deg}
+        for ep in geometry.entrance_projections
+    ]
+
+
+def _room_proj_dicts(geometry) -> list[Dict[str, Any]]:
+    return [
+        {"room_id": rp.room_id, "room_type": rp.room_type, "primary_zone_16": rp.primary_zone_16,
+         "zone_area_shares_pct": dict(rp.zone_area_shares_pct), "from_polygon": rp.from_polygon}
+        for rp in geometry.room_projections
+    ]
 
 
 def _geometry_dict(geometry) -> Dict[str, Any]:
     out: Dict[str, Any] = {
-        "centroid_xy": list(geometry.centroid_xy),
-        "centroid_inside_polygon": geometry.centroid_inside_polygon,
-        "plot_area": geometry.plot_area,
-        "aspect_ratio": geometry.aspect_ratio,
-        "true_north_deg": geometry.true_north_deg,
-        "gridding_method": geometry.gridding_method,
-        "north_anchor_mode": geometry.north_anchor_mode,
-        "zone_area_shares_pct": dict(geometry.zone_area_shares_pct),
-        "zone_balance_flags": dict(geometry.zone_balance_flags),
-        "min_balance_line_pct": geometry.min_balance_line_pct,
-        "max_balance_line_pct": geometry.max_balance_line_pct,
-        "building_prakriti": geometry.building_prakriti,
-        "entrance_padas": [
-            {
-                "opening_id": ep.opening_id,
-                "is_main_entrance": ep.is_main_entrance,
-                "azimuth_deg": ep.azimuth_deg,
-                "pada_32": ep.pada_32,
-                "straddles_boundary": ep.straddles_boundary,
-                "boundary_delta_deg": ep.boundary_delta_deg,
-            }
-            for ep in geometry.entrance_projections
-        ],
-        "devta_45_mappings": [dict(d) for d in geometry.devta_45_mappings],
-        "room_projections": [
-            {
-                "room_id": rp.room_id,
-                "room_type": rp.room_type,
-                "primary_zone_16": rp.primary_zone_16,
-                "zone_area_shares_pct": dict(rp.zone_area_shares_pct),
-                "from_polygon": rp.from_polygon,
-            }
-            for rp in geometry.room_projections
-        ],
+        "centroid_xy": list(geometry.centroid_xy), "centroid_inside_polygon": geometry.centroid_inside_polygon,
+        "plot_area": geometry.plot_area, "aspect_ratio": geometry.aspect_ratio, "true_north_deg": geometry.true_north_deg,
+        "gridding_method": geometry.gridding_method, "north_anchor_mode": geometry.north_anchor_mode,
+        "zone_area_shares_pct": dict(geometry.zone_area_shares_pct), "zone_balance_flags": dict(geometry.zone_balance_flags),
+        "min_balance_line_pct": geometry.min_balance_line_pct, "max_balance_line_pct": geometry.max_balance_line_pct,
+        "building_prakriti": geometry.building_prakriti, "entrance_padas": _entrance_dicts(geometry),
+        "devta_45_mappings": [dict(d) for d in geometry.devta_45_mappings], "room_projections": _room_proj_dicts(geometry),
     }
     if geometry.compare_diff is not None:
         out["gridding_comparison"] = dict(geometry.compare_diff)

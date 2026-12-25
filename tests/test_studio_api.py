@@ -141,10 +141,7 @@ def test_explain_and_chat_offline() -> None:
     assert r_chat.status_code == 200 and r_chat.json()["mode"] == "offline_grounded" and len(r_chat.json()["cited_rule_ids"]) > 0
 
 
-def test_chat_mocked_byok_and_fallback(monkeypatch) -> None:
-    report = _square_report()
-    captured: dict = {}
-
+def _fake_http_client(captured: dict, fail: bool = False):
     class _FakeResp:
         def raise_for_status(self):
             return None
@@ -163,11 +160,17 @@ def test_chat_mocked_byok_and_fallback(monkeypatch) -> None:
             return False
 
         def post(self, url, headers=None, json=None):
-            captured["url"] = url
-            captured["json"] = json
+            if fail:
+                raise ConnectionError("offline")
+            captured.update(url=url, json=json)
             return _FakeResp()
 
-    monkeypatch.setattr("vastu_studio.explainer.httpx.Client", _FakeClient)
+    return _FakeClient
+
+
+def test_chat_mocked_byok_and_fallback(monkeypatch) -> None:
+    report, captured = _square_report(), {}
+    monkeypatch.setattr("vastu_studio.explainer_chat.httpx.Client", _fake_http_client(captured))
     r_byok = client.post(
         "/api/explain/chat",
         json={"question": "What should I fix?", "audit_report": report, "llm_config": {"base_url": "http://127.0.0.1:11434/v1", "model": "test-model"}},
@@ -176,11 +179,7 @@ def test_chat_mocked_byok_and_fallback(monkeypatch) -> None:
     assert "RULE-BK03-0016" in r_byok.json()["cited_rule_ids"]
     assert "strictly grounded" in captured["json"]["messages"][0]["content"].lower()
 
-    class _FailClient(_FakeClient):
-        def post(self, url, headers=None, json=None):
-            raise ConnectionError("offline")
-
-    monkeypatch.setattr("vastu_studio.explainer.httpx.Client", _FailClient)
+    monkeypatch.setattr("vastu_studio.explainer_chat.httpx.Client", _fake_http_client({}, fail=True))
     r_fb = client.post(
         "/api/explain/chat",
         json={"question": "Summarize issues", "audit_report": report, "llm_config": {"base_url": "http://127.0.0.1:11434/v1", "model": "dead"}},

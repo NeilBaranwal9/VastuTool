@@ -138,19 +138,21 @@ def _r0013(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="IDEAL" if sign else "MISSING_OPTIONAL_INPUT", computed_evidence=ev)
 
 
+def _classify_aspect(angle: float) -> str:
+    if any(abs(angle - t) <= 5.0 for t in POSITIVE_ANGLES):
+        return "POSITIVE_FLOW"
+    return "HARD_HIT" if any(abs(angle - t) <= 5.0 for t in HARD_HIT_ANGLES) else "NONE"
+
+
 def _r0014(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     astro = _astro_chart(ctx)
-    planet = str(astro.get("caster_planet") or "").upper()
-    angle = astro.get("aspect_angle_deg")
+    planet, angle = str(astro.get("caster_planet") or "").upper(), astro.get("aspect_angle_deg")
     if not planet or angle is None:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"positive": list(POSITIVE_ANGLES), "hard_hit": list(HARD_HIT_ANGLES), "orb_deg": 5.0})
     if planet in ("RAHU", "KETU"):
         return make_verdict(rule, status="CONDITIONAL", computed_evidence={"caster_planet": planet, "result": "NO_CAST"})
     ang = float(angle)
-    pos_hit = any(abs(ang - t) <= 5.0 for t in POSITIVE_ANGLES)
-    hard_hit = any(abs(ang - t) <= 5.0 for t in HARD_HIT_ANGLES)
-    res = "POSITIVE_FLOW" if pos_hit else ("HARD_HIT" if hard_hit else "NONE")
-    return make_verdict(rule, status="FORMULA", computed_evidence={"angle_deg": ang, "result": res})
+    return make_verdict(rule, status="FORMULA", computed_evidence={"angle_deg": ang, "result": _classify_aspect(ang)})
 
 
 def _r0015(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:

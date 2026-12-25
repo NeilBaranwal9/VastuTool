@@ -55,25 +55,26 @@ def resolve_hasta_spec(config: Mapping[str, Any] | None = None) -> Dict[str, Any
     }
 
 
+_HASTA_UNIT_RATIOS: Mapping[str, float] = {
+    "HASTA": ANGULA_PER_HASTA,
+    "KISHKU": ANGULA_PER_HASTA,
+    "CUBIT": ANGULA_PER_HASTA,
+    "ANGULA": 1.0,
+    "VITASTI": ANGULA_PER_VITASTI,
+    "PRAAJAAPATYA": ANGULA_PER_PRAAJAAPATYA,
+    "DHANURMUSHTI": ANGULA_PER_DHANURMUSHTI,
+    "DHANDA": ANGULA_PER_DHANDA,
+    "RAJU": ANGULA_PER_RAJU,
+}
+
+
 def to_cm(value: float, unit: str, hasta_cm: float) -> float:
     """Convert a length value in metric, imperial, or classical units to centimeters."""
     u = unit.upper().strip()
     if u in CM_PER_UNIT:
         return float(value) * CM_PER_UNIT[u]
-    if u in ("HASTA", "KISHKU", "CUBIT"):
-        return float(value) * hasta_cm
-    if u == "ANGULA":
-        return float(value) * (hasta_cm / ANGULA_PER_HASTA)
-    if u == "VITASTI":
-        return float(value) * (hasta_cm / 2.0)
-    if u == "PRAAJAAPATYA":
-        return float(value) * (hasta_cm * ANGULA_PER_PRAAJAAPATYA / ANGULA_PER_HASTA)
-    if u == "DHANURMUSHTI":
-        return float(value) * (hasta_cm * ANGULA_PER_DHANURMUSHTI / ANGULA_PER_HASTA)
-    if u == "DHANDA":
-        return float(value) * (hasta_cm * ANGULA_PER_DHANDA / ANGULA_PER_HASTA)
-    if u == "RAJU":
-        return float(value) * (hasta_cm * ANGULA_PER_RAJU / ANGULA_PER_HASTA)
+    if u in _HASTA_UNIT_RATIOS:
+        return float(value) * (hasta_cm * _HASTA_UNIT_RATIOS[u] / ANGULA_PER_HASTA)
     raise ValueError(f"Unsupported length unit: {unit}")
 
 

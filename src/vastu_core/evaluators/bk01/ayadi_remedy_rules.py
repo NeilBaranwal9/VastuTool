@@ -5,8 +5,9 @@ from __future__ import annotations
 from typing import Any, Dict
 
 from ...ayadi.units import manasara_sub_angula_ladder, resolve_hasta_spec
-from .helpers import BK01Context, BK01Handler, norm_set, norm_upper
-from .tables_bk01 import AGNI_APPEASEMENT_ITEMS, GRAFTING_SCHEDULE, PATHWAY_TYPES, SANKHU_SPECS
+from .helpers import BK01Context, BK01Handler, norm_upper
+from .remedy_rules import REMEDY_HANDLERS
+from .tables_bk01 import PATHWAY_TYPES, SANKHU_SPECS
 
 
 def _ayadi_field_rule(key: str, status_key: str, *, advisory_oq: tuple[str, ...] = ()) -> BK01Handler:
@@ -97,12 +98,17 @@ def _r0063(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "ACCEPTABLE" if ok else "DEFECT", severity="INFO" if ok else "HIGH", evidence={"core_pass": ok, "aya_status": c.ayadi["aya_status"], "vyaya_status": c.ayadi["vyaya_status"], "aya_vs_vyaya": c.ayadi["aya_vs_vyaya_status"], "yoni_status": c.ayadi["yoni_status"], "rksa_status": c.ayadi["rksa_status"]})
 
 
+def _has_setback_dims(sb: Dict[str, Any], l_v: Any, w_v: Any) -> bool:
+    return bool(l_v and w_v and "setback_length_axis" in sb and "setback_breadth_axis" in sb)
+
+
 def _r0081(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     sb, l_v, w_v = c.plot.get("setbacks") or {}, c.plot.get("length"), c.plot.get("width")
-    if not (l_v and w_v and "setback_length_axis" in sb and "setback_breadth_axis" in sb):
+    if not _has_setback_dims(sb, l_v, w_v):
         return c.missing_opt(rule, "plot.setbacks.setback_{length,breadth}_axis")
-    ok = float(sb["setback_length_axis"]) >= float(l_v) / 9.0 and float(sb["setback_breadth_axis"]) >= float(w_v) / 9.0
-    return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "HIGH", evidence={"req_l": round(float(l_v) / 9.0, 3), "req_b": round(float(w_v) / 9.0, 3)})
+    req_l, req_b = float(l_v) / 9.0, float(w_v) / 9.0
+    ok = float(sb["setback_length_axis"]) >= req_l and float(sb["setback_breadth_axis"]) >= req_b
+    return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "HIGH", evidence={"req_l": round(req_l, 3), "req_b": round(req_b, 3)})
 
 
 def _r0101(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
@@ -115,13 +121,20 @@ def _r0101(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", evidence={"height_to_width": round(ratio, 3), "door_ratio_authority": auth})
 
 
+def _window_area_by_sides(wins: list[Dict[str, Any]], sides: tuple[str, ...]) -> float:
+    return sum(
+        float(w.get("width", 0)) * float(w.get("height", 0))
+        for w in wins if norm_upper(w.get("wall_side")) in sides
+    )
+
+
 def _r0154(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     wins = c.windows()
     if not wins:
         return c.missing_opt(rule, "openings[kind=WINDOW]")
     cnt = len(wins)
-    an_ae = sum(float(w.get("width", 0)) * float(w.get("height", 0)) for w in wins if norm_upper(w.get("wall_side")) in ("N", "E"))
-    as_aw = sum(float(w.get("width", 0)) * float(w.get("height", 0)) for w in wins if norm_upper(w.get("wall_side")) in ("S", "W"))
+    an_ae = _window_area_by_sides(wins, ("N", "E"))
+    as_aw = _window_area_by_sides(wins, ("S", "W"))
     ok = (cnt % 2 == 0 and cnt % 10 != 0) and (an_ae > as_aw)
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "HIGH", evidence={"window_count": cnt, "area_n_e": round(an_ae, 3), "area_s_w": round(as_aw, 3)})
 
@@ -188,16 +201,19 @@ def _r0181(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"wall_thickness": wt, "expected_1_16": round(target, 4)})
 
 
+def _pathway_ok(pa: Dict[str, Any], pb: Any, hb: Any) -> bool:
+    third = float(hb) / 3.0
+    return norm_upper(pa.get("type")) in PATHWAY_TYPES and abs(float(pb) - third) <= 0.05 * third
+
+
 def _r0182(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    pa = c.surr.get("pathway_attributes") or {}
-    lrs = c.rooms("LIVING_ROOM")
+    pa, lrs = c.surr.get("pathway_attributes") or {}, c.rooms("LIVING_ROOM")
     if not pa or not lrs:
         return c.missing_opt(rule, "surroundings.pathway_attributes + living_room.dimensions")
-    hb = (lrs[0].get("dimensions") or {}).get("breadth")
-    pb = pa.get("breadth")
+    hb, pb = (lrs[0].get("dimensions") or {}).get("breadth"), pa.get("breadth")
     if hb is None or pb is None:
         return c.missing_opt(rule, "pathway.breadth / hall.breadth")
-    ok = norm_upper(pa.get("type")) in PATHWAY_TYPES and abs(float(pb) - float(hb) / 3.0) <= 0.05 * (float(hb) / 3.0)
+    ok = _pathway_ok(pa, pb, hb)
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"type": pa.get("type"), "breadth": pb, "hall_breadth": hb})
 
 
@@ -214,82 +230,10 @@ def _r0187(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"ratio": round(ratio, 3), "leg_height_inches": leg})
 
 
-def _r0006(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
-    hits = [str(r["item_name"]) for r in c.applied_remedies if any(k in norm_upper(r["item_name"]) for k in ("PYRAMID", "MIRROR", "YANTRA"))]
-    return c.advisory(rule, bool(hits), "CONDITIONAL", {"optional_non_integral_aids": hits})
-
-
-def _r0021(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    elev = norm_upper((c.plot.get("level_profile") or {}).get("elevated_side"))
-    purch = (c.plot.get("site_flags") or {}).get("already_purchased")
-    if not elev:
-        return c.missing_opt(rule, "plot.level_profile.elevated_side")
-    hit = elev in ("N", "E", "NE") and purch is True
-    return c.emit(rule, "REMEDY" if hit else "NOT_APPLICABLE", severity="MEDIUM" if hit else "INFO", evidence={"elevated_side": elev, "already_purchased": purch})
-
-
-def _r0041(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
-    roads, sf = c.plot.get("roads") or {}, c.plot.get("site_flags") or {}
-    hit = roads.get("is_corner_plot") is True and norm_upper(roads.get("corner_direction")) in ("SE", "NW", "SW") and sf.get("already_occupied") is True
-    return c.advisory(rule, bool(roads.get("is_corner_plot")), "REMEDY" if hit else "NOT_APPLICABLE", {"corner_direction": roads.get("corner_direction"), "occupied": sf.get("already_occupied")})
-
-
-def _r0048(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    sf = c.plot.get("site_flags") or {}
-    if "plot_deity_offerings_completed" not in sf:
-        return c.missing_opt(rule, "plot.site_flags.plot_deity_offerings_completed")
-    ok = sf["plot_deity_offerings_completed"] is True
-    return c.emit(rule, "ACCEPTABLE" if ok else "DEFECT", severity="INFO" if ok else "LOW", evidence={"plot_deity_offerings_completed": ok})
-
-
-def _r0141(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    items = [norm_upper((r.get("attributes") or {}).get("se_corner_appeasement_item")) for r in c.all_rooms if (r.get("attributes") or {}).get("se_corner_appeasement_item")]
-    if not items:
-        return c.missing_opt(rule, "rooms[].attributes.se_corner_appeasement_item")
-    ok = all(i in AGNI_APPEASEMENT_ITEMS for i in items)
-    return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"items": items})
-
-
-def _sw_balcony_mitigated(bals: list[Dict[str, Any]], c: BK01Context) -> bool:
-    sw_items = [b for b in bals if c.fix_dir8(b) == "SW"]
-    return all((b.get("attributes") or {}).get("sw_has_grills_and_curtains") is True for b in sw_items)
-
-
-def _r0156(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    bals = c.fixtures("BALCONY")
-    if not bals:
-        return c.missing_opt(rule, "fixtures[BALCONY]")
-    zones = {z for b in bals if (z := c.fix_dir8(b))}
-    if zones.issubset({"N", "E"}):
-        return c.emit(rule, "IDEAL", severity="INFO", evidence={"zones": sorted(zones)})
-    if "SW" in zones:
-        mit = _sw_balcony_mitigated(bals, c)
-        return c.emit(rule, "CONDITIONAL" if mit else "DEFECT", severity="INFO" if mit else "HIGH", evidence={"zones": sorted(zones), "sw_mitigated": mit})
-    return c.emit(rule, "DEFECT", severity="MEDIUM", evidence={"zones": sorted(zones)})
-
-
-def _r0165(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    tl = c.surr.get("trees_and_landscaping") or {}
-    st_key, sea = norm_upper(tl.get("plant_branch_stage")), norm_upper(tl.get("grafting_season"))
-    if not st_key or not sea:
-        return c.missing_opt(rule, "trees_and_landscaping.plant_branch_stage/grafting_season")
-    ok = GRAFTING_SCHEDULE.get(st_key) == sea
-    return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"stage": st_key, "season": sea})
-
-
-def _r0166(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    tl = c.surr.get("trees_and_landscaping") or {}
-    if "tree_causes_vedha_to_main_door" not in tl and "trees_in_ne_count" not in tl:
-        return c.missing_opt(rule, "trees_and_landscaping.tree_causes_vedha_to_main_door")
-    need = tl.get("tree_causes_vedha_to_main_door") is True or int(tl.get("trees_in_ne_count", 0)) in (1, 2)
-    return c.emit(rule, "REMEDY" if need else "NOT_APPLICABLE", severity="MEDIUM" if need else "INFO", evidence=dict(tl))
-
-
 AYADI_REMEDY_HANDLERS: Dict[str, BK01Handler] = {
-    "RULE-BK01-0003": _r0003, "RULE-BK01-0006": _r0006, "RULE-BK01-0016": _r0016,
-    "RULE-BK01-0021": _r0021, "RULE-BK01-0041": _r0041, "RULE-BK01-0044": _r0044,
-    "RULE-BK01-0048": _r0048, "RULE-BK01-0049": _r0049, "RULE-BK01-0050": _r0050,
-    "RULE-BK01-0051": _r0051,
+    **REMEDY_HANDLERS,
+    "RULE-BK01-0003": _r0003, "RULE-BK01-0016": _r0016, "RULE-BK01-0044": _r0044,
+    "RULE-BK01-0049": _r0049, "RULE-BK01-0050": _r0050, "RULE-BK01-0051": _r0051,
     "RULE-BK01-0052": _ayadi_field_rule("aya", "aya_status"),
     "RULE-BK01-0053": _ayadi_field_rule("vyaya", "vyaya_status"),
     "RULE-BK01-0054": _ayadi_field_rule("aya_vs_vyaya_status", "aya_vs_vyaya_status"),
@@ -299,9 +243,8 @@ AYADI_REMEDY_HANDLERS: Dict[str, BK01Handler] = {
     "RULE-BK01-0059": _ayadi_field_rule("vara", "vara_status", advisory_oq=("OQ-021",)),
     "RULE-BK01-0060": _ayadi_field_rule("tithi", "tithi_status", advisory_oq=("OQ-022",)),
     "RULE-BK01-0061": _r0061, "RULE-BK01-0062": _r0062, "RULE-BK01-0063": _r0063,
-    "RULE-BK01-0081": _r0081, "RULE-BK01-0101": _r0101, "RULE-BK01-0141": _r0141,
-    "RULE-BK01-0154": _r0154, "RULE-BK01-0156": _r0156, "RULE-BK01-0158": _r0158,
-    "RULE-BK01-0160": _r0160, "RULE-BK01-0165": _r0165, "RULE-BK01-0166": _r0166,
-    "RULE-BK01-0167": _r0167, "RULE-BK01-0168": _r0168, "RULE-BK01-0169": _r0169,
-    "RULE-BK01-0181": _r0181, "RULE-BK01-0182": _r0182, "RULE-BK01-0187": _r0187,
+    "RULE-BK01-0081": _r0081, "RULE-BK01-0101": _r0101, "RULE-BK01-0154": _r0154,
+    "RULE-BK01-0158": _r0158, "RULE-BK01-0160": _r0160, "RULE-BK01-0167": _r0167,
+    "RULE-BK01-0168": _r0168, "RULE-BK01-0169": _r0169, "RULE-BK01-0181": _r0181,
+    "RULE-BK01-0182": _r0182, "RULE-BK01-0187": _r0187,
 }

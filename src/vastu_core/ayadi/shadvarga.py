@@ -185,6 +185,10 @@ def _core_shadvarga_scores(l_int: int, b_int: int, variant: str) -> Dict[str, An
     }
 
 
+def _opt_hasta(val: float | None, unit: str, hasta_cm: float) -> float | None:
+    return to_hasta(val, unit, hasta_cm) if val is not None else None
+
+
 def compute_ayadi_shadvarga(
     length: float,
     width: float,
@@ -200,33 +204,19 @@ def compute_ayadi_shadvarga(
     cfg = config or {}
     hspec = resolve_hasta_spec(cfg)
     hasta_cm = float(hspec["hasta_cm"])
-
-    l_hasta = to_hasta(length, unit, hasta_cm)
-    b_hasta = to_hasta(width, unit, hasta_cm)
-    h_hasta = to_hasta(height, unit, hasta_cm) if height is not None else None
-    t_hasta = to_hasta(thickness, unit, hasta_cm) if thickness is not None else None
-
-    l_int = max(1, int(round(l_hasta)))
-    b_int = max(1, int(round(b_hasta)))
+    l_h, b_h = to_hasta(length, unit, hasta_cm), to_hasta(width, unit, hasta_cm)
+    l_int, b_int = max(1, int(round(l_h))), max(1, int(round(b_h)))
     variant = str(cfg.get("ayadi_variant", "MANASARA")).upper()
     c_param = str(cfg.get("ayadi_c_parameter", "CIRCUMFERENCE")).upper()
     pournima_mode = str(cfg.get("tithi_pournima_mode", "MOD_30_TABLE")).upper()
-    c_val, c_status = _resolve_c_parameter(c_param, l_hasta, b_hasta, h_hasta, t_hasta)
-
+    c_val, c_status = _resolve_c_parameter(c_param, l_h, b_h, _opt_hasta(height, unit, hasta_cm), _opt_hasta(thickness, unit, hasta_cm))
     return {
-        "hasta_standard": hspec["hasta_standard"],
-        "hasta_cm": hspec["hasta_cm"],
-        "angula_cm": hspec["angula_cm"],
-        "ayadi_c_parameter": c_param,
-        "ayadi_variant": variant,
+        "hasta_standard": hspec["hasta_standard"], "hasta_cm": hspec["hasta_cm"], "angula_cm": hspec["angula_cm"],
+        "ayadi_c_parameter": c_param, "ayadi_variant": variant,
         "ayadi_target_entity": str(cfg.get("ayadi_target_entity", "BUILDING")).upper(),
-        "input_unit": unit.upper(),
-        "length_input": float(length),
-        "width_input": float(width),
-        "length_hasta": round(l_hasta, 6),
-        "breadth_hasta": round(b_hasta, 6),
-        "length_hasta_int": l_int,
-        "breadth_hasta_int": b_int,
+        "input_unit": unit.upper(), "length_input": float(length), "width_input": float(width),
+        "length_hasta": round(l_h, 6), "breadth_hasta": round(b_h, 6),
+        "length_hasta_int": l_int, "breadth_hasta_int": b_int,
         **_core_shadvarga_scores(l_int, b_int, variant),
         **_eval_vara_tithi(c_val, c_status, c_param, pournima_mode),
     }

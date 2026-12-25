@@ -83,21 +83,22 @@ def _mut_set_north_angle(prop: Dict[str, Any], _cfg: Dict[str, Any], mut: Mappin
         ori["magnetic_declination_deg"] = float(mut["magnetic_declination_deg"])
 
 
+def _rescale_box(plot: Dict[str, Any], old_l: Any, old_w: Any, new_l: float, new_w: float) -> None:
+    verts = plot.get("polygon_vertices") or []
+    if len(verts) == 4 and old_l and old_w:
+        plot["polygon_vertices"] = [[0.0, 0.0], [new_w, 0.0], [new_w, new_l], [0.0, new_l]]
+
+
 def _mut_set_plot_dimensions(prop: Dict[str, Any], _cfg: Dict[str, Any], mut: Mapping[str, Any]) -> None:
     plot = prop.setdefault("plot", {})
     old_l, old_w = plot.get("length"), plot.get("width")
     new_l, new_w = float(mut["length"]), float(mut["width"])
-    plot["length"] = new_l
-    plot["width"] = new_w
-    if "height" in mut:
-        plot["height"] = float(mut["height"])
-    if "thickness" in mut:
-        plot["thickness"] = float(mut["thickness"])
-    if "unit" in mut:
-        plot["unit"] = str(mut["unit"])
-    verts = plot.get("polygon_vertices") or []
-    if mut.get("rescale_polygon", True) and len(verts) == 4 and old_l and old_w:
-        plot["polygon_vertices"] = [[0.0, 0.0], [new_w, 0.0], [new_w, new_l], [0.0, new_l]]
+    plot.update(length=new_l, width=new_w)
+    for key, cast in (("height", float), ("thickness", float), ("unit", str)):
+        if key in mut:
+            plot[key] = cast(mut[key])
+    if mut.get("rescale_polygon", True):
+        _rescale_box(plot, old_l, old_w, new_l, new_w)
 
 
 def _mut_toggle_config(_prop: Dict[str, Any], cfg: Dict[str, Any], mut: Mapping[str, Any]) -> None:
@@ -135,31 +136,44 @@ MUTATORS: Mapping[str, MutatorFn] = {
 }
 
 
+def _classify_verdict_change(rid: str, bv: Mapping[str, Any] | None, mv: Mapping[str, Any] | None) -> tuple[str, Dict[str, Any]] | None:
+    bs = bv["status"] if bv else "ABSENT"
+    ms = mv["status"] if mv else "ABSENT"
+    if bs == ms:
+        return None
+    rec = {"rule_id": rid, "from_status": bs, "to_status": ms, "severity": (mv or bv)["severity"]}
+    if bs == "DEFECT":
+        return ("resolved", rec)
+    return ("introduced" if ms == "DEFECT" else "changed", rec)
+
+
 def _diff_verdicts(bm: Mapping[str, Any], mm: Mapping[str, Any]) -> tuple[list, list, list]:
     resolved, introduced, changed = [], [], []
+    buckets = {"resolved": resolved, "introduced": introduced}
     for rid in sorted(set(bm) | set(mm)):
-        bv, mv = bm.get(rid), mm.get(rid)
-        bs, ms = (bv["status"] if bv else "ABSENT"), (mv["status"] if mv else "ABSENT")
-        if bs == ms:
+        entry = _classify_verdict_change(rid, bm.get(rid), mm.get(rid))
+        if not entry:
             continue
-        rec = {"rule_id": rid, "from_status": bs, "to_status": ms, "severity": (mv or bv)["severity"]}
-        changed.append(rec)
-        if bs == "DEFECT" and ms != "DEFECT":
-            resolved.append(rec)
-        elif bs != "DEFECT" and ms == "DEFECT":
-            introduced.append(rec)
+        changed.append(entry[1])
+        if entry[0] in buckets:
+            buckets[entry[0]].append(entry[1])
     return resolved, introduced, changed
 
 
+def _color_delta_map(report: Dict[str, Any]) -> Dict[str, list]:
+    return {r["room_id"]: r["active_defects"] for r in report["room_color_recommendations"]}
+
+
 def _diff_colors(base: Dict[str, Any], mut: Dict[str, Any], resolved: list, introduced: list) -> list:
-    bc = {r["room_id"]: r["active_defects"] for r in base["room_color_recommendations"]}
-    mc = {r["room_id"]: r["active_defects"] for r in mut["room_color_recommendations"]}
+    bc, mc = _color_delta_map(base), _color_delta_map(mut)
     color_delta = [{"room_id": rid, "before": bc.get(rid, []), "after": mc.get(rid, [])} for rid in sorted(set(bc) | set(mc)) if bc.get(rid, []) != mc.get(rid, [])]
+    seen_res = {x["rule_id"] for x in resolved}
     for cd in color_delta:
-        if len(cd["after"]) < len(cd["before"]) and not any(x["rule_id"] == f"COLOR:{cd['room_id']}" for x in resolved):
-            resolved.append({"rule_id": f"COLOR:{cd['room_id']}", "from_status": "DEFECT", "to_status": "RESOLVED", "severity": "HIGH"})
+        rid_tag = f"COLOR:{cd['room_id']}"
+        if len(cd["after"]) < len(cd["before"]) and rid_tag not in seen_res:
+            resolved.append({"rule_id": rid_tag, "from_status": "DEFECT", "to_status": "RESOLVED", "severity": "HIGH"})
         elif len(cd["after"]) > len(cd["before"]):
-            introduced.append({"rule_id": f"COLOR:{cd['room_id']}", "from_status": "CLEAR", "to_status": "DEFECT", "severity": "HIGH"})
+            introduced.append({"rule_id": rid_tag, "from_status": "CLEAR", "to_status": "DEFECT", "severity": "HIGH"})
     return color_delta
 
 

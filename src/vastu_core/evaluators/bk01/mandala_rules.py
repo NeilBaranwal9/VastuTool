@@ -107,11 +107,13 @@ def _muhurtha_chart_ok(muh: Dict[str, Any], hh: Dict[str, Any]) -> bool:
     return all(checks)
 
 
+def _muhurtha_present(cal: Dict[str, Any], muh: Dict[str, Any], hh: Dict[str, Any]) -> bool:
+    return bool(cal or muh or hh)
+
+
 def _r0068(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    cal = c.occ.get("calendar_context") or {}
-    muh = c.occ.get("muhurtha_context") or {}
-    hh = c.occ.get("household_flags") or {}
-    if not (cal or muh or hh):
+    cal, muh, hh = c.occ.get("calendar_context") or {}, c.occ.get("muhurtha_context") or {}, c.occ.get("household_flags") or {}
+    if not _muhurtha_present(cal, muh, hh):
         return c.missing_opt(rule, "occupants.calendar_context/muhurtha_context")
     ok = _muhurtha_calendar_ok(cal) and _muhurtha_chart_ok(muh, hh)
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", evidence={"calendar": dict(cal), "household": dict(hh)})
@@ -150,9 +152,16 @@ def _is_marma_fixture(fix: Dict[str, Any]) -> bool:
     return at.get("intersects_marma_line") is True or at.get("on_marma_point") is True
 
 
+_MARMA_OBS = frozenset({"NAIL", "PILLAR", "PEG", "HEAVY_OBJECT"})
+
+
+def _marma_obstructions(c: BK01Context) -> list[str]:
+    return [str(x) for x in (c.brahma.get("obstructions") or []) if norm_upper(x) in _MARMA_OBS]
+
+
 def _r0066(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     bad = [str(f["id"]) for f in c.all_fixtures if _is_marma_fixture(f)]
-    obs = [str(x) for x in (c.brahma.get("obstructions") or []) if norm_upper(x) in ("NAIL", "PILLAR", "PEG", "HEAVY_OBJECT")]
+    obs = _marma_obstructions(c)
     hit = bool(bad or obs)
     return c.emit(rule, "DEFECT" if hit else "ACCEPTABLE", severity="CRITICAL" if hit else "INFO", evidence={"marma_fixtures": bad, "brahmasthana_marma_obs": obs})
 

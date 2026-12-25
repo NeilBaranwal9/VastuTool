@@ -133,14 +133,18 @@ def _pada_group_handler(allowed_padas: Tuple[str, ...]) -> RuleHandler:
     return _handler
 
 
+def _matrix_violations(ctx: EvaluationContext) -> list[Dict[str, Any]]:
+    return [
+        {"room_id": rid, "room_type": rtype, "zone_16": zone, "element": elem, "color": col}
+        for rid, rtype, zone, elem, colors in _room_colors_iter(ctx)
+        for col in colors
+        if (mat := BK03_COLOR_MATRICES.get(col)) and zone in mat["forbid"]
+    ]
+
+
 def _r0015(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    violations = []
+    violations = _matrix_violations(ctx)
     mode = str(ctx.config.get("color_precedence_mode", "ELEMENT_OVERRIDES_ROOM"))
-    for rid, rtype, zone, elem, colors in _room_colors_iter(ctx):
-        for col in colors:
-            mat = BK03_COLOR_MATRICES.get(col)
-            if mat and zone in mat["forbid"]:
-                violations.append({"room_id": rid, "room_type": rtype, "zone_16": zone, "element": elem, "color": col})
     status = "DEFECT" if (violations and mode == "ELEMENT_OVERRIDES_ROOM") else ("CONDITIONAL" if violations else "IDEAL")
     return make_verdict(rule, status=status, severity="HIGH" if status == "DEFECT" else "INFO", computed_evidence={"color_precedence_mode": mode, "violations": violations})
 

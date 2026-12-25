@@ -34,20 +34,19 @@ def clear_output_dir(out_dir: pathlib.Path) -> None:
             child.unlink()
 
 
+def _ocr_entry_tuple(entry: Any) -> Optional[Tuple[float, float, str]]:
+    if len(entry) < 2 or not entry[1]:
+        return None
+    box, text = entry[0], str(entry[1]).strip()
+    if not text:
+        return None
+    ys = [pt[1] for pt in box]
+    return (sum(ys) / len(ys), min(pt[0] for pt in box), text)
+
+
 def sort_ocr_results(result: Any, row_bin: float = 12.0) -> List[str]:
     """Sort RapidOCR (box, text, score) detections into reading-order lines."""
-    if not result:
-        return []
-    items = []
-    for entry in result:
-        if len(entry) < 2 or not entry[1]:
-            continue
-        box, text = entry[0], str(entry[1]).strip()
-        if not text:
-            continue
-        ys = [pt[1] for pt in box]
-        xs = [pt[0] for pt in box]
-        items.append((sum(ys) / len(ys), min(xs), text))
+    items = [t for entry in (result or ()) if (t := _ocr_entry_tuple(entry)) is not None]
     items.sort(key=lambda t: (round(t[0] / row_bin), t[1]))
     return [t[2] for t in items]
 

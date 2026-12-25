@@ -94,25 +94,7 @@ def _cmd_what_if(args: argparse.Namespace) -> int:
     return _emit_output(run_what_if(prop, mutations, cfg, preset=args.preset), args.output)
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="vastu_core", description="Offline deterministic Vastu audit CLI.")
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    p_audit = sub.add_parser("audit", help="Run a deterministic audit on a property_input JSON file.")
-    p_audit.add_argument("--input", required=True)
-    p_audit.add_argument("--config", default=None)
-    p_audit.add_argument("--preset", default=None)
-    p_audit.add_argument("--output", default=None)
-    p_audit.set_defaults(func=_cmd_audit)
-
-    p_val = sub.add_parser("validate", help="Validate property_input (and optional engine_config) JSON.")
-    p_val.add_argument("--input", required=True)
-    p_val.add_argument("--config", default=None)
-    p_val.set_defaults(func=_cmd_validate)
-
-    p_pre = sub.add_parser("presets", help="List all resolved EngineConfig presets.")
-    p_pre.set_defaults(func=_cmd_presets)
-
+def _add_ayadi_subparser(sub: argparse._SubParsersAction) -> None:
     p_ay = sub.add_parser("ayadi", help="Compute Ayadi Shadvarga & Vayas from building dimensions.")
     p_ay.add_argument("--length", type=float, required=True)
     p_ay.add_argument("--width", type=float, required=True)
@@ -127,12 +109,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_ay.add_argument("--output", default=None)
     p_ay.set_defaults(func=_cmd_ayadi)
 
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="vastu_core", description="Offline deterministic Vastu audit CLI.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_audit = sub.add_parser("audit", help="Run a deterministic audit on a property_input JSON file.")
+    for flag in ("--input",):
+        p_audit.add_argument(flag, required=True)
+    for flag in ("--config", "--preset", "--output"):
+        p_audit.add_argument(flag, default=None)
+    p_audit.set_defaults(func=_cmd_audit)
+    p_val = sub.add_parser("validate", help="Validate property_input (and optional engine_config) JSON.")
+    p_val.add_argument("--input", required=True)
+    p_val.add_argument("--config", default=None)
+    p_val.set_defaults(func=_cmd_validate)
+    sub.add_parser("presets", help="List all resolved EngineConfig presets.").set_defaults(func=_cmd_presets)
+    _add_ayadi_subparser(sub)
     p_cmp = sub.add_parser("compare", help="Compare two or more presets on the same property_input.")
     p_cmp.add_argument("--input", required=True)
     p_cmp.add_argument("--presets", nargs="+", required=True)
     p_cmp.add_argument("--output", default=None)
     p_cmp.set_defaults(func=_cmd_compare)
-
     p_wi = sub.add_parser("what-if", help="Run non-mutating What-If mutations and compute delta report.")
     p_wi.add_argument("--input", required=True)
     p_wi.add_argument("--mutations", required=True)

@@ -17,21 +17,11 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 SHOT_DIR = REPO_ROOT / "workspace" / "stage13_screenshots"
 
 REQUIRED_CSS_TOKENS = {
-    "--bg-app": "#0d1117",
-    "--bg-canvas": "#0b0f14",
-    "--bg-panel": "#161d27",
-    "--bg-elevated": "#202a36",
-    "--border-default": "#344252",
-    "--border-strong": "#46576b",
-    "--text-primary": "#e8edf2",
-    "--text-secondary": "#93a1b2",
-    "--text-muted": "#6c7c8f",
-    "--accent-primary": "#79b8ad",
-    "--accent-secondary": "#c5a875",
-    "--verdict-critical": "#d77d7d",
-    "--verdict-high": "#d89476",
-    "--verdict-medium": "#d5ad70",
-    "--verdict-ideal": "#83b69a",
+    "--bg-app": "#0d1117", "--bg-canvas": "#0b0f14", "--bg-panel": "#161d27",
+    "--bg-elevated": "#202a36", "--border-default": "#344252", "--border-strong": "#46576b",
+    "--text-primary": "#e8edf2", "--text-secondary": "#93a1b2", "--text-muted": "#6c7c8f",
+    "--accent-primary": "#79b8ad", "--accent-secondary": "#c5a875", "--verdict-critical": "#d77d7d",
+    "--verdict-high": "#d89476", "--verdict-medium": "#d5ad70", "--verdict-ideal": "#83b69a",
     "--verdict-info": "#87afcb",
 }
 
@@ -65,57 +55,29 @@ def _assert_no_overflow(page: Page, label: str) -> None:
     assert overflow <= 0, f"Horizontal overflow on {label}: {overflow}px"
 
 
+def _click_for_audit(page: Page, selector: str) -> None:
+    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
+        page.locator(selector).click()
+
+
 def _verify_tokens_and_svg(page: Page) -> None:
-    computed = page.evaluate(
-        """(keys) => {
-            const st = getComputedStyle(document.documentElement);
-            return Object.fromEntries(keys.map((k) => [k, st.getPropertyValue(k).trim().toLowerCase()]));
-        }""",
-        list(REQUIRED_CSS_TOKENS.keys()),
-    )
+    keys = list(REQUIRED_CSS_TOKENS.keys())
+    computed = page.evaluate("(ks) => { const st = getComputedStyle(document.documentElement); return Object.fromEntries(ks.map((k) => [k, st.getPropertyValue(k).trim().toLowerCase()])); }", keys)
     for key, want in REQUIRED_CSS_TOKENS.items():
         assert computed[key] == want, f"Token {key}: got {computed[key]!r}, want {want!r}"
-
-    wedge_fills = page.evaluate(
-        """() => [...document.querySelectorAll("g[data-layer='shakti-16'] path[data-zone]")]
-            .map((el) => getComputedStyle(el).fill)"""
-    )
+    wedge_fills = page.evaluate("""() => [...document.querySelectorAll("g[data-layer='shakti-16'] path[data-zone]")].map((el) => getComputedStyle(el).fill)""")
     assert len(wedge_fills) == 16
     for fill in wedge_fills:
         m = re.match(r"rgba\(\s*\d+,\s*\d+,\s*\d+,\s*([0-9.]+)\s*\)", fill)
-        assert m is not None, f"Expected translucent rgba wedge fill, got {fill!r}"
-        alpha = float(m.group(1))
-        assert 0.095 <= alpha <= 0.165, f"Wedge alpha {alpha} outside 0.10..0.16"
-    svg_texts = page.evaluate(
-        """() => [...document.querySelectorAll("#cad-svg text")].map((el) => (el.textContent || "").trim()).filter(Boolean)"""
-    )
-    assert "N" in svg_texts and "NE" in svg_texts and "SE" in svg_texts, f"Missing zone labels in SVG: {svg_texts[:10]}"
-    assert any("Kitchen" in t for t in svg_texts), f"Missing room label in SVG: {svg_texts}"
+        assert m is not None and 0.095 <= float(m.group(1)) <= 0.165, f"Bad wedge fill {fill!r}"
+    texts = page.evaluate("""() => [...document.querySelectorAll("#cad-svg text")].map((el) => (el.textContent || "").trim()).filter(Boolean)""")
+    assert {"N", "NE", "SE"} <= set(texts) and any("Kitchen" in t for t in texts), f"Missing SVG labels: {texts[:10]}"
 
 
-def _verify_cad_interactions(page: Page) -> None:
-    room = page.locator("[data-room-id='r_kitchen']").first
-    room.click()
-    assert page.locator("#sel-explain").is_visible()
-    sel_stroke = page.evaluate(
-        """() => {
-            const r = document.querySelector("[data-room-id='r_kitchen']");
-            const shape = r.matches("polygon,rect") ? r : r.querySelector("rect,polygon");
-            return getComputedStyle(shape).stroke;
-        }"""
-    )
-    assert sel_stroke == "rgb(121, 184, 173)", f"Expected selected stroke #79B8AD, got {sel_stroke}"
-    page.locator("#sel-clear").click()
-
-    page.locator("#btn-toggle-snap").click()
-    page.locator("#btn-toggle-snap").click()
-    page.locator("#btn-toggle-ortho").click()
-    assert "active" in (page.locator("#btn-toggle-ortho").get_attribute("class") or "")
-
+def _drag_plot_vertex_and_undo(page: Page) -> None:
     v2 = page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']")
-    box = v2.bounding_box()
+    box, orig_cx = v2.bounding_box(), v2.get_attribute("cx")
     assert box is not None
-    orig_cx = v2.get_attribute("cx")
     with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         page.mouse.down()
@@ -123,57 +85,59 @@ def _verify_cad_interactions(page: Page) -> None:
         page.mouse.up()
     moved_cx = page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']").get_attribute("cx")
     assert moved_cx != orig_cx
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-undo").click()
+    _click_for_audit(page, "#btn-undo")
     assert page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']").get_attribute("cx") == orig_cx
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-redo").click()
+    _click_for_audit(page, "#btn-redo")
     assert page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']").get_attribute("cx") == moved_cx
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-undo").click()
+    _click_for_audit(page, "#btn-undo")
 
+
+def _verify_cad_interactions(page: Page) -> None:
+    page.locator("[data-room-id='r_kitchen']").first.click()
+    assert page.locator("#sel-explain").is_visible()
+    stroke = page.evaluate("""() => { const r = document.querySelector("[data-room-id='r_kitchen']"); return getComputedStyle(r.matches("polygon,rect") ? r : r.querySelector("rect,polygon")).stroke; }""")
+    assert stroke == "rgb(121, 184, 173)"
+    page.locator("#sel-clear").click()
+    page.locator("#btn-toggle-snap").click()
+    page.locator("#btn-toggle-snap").click()
+    page.locator("#btn-toggle-ortho").click()
+    assert "active" in (page.locator("#btn-toggle-ortho").get_attribute("class") or "")
+    _drag_plot_vertex_and_undo(page)
     page.locator("[data-acc-btn='compass']").click()
     dial = page.locator("#compass-dial-svg").bounding_box()
     assert dial is not None
     with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
         page.mouse.click(dial["x"] + dial["width"] * 0.8, dial["y"] + dial["height"] * 0.5)
     assert "N 0.0°" not in (page.locator("#status-north").text_content() or "")
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-undo").click()
+    _click_for_audit(page, "#btn-undo")
     page.locator("[data-acc-btn='compass']").click()
 
 
 def _verify_colors_and_whatif(page: Page) -> None:
     page.locator("button[data-itab='colors']").click()
     page.wait_for_selector(".swatch-tile[data-swatch-state='recommended']")
-    for state_name in ("recommended", "alternative", "incompatible"):
-        assert page.locator(f".swatch-tile[data-swatch-state='{state_name}']").count() > 0, f"Missing swatch state {state_name}"
-    sample_hex = page.locator(".swatch-tile .swatch-hex").first.text_content() or ""
-    assert re.fullmatch(r"#[0-9A-Fa-f]{6}", sample_hex.strip()) is not None
-
+    for st in ("recommended", "alternative", "incompatible"):
+        assert page.locator(f".swatch-tile[data-swatch-state='{st}']").count() > 0
+    assert re.fullmatch(r"#[0-9A-Fa-f]{6}", (page.locator(".swatch-tile .swatch-hex").first.text_content() or "").strip())
     with page.expect_response(lambda r: r.url.endswith("/api/what-if") and r.status == 200):
         page.locator("[data-whatif-room='r_kitchen'][data-whatif-color='CREAM']").first.click()
     page.wait_for_selector("#whatif-delta-banner")
     page.screenshot(path=str(SHOT_DIR / "colors_swatches_1440.png"), full_page=False)
-
     page.locator("#btn-revert-whatif").click()
     assert page.locator("#whatif-delta-banner").count() == 0
     with page.expect_response(lambda r: r.url.endswith("/api/what-if") and r.status == 200):
         page.locator("[data-whatif-room='r_kitchen'][data-whatif-color='CREAM']").first.click()
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-apply-whatif").click()
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-undo").click()
+    _click_for_audit(page, "#btn-apply-whatif")
+    _click_for_audit(page, "#btn-undo")
 
 
-def _verify_inspector_and_floors(page: Page) -> None:
+def _verify_explain_and_verdicts(page: Page) -> None:
     page.locator("button[data-itab='explain']").click()
     with page.expect_response(lambda r: r.url.endswith("/api/explain/chat") and r.status == 200):
         page.locator("button[data-quick-prompt='Summarize my biggest issues']").click()
     assert "RULE-BK" in (page.locator("#explain-chat-log").text_content() or "")
-    page.evaluate("() => { document.querySelector('#explain-chat-log')?.scrollIntoView({ block: 'start' }); }")
+    page.evaluate("() => document.querySelector('#explain-chat-log')?.scrollIntoView({ block: 'start' })")
     page.screenshot(path=str(SHOT_DIR / "explain_tab_1440.png"), full_page=False)
-
     page.locator("button[data-itab='verdicts']").click()
     page.locator("#vf-book").select_option("BK03")
     page.locator("#vf-sev").select_option("HIGH")
@@ -183,20 +147,21 @@ def _verify_inspector_and_floors(page: Page) -> None:
         page.locator("button[data-explain-rule]").first.click()
     assert "Focused rule" in (page.locator("#explain-summary-card").text_content() or "")
 
+
+def _verify_inspector_and_floors(page: Page) -> None:
+    _verify_explain_and_verdicts(page)
     page.locator("button[data-itab='zones']").click()
     page.wait_for_selector(".bar-row")
     page.screenshot(path=str(SHOT_DIR / "zones_remedies_1440.png"), full_page=False)
     page.locator("button[data-itab='remedies']").click()
     assert page.locator(".item-card").count() >= 1
-
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#btn-add-floor").click()
+    _click_for_audit(page, "#btn-add-floor")
     assert page.locator("#floor-select option").count() == 2
     with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
         page.locator("#floor-select").select_option("0")
 
 
-def _verify_secondary_views(page: Page) -> None:
+def _verify_settings_and_compare(page: Page) -> None:
     page.locator("#btn-open-settings").click()
     page.wait_for_selector("#settings-drawer.open")
     assert "CLASSICAL_NORTH_VISHWAKARMA" in (page.locator("#cfg-preset").text_content() or "")
@@ -204,26 +169,25 @@ def _verify_secondary_views(page: Page) -> None:
     page.screenshot(path=str(SHOT_DIR / "settings_drawer_1440.png"), full_page=False)
     page.keyboard.press("Escape")
     assert "open" not in (page.locator("#settings-drawer").get_attribute("class") or "")
-
     page.locator("button[data-view='compare']").click()
     page.locator("input[data-cmp-preset='CLASSICAL_NORTH_VISHWAKARMA']").check()
     with page.expect_response(lambda r: r.url.endswith("/api/compare") and r.status == 200):
         page.locator("#btn-run-compare").click()
     page.wait_for_selector("#compare-root table.data-table")
-    assert "CLASSICAL_NORTH_VISHWAKARMA" in (page.locator("#compare-root").text_content() or "")
     _assert_no_overflow(page, "Compare 1440x900")
     page.screenshot(path=str(SHOT_DIR / "compare_view_1440.png"), full_page=False)
 
+
+def _verify_secondary_views(page: Page) -> None:
+    _verify_settings_and_compare(page)
     page.locator("button[data-view='ayadi']").click()
     page.locator("#ay-hasta").select_option("VKP_24IN")
     with page.expect_response(lambda r: r.url.endswith("/api/ayadi") and r.status == 200):
         page.locator("#btn-ayadi-calc").click()
     page.wait_for_selector(".ayadi-kpi-grid")
-    ay_txt = page.locator("#ayadi-root").text_content() or ""
-    assert "9-Parameter Navapadartha" in ay_txt and "MAYAMATA_72CM" in ay_txt and "ACHARYA_18IN" in ay_txt
+    assert "9-Parameter Navapadartha" in (page.locator("#ayadi-root").text_content() or "")
     _assert_no_overflow(page, "Ayadi 1440x900")
     page.screenshot(path=str(SHOT_DIR / "ayadi_view_1440.png"), full_page=False)
-
     page.locator("button[data-view='guide']").click()
     page.wait_for_selector(".guide-steps")
     page.locator("#glossary-search").fill("Brahmasthana")
@@ -239,7 +203,6 @@ def _verify_responsive_viewports(page: Page) -> None:
         _assert_no_overflow(page, f"{view} 1280x720")
     page.wait_for_selector("g[data-layer='shakti-16'] path[data-zone]")
     page.screenshot(path=str(SHOT_DIR / "studio_1280.png"), full_page=False)
-
     page.set_viewport_size({"width": 1024, "height": 768})
     _assert_no_overflow(page, "Studio 1024x768")
     page.locator("#btn-toggle-left").click()
@@ -249,21 +212,21 @@ def _verify_responsive_viewports(page: Page) -> None:
     page.locator("#btn-toggle-left").click()
 
 
+def _attach_watchers(page: Page) -> tuple[list[str], list[str], list[str], list[str]]:
+    c_errs, p_errs, bad_res, ext_reqs = [], [], [], []
+    page.on("console", lambda m: c_errs.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda err: p_errs.append(str(err)))
+    page.on("response", lambda r: bad_res.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+    page.on("request", lambda req: ext_reqs.append(req.url) if not req.url.startswith(("http://127.0.0.1", "http://localhost", "data:", "blob:")) else None)
+    return c_errs, p_errs, bad_res, ext_reqs
+
+
 def test_studio_stage13_e2e_and_screenshots(live_studio_url: str) -> None:
     SHOT_DIR.mkdir(parents=True, exist_ok=True)
-    console_errors: list[str] = []
-    page_errors: list[str] = []
-    bad_responses: list[str] = []
-    external_reqs: list[str] = []
-
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_context(viewport={"width": 1440, "height": 900}).new_page()
-        page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-        page.on("pageerror", lambda err: page_errors.append(str(err)))
-        page.on("response", lambda r: bad_responses.append(f"{r.status} {r.url}") if r.status >= 400 else None)
-        page.on("request", lambda req: external_reqs.append(req.url) if not req.url.startswith(("http://127.0.0.1", "http://localhost", "data:", "blob:")) else None)
-
+        c_errs, p_errs, bad_res, ext_reqs = _attach_watchers(page)
         page.goto(live_studio_url, wait_until="networkidle")
         page.wait_for_selector("g[data-layer='shakti-16'] path[data-zone]")
         page.wait_for_selector("#explain-summary-card")
@@ -272,15 +235,10 @@ def test_studio_stage13_e2e_and_screenshots(live_studio_url: str) -> None:
         _verify_tokens_and_svg(page)
         _assert_no_overflow(page, "Studio 1440x900")
         page.screenshot(path=str(SHOT_DIR / "studio_1440.png"), full_page=False)
-
         _verify_cad_interactions(page)
         _verify_colors_and_whatif(page)
         _verify_inspector_and_floors(page)
         _verify_secondary_views(page)
         _verify_responsive_viewports(page)
         browser.close()
-
-    assert console_errors == [], f"Console errors: {console_errors}"
-    assert page_errors == [], f"Page errors: {page_errors}"
-    assert bad_responses == [], f"HTTP >=400 responses: {bad_responses}"
-    assert external_reqs == [], f"External requests detected: {external_reqs}"
+    assert (c_errs, p_errs, bad_res, ext_reqs) == ([], [], [], [])

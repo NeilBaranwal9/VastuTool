@@ -47,15 +47,18 @@ def _soil_triple(soil: Dict[str, Any]) -> tuple[str, str, str]:
     return tuple(str(soil.get(k) or "").upper() for k in ("color", "smell", "taste"))  # type: ignore[return-value]
 
 
+def _soil_matches_varna(varna: str, triple: tuple[str, str, str]) -> bool:
+    return varna in SOIL_BY_VARNA and any(triple) and triple == SOIL_BY_VARNA[varna]
+
+
 def _r0002(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     soil = ctx.property_input["plot"].get("soil_attributes") or {}
-    hh = (ctx.property_input.get("occupants") or {}).get("household_flags") or {}
-    varna = str(hh.get("varna") or "").upper()
-    color, smell, taste = _soil_triple(soil)
-    if color == "WHITE":
-        return make_verdict(rule, status="IDEAL", computed_evidence={"color": color, "universal_white": True})
-    if varna in SOIL_BY_VARNA and any((color, smell, taste)):
-        matched = (color, smell, taste) == SOIL_BY_VARNA[varna]
+    varna = _household_varna(ctx)
+    triple = _soil_triple(soil)
+    if triple[0] == "WHITE":
+        return make_verdict(rule, status="IDEAL", computed_evidence={"color": triple[0], "universal_white": True})
+    if varna in SOIL_BY_VARNA and any(triple):
+        matched = _soil_matches_varna(varna, triple)
         return make_verdict(rule, status="IDEAL" if matched else "CONDITIONAL", computed_evidence={"varna": varna, "matched": matched})
     return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"varna": varna or None})
 
@@ -66,18 +69,15 @@ def _r0003(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status=st, computed_evidence={"plot_shape": shape, "auspicious": shape in AUSPICIOUS_PLOT_SHAPES})
 
 
+def _opening_has_bad_shape(op: Dict[str, Any]) -> bool:
+    return str((op.get("attributes") or {}).get("shape") or "").upper() in INAUSPICIOUS_PLOT_SHAPES
+
+
 def _r0004(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     shape = str(ctx.property_input["plot"].get("shape") or "").upper()
-    bad_openings = [
-        str(op["id"]) for op in ctx.property_input.get("openings", [])
-        if str((op.get("attributes") or {}).get("shape") or "").upper() in INAUSPICIOUS_PLOT_SHAPES
-    ]
+    bad_openings = [str(op["id"]) for op in ctx.property_input.get("openings", []) if _opening_has_bad_shape(op)]
     bad = shape in INAUSPICIOUS_PLOT_SHAPES or bool(bad_openings)
-    return make_verdict(
-        rule, status="DEFECT" if bad else "ACCEPTABLE",
-        severity="HIGH" if bad else "INFO",
-        computed_evidence={"plot_shape": shape, "bad_shape_openings": bad_openings},
-    )
+    return make_verdict(rule, status="DEFECT" if bad else "ACCEPTABLE", severity="HIGH" if bad else "INFO", computed_evidence={"plot_shape": shape, "bad_shape_openings": bad_openings})
 
 
 def _r0005(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | None:
@@ -133,9 +133,8 @@ def _r0010(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _r0011(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | None:
-    soil = ctx.property_input["plot"].get("soil_attributes") or {}
-    flower = str(soil.get("longest_fresh_flower") or "").upper()
-    varna = str(((ctx.property_input.get("occupants") or {}).get("household_flags") or {}).get("varna") or "").upper()
+    flower = str((ctx.property_input["plot"].get("soil_attributes") or {}).get("longest_fresh_flower") or "").upper()
+    varna = _household_varna(ctx)
     if not flower or varna not in FLOWER_BY_VARNA:
         return _advisory_or_user(ctx, rule, False, computed_evidence={"longest_fresh_flower": flower or None})
     ok = flower in FLOWER_BY_VARNA[varna][0]
@@ -182,23 +181,31 @@ def _r0017(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="IDEAL" if ok else "CONDITIONAL", computed_evidence={"vacant_area": vac, "constructed_area": built, "ratio": round(float(vac) / float(built), 4)})
 
 
+def _collect_vedh_flaws(ctx: EvaluationContext, vp: Dict[str, Any]) -> list[str]:
+    flaws = {str(x).upper() for x in (vp.get("flaws_16") or [])} & VEDH_16_FLAWS
+    if not ctx.property_input.get("openings"):
+        flaws.add("ANDHAK")
+    return sorted(flaws)
+
+
 def _r0018(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | None:
     vp = ctx.property_input["plot"].get("vedh_profile") or {}
-    flaws = sorted({str(x).upper() for x in (vp.get("flaws_16") or [])} & VEDH_16_FLAWS)
-    no_openings = len(ctx.property_input.get("openings", [])) == 0
-    if no_openings and "ANDHAK" not in flaws:
-        flaws.append("ANDHAK")
-    if not vp and not no_openings:
+    flaws = _collect_vedh_flaws(ctx, vp)
+    if not vp and ctx.property_input.get("openings"):
         return _advisory_or_user(ctx, rule, False, computed_evidence={"flaws_found": []})
-    return _advisory_or_user(ctx, rule, True, status="DEFECT" if flaws else "ACCEPTABLE", severity="HIGH" if flaws else "INFO", computed_evidence={"flaws_found": sorted(flaws)})
+    return _advisory_or_user(ctx, rule, True, status="DEFECT" if flaws else "ACCEPTABLE", severity="HIGH" if flaws else "INFO", computed_evidence={"flaws_found": flaws})
+
+
+def _brahm_vedh_hits(vp: Dict[str, Any]) -> list[str]:
+    raw = {str(x).upper() for x in (vp.get("brahm_vedh_flags") or [])}
+    return sorted((raw & BRAHM_VEDH_KEYS) | _upper_flag_hits(vp, BRAHM_VEDH_KEYS))
 
 
 def _r0019(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | None:
     vp = ctx.property_input["plot"].get("vedh_profile") or {}
-    raw = {str(x).upper() for x in (vp.get("brahm_vedh_flags") or [])}
-    hits = sorted((raw & BRAHM_VEDH_KEYS) | {k.upper() for k, v in vp.items() if v is True and k.upper() in BRAHM_VEDH_KEYS})
     if not vp:
         return _advisory_or_user(ctx, rule, False, computed_evidence={"brahm_vedh_hits": []})
+    hits = _brahm_vedh_hits(vp)
     return _advisory_or_user(ctx, rule, True, status="DEFECT" if hits else "ACCEPTABLE", severity="HIGH" if hits else "INFO", computed_evidence={"brahm_vedh_hits": hits})
 
 
@@ -237,11 +244,15 @@ def _r0021(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="DEFECT" if violations else "ACCEPTABLE", severity="HIGH" if violations else "INFO", computed_evidence={"distances_dand": dmap, "violations": violations})
 
 
+def _is_sw_elevated(ctx: EvaluationContext, lp: Dict[str, Any]) -> bool:
+    slope = str(ctx.property_input["plot"].get("slope_direction") or "").upper()
+    return bool(lp.get("sw_rooms_raised") or lp.get("elevated_side") == "SW" or slope == "NE")
+
+
 def _r0024(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     lp = ctx.property_input["plot"].get("level_profile") or {}
-    tp = ctx.property_input["plot"].get("timber_profile") or {}
-    reused = bool(tp.get("reused_old_house_wood", False))
-    sw_high = bool(lp.get("sw_rooms_raised") or lp.get("elevated_side") == "SW" or str(ctx.property_input["plot"].get("slope_direction") or "").upper() == "NE")
+    reused = bool((ctx.property_input["plot"].get("timber_profile") or {}).get("reused_old_house_wood", False))
+    sw_high = _is_sw_elevated(ctx, lp)
     if reused:
         return make_verdict(rule, status="DEFECT", severity="HIGH", computed_evidence={"reused_old_house_wood": True, "sw_elevated": sw_high})
     return make_verdict(rule, status="IDEAL" if sw_high else "CONDITIONAL", severity="INFO" if sw_high else "LOW", computed_evidence={"reused_old_house_wood": False, "sw_elevated": sw_high})

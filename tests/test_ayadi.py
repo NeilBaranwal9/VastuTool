@@ -36,23 +36,16 @@ def test_unit_standards_and_oq013_ratio() -> None:
 def test_bk01_p053_p054_worked_example_table_1006() -> None:
     # Worked example [BK-01 | p.053-054]: 40 hasta x 27 hasta, c=8 (height printed 13, computed 8)
     res = compute_ayadi_shadvarga(40, 27, "HASTA", {"ayadi_c_parameter": "HEIGHT"}, height=8)
-    assert res["aya"] == 8
-    assert res["aya_meaning"] == "Enjoys the good things of life"
-    assert res["vyaya"] == 3
-    assert res["vyaya_meaning"] == "Moderate"
-    assert res["aya_vs_vyaya_status"] == "IDEAL"
-    assert res["rksa"] == 23
-    assert res["rksa_status"] == "IDEAL"
-    assert res["yoni"] == 1
-    assert res["yoni_name"] == "Dhwaja"
-    assert res["yoni_direction"] == "E"
-    assert res["vara"] == 2
-    assert res["vara_day"] == "Monday"
-    assert res["tithi"] == 12
-    assert res["tithi_name"] == "Dvadasi"
-    assert res["vayas"] == 60
-    assert res["core_pass"] is True
-    assert res["c_citation"] == "[BK-01 | p.051]"
+    expected = {
+        "aya": 8, "aya_meaning": "Enjoys the good things of life",
+        "vyaya": 3, "vyaya_meaning": "Moderate", "aya_vs_vyaya_status": "IDEAL",
+        "rksa": 23, "rksa_status": "IDEAL",
+        "yoni": 1, "yoni_name": "Dhwaja", "yoni_direction": "E",
+        "vara": 2, "vara_day": "Monday",
+        "tithi": 12, "tithi_name": "Dvadasi",
+        "vayas": 60, "core_pass": True, "c_citation": "[BK-01 | p.051]",
+    }
+    assert {k: res[k] for k in expected} == expected
 
 
 def test_zero_remainder_and_brihat_samhita_yoni() -> None:

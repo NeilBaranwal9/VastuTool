@@ -109,6 +109,19 @@ def _resolve_kusumadanta(prec: str, div: int, sq_upper: str | None) -> Tuple[str
     return None
 
 
+def _resolve_division_verdict(
+    side: str, div: int, prec: str, asserted_square: str | None, base_deity: str, base_effect: str, base_exalted: bool,
+) -> Tuple[str, bool, str, str, str | None]:
+    sq_upper = str(asserted_square).upper().strip() if asserted_square else None
+    override = _resolve_kusumadanta(prec, div, sq_upper) if side == "N" else None
+    if override:
+        ov_deity, effect, exalted, verdict, conflict = override
+        return ov_deity or base_deity, exalted, verdict, effect, conflict
+    if div == 5 and side not in ("N", "W"):
+        return base_deity, base_exalted, "DEFECT", "Exact middle of building wall avoided per [BK-01 | p.074]", None
+    return base_deity, base_exalted, "IDEAL" if base_exalted else "CONDITIONAL", base_effect, None
+
+
 def evaluate_mahadwara_division(
     wall_side: str,
     raw_division_9: int,
@@ -123,22 +136,15 @@ def evaluate_mahadwara_division(
         raise ValueError(f"wall_side must be cardinal N/E/S/W, got {wall_side}")
     div = apply_counting_order(raw_division_9, counting_order)
     prec = ch16_precedence.upper()
-    deity, effect = CH16_EXALTED_PARTS[side].get(div, (f"{side}_PART_{div}", "Non-exalted Mahadwara wall division"))
-    exalted = div in CH16_EXALTED_PARTS[side]
-    verdict = "IDEAL" if exalted else "CONDITIONAL"
-    internal_conflict: str | None = None
-    sq_upper = str(asserted_square).upper().strip() if asserted_square else None
-    override = _resolve_kusumadanta(prec, div, sq_upper) if side == "N" else None
-    if override:
-        ov_deity, effect, exalted, verdict, internal_conflict = override
-        deity = ov_deity or deity
-    elif div == 5 and side not in ("N", "W"):
-        verdict, effect = "DEFECT", "Exact middle of building wall avoided per [BK-01 | p.074]"
+    base_deity, base_effect = CH16_EXALTED_PARTS[side].get(div, (f"{side}_PART_{div}", "Non-exalted Mahadwara wall division"))
+    deity, exalted, verdict, effect, conflict = _resolve_division_verdict(
+        side, div, prec, asserted_square, base_deity, base_effect, div in CH16_EXALTED_PARTS[side]
+    )
     return {
         "wall_side": side, "raw_division_9": raw_division_9, "effective_division_9": div,
         "counting_order": counting_order.upper(), "ch16_precedence": prec, "deity": deity,
         "exalted": exalted, "is_middle_division": div == 5, "verdict": verdict,
-        "effect": effect, "internal_conflict": internal_conflict,
+        "effect": effect, "internal_conflict": conflict,
     }
 
 

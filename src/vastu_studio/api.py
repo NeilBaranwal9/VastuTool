@@ -38,45 +38,23 @@ from .schemas_api import (
 STATIC_DIR = pathlib.Path(__file__).resolve().parent / "static"
 
 
+def _wedge_entry(z: str, st: float, en: float, sp: float, shares: dict, flags: dict) -> Dict[str, Any]:
+    return {"zone_code": z, "start_deg": round(st, 4), "end_deg": round(en, 4), "span_deg": round(sp, 4), "area_share_pct": shares.get(z, 0.0), "balance_flag": flags.get(z, "BALANCED")}
+
+
 def _build_overlay_geometry(prop: Dict[str, Any], active_config: Dict[str, Any], report: Dict[str, Any]) -> Dict[str, Any]:
-    method = str(active_config["gridding_method"])
-    anchor = str(active_config["north_anchor_mode"])
-    primary_method = "SHAKTI_CHAKRA_EQUAL_ANGLE" if method == "COMPARE_BOTH" else method
-    zone_bounds = build_zone_boundaries(primary_method, anchor)
-    pada_bounds = build_pada_boundaries(anchor)
-    eff_north = compute_effective_north_deg(prop["orientation"])
+    method, anchor = str(active_config["gridding_method"]), str(active_config["north_anchor_mode"])
+    primary = "SHAKTI_CHAKRA_EQUAL_ANGLE" if method == "COMPARE_BOTH" else method
     gs = report["geometry_summary"]
-    shares = gs["zone_area_shares_pct"]
-    flags = gs.get("zone_balance_flags", {})
-    alt_zones = None
-    if method == "COMPARE_BOTH":
-        alt_bounds = build_zone_boundaries("PADVINYAAS_81_PROJECTED", anchor)
-        alt_zones = [
-            {"zone_code": z, "start_deg": round(st, 4), "end_deg": round(en, 4), "span_deg": round(sp, 4)}
-            for z, st, en, sp in alt_bounds
-        ]
+    shares, flags = gs["zone_area_shares_pct"], gs.get("zone_balance_flags", {})
+    alt_zones = [{"zone_code": z, "start_deg": round(st, 4), "end_deg": round(en, 4), "span_deg": round(sp, 4)} for z, st, en, sp in build_zone_boundaries("PADVINYAAS_81_PROJECTED", anchor)] if method == "COMPARE_BOTH" else None
     return {
-        "effective_north_deg": round(eff_north, 4),
-        "centroid_xy": gs["centroid_xy"],
-        "centroid_inside_polygon": gs.get("centroid_inside_polygon", True),
-        "gridding_method": method,
-        "north_anchor_mode": anchor,
-        "zone_wedges": [
-            {
-                "zone_code": z,
-                "start_deg": round(st, 4),
-                "end_deg": round(en, 4),
-                "span_deg": round(sp, 4),
-                "area_share_pct": shares.get(z, 0.0),
-                "balance_flag": flags.get(z, "BALANCED"),
-            }
-            for z, st, en, sp in zone_bounds
-        ],
+        "effective_north_deg": round(compute_effective_north_deg(prop["orientation"]), 4),
+        "centroid_xy": gs["centroid_xy"], "centroid_inside_polygon": gs.get("centroid_inside_polygon", True),
+        "gridding_method": method, "north_anchor_mode": anchor,
+        "zone_wedges": [_wedge_entry(z, st, en, sp, shares, flags) for z, st, en, sp in build_zone_boundaries(primary, anchor)],
         "alt_padvinyaas_wedges": alt_zones,
-        "pada_wedges": [
-            {"pada_32": p, "start_deg": round(st, 4), "end_deg": round(en, 4), "span_deg": round(sp, 4)}
-            for p, st, en, sp in pada_bounds
-        ],
+        "pada_wedges": [{"pada_32": p, "start_deg": round(st, 4), "end_deg": round(en, 4), "span_deg": round(sp, 4)} for p, st, en, sp in build_pada_boundaries(anchor)],
         "devta_45_mappings": gs.get("devta_45_mappings", []),
     }
 
@@ -98,30 +76,7 @@ def _error_response(status_code: int, message: str, details: list[str] | None = 
     return JSONResponse(status_code=status_code, content={"error": message, "details": details or []})
 
 
-def _register_meta_routes(app: FastAPI) -> None:
-    @app.get("/")
-    def serve_index() -> FileResponse:
-        return FileResponse(STATIC_DIR / "index.html")
-
-    @app.get("/api/health")
-    def api_health() -> Dict[str, Any]:
-        reg = load_registry()
-        return {
-            "status": "ok",
-            "engine_version": ENGINE_VERSION,
-            "rules_count": reg.total_rules,
-            "per_book_counts": dict(reg.per_book_counts),
-            "rules_registry_sha256": reg.content_sha256,
-        }
-
-    @app.get("/api/presets")
-    def api_presets() -> Dict[str, Any]:
-        return {"presets": list_presets(), "schema_metadata": _config_enum_metadata()}
-
-    @app.get("/api/fixtures")
-    def api_fixtures() -> Dict[str, Any]:
-        return {"fixtures": list_fixtures()}
-
+def _register_fixture_and_rule_routes(app: FastAPI) -> None:
     @app.get("/api/fixtures/{name}")
     def api_fixture_detail(name: str) -> Dict[str, Any]:
         try:
@@ -143,6 +98,27 @@ def _register_meta_routes(app: FastAPI) -> None:
     def api_glossary() -> Dict[str, Any]:
         terms = load_glossary()
         return {"count": len(terms), "terms": terms}
+
+
+def _register_meta_routes(app: FastAPI) -> None:
+    @app.get("/")
+    def serve_index() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html")
+
+    @app.get("/api/health")
+    def api_health() -> Dict[str, Any]:
+        reg = load_registry()
+        return {"status": "ok", "engine_version": ENGINE_VERSION, "rules_count": reg.total_rules, "per_book_counts": dict(reg.per_book_counts), "rules_registry_sha256": reg.content_sha256}
+
+    @app.get("/api/presets")
+    def api_presets() -> Dict[str, Any]:
+        return {"presets": list_presets(), "schema_metadata": _config_enum_metadata()}
+
+    @app.get("/api/fixtures")
+    def api_fixtures() -> Dict[str, Any]:
+        return {"fixtures": list_fixtures()}
+
+    _register_fixture_and_rule_routes(app)
 
 
 def _register_explain_and_project_routes(app: FastAPI) -> None:

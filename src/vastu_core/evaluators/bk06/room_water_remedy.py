@@ -8,28 +8,21 @@ from ...ayadi.navapadartha import evaluate_vkp_bed_proportions
 from ...ayadi.units import resolve_hasta_spec, to_hasta
 from ..context import EvaluationContext, RuleHandler, make_verdict, room_type_alias
 from .tables_bk06 import (
-    EKSHAAL_16_TABLE,
-    FLAG_COLORS_BY_DIR,
-    GRIHAVINYAS_IDEAL_ZONES,
-    NATURAL_BARRIERS,
-    RESERVOIR_MEDIUM_SHAPES,
-    RESERVOIR_SUPREME_SHAPES,
-    SHAILYA_ITEMS,
-    SHUBHA_VRIKSHA,
-    SLOPE_DEFECT_DIRS,
-    SLOPE_IDEAL_DIRS,
-    TIMBER_BAD_SOURCES,
-    VRIKSHA_BAD_PAIRS,
-    VRIKSHA_GOOD_SIDE,
+    EKSHAAL_16_TABLE, FLAG_COLORS_BY_DIR, GRIHAVINYAS_IDEAL_ZONES, NATURAL_BARRIERS,
+    RESERVOIR_MEDIUM_SHAPES, RESERVOIR_SUPREME_SHAPES, SHAILYA_ITEMS, SHUBHA_VRIKSHA,
+    SLOPE_DEFECT_DIRS, SLOPE_IDEAL_DIRS, TIMBER_BAD_SOURCES, VRIKSHA_BAD_PAIRS, VRIKSHA_GOOD_SIDE,
 )
+
+
+def _timber_is_bad(bad_src: list[str], count: Any) -> bool:
+    return bool(bad_src) or (count is not None and int(count) > 3)
 
 
 def _r0015(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     tp = ctx.property_input["plot"].get("timber_profile") or {}
     count = tp.get("wood_species_count")
-    sources = {str(s).upper() for s in (tp.get("wood_sources") or [])}
-    bad_src = sorted(sources & TIMBER_BAD_SOURCES)
-    if bad_src or (count is not None and int(count) > 3):
+    bad_src = sorted({str(s).upper() for s in (tp.get("wood_sources") or [])} & TIMBER_BAD_SOURCES)
+    if _timber_is_bad(bad_src, count):
         return make_verdict(rule, status="DEFECT", severity="MEDIUM", computed_evidence={"wood_species_count": count, "bad_sources": bad_src})
     if count is None:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"bad_sources": bad_src})
@@ -149,11 +142,19 @@ def _classify_reservoir_shapes(shapes: list[tuple[Any, str]]) -> str:
     return "IDEAL" if all(s in RESERVOIR_SUPREME_SHAPES for s in non_empty) else "ACCEPTABLE"
 
 
+def _is_water_fixture(fx: Dict[str, Any]) -> bool:
+    return str(fx.get("type", "")).upper() in _WATER_TYPES
+
+
+def _fixture_shapes(items: list[Dict[str, Any]]) -> list[tuple[Any, str]]:
+    return [(fx["id"], str((fx.get("attributes") or {}).get("shape") or "").upper()) for fx in items]
+
+
 def _r0046(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    items = [fx for fx in ctx.property_input.get("fixtures", []) if str(fx.get("type", "")).upper() in _WATER_TYPES]
+    items = [fx for fx in ctx.property_input.get("fixtures", []) if _is_water_fixture(fx)]
     if not items:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={})
-    shapes = [(fx["id"], str((fx.get("attributes") or {}).get("shape") or "").upper()) for fx in items]
+    shapes = _fixture_shapes(items)
     if not any(s for _, s in shapes):
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"shapes": shapes})
     st = _classify_reservoir_shapes(shapes)
@@ -220,14 +221,18 @@ def _r0052(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="DEFECT" if bad else "FORMULA", severity="HIGH" if bad else "INFO", computed_evidence={"aspect_ratio": ar, "recommended_brick_wall_thickness": wall_t, "upper_floor_decay_ratio": "11/12"})
 
 
+def _checked_beds(fixtures: list[Dict[str, Any]], mode: str) -> list[Dict[str, Any]]:
+    out = []
+    for b in fixtures:
+        a = b.get("attributes") or {}
+        if "BED" in str(b.get("type", "")).upper() and a.get("length_in"):
+            out.append({"fixture_id": b["id"], **evaluate_vkp_bed_proportions(float(a["length_in"]), a.get("width_in"), a.get("height_in"), mode)})
+    return out
+
+
 def _r0053(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     mode = str(ctx.config.get("vkp_bed_proportion_mode", "STANDARD_HALF_QUARTER"))
-    beds = [fx for fx in ctx.property_input.get("fixtures", []) if "BED" in str(fx.get("type", "")).upper()]
-    checked = []
-    for b in beds:
-        a = b.get("attributes") or {}
-        if a.get("length_in"):
-            checked.append({"fixture_id": b["id"], **evaluate_vkp_bed_proportions(float(a["length_in"]), a.get("width_in"), a.get("height_in"), mode)})
+    checked = _checked_beds(ctx.property_input.get("fixtures", []), mode)
     if not checked:
         return make_verdict(rule, status="FORMULA", severity="INFO", computed_evidence={"mode": mode, "default_81in": evaluate_vkp_bed_proportions(81.0, 40.5, 20.25, mode)})
     all_ok = all(c["aligned"] for c in checked)

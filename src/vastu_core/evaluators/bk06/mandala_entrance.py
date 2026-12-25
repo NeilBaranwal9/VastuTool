@@ -62,11 +62,15 @@ _BRAHMA_FORBIDDEN = frozenset({
 })
 
 
+def _has_uncleared_shailya(plot: Dict[str, Any]) -> bool:
+    shailya = plot.get("shailya_profile") or {}
+    return bool(shailya.get("detected_items") and not shailya.get("cleared"))
+
+
 def _r0029(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     obs = {str(x).upper() for x in ((ctx.property_input.get("brahmasthana") or {}).get("obstructions") or [])}
     bad = sorted(obs & _BRAHMA_FORBIDDEN)
-    shailya = ctx.property_input["plot"].get("shailya_profile") or {}
-    if shailya.get("detected_items") and not shailya.get("cleared"):
+    if _has_uncleared_shailya(ctx.property_input["plot"]):
         bad.append("SUBTERRANEAN_SHAILYA")
     return make_verdict(rule, status="DEFECT" if bad else "IDEAL", severity="CRITICAL" if bad else "INFO", computed_evidence={"brahmasthana_violations": bad})
 
@@ -96,21 +100,33 @@ def _worst_bed_status(statuses: set[str]) -> str:
     return "CONDITIONAL" if "CONDITIONAL" in statuses else "IDEAL"
 
 
+def _is_bed_fixture(fx: Dict[str, Any]) -> bool:
+    return "BED" in str(fx.get("type", "")).upper()
+
+
+def _is_traveling(ctx: EvaluationContext) -> bool:
+    return bool(((ctx.property_input.get("occupants") or {}).get("household_flags") or {}).get("traveling", False))
+
+
 def _r0031(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    beds = [fx for fx in ctx.property_input.get("fixtures", []) if "BED" in str(fx.get("type", "")).upper()]
+    beds = [fx for fx in ctx.property_input.get("fixtures", []) if _is_bed_fixture(fx)]
     if not beds:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"beds": []})
-    traveling = bool(((ctx.property_input.get("occupants") or {}).get("household_flags") or {}).get("traveling", False))
+    traveling = _is_traveling(ctx)
     findings = [_bed_finding(b, traveling) for b in beds]
     worst = _worst_bed_status({f["status"] for f in findings})
     return make_verdict(rule, status=worst, severity="HIGH" if worst == "DEFECT" else "INFO", computed_evidence={"bed_orientations": findings, "traveling": traveling})
 
 
-def _r0032(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
+def _entry_side(ctx: EvaluationContext) -> tuple[str, str]:
     md = _main_door(ctx)
     roads = ctx.property_input["plot"].get("roads") or {}
     plot_entry = str(roads.get("plot_entry_side") or ctx.property_input["property"].get("facing_direction") or "").upper()
-    house_entry = str((md or {}).get("wall_side") or "").upper()
+    return plot_entry, str((md or {}).get("wall_side") or "").upper()
+
+
+def _r0032(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
+    plot_entry, house_entry = _entry_side(ctx)
     if plot_entry not in DIR_CLOCKWISE or house_entry not in DIR_CLOCKWISE:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"plot_entry": plot_entry, "house_entry": house_entry})
     delta = (DIR_CLOCKWISE.index(house_entry) - DIR_CLOCKWISE.index(plot_entry)) % 4
@@ -140,27 +156,31 @@ def _r0034(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="DEFECT" if centered else "IDEAL", severity="HIGH" if centered else "INFO", computed_evidence={"building_type": btype, "centered": centered})
 
 
+def _front_obs_cleared(ctx: EvaluationContext, height: float) -> tuple[bool, Any]:
+    dist = (ctx.property_input["plot"].get("vedh_profile") or {}).get("front_obstruction_distance")
+    return (dist is not None and float(dist) > 2.0 * height), dist
+
+
 def _r0035(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     md = _main_door(ctx)
     if not md:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={})
-    obs = {str(x).upper() for x in (md.get("obstructions") or [])}
-    hits = sorted(obs & FRONT_VEDH_OBSTRUCTIONS)
+    hits = sorted({str(x).upper() for x in (md.get("obstructions") or [])} & FRONT_VEDH_OBSTRUCTIONS)
     h = float(ctx.property_input["plot"].get("height") or 10.0)
-    dist = (ctx.property_input["plot"].get("vedh_profile") or {}).get("front_obstruction_distance")
-    cleared = dist is not None and float(dist) > 2.0 * h
+    cleared, dist = _front_obs_cleared(ctx, h)
     bad = bool(hits) and not cleared
     return make_verdict(rule, status="DEFECT" if bad else "ACCEPTABLE", severity="HIGH" if bad else "INFO", computed_evidence={"front_obstructions": hits, "distance": dist, "safe_threshold": 2.0 * h})
 
 
+def _is_defective_door(op: Dict[str, Any]) -> bool:
+    if op.get("kind") not in ("DOOR", "MAIN_DOOR", "EXIT_DOOR"):
+        return False
+    attrs = op.get("attributes") or {}
+    return bool(attrs.get("opens_partially") or attrs.get("self_opening") or str(attrs.get("shape") or "").upper() in BAD_DOOR_SHAPES)
+
+
 def _r0036(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    bad_ids: List[str] = []
-    for op in ctx.property_input.get("openings", []):
-        if op.get("kind") not in ("DOOR", "MAIN_DOOR", "EXIT_DOOR"):
-            continue
-        attrs = op.get("attributes") or {}
-        if attrs.get("opens_partially") or attrs.get("self_opening") or str(attrs.get("shape") or "").upper() in BAD_DOOR_SHAPES:
-            bad_ids.append(str(op["id"]))
+    bad_ids = [str(op["id"]) for op in ctx.property_input.get("openings", []) if _is_defective_door(op)]
     return make_verdict(rule, status="DEFECT" if bad_ids else "ACCEPTABLE", severity="HIGH" if bad_ids else "INFO", computed_evidence={"defective_doors": bad_ids})
 
 
@@ -195,17 +215,19 @@ def _other_door_areas(openings: List[Dict[str, Any]], main_id: Any) -> List[floa
     ]
 
 
+def _door_dominance_ok(m_area: float, others: List[float]) -> bool:
+    return not m_area or not others or m_area > max(others)
+
+
 def _r0039(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     md = _main_door(ctx)
     if not md:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={})
     shakha = (md.get("attributes") or {}).get("shaka_frame_count")
-    shakha_ok = shakha is None or int(shakha) in (3, 5, 7, 9)
     m_area = _op_area(md)
     others = _other_door_areas(ctx.property_input.get("openings", []), md["id"])
-    max_other = max(others, default=0.0)
-    ok = shakha_ok and (not m_area or not others or m_area > max_other)
-    ev = {"shaka_frame_count": shakha, "main_area": round(m_area, 3), "largest_other": round(max_other, 3)}
+    ok = (shakha is None or int(shakha) in (3, 5, 7, 9)) and _door_dominance_ok(m_area, others)
+    ev = {"shaka_frame_count": shakha, "main_area": round(m_area, 3), "largest_other": round(max(others, default=0.0), 3)}
     return make_verdict(rule, status="IDEAL" if ok else "DEFECT", severity="INFO" if ok else "LOW", computed_evidence=ev)
 
 
@@ -214,16 +236,19 @@ def _r0040(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="DEFECT" if bad else "ACCEPTABLE", severity="MEDIUM" if bad else "INFO", computed_evidence={"flagged_openings": bad})
 
 
+def _three_side_typology(sides: set[str]) -> str | None:
+    if len(sides) < 3:
+        return None
+    return "NANDYAVRAT" if "W" not in sides else ("VARDHMAN" if "S" not in sides else None)
+
+
 def _resolve_verandah_typology(has_v: bool, sides: set[str], fallback: Any) -> str:
     if not has_v and {"N", "E", "S", "W"} <= sides:
         return "SARVATOBHADRA"
-    if "W" not in sides and len(sides) >= 3:
-        return "NANDYAVRAT"
-    if "S" not in sides and len(sides) >= 3:
-        return "VARDHMAN"
-    if "E" in sides and fallback == "SWASTIK":
-        return "SWASTIK"
-    return str(fallback or "STANDARD")
+    three = _three_side_typology(sides)
+    if three:
+        return three
+    return "SWASTIK" if ("E" in sides and fallback == "SWASTIK") else str(fallback or "STANDARD")
 
 
 def _r0044(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:

@@ -1,8 +1,10 @@
 // Multi-floor project management (.vastu.json envelope + legacy single-floor import).
 
-import { replaceHtml } from "./dom.js";
+import { el, mount } from "./dom.js";
 import { clearHistory } from "./history.js";
-import { escapeHtml, state, syncActiveFloorPointer } from "./state.js";
+import { state, syncActiveFloorPointer } from "./state.js";
+
+const FLOOR_LABELS = ["Ground Floor", "First Floor", "Second Floor", "Third Floor", "Fourth Floor"];
 
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -35,11 +37,8 @@ export function buildProjectEnvelope() {
   };
 }
 
-export function addFloorFromCurrent() {
-  const idx = state.floors.length;
-  const labels = ["Ground Floor", "First Floor", "Second Floor", "Third Floor", "Fourth Floor"];
-  const baseProp = state.propertyInput;
-  const copyOuter = {
+function emptyFloorFrom(baseProp, idx) {
+  return {
     schema_version: "1.0.0",
     property: {
       building_type: baseProp.property?.building_type || "HOUSE",
@@ -56,11 +55,18 @@ export function addFloorFromCurrent() {
       shape: baseProp.plot.shape || "RECTANGLE",
     },
     brahmasthana: { usage: "OPEN_AREA", open_to_sky: false, obstructions: [] },
-    rooms: [],
-    openings: [],
-    fixtures: [],
+    rooms: [], openings: [], fixtures: [],
   };
-  state.floors.push({ id: `floor_${Date.now().toString(36)}_${idx}`, label: labels[idx] || `Floor ${idx}`, floor_number: idx, property_input: copyOuter });
+}
+
+export function addFloorFromCurrent() {
+  const idx = state.floors.length;
+  state.floors.push({
+    id: `floor_${Date.now().toString(36)}_${idx}`,
+    label: FLOOR_LABELS[idx] || `Floor ${idx}`,
+    floor_number: idx,
+    property_input: emptyFloorFrom(state.propertyInput, idx),
+  });
   state.activeFloorIdx = state.floors.length - 1;
   syncActiveFloorPointer();
   clearHistory();
@@ -81,6 +87,6 @@ export function switchToFloor(index) {
 export function renderFloorSwitcher(actions) {
   const sel = document.getElementById("floor-select");
   if (!sel) return;
-  replaceHtml(sel, state.floors.map((fl, i) => `<option value="${i}" ${i === state.activeFloorIdx ? "selected" : ""}>${escapeHtml(fl.label)}</option>`).join(""));
+  mount(sel, state.floors.map((fl, i) => el("option", { value: i, selected: i === state.activeFloorIdx, text: fl.label })));
   sel.onchange = (e) => actions.switchFloor(Number(e.target.value));
 }

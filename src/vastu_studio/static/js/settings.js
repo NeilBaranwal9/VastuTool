@@ -1,7 +1,8 @@
 // Grouped Settings Drawer: Tradition Preset, Geometry, Canon/Ayadi, Colors/Remedies, BYOK AI.
 
-import { escapeHtml, replaceHtml } from "./dom.js";
+import { el, mount } from "./dom.js";
 import { state } from "./state.js";
+import { badgeEl, fieldGroupEl, selectEl } from "./ui_kit.js";
 
 const SECTIONS = [
   ["Geometry & Gridding", [
@@ -29,64 +30,63 @@ const SECTIONS = [
   ]],
 ];
 
-function renderControl(def, cfg) {
-  const meta = state.schemaMeta[def.key] || {};
+function controlInputEl(def, cfg, actions) {
   const val = cfg[def.key];
-  let inputHtml = "";
   if (def.type === "bool") {
-    inputHtml = `<label class="toggle-item"><span>${val ? "Enabled" : "Disabled"}</span><input type="checkbox" data-cfg-bool="${escapeHtml(def.key)}" ${val ? "checked" : ""}></label>`;
-  } else if (def.type === "number") {
-    const dis = cfg.hasta_standard !== "CUSTOM_CM" ? "disabled" : "";
-    inputHtml = `<input type="number" step="0.1" min="1" class="mono" id="cfg-custom-hasta" value="${val ?? ""}" placeholder="e.g. 48.0" ${dis}>`;
-  } else {
-    const opts = (meta.enum || []).map((opt) => `<option value="${escapeHtml(opt)}" ${val === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("");
-    inputHtml = `<select data-cfg-key="${escapeHtml(def.key)}" id="cfg-${escapeHtml(def.key)}">${opts}</select>`;
+    return el("label", { class: "toggle-item" },
+      el("span", { text: val ? "Enabled" : "Disabled" }),
+      el("input", { type: "checkbox", checked: Boolean(val), data: { cfgBool: def.key }, on: { change: (e) => actions.updateConfigField(def.key, e.target.checked) } }));
   }
-  return `<div class="setting-item"><div class="field-label"><span>${escapeHtml(def.label)}</span><span class="badge badge-champagne">${escapeHtml(def.tag)}</span></div>${inputHtml}</div>`;
+  if (def.type === "number") {
+    return el("input", {
+      type: "number", step: 0.1, min: 1, class: "mono", id: "cfg-custom-hasta",
+      value: val ?? "", placeholder: "e.g. 48.0", disabled: cfg.hasta_standard !== "CUSTOM_CM",
+      on: { change: (e) => actions.updateConfigField("custom_hasta_cm", e.target.value === "" ? null : Number(e.target.value)) },
+    });
+  }
+  return selectEl({
+    id: `cfg-${def.key}`, value: val, options: state.schemaMeta[def.key]?.enum || [],
+    data: { cfgKey: def.key }, onChange: (e) => actions.updateConfigField(def.key, e.target.value),
+  });
+}
+
+function settingItemEl(def, cfg, actions) {
+  return el("div", { class: "setting-item" },
+    el("div", { class: "field-label" }, el("span", { text: def.label }), badgeEl(def.tag, "badge-champagne")),
+    controlInputEl(def, cfg, actions));
+}
+
+function aiProviderSectionEl(actions) {
+  const llm = state.llmConfig;
+  const setField = (key, fallback = "") => (e) => {
+    llm[key] = key === "api_key" ? e.target.value : (e.target.value.trim() || fallback);
+    if (key !== "api_key") actions.refreshExplainUi();
+  };
+  return el("div", { class: "settings-section" },
+    el("h3", { class: "settings-section-title", text: "AI Explainer Provider" }),
+    el("div", { class: "setting-item", style: "border-color:var(--accent-primary-border);" },
+      el("div", { class: "field-label" }, el("span", { text: "Optional BYOK / local Ollama" }), badgeEl("Offline default", "badge-ideal")),
+      el("div", { style: "font-size:11px;color:var(--text-secondary);", text: "Leave Base URL blank for 100% offline grounded explanations. Supports Ollama or any OpenAI-compatible API." }),
+      fieldGroupEl({ label: "Base URL", forId: "llm-base-url", control: el("input", { type: "text", id: "llm-base-url", class: "mono", value: llm.base_url, placeholder: "Blank for offline mode", on: { change: setField("base_url") } }) }),
+      el("div", { class: "row-2" },
+        fieldGroupEl({ label: "Model", forId: "llm-model", control: el("input", { type: "text", id: "llm-model", class: "mono", value: llm.model, on: { change: setField("model", "llama3.2") } }) }),
+        fieldGroupEl({ label: "API key", forId: "llm-api-key", control: el("input", { type: "password", id: "llm-api-key", class: "mono", value: llm.api_key, placeholder: "Optional", on: { change: setField("api_key") } }) }))));
 }
 
 export function renderSettings(actions) {
   const body = document.getElementById("settings-body");
   if (!body || !state.engineConfig) return;
   const cfg = state.engineConfig;
-  const presetOpts = [...Object.keys(state.presets).sort(), "CUSTOM"]
-    .map((p) => `<option value="${escapeHtml(p)}" ${cfg.preset === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("");
-  const groupsHtml = SECTIONS.map(([title, defs]) => `
-    <div class="settings-section">
-      <h3 class="settings-section-title">${escapeHtml(title)}</h3>
-      ${defs.map((d) => renderControl(d, cfg)).join("")}
-    </div>`).join("");
-  const llm = state.llmConfig;
-
-  replaceHtml(body, `
-    <div class="settings-section">
-      <h3 class="settings-section-title">Tradition Preset</h3>
-      <div class="setting-item">
-        <div class="field-label"><span>Active preset</span><span class="badge badge-teal">ADR-008</span></div>
-        <select id="cfg-preset" aria-label="Active preset">${presetOpts}</select>
-      </div>
-    </div>
-    ${groupsHtml}
-    <div class="settings-section">
-      <h3 class="settings-section-title">AI Explainer Provider</h3>
-      <div class="setting-item" style="border-color:var(--accent-primary-border);">
-        <div class="field-label"><span>Optional BYOK / local Ollama</span><span class="badge badge-ideal">Offline default</span></div>
-        <div style="font-size:11px;color:var(--text-secondary);">Leave Base URL blank for 100% offline grounded explanations. Supports Ollama or any OpenAI-compatible API.</div>
-        <div class="field-group"><label class="field-label" for="llm-base-url">Base URL</label><input type="text" id="llm-base-url" class="mono" value="${escapeHtml(llm.base_url)}" placeholder="Blank for offline mode"></div>
-        <div class="row-2">
-          <div class="field-group"><label class="field-label" for="llm-model">Model</label><input type="text" id="llm-model" class="mono" value="${escapeHtml(llm.model)}"></div>
-          <div class="field-group"><label class="field-label" for="llm-api-key">API key</label><input type="password" id="llm-api-key" class="mono" value="${escapeHtml(llm.api_key)}" placeholder="Optional"></div>
-        </div>
-      </div>
-    </div>`);
-
-  body.querySelector("#cfg-preset").onchange = (e) => actions.selectPreset(e.target.value);
-  body.querySelectorAll("[data-cfg-key]").forEach((sel) => { sel.onchange = (e) => actions.updateConfigField(sel.dataset.cfgKey, e.target.value); });
-  body.querySelectorAll("[data-cfg-bool]").forEach((chk) => { chk.onchange = (e) => actions.updateConfigField(chk.dataset.cfgBool, e.target.checked); });
-  body.querySelector("#cfg-custom-hasta")?.addEventListener("change", (e) => actions.updateConfigField("custom_hasta_cm", e.target.value === "" ? null : Number(e.target.value)));
-  body.querySelector("#llm-base-url").onchange = (e) => { state.llmConfig.base_url = e.target.value.trim(); actions.refreshExplainUi(); };
-  body.querySelector("#llm-model").onchange = (e) => { state.llmConfig.model = e.target.value.trim() || "llama3.2"; actions.refreshExplainUi(); };
-  body.querySelector("#llm-api-key").onchange = (e) => { state.llmConfig.api_key = e.target.value; };
+  const presetOpts = [...Object.keys(state.presets).sort(), "CUSTOM"];
+  const presetSection = el("div", { class: "settings-section" },
+    el("h3", { class: "settings-section-title", text: "Tradition Preset" }),
+    el("div", { class: "setting-item" },
+      el("div", { class: "field-label" }, el("span", { text: "Active preset" }), badgeEl("ADR-008", "badge-teal")),
+      selectEl({ id: "cfg-preset", value: cfg.preset, options: presetOpts, ariaLabel: "Active preset", onChange: (e) => actions.selectPreset(e.target.value) })));
+  const groups = SECTIONS.map(([title, defs]) => el("div", { class: "settings-section" },
+    el("h3", { class: "settings-section-title", text: title }),
+    defs.map((d) => settingItemEl(d, cfg, actions))));
+  mount(body, presetSection, groups, aiProviderSectionEl(actions));
 }
 
 export function openSettingsDrawer() {

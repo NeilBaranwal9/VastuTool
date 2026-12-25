@@ -63,6 +63,19 @@ def _recommend_for_zone(
     return use_list, avoid_list, cits
 
 
+def _surface_color_slots(room: Mapping[str, Any]) -> list[Tuple[str, str]]:
+    slots = [("wall_colors", str(c)) for c in (room.get("wall_colors") or [])]
+    extra = [(s, str(room[s])) for s in ("ceiling_color", "floor_color", "curtain_color") if room.get(s)]
+    return sorted(slots + extra)
+
+
+def _color_defect_text(slot: str, col: str, zone_16: str, element_5: str, mode: str) -> str:
+    if col == "BLACK" and element_5 == "FIRE":
+        return f"{slot}={col} forbidden in {zone_16} ({element_5}) [RULE-BK03-0022]"
+    tag = "RULE-BK03-0015" if mode != "ROOM_FUNCTION_FIRST" else "RULE-BK02-0011"
+    return f"{slot}={col} clashes with {zone_16} ({element_5}) [{tag}]"
+
+
 def _audit_surface_colors(
     room: Mapping[str, Any],
     zone_16: str,
@@ -70,20 +83,12 @@ def _audit_surface_colors(
     forbidden: list[str],
     mode: str,
 ) -> list[str]:
-    defects: list[str] = []
     forbid_set = set(forbidden)
-    slots: list[Tuple[str, str]] = [("wall_colors", str(c)) for c in (room.get("wall_colors") or [])]
-    for slot in ("ceiling_color", "floor_color", "curtain_color"):
-        if room.get(slot):
-            slots.append((slot, str(room[slot])))
-    for slot_name, col in sorted(slots):
-        if col in forbid_set:
-            if col == "BLACK" and element_5 == "FIRE":
-                defects.append(f"{slot_name}={col} forbidden in {zone_16} ({element_5}) [RULE-BK03-0022]")
-            else:
-                tag = "RULE-BK03-0015" if mode != "ROOM_FUNCTION_FIRST" else "RULE-BK02-0011"
-                defects.append(f"{slot_name}={col} clashes with {zone_16} ({element_5}) [{tag}]")
-    return defects
+    return [
+        _color_defect_text(slot, col, zone_16, element_5, mode)
+        for slot, col in _surface_color_slots(room)
+        if col in forbid_set
+    ]
 
 
 def build_room_color_recommendations(

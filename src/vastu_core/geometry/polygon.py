@@ -40,14 +40,12 @@ def _on_segment(a: Point2D, b: Point2D, p: Point2D) -> bool:
     )
 
 
+def _opposite_signs(o1: float, o2: float) -> bool:
+    return (o1 > EPS and o2 < -EPS) or (o1 < -EPS and o2 > EPS)
+
+
 def _segments_intersect_proper(a: Point2D, b: Point2D, c: Point2D, d: Point2D) -> bool:
-    o1, o2 = _orient(a, b, c), _orient(a, b, d)
-    o3, o4 = _orient(c, d, a), _orient(c, d, b)
-    if (o1 > EPS and o2 < -EPS or o1 < -EPS and o2 > EPS) and (
-        o3 > EPS and o4 < -EPS or o3 < -EPS and o4 > EPS
-    ):
-        return True
-    return False
+    return _opposite_signs(_orient(a, b, c), _orient(a, b, d)) and _opposite_signs(_orient(c, d, a), _orient(c, d, b))
 
 
 def _pts_equal(a: Point2D, b: Point2D) -> bool:

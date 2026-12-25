@@ -62,22 +62,42 @@ def _detect_color_conflict(text: str, zone_16: str | None) -> bool:
     return bool(mat and zone_16 in mat["forbid"])
 
 
-def _target_zone_from_verdict(verdict: Mapping[str, Any]) -> str | None:
-    ev = verdict.get("computed_evidence") or {}
-    for key in ("clashes", "violations", "defects", "misaligned", "black_in_fire_zones"):
+def _first_dict_entry(ev: Mapping[str, Any], keys: Tuple[str, ...]) -> Mapping[str, Any] | None:
+    for key in keys:
         items = ev.get(key)
-        if isinstance(items, list) and items and isinstance(items[0], dict) and items[0].get("zone_16"):
-            return str(items[0]["zone_16"])
+        if isinstance(items, list) and items and isinstance(items[0], dict):
+            return items[0]
     return None
+
+
+def _target_zone_from_verdict(verdict: Mapping[str, Any]) -> str | None:
+    entry = _first_dict_entry(verdict.get("computed_evidence") or {}, ("clashes", "violations", "defects", "misaligned", "black_in_fire_zones"))
+    return str(entry["zone_16"]) if (entry and entry.get("zone_16")) else None
 
 
 def _target_id_from_verdict(verdict: Mapping[str, Any]) -> str | None:
-    ev = verdict.get("computed_evidence") or {}
-    for key in ("clashes", "violations", "defects", "misaligned", "matches"):
-        items = ev.get(key)
-        if isinstance(items, list) and items and isinstance(items[0], dict):
-            return str(items[0].get("room_id") or items[0].get("opening_id") or items[0].get("fixture_id") or "")
-    return None
+    entry = _first_dict_entry(verdict.get("computed_evidence") or {}, ("clashes", "violations", "defects", "misaligned", "matches"))
+    if not entry:
+        return None
+    for field in ("room_id", "opening_id", "fixture_id"):
+        if entry.get(field):
+            return str(entry[field])
+    return ""
+
+
+def _build_remedy_item(rid: str, rem_text: str, rule: Mapping[str, Any], target_id: str | None, target_zone: str | None) -> Dict[str, Any]:
+    return {
+        "remedy_type": _remedy_type_for_rule(rid, rem_text),
+        "priority": 1,
+        "target_id": target_id,
+        "description": str(rem_text),
+        "cross_rule_conflict_flag": _detect_color_conflict(rem_text, target_zone),
+        "rule_citations": [str(rule["citation"])],
+    }
+
+
+def _valid_remedies(rule: Mapping[str, Any]) -> List[str]:
+    return [str(t) for t in (rule.get("recommendations", {}).get("remedies") or []) if t and t != "NONE"]
 
 
 def _candidates_for_verdict(
@@ -87,23 +107,11 @@ def _candidates_for_verdict(
 ) -> List[Tuple[Tuple[int, str, str], Dict[str, Any]]]:
     if verdict["status"] not in ("DEFECT", "REMEDY"):
         return []
-    rems = [r for r in (rule.get("recommendations", {}).get("remedies") or []) if r and r != "NONE"]
-    if not rems:
-        return []
-    rid = str(verdict["rule_id"])
-    target_zone = _target_zone_from_verdict(verdict)
+    rid, target_zone = str(verdict["rule_id"]), _target_zone_from_verdict(verdict)
     target_id = _target_id_from_verdict(verdict) or None
-    sev_rank = -SEVERITY_ORDER.get(str(verdict["severity"]), 1)
-    out = []
-    for rem_text in rems:
-        rem_type = _remedy_type_for_rule(rid, rem_text)
-        if _allowed_by_mode(rem_type, config):
-            out.append(((sev_rank, str(rule["domain"]), rid), {
-                "remedy_type": rem_type, "priority": 1, "target_id": target_id,
-                "description": str(rem_text), "cross_rule_conflict_flag": _detect_color_conflict(rem_text, target_zone),
-                "rule_citations": [str(rule["citation"])],
-            }))
-    return out
+    sort_key = (-SEVERITY_ORDER.get(str(verdict["severity"]), 1), str(rule["domain"]), rid)
+    items = [_build_remedy_item(rid, text, rule, target_id, target_zone) for text in _valid_remedies(rule)]
+    return [(sort_key, it) for it in items if _allowed_by_mode(it["remedy_type"], config)]
 
 
 def build_remedy_plan(

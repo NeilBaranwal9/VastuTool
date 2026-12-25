@@ -23,6 +23,7 @@ export const PAINT_CATALOG = {
 };
 
 const NEUTRAL_ALTERNATIVES = new Set(["CREAM", "OFF_WHITE", "WHITE", "GREY", "BROWN"]);
+const FALLBACK_NEUTRALS = ["CREAM", "OFF_WHITE", "WHITE"];
 
 export function getSwatchMeta(family) {
   const key = String(family || "OTHER").toUpperCase();
@@ -34,32 +35,35 @@ export function getSwatchHex(family) {
   return getSwatchMeta(family).hex;
 }
 
-export function classifyRoomSwatches(roomRec) {
-  const allowedRaw = [...new Set((roomRec?.allowed_colors || []).map((c) => String(c).toUpperCase()))];
-  const forbiddenRaw = [...new Set((roomRec?.forbidden_colors || []).map((c) => String(c).toUpperCase()))];
-  const forbiddenSet = new Set(forbiddenRaw);
+function uniqueUpper(list) {
+  return [...new Set((list || []).map((c) => String(c).toUpperCase()))];
+}
 
+function splitAllowed(allowedRaw, forbiddenSet) {
   const recommended = [];
   const alternative = [];
   allowedRaw.forEach((code, idx) => {
     if (forbiddenSet.has(code)) return;
-    const item = getSwatchMeta(code);
-    const isSecondary = idx >= 2 && NEUTRAL_ALTERNATIVES.has(code);
-    if (isSecondary) alternative.push(item);
-    else recommended.push(item);
+    const target = idx >= 2 && NEUTRAL_ALTERNATIVES.has(code) ? alternative : recommended;
+    target.push(getSwatchMeta(code));
   });
+  return { recommended, alternative };
+}
 
-  if (alternative.length === 0) {
-    for (const neutral of ["CREAM", "OFF_WHITE", "WHITE"]) {
-      if (!forbiddenSet.has(neutral) && !recommended.some((r) => r.code === neutral)) {
-        alternative.push(getSwatchMeta(neutral));
-      }
-    }
+function backfillAlternatives(recommended, alternative, forbiddenSet) {
+  if (alternative.length > 0) return;
+  for (const neutral of FALLBACK_NEUTRALS) {
+    const taken = forbiddenSet.has(neutral) || recommended.some((r) => r.code === neutral);
+    if (!taken) alternative.push(getSwatchMeta(neutral));
   }
-  if (alternative.length === 0 && recommended.length > 1) {
-    alternative.push(recommended.pop());
-  }
+  if (alternative.length === 0 && recommended.length > 1) alternative.push(recommended.pop());
+}
 
-  const incompatible = forbiddenRaw.map((code) => getSwatchMeta(code));
-  return { recommended, alternative, incompatible };
+export function classifyRoomSwatches(roomRec) {
+  const allowedRaw = uniqueUpper(roomRec?.allowed_colors);
+  const forbiddenRaw = uniqueUpper(roomRec?.forbidden_colors);
+  const forbiddenSet = new Set(forbiddenRaw);
+  const { recommended, alternative } = splitAllowed(allowedRaw, forbiddenSet);
+  backfillAlternatives(recommended, alternative, forbiddenSet);
+  return { recommended, alternative, incompatible: forbiddenRaw.map(getSwatchMeta) };
 }

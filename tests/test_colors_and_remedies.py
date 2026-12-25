@@ -16,27 +16,24 @@ def _load(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
+def _kitchen_colors(prop: dict, preset: str, mode: str) -> dict:
+    report = run_audit(prop, {"preset": preset, "color_precedence_mode": mode})
+    return next(r for r in report["room_color_recommendations"] if r["room_id"] == "r_kitchen")
+
+
 def test_color_precedence_modes_switch_correctly() -> None:
     prop = _load("square_10x10_north0.json")
-
-    r_elem = run_audit(prop, {"preset": "ELEMENTAL_COLOR_STRICT", "color_precedence_mode": "ELEMENT_OVERRIDES_ROOM"})
-    kit_e = next(r for r in r_elem["room_color_recommendations"] if r["room_id"] == "r_kitchen")
-    assert "BLUE" in kit_e["forbidden_colors"]
-    assert "BLACK" in kit_e["forbidden_colors"]
+    kit_e = _kitchen_colors(prop, "ELEMENTAL_COLOR_STRICT", "ELEMENT_OVERRIDES_ROOM")
+    assert "BLUE" in kit_e["forbidden_colors"] and "BLACK" in kit_e["forbidden_colors"]
     assert any("wall_colors=BLUE" in d for d in kit_e["active_defects"])
 
-    r_white = run_audit(prop, {"preset": "APPLIEDVASTU_APARTMENT", "color_precedence_mode": "NEUTRAL_FALLBACK_WHITE"})
-    kit_w = next(r for r in r_white["room_color_recommendations"] if r["room_id"] == "r_kitchen")
-    assert "WHITE" in kit_w["allowed_colors"]
-    assert "WHITE" not in kit_w["forbidden_colors"]
+    kit_w = _kitchen_colors(prop, "APPLIEDVASTU_APARTMENT", "NEUTRAL_FALLBACK_WHITE")
+    assert "WHITE" in kit_w["allowed_colors"] and "WHITE" not in kit_w["forbidden_colors"]
 
-    r_cream = run_audit(prop, {"preset": "ELEMENTAL_COLOR_STRICT", "color_precedence_mode": "NEUTRAL_FALLBACK_CREAM"})
-    kit_c = next(r for r in r_cream["room_color_recommendations"] if r["room_id"] == "r_kitchen")
-    assert "CREAM" in kit_c["allowed_colors"]
-    assert "WHITE" in kit_c["forbidden_colors"]
+    kit_c = _kitchen_colors(prop, "ELEMENTAL_COLOR_STRICT", "NEUTRAL_FALLBACK_CREAM")
+    assert "CREAM" in kit_c["allowed_colors"] and "WHITE" in kit_c["forbidden_colors"]
 
-    r_func = run_audit(prop, {"preset": "MODERN_16ZONE_DEFAULT", "color_precedence_mode": "ROOM_FUNCTION_FIRST"})
-    kit_f = next(r for r in r_func["room_color_recommendations"] if r["room_id"] == "r_kitchen")
+    kit_f = _kitchen_colors(prop, "MODERN_16ZONE_DEFAULT", "ROOM_FUNCTION_FIRST")
     assert "ORANGE" in kit_f["allowed_colors"]
 
 
