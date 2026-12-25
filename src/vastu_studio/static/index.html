@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VastuTool Studio — Deterministic Offline Workbench</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/print.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <path d="M12 3v18M3 12h18"></path>
+          <circle cx="12" cy="12" r="3.2"></circle>
+        </svg>
+        <span>VastuTool Studio</span>
+        <span class="brand-sub" id="health-sha">offline</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Workspace modes">
+        <button class="nav-tab active" data-view="studio" type="button">Studio</button>
+        <button class="nav-tab" data-view="compare" type="button">Compare</button>
+        <button class="nav-tab" data-view="ayadi" type="button">Ayadi</button>
+        <button class="nav-tab" id="btn-open-settings" type="button">Settings</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btn-export-input" type="button">Save Input JSON</button>
+        <button class="btn btn-sm" id="btn-export-audit" type="button">Export Audit JSON</button>
+        <button class="btn btn-sm btn-primary" id="btn-print-report" type="button">Print / PDF</button>
+      </div>
+    </header>
+
+    <!-- Primary 3-Pane Studio Workbench -->
+    <main class="workspace-view active" id="view-studio">
+      <div class="studio-grid">
+        <aside class="dock dock-left" id="left-dock" aria-label="Floor-plan builder"></aside>
+
+        <section class="viewport" aria-label="Interactive CAD canvas">
+          <div class="viewport-toolbar">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="badge badge-accent" id="canvas-north-badge">True North 0.0°</span>
+              <span class="badge badge-neutral" id="canvas-grid-badge">SHAKTI_CHAKRA_EQUAL_ANGLE</span>
+              <span class="badge badge-defect hidden" id="centroid-warning-badge">Centroid outside polygon</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn btn-sm hidden" id="btn-finish-poly" type="button">Close Polygon</button>
+              <button class="btn btn-sm hidden" id="btn-undo-vertex" type="button">Undo</button>
+              <button class="btn btn-sm" id="btn-fit-view" type="button">Fit View</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" id="canvas-stage">
+            <svg id="cad-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive floor plan and Vastu overlay"></svg>
+            <div class="canvas-hint" id="canvas-hint">Drag to pan · Scroll to zoom · Click room/opening/fixture to edit</div>
+            <div class="selection-bar hidden" id="selection-bar"></div>
+          </div>
+        </section>
+
+        <aside class="dock dock-right" id="right-dock" aria-label="Deterministic audit inspector"></aside>
+      </div>
+    </main>
+
+    <!-- Multi-Tradition Compare Workbench -->
+    <main class="workspace-view" id="view-compare">
+      <div class="page-scroll">
+        <div class="page-container" id="compare-root"></div>
+      </div>
+    </main>
+
+    <!-- Classical Ayadi Shadvarga Calculator -->
+    <main class="workspace-view" id="view-ayadi">
+      <div class="page-scroll">
+        <div class="page-container" id="ayadi-root"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Jagannatha Hora Tradition & ADR Settings Drawer -->
+  <div class="drawer-backdrop" id="settings-drawer" role="dialog" aria-modal="true" aria-label="Tradition and ADR settings">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size:14px;font-weight:500;">Tradition &amp; ADR Settings</div>
+          <div style="font-size:11px;color:var(--ink-muted);">Explicit toggles for CONFLICT-001..019 and ADR-001..007</div>
+        </div>
+        <button class="btn btn-sm" id="btn-close-settings" type="button">Close</button>
+      </div>
+      <div class="drawer-body" id="settings-body"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Printable Consultant Report Container -->
+  <section class="print-only" id="print-report" aria-hidden="true"></section>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

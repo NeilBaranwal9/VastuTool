@@ -1,0 +1,88 @@
+// Export JSON downloads and clean printable consultant PDF report builder.
+
+import { escapeHtml, state } from "./state.js";
+
+function downloadJson(filename, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+export function exportInputJson() {
+  if (!state.propertyInput) return;
+  downloadJson(`${state.activeFixtureName || "property"}_input.json`, state.propertyInput);
+}
+
+export function exportAuditJson() {
+  if (!state.report) return;
+  downloadJson(`${state.activeFixtureName || "property"}_audit_report.json`, state.report);
+}
+
+export function printConsultantReport() {
+  const rep = state.report;
+  if (!rep) return;
+  const host = document.getElementById("print-report");
+  const svgClone = document.getElementById("cad-svg")?.cloneNode(true);
+  if (svgClone) {
+    svgClone.removeAttribute("id");
+  }
+  const m = rep.summary_metrics;
+  const cfg = rep.active_config;
+
+  const colorRows = (rep.room_color_recommendations || []).map((r) => `
+    <tr>
+      <td>${escapeHtml(r.room_id)}</td>
+      <td>${escapeHtml(r.zone_16)} (${escapeHtml(r.element_5)})</td>
+      <td>${escapeHtml((r.allowed_colors || []).join(", "))}</td>
+      <td>${escapeHtml((r.forbidden_colors || []).join(", "))}</td>
+      <td>${escapeHtml((r.active_defects || []).join("; ") || "None")}</td>
+    </tr>`).join("");
+
+  const remRows = (rep.remedy_plan || []).map((r) => `
+    <tr>
+      <td>P${r.priority}</td>
+      <td>${escapeHtml(r.remedy_type)}</td>
+      <td>${escapeHtml(r.description)}</td>
+      <td>${r.cross_rule_conflict_flag ? "YES" : "No"}</td>
+      <td>${escapeHtml((r.rule_citations || []).join(" "))}</td>
+    </tr>`).join("");
+
+  const verdictRows = (rep.rule_verdicts || [])
+    .filter((v) => v.status !== "NOT_APPLICABLE")
+    .slice(0, 80)
+    .map((v) => `
+      <tr>
+        <td>${escapeHtml(v.rule_id)}</td>
+        <td>${escapeHtml(v.status)}</td>
+        <td>${escapeHtml(v.severity)}</td>
+        <td>${escapeHtml(v.effect_summary)}</td>
+        <td>${escapeHtml(v.citation)}</td>
+      </tr>`).join("");
+
+  host.innerHTML = `
+    <div class="print-header">
+      <div>
+        <h1>VastuTool Deterministic Audit Report</h1>
+        <div>Plan: ${escapeHtml(state.activeFixtureName)} · Preset: ${escapeHtml(cfg.preset)} · Profile: ${escapeHtml(cfg.tradition_profile)}</div>
+      </div>
+      <div class="mono">SHA: ${escapeHtml(rep.rules_registry_sha256.slice(0, 12))}</div>
+    </div>
+    <p>Balance: <strong>${escapeHtml(m.balance_verdict)}</strong> | Merit: ${m.merit_count} | Demerit: ${m.demerit_count} | Critical: ${m.severity_counts.CRITICAL} | High: ${m.severity_counts.HIGH} | Medium: ${m.severity_counts.MEDIUM}</p>
+    <p class="mono">Gridding: ${escapeHtml(cfg.gridding_method)} | Anchor: ${escapeHtml(cfg.north_anchor_mode)} | Colors: ${escapeHtml(cfg.color_precedence_mode)} | Well: ${escapeHtml(cfg.well_authority)} | Hasta: ${escapeHtml(cfg.hasta_standard)} | c: ${escapeHtml(cfg.ayadi_c_parameter)}</p>
+    <div class="print-svg-wrap" id="print-svg-slot"></div>
+    <h2>Room Color Recommendations</h2>
+    <table class="print-table"><thead><tr><th>Room</th><th>Zone</th><th>Allowed</th><th>Forbidden</th><th>Defects</th></tr></thead><tbody>${colorRows}</tbody></table>
+    <h2>Prioritized Remedies</h2>
+    <table class="print-table"><thead><tr><th>Priority</th><th>Type</th><th>Description</th><th>Conflict</th><th>Citation</th></tr></thead><tbody>${remRows || `<tr><td colspan="5">No active remedies.</td></tr>`}</tbody></table>
+    <h2>Cited Rule Verdicts</h2>
+    <table class="print-table"><thead><tr><th>Rule</th><th>Status</th><th>Severity</th><th>Summary</th><th>Citation</th></tr></thead><tbody>${verdictRows}</tbody></table>
+  `;
+  if (svgClone) host.querySelector("#print-svg-slot").appendChild(svgClone);
+  window.print();
+}
