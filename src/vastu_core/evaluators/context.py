@@ -15,6 +15,8 @@ class EvaluationContext:
     config: Mapping[str, Any]
     geometry: GeometryResult
     registry: RuleRegistry
+    navapadartha_9: Mapping[str, Any] | None = None
+    marma_metrics: Mapping[str, Any] | None = None
 
     def active_profiles(self) -> set[str]:
         prof = str(self.config["tradition_profile"])
@@ -25,6 +27,7 @@ class EvaluationContext:
                 "BK-03:Modern_16Zone_ElementalColor",
                 "BK-04:Geometric_Gridding_Methodology",
                 "BK-05:Modern_Apartment_AppliedVastu",
+                "BK-06:Classical_North_VishwakarmaPrakash",
             }
         # Shared modern geometry rules (BK-04) execute when comparing or when active;
         # primary profile always executes its own rules.

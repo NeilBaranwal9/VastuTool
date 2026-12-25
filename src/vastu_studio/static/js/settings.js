@@ -3,7 +3,7 @@
 import { escapeHtml, state } from "./state.js";
 
 const TOGGLE_DEFS = [
-  { key: "tradition_profile", label: "Tradition profile", tag: "CONFLICT-001..019" },
+  { key: "tradition_profile", label: "Tradition profile", tag: "CONFLICT-001..031" },
   { key: "zone_model", label: "Zone model", tag: "CONFLICT-010" },
   { key: "gridding_method", label: "Gridding method", tag: "CONFLICT-014 / 016" },
   { key: "north_anchor_mode", label: "North anchor mode", tag: "CONFLICT-015" },
@@ -11,13 +11,15 @@ const TOGGLE_DEFS = [
   { key: "allow_zero_demolition_remedies", label: "Allow zero-demolition remedies", tag: "CONFLICT-006", type: "bool" },
   { key: "remedy_mode", label: "Remedy mode", tag: "CONFLICT-006" },
   { key: "scoring_mode", label: "Scoring mode", tag: "ADR-001" },
-  { key: "hasta_standard", label: "Hasta / Angula standard", tag: "ADR-002" },
+  { key: "hasta_standard", label: "Hasta / Angula standard", tag: "ADR-002 / 010" },
   { key: "custom_hasta_cm", label: "Custom Hasta (cm)", tag: "ADR-002", type: "number" },
   { key: "ayadi_c_parameter", label: "Ayadi c parameter (Vara/Tithi)", tag: "ADR-003" },
-  { key: "well_authority", label: "Well placement authority", tag: "ADR-004" },
+  { key: "well_authority", label: "Well placement authority", tag: "ADR-004 / CONFLICT-028" },
   { key: "mahadwara_counting_order", label: "Mahadwara counting order", tag: "ADR-005" },
   { key: "bk01_ch16_precedence", label: "BK-01 Ch.16 vs Sec.V precedence", tag: "ADR-006" },
   { key: "include_advisory_rules", label: "Include advisory rules", tag: "ADR-007", type: "bool" },
+  { key: "vkp_aay_formula_mode", label: "BK-06 Navapadartha Aay formula", tag: "ADR-009 / CONFLICT-020" },
+  { key: "vkp_bed_proportion_mode", label: "BK-06 bed proportion mode", tag: "ADR-011 / CONFLICT-029" },
 ];
 
 export function renderSettings(actions) {

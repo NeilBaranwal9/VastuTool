@@ -124,19 +124,24 @@ def test_studio_stage10_e2e_and_screenshots(live_studio_url: str) -> None:
         page.screenshot(path=str(SHOT_DIR / "settings_drawer.png"), full_page=False)
         page.locator("#btn-close-settings").click()
 
-        # Compare view
+        # Compare view (include CLASSICAL_NORTH_VISHWAKARMA alongside defaults)
         page.locator("button[data-view='compare']").click()
+        page.locator("input[data-cmp-preset='CLASSICAL_NORTH_VISHWAKARMA']").check()
         with page.expect_response(lambda r: r.url.endswith("/api/compare") and r.status == 200):
             page.locator("#btn-run-compare").click()
         page.wait_for_selector("#compare-root table.data-table")
+        assert "CLASSICAL_NORTH_VISHWAKARMA" in (page.locator("#compare-root").text_content() or "")
         _assert_no_overflow(page, "Compare 1440x900")
         page.screenshot(path=str(SHOT_DIR / "compare_view.png"), full_page=False)
 
-        # Ayadi view
+        # Ayadi view (exercise VKP_24IN + 9-parameter Navapadartha card)
         page.locator("button[data-view='ayadi']").click()
+        page.locator("#ay-hasta").select_option("VKP_24IN")
         with page.expect_response(lambda r: r.url.endswith("/api/ayadi") and r.status == 200):
             page.locator("#btn-ayadi-calc").click()
         page.wait_for_selector(".ayadi-kpi-grid")
+        ay_txt = page.locator("#ayadi-root").text_content() or ""
+        assert "9-Parameter Navapadartha" in ay_txt and "VKP_24IN" in ay_txt
         _assert_no_overflow(page, "Ayadi 1440x900")
         page.screenshot(path=str(SHOT_DIR / "ayadi_view.png"), full_page=False)
 

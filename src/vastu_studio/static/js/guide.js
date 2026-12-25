@@ -48,7 +48,7 @@ export function renderGuide(actions) {
     <div class="page-header">
       <div>
         <h1 class="page-title">Beginner Guide &amp; Glossary</h1>
-        <p class="page-desc">Everything computed here is deterministic and cited from BK-01 through BK-05 — zero black-box guesses.</p>
+        <p class="page-desc">Everything computed here is deterministic and cited from BK-01 through BK-06 — zero black-box guesses.</p>
       </div>
       <button class="btn btn-primary" id="btn-guide-launch" type="button">Launch Studio with Sample Plan</button>
     </div>

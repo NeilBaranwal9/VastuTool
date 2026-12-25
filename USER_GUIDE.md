@@ -1,6 +1,6 @@
 # VastuTool Studio — User Guide
 
-VastuTool Studio is a **100% offline, deterministic** architectural workbench for checking residential floor plans against **264 cited Vastu Shastra rules** across classical and modern references (`BK-01` through `BK-05`). Every calculation, zone share, color recommendation, and remedy comes strictly from the verified local Python core engine (`src/vastu_core/`).
+VastuTool Studio is a **100% offline, deterministic** architectural workbench for checking residential floor plans against **319 cited Vastu Shastra rules** across classical and modern references (`BK-01` through `BK-06`). Every calculation, zone share, color recommendation, and remedy comes strictly from the verified local Python core engine (`src/vastu_core/`).
 
 ---
 
@@ -66,8 +66,8 @@ Open the **North & Compass** accordion on the left rail:
 - **Colors:** Shows allowed and forbidden color families per room under the active color precedence mode. Click any allowed color swatch to preview a **What-If** change (`Resolved` vs `Introduced` defect counts) before clicking **Apply** or **Revert**.
 - **Zones:** Crisp 16-zone area share bar chart with `6.25%` reference marker and `CUT` / `BALANCED` / `EXTENDED` flags. Click any row to explain that zone.
 - **Remedies:** Prioritized zero-demolition and structural remedies filtered by your Settings toggles.
-- **Compare:** Side-by-side comparison across 2 to 5 presets highlighting `CONFLICT-001..019` disagreements.
-- **Ayadi:** Computes exact Manasara / Brihat Samhita Shadvarga remainders (`Aya`, `Vyaya`, `Rksa`, `Yoni`, `Vara`, `Tithi`, `Vayas`) and contrasts `ACHARYA_18IN` (`45.72 cm`) vs `MAYAMATA_72CM` (`72.0 cm`) (`ADR-002`).
+- **Compare:** Side-by-side comparison across 2 to 5 presets highlighting `CONFLICT-001..031` disagreements, including North Indian `CLASSICAL_NORTH_VISHWAKARMA` (`BK-06`).
+- **Ayadi:** Computes both Manasara / Brihat Samhita 6-parameter Shadvarga (`BK-01`: `Aya`, `Vyaya`, `Rksa`, `Yoni`, `Vara`, `Tithi`, `Vayas`) and Vishwakarma Prakash 9-parameter area-based (`Pind = L × B`) Navapadartha (`BK-06`: `Aay`, `Vaar`, `Ansh`, `Dravya`, `Rinh`, `Nakshatra`, `Tithi`, `Yog`, `Aayu`), contrasting `ACHARYA_18IN` (`45.72 cm`), `VKP_24IN` (`60.96 cm`), and `MAYAMATA_72CM` (`72.0 cm`) (`ADR-002` / `ADR-010`).
 - **Guide:** Interactive 4-step walkthrough, keyboard shortcuts, and searchable source-grounded Glossary.
 
 ---
@@ -84,7 +84,17 @@ Open the **North & Compass** accordion on the left rail:
 
 ---
 
-## 7. Settings & Exporting Reports
+## 7. Vishwakarma Prakash North Indian Canon (`BK-06`)
 
-- Open **Settings** to switch presets (`MODERN_16ZONE_DEFAULT`, `CLASSICAL_NIRANJAN_BABU`, `ELEMENTAL_COLOR_STRICT`, `APPLIEDVASTU_APARTMENT`, `DUAL_GRID_COMPARE`) or individually toggle every `CONFLICT-001..019` and `ADR-001..007` control (gridding method, North anchor, color precedence, well authority, Hasta standard, Ayadi `c` parameter, advisory rules, scoring mode).
+Select the **`CLASSICAL_NORTH_VISHWAKARMA`** preset in **Settings** (or via CLI `--preset CLASSICAL_NORTH_VISHWAKARMA`) to evaluate the 55 rules from *The Vishwakarma Prakash Retold*:
+- **`VKP_24IN` (`ADR-010`, `CONFLICT-021`)**: `1 ungal = 1.0 in = 2.54 cm`, `1 hasth = 24 in = 60.96 cm`.
+- **9-Parameter Navapadartha Ayadi (`ADR-009`, `CONFLICT-020`)**: Uses area `Pind = L × B` (in Hasta) with `vkp_aay_formula_mode` (`PIND_TIMES_9_MOD_8` vs `PIND_MOD_8`). Run headless via `python -m vastu_core ayadi --length 31 --width 21 --unit HASTA --hasta-standard VKP_24IN --method both`.
+- **Bed Proportions (`ADR-011`, `CONFLICT-029`)**: Toggle `vkp_bed_proportion_mode` between `STANDARD_HALF_QUARTER`, `HEIGHT_ONE_THIRD`, and `ROYAL_MINUS_EIGHTH`.
+- **Site, Vedh, Shailya & Grihavinyas Checks**: Evaluates subterranean `Shailya` (7-ft clearing), `Sanghat`/`Chaya`/`Dand` Vedh buffers, North Indian 32-pada ideal entrances (`E2`, `E3`, `S4`, `W5`, `N3`, `N4`, `N5`), `SSW` toilet, and `N` storeroom conventions (`CONFLICT-022..031`).
+
+---
+
+## 8. Settings & Exporting Reports
+
+- Open **Settings** to switch presets (`MODERN_16ZONE_DEFAULT`, `CLASSICAL_NIRANJAN_BABU`, `CLASSICAL_NORTH_VISHWAKARMA`, `ELEMENTAL_COLOR_STRICT`, `APPLIEDVASTU_APARTMENT`, `DUAL_GRID_COMPARE`) or individually toggle every `CONFLICT-001..031` and `ADR-001..011` control (gridding method, North anchor, color precedence, well authority, Hasta standard, Ayadi `c` parameter, Navapadartha `Aay` mode, bed proportion mode, advisory rules, scoring mode).
 - Use **Export ▾** to download `.vastu.json` projects, raw floor input JSON, schema-valid audit JSON, or print a clean consultant PDF report via your browser's print dialog.

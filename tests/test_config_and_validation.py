@@ -22,6 +22,7 @@ def test_all_named_presets_resolve_and_validate() -> None:
         "ELEMENTAL_COLOR_STRICT",
         "APPLIEDVASTU_APARTMENT",
         "DUAL_GRID_COMPARE",
+        "CLASSICAL_NORTH_VISHWAKARMA",
     }
     assert expected.issubset(presets.keys())
     for name in expected:
@@ -45,8 +46,8 @@ def test_invalid_property_input_raises_structured_error() -> None:
 
 def test_registry_sha256_integrity_and_tamper_detection(tmp_path: pathlib.Path) -> None:
     reg = load_registry()
-    assert reg.total_rules == 264
-    assert reg.content_sha256 == "fe7ed992b2a02173cd3b02d5585f779bc4fc1376acd5f681ab162b72a5be6ea1"
+    assert reg.total_rules == 319
+    assert reg.content_sha256 == "e721bef74c4b6bb8d7bbca7e845d98d02cdd8c518addd9f802e43d618b87e67f"
     assert len(reg.modern_rule_ids()) == 63
 
     tampered = json.loads((pathlib.Path("rules/rules_registry.json")).read_text(encoding="utf-8"))

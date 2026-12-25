@@ -62,7 +62,7 @@ def test_remedy_filter_and_cross_rule_anti_color_flag() -> None:
             "computed_evidence": {"clashes": [{"room_id": "r_kitchen", "zone_16": "SE"}]},
         }
     ]
-    assert reg.total_rules == 264
+    assert reg.total_rules == 319
     plan = build_remedy_plan(fake_verdict, fake_rule, {"allow_zero_demolition_remedies": True, "remedy_mode": "BOTH"})
     assert len(plan) == 1
     assert plan[0]["cross_rule_conflict_flag"] is True

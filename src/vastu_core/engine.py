@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Mapping, Sequence
 
-from .ayadi import build_ayadi_summary
+from .ayadi import build_ayadi_summary, compute_navapadartha
 from .colors import build_room_color_recommendations
 from .config import resolve_config
 from .evaluators import EvaluationContext, evaluate_all_rules
-from .geometry import build_geometry_result
+from .geometry import build_geometry_result, compute_marma_metrics
 from .registry import load_registry
 from .remedies import build_remedy_plan
 from .validation import validate_audit_report, validate_property_input
@@ -35,6 +35,18 @@ CONFLICT_FLAG_MAP: Mapping[str, str] = {
     "CONFLICT-017": "tradition_profile",
     "CONFLICT-018": "tradition_profile",
     "CONFLICT-019": "color_precedence_mode",
+    "CONFLICT-020": "vkp_aay_formula_mode",
+    "CONFLICT-021": "hasta_standard",
+    "CONFLICT-022": "tradition_profile",
+    "CONFLICT-023": "tradition_profile",
+    "CONFLICT-024": "tradition_profile",
+    "CONFLICT-025": "tradition_profile",
+    "CONFLICT-026": "tradition_profile",
+    "CONFLICT-027": "door_ratio_authority",
+    "CONFLICT-028": "well_authority",
+    "CONFLICT-029": "vkp_bed_proportion_mode",
+    "CONFLICT-030": "tradition_profile",
+    "CONFLICT-031": "tradition_profile",
 }
 
 
@@ -149,7 +161,24 @@ def run_audit(
     config = resolve_config(engine_config, preset_override=preset)
     registry = load_registry()
     geometry = build_geometry_result(property_input, config)
-    ctx = EvaluationContext(property_input=property_input, config=config, geometry=geometry, registry=registry)
+    plot = property_input.get("plot") or {}
+    navapadartha_9 = None
+    marma_metrics = None
+    if plot.get("length") is not None and plot.get("width") is not None:
+        navapadartha_9 = compute_navapadartha(
+            float(plot["length"]), float(plot["width"]), str(plot.get("unit", "FEET")), config
+        )
+        marma_metrics = compute_marma_metrics(
+            float(plot["length"]), float(plot["width"]), str(plot.get("unit", "FEET")), config
+        )
+    ctx = EvaluationContext(
+        property_input=property_input,
+        config=config,
+        geometry=geometry,
+        registry=registry,
+        navapadartha_9=navapadartha_9,
+        marma_metrics=marma_metrics,
+    )
     active_profs = ctx.active_profiles()
     verdicts = evaluate_all_rules(ctx)
     ayadi_summary = (

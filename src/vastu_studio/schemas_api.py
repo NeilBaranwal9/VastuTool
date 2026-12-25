@@ -40,6 +40,7 @@ class AyadiRequest(BaseModel):
     ayadi_c_parameter: str = "CIRCUMFERENCE"
     ayadi_variant: str = "MANASARA"
     tithi_pournima_mode: str = "MOD_30_TABLE"
+    vkp_aay_formula_mode: str = "PIND_TIMES_9_MOD_8"
     height: Optional[float] = Field(default=None, gt=0)
     thickness: Optional[float] = Field(default=None, gt=0)
 

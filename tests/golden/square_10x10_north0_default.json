@@ -29,6 +29,8 @@
     "storey_height_formula": "VEENA_SERIES",
     "tithi_pournima_mode": "MOD_30_TABLE",
     "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+    "vkp_aay_formula_mode": "PIND_TIMES_9_MOD_8",
+    "vkp_bed_proportion_mode": "STANDARD_HALF_QUARTER",
     "well_authority": "BRIHAT_SAMHITA",
     "zone_model": "MODERN_16_ZONE"
   },
@@ -2307,7 +2309,7 @@
       "verbatim_quote": "black window pane has been installed in the South of their bedrooms which plays the role of the water element"
     }
   ],
-  "rules_registry_sha256": "fe7ed992b2a02173cd3b02d5585f779bc4fc1376acd5f681ab162b72a5be6ea1",
+  "rules_registry_sha256": "e721bef74c4b6bb8d7bbca7e845d98d02cdd8c518addd9f802e43d618b87e67f",
   "summary_metrics": {
     "balance_verdict": "MERIT_EXCEEDS_DEMERIT",
     "demerit_count": 6,

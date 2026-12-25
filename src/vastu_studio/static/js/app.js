@@ -229,6 +229,7 @@ const actions = {
       length: Number(f.length), width: Number(f.width), unit: f.unit,
       hasta_standard: f.hasta_standard, custom_hasta_cm: f.hasta_standard === "CUSTOM_CM" ? Number(f.custom_hasta_cm) : null,
       ayadi_c_parameter: f.ayadi_c_parameter, ayadi_variant: f.ayadi_variant,
+      vkp_aay_formula_mode: f.vkp_aay_formula_mode,
       height: f.height === "" ? null : Number(f.height), thickness: f.thickness === "" ? null : Number(f.thickness),
     });
     renderAyadi(actions);

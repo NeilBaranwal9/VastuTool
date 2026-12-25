@@ -9,11 +9,12 @@ function renderKpiStrip() {
   const m = rep.summary_metrics;
   const sc = m.severity_counts;
   const scoreTxt = m.weighted_score !== null && m.weighted_score !== undefined ? `${m.weighted_score}` : m.balance_verdict.replaceAll("_", " ");
+  const totalRules = state.health?.rules_count ?? rep.rule_verdicts.length;
   return `
     <div class="kpi-strip">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <span class="badge badge-accent">${escapeHtml(rep.active_config.preset)}</span>
-        <span class="mono" style="font-size:11px;color:var(--text-muted);">${state.elapsedMs.toFixed(1)} ms · ${rep.rule_verdicts.length} rules</span>
+        <span class="mono" style="font-size:11px;color:var(--text-muted);">${state.elapsedMs.toFixed(1)} ms · RULES: ${totalRules}</span>
       </div>
       <div class="kpi-4">
         <div class="kpi-chip"><div class="kpi-chip-val" style="color:var(--err-text);">${sc.CRITICAL + sc.HIGH}</div><div class="kpi-chip-lbl">Crit/High</div></div>
@@ -76,7 +77,7 @@ function renderVerdicts() {
     <div class="row-3">
       <select id="vf-status"><option value="ALL">Status: All</option>${["DEFECT", "IDEAL", "ACCEPTABLE", "CONDITIONAL", "FORMULA", "REMEDY", "NOT_APPLICABLE"].map((s) => `<option value="${s}" ${f.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>
       <select id="vf-sev"><option value="ALL">Sev: All</option>${["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"].map((s) => `<option value="${s}" ${f.severity === s ? "selected" : ""}>${s}</option>`).join("")}</select>
-      <select id="vf-book"><option value="ALL">Book: All</option>${["BK01", "BK02", "BK03", "BK04", "BK05"].map((b) => `<option value="${b}" ${f.book === b ? "selected" : ""}>${b}</option>`).join("")}</select>
+      <select id="vf-book"><option value="ALL">Book: All</option>${["BK01", "BK02", "BK03", "BK04", "BK05", "BK06"].map((b) => `<option value="${b}" ${f.book === b ? "selected" : ""}>${b}</option>`).join("")}</select>
     </div>
     <input type="text" id="vf-search" placeholder="Search rules or citations" value="${escapeHtml(f.search)}">
     <div class="mono" style="font-size:10px;color:var(--text-muted);">Showing ${Math.min(filtered.length, 120)} of ${filtered.length} verdicts</div>

@@ -110,7 +110,7 @@ export function renderCompare(actions) {
     <div class="page-header">
       <div>
         <h1 class="page-title">Multi-Tradition Compare</h1>
-        <p class="page-desc">Compare active floor (${escapeHtml(state.floors[state.activeFloorIdx]?.label || "Ground")}) across schools to inspect CONFLICT-001..019 divergences.</p>
+        <p class="page-desc">Compare active floor (${escapeHtml(state.floors[state.activeFloorIdx]?.label || "Ground")}) across schools to inspect CONFLICT-001..031 divergences.</p>
       </div>
       <button class="btn btn-primary" id="btn-run-compare" type="button">Run Comparison</button>
     </div>

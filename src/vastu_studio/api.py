@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from vastu_core.ayadi import compute_ayadi_shadvarga
+from vastu_core.ayadi import compute_ayadi_shadvarga, compute_navapadartha
 from vastu_core.compare import compare_profiles
 from vastu_core.config import CONFIG_SCHEMA_PATH, list_presets, resolve_config
 from vastu_core.engine import ENGINE_VERSION, run_audit
@@ -160,6 +160,29 @@ def _register_explain_and_project_routes(app: FastAPI) -> None:
         return validate_project_envelope(req.project)
 
 
+def _compute_ayadi_payload(req: AyadiRequest) -> Dict[str, Any]:
+    cfg = {
+        "hasta_standard": req.hasta_standard,
+        "custom_hasta_cm": req.custom_hasta_cm,
+        "ayadi_c_parameter": req.ayadi_c_parameter,
+        "ayadi_variant": req.ayadi_variant,
+        "tithi_pournima_mode": req.tithi_pournima_mode,
+        "vkp_aay_formula_mode": req.vkp_aay_formula_mode,
+    }
+    primary = compute_ayadi_shadvarga(
+        req.length, req.width, req.unit, cfg, height=req.height, thickness=req.thickness
+    )
+    navapadartha_9 = compute_navapadartha(req.length, req.width, req.unit, cfg)
+    comparison = {
+        std: compute_ayadi_shadvarga(
+            req.length, req.width, req.unit, {**cfg, "hasta_standard": std},
+            height=req.height, thickness=req.thickness,
+        )
+        for std in ("ACHARYA_18IN", "VKP_24IN", "MAYAMATA_72CM")
+    }
+    return {"primary": primary, "navapadartha_9": navapadartha_9, "comparison": comparison}
+
+
 def _register_compute_routes(app: FastAPI) -> None:
     @app.post("/api/validate")
     def api_validate(req: ValidateRequest) -> Dict[str, Any]:
@@ -191,25 +214,7 @@ def _register_compute_routes(app: FastAPI) -> None:
 
     @app.post("/api/ayadi")
     def api_ayadi(req: AyadiRequest) -> Dict[str, Any]:
-        cfg = {
-            "hasta_standard": req.hasta_standard,
-            "custom_hasta_cm": req.custom_hasta_cm,
-            "ayadi_c_parameter": req.ayadi_c_parameter,
-            "ayadi_variant": req.ayadi_variant,
-            "tithi_pournima_mode": req.tithi_pournima_mode,
-        }
-        primary = compute_ayadi_shadvarga(
-            req.length, req.width, req.unit, cfg, height=req.height, thickness=req.thickness
-        )
-        ach_cmp = compute_ayadi_shadvarga(
-            req.length, req.width, req.unit, {**cfg, "hasta_standard": "ACHARYA_18IN"},
-            height=req.height, thickness=req.thickness,
-        )
-        may_cmp = compute_ayadi_shadvarga(
-            req.length, req.width, req.unit, {**cfg, "hasta_standard": "MAYAMATA_72CM"},
-            height=req.height, thickness=req.thickness,
-        )
-        return {"primary": primary, "comparison": {"ACHARYA_18IN": ach_cmp, "MAYAMATA_72CM": may_cmp}}
+        return _compute_ayadi_payload(req)
 
 
 def create_app() -> FastAPI:

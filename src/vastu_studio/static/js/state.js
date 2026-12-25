@@ -76,6 +76,7 @@ export const state = {
     length: 40, width: 30, height: "", thickness: "", unit: "FEET",
     hasta_standard: "ACHARYA_18IN", custom_hasta_cm: 48,
     ayadi_c_parameter: "CIRCUMFERENCE", ayadi_variant: "MANASARA",
+    vkp_aay_formula_mode: "PIND_TIMES_9_MOD_8",
   },
   ayadiResult: null,
 };

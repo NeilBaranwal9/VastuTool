@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .devtas import devta_table_for_profile, map_devtas_to_zones
+from .marma import build_equal_81_home_grid, compute_marma_metrics
 from .polygon import (
     azimuth_from_north_deg,
     compute_aspect_ratio,
@@ -23,6 +24,7 @@ from .zones import (
 
 __all__ = [
     "azimuth_from_north_deg",
+    "build_equal_81_home_grid",
     "build_geometry_result",
     "build_pada_boundaries",
     "build_zone_boundaries",
@@ -31,6 +33,7 @@ __all__ = [
     "compute_aspect_ratio",
     "compute_building_prakriti",
     "compute_effective_north_deg",
+    "compute_marma_metrics",
     "devta_table_for_profile",
     "map_devtas_to_zones",
     "normalize_angle_deg",

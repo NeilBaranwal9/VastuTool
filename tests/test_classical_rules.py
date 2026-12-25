@@ -1,4 +1,4 @@
-"""Tests covering all 264/264 rules, BK-01 classical house, and all 6 ADR toggles."""
+"""Tests covering all 319/319 rules, BK-01 classical house, and all 6 ADR toggles."""
 
 from __future__ import annotations
 
@@ -17,10 +17,10 @@ def _load(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
-def test_full_264_of_264_rules_registered() -> None:
+def test_full_319_of_319_rules_registered() -> None:
     reg = load_registry()
     assert len(BK01_HANDLERS) == 201
-    assert len(ALL_RULE_HANDLERS) == 264
+    assert len(ALL_RULE_HANDLERS) == 319
     assert set(ALL_RULE_HANDLERS.keys()) == set(reg.rules_by_id.keys())
 
 
@@ -114,7 +114,7 @@ def test_golden_snapshots_classical_and_multi_profile() -> None:
 
     sq_prop = _load("square_10x10_north0.json")
     r_mp = run_audit(sq_prop, {"tradition_profile": "MULTI_PROFILE_COMPARE"}, preset="DUAL_GRID_COMPARE")
-    assert len(r_mp["rule_verdicts"]) == 264
+    assert len(r_mp["rule_verdicts"]) == 319
     golden_mp = GOLDEN / "multi_profile_compare_square.json"
     if golden_mp.exists():
         rendered_mp = json.dumps(r_mp, indent=2, sort_keys=True, ensure_ascii=False) + "\n"

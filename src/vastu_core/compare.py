@@ -9,16 +9,45 @@ from .engine import run_audit
 from .registry import load_registry
 
 
+_CROSS_BOOK_PAIR_CHECKS = (
+    ("CONFLICT-001", "ROOM_PLACEMENT", "RULE-BK01-0135", "RULE-BK02-0005", "Toilet NW/SE (BK-01) vs SSW/WNW (BK-02)"),
+    ("CONFLICT-003", "ROOM_PLACEMENT", "RULE-BK01-0121", "RULE-BK02-0005", "Kitchen SE/NW (BK-01) vs SE/SSE (BK-02)"),
+    ("CONFLICT-006", "REMEDY", "RULE-BK01-0006", "RULE-BK02-0007", "Structural/classical (BK-01) vs zero-demolition tape/metal strips (BK-02)"),
+    ("CONFLICT-013", "COLOR", "RULE-BK01-0140", "RULE-BK03-0016", "Room-function palette (BK-01) vs element-overrides-room (BK-03)"),
+    ("CONFLICT-018", "ROOM_PLACEMENT", "RULE-BK02-0005", "RULE-BK05-0004", "SSE bedroom & NW kitchen (BK-02 vs BK-05)"),
+    ("CONFLICT-019", "COLOR", "RULE-BK03-0021", "RULE-BK05-0006", "Universal neutral CREAM (BK-03) vs WHITE/OFF_WHITE (BK-05)"),
+    ("CONFLICT-020", "PROPORTION_AYADI", "RULE-BK01-0052", "RULE-BK06-0050", "Linear L/B 6-param Ayadi (BK-01) vs area-based Pind 9-param Navapadartha (BK-06)"),
+    ("CONFLICT-021", "PROPORTION_AYADI", "RULE-BK01-0051", "RULE-BK06-0049", "Acharya 45.72 cm / Mayamata 72 cm (BK-01) vs VKP 60.96 cm hasta (BK-06)"),
+    ("CONFLICT-023", "ROOM_PLACEMENT", "RULE-BK01-0135", "RULE-BK06-0041", "Toilet NW/SE (BK-01) vs SSW (BK-06)"),
+    ("CONFLICT-024", "ROOM_PLACEMENT", "RULE-BK01-0134", "RULE-BK06-0041", "Storeroom NW (BK-01) vs N (BK-06)"),
+    ("CONFLICT-025", "MANDALA", "RULE-BK01-0183", "RULE-BK06-0044", "Sarvatobhadra with verandah (BK-01) vs without verandah (BK-06)"),
+    ("CONFLICT-026", "ENTRANCE", "RULE-BK03-0014", "RULE-BK06-0033", "Modern 32-pada verdicts (BK-03) vs North Indian classical verdicts (BK-06)"),
+    ("CONFLICT-029", "PROPORTION_AYADI", "RULE-BK01-0187", "RULE-BK06-0053", "Cot 3:5 ratio (BK-01) vs 81/90 in bed ratios (BK-06)"),
+    ("CONFLICT-031", "PLOT", "RULE-BK05-0004", "RULE-BK06-0020", "Apartment shared wall gap (BK-05) vs Sanghat/shared-wall defect (BK-06)"),
+)
+
+
+def _pair_has_config_diff(cid: str, reports: Mapping[str, Dict[str, Any]], presets: Sequence[str]) -> bool:
+    if cid == "CONFLICT-006":
+        return len({reports[p]["active_config"]["allow_zero_demolition_remedies"] for p in presets}) > 1
+    if cid in ("CONFLICT-013", "CONFLICT-019"):
+        return len({reports[p]["active_config"]["color_precedence_mode"] for p in presets}) > 1
+    if cid == "CONFLICT-020":
+        return len({reports[p]["active_config"]["vkp_aay_formula_mode"] for p in presets}) > 1
+    if cid == "CONFLICT-021":
+        return len({reports[p]["active_config"]["hasta_standard"] for p in presets}) > 1
+    if cid == "CONFLICT-029":
+        return len({reports[p]["active_config"]["vkp_bed_proportion_mode"] for p in presets}) > 1
+    return cid in ("CONFLICT-001", "CONFLICT-018", "CONFLICT-023", "CONFLICT-024", "CONFLICT-025", "CONFLICT-026", "CONFLICT-031")
+
+
 def _detect_semantic_conflicts(
     reports: Mapping[str, Dict[str, Any]],
     presets: Sequence[str],
 ) -> List[Dict[str, Any]]:
-    """Surface cross-tradition disagreements keyed to CONFLICT-001..019."""
+    """Surface cross-tradition disagreements keyed to CONFLICT-001..031."""
     diffs: List[Dict[str, Any]] = []
-    verdicts_by_p = {
-        p: {v["rule_id"]: v for v in reports[p]["rule_verdicts"]}
-        for p in presets
-    }
+    verdicts_by_p = {p: {v["rule_id"]: v for v in reports[p]["rule_verdicts"]} for p in presets}
     all_rids = sorted({rid for vmap in verdicts_by_p.values() for rid in vmap})
     registry = load_registry()
     for rid in all_rids:
@@ -26,47 +55,20 @@ def _detect_semantic_conflicts(
         if len(set(statuses.values())) > 1:
             rule = registry.get(rid)
             diffs.append({
-                "kind": "RULE_VERDICT_DIVERGENCE",
-                "rule_id": rid,
-                "domain": rule["domain"],
-                "statuses_by_preset": statuses,
-                "conflicts_with": list(rule.get("conflicts_with", [])),
+                "kind": "RULE_VERDICT_DIVERGENCE", "rule_id": rid, "domain": rule["domain"],
+                "statuses_by_preset": statuses, "conflicts_with": list(rule.get("conflicts_with", [])),
                 "citation": rule["citation"],
             })
 
-    # Explicit cross-book room placement & policy comparisons (CONFLICT-001/003/006/013/018/019)
-    pair_checks = [
-        ("CONFLICT-001", "ROOM_PLACEMENT", "RULE-BK01-0135", "RULE-BK02-0005", "Toilet NW/SE (BK-01) vs SSW/WNW (BK-02)"),
-        ("CONFLICT-003", "ROOM_PLACEMENT", "RULE-BK01-0121", "RULE-BK02-0005", "Kitchen SE/NW (BK-01) vs SE/SSE (BK-02)"),
-        ("CONFLICT-006", "REMEDY", "RULE-BK01-0006", "RULE-BK02-0007", "Structural/classical (BK-01) vs zero-demolition tape/metal strips (BK-02)"),
-        ("CONFLICT-013", "COLOR", "RULE-BK01-0140", "RULE-BK03-0016", "Room-function palette (BK-01) vs element-overrides-room (BK-03)"),
-        ("CONFLICT-018", "ROOM_PLACEMENT", "RULE-BK02-0005", "RULE-BK05-0004", "SSE bedroom & NW kitchen (BK-02 vs BK-05)"),
-        ("CONFLICT-019", "COLOR", "RULE-BK03-0021", "RULE-BK05-0006", "Universal neutral CREAM (BK-03) vs WHITE/OFF_WHITE (BK-05)"),
-    ]
-    for cid, dom, r_a, r_b, desc in pair_checks:
+    for cid, dom, r_a, r_b, desc in _CROSS_BOOK_PAIR_CHECKS:
         st_a = {p: verdicts_by_p[p][r_a]["status"] for p in presets if r_a in verdicts_by_p[p]}
         st_b = {p: verdicts_by_p[p][r_b]["status"] for p in presets if r_b in verdicts_by_p[p]}
         if not (st_a and st_b):
             continue
-        vals = set(st_a.values()) | set(st_b.values())
-        cfg_diff = False
-        if cid == "CONFLICT-006":
-            cfg_diff = len({reports[p]["active_config"]["allow_zero_demolition_remedies"] for p in presets}) > 1
-        elif cid in ("CONFLICT-013", "CONFLICT-019"):
-            cfg_diff = len({reports[p]["active_config"]["color_precedence_mode"] for p in presets}) > 1
-        elif cid == "CONFLICT-001":
-            cfg_diff = True  # BK-01 NW/SE vs BK-02 SSW/WNW toilet placement matrix
-        elif cid == "CONFLICT-018":
-            cfg_diff = True  # BK-02 vs BK-05 opposite SSE bedroom & NW kitchen rulings
-        if len(vals) > 1 or cfg_diff:
+        if len(set(st_a.values()) | set(st_b.values())) > 1 or _pair_has_config_diff(cid, reports, presets):
             diffs.append({
-                "kind": "CROSS_BOOK_CONFLICT",
-                "conflict_id": cid,
-                "domain": dom,
-                "description": desc,
-                "rule_pair": [r_a, r_b],
-                "statuses_a": st_a,
-                "statuses_b": st_b,
+                "kind": "CROSS_BOOK_CONFLICT", "conflict_id": cid, "domain": dom,
+                "description": desc, "rule_pair": [r_a, r_b], "statuses_a": st_a, "statuses_b": st_b,
             })
     return diffs
 

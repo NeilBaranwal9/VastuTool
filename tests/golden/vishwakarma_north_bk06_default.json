@@ -1,0 +1,2014 @@
+{
+  "active_config": {
+    "allow_zero_demolition_remedies": false,
+    "ayadi_c_parameter": "CIRCUMFERENCE",
+    "ayadi_target_entity": "BUILDING",
+    "ayadi_variant": "MANASARA",
+    "bk01_ch16_precedence": "CHAPTER_16_CANON",
+    "color_precedence_mode": "ROOM_FUNCTION_FIRST",
+    "custom_hasta_cm": null,
+    "door_ratio_authority": "RATIO_2_TO_1",
+    "floor_level_authority": "UNIFORM_CLASSICAL",
+    "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+    "hasta_standard": "VKP_24IN",
+    "include_advisory_rules": true,
+    "mahadwara_counting_order": "CLOCKWISE_PERIMETER",
+    "main_door_authority": "CH16_SINGLE_DOOR",
+    "measurement_unit": "FEET",
+    "north_anchor_mode": "BOUNDARY_N4_N5",
+    "preset": "CLASSICAL_NORTH_VISHWAKARMA",
+    "remedy_mode": "STRUCTURAL_ONLY",
+    "scoring_mode": "SEVERITY_TIER_ONLY",
+    "severity_weights": {
+      "CRITICAL": 4,
+      "HIGH": 3,
+      "INFO": 0,
+      "LOW": 1,
+      "MEDIUM": 2
+    },
+    "storey_height_formula": "VEENA_SERIES",
+    "tithi_pournima_mode": "MOD_30_TABLE",
+    "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+    "vkp_aay_formula_mode": "PIND_TIMES_9_MOD_8",
+    "vkp_bed_proportion_mode": "STANDARD_HALF_QUARTER",
+    "well_authority": "BRIHAT_SAMHITA",
+    "zone_model": "CLASSICAL_8_DIR"
+  },
+  "active_conflicts": [
+    {
+      "active_value": "PIND_TIMES_9_MOD_8",
+      "config_flag": "vkp_aay_formula_mode",
+      "conflict_id": "CONFLICT-020"
+    },
+    {
+      "active_value": "VKP_24IN",
+      "config_flag": "hasta_standard",
+      "conflict_id": "CONFLICT-021"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-022"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-023"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-024"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-025"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-026"
+    },
+    {
+      "active_value": "RATIO_2_TO_1",
+      "config_flag": "door_ratio_authority",
+      "conflict_id": "CONFLICT-027"
+    },
+    {
+      "active_value": "BRIHAT_SAMHITA",
+      "config_flag": "well_authority",
+      "conflict_id": "CONFLICT-028"
+    },
+    {
+      "active_value": "STANDARD_HALF_QUARTER",
+      "config_flag": "vkp_bed_proportion_mode",
+      "conflict_id": "CONFLICT-029"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-030"
+    },
+    {
+      "active_value": "BK-06:Classical_North_VishwakarmaPrakash",
+      "config_flag": "tradition_profile",
+      "conflict_id": "CONFLICT-031"
+    }
+  ],
+  "ayadi_summary": null,
+  "engine_version": "0.1.0-stage7",
+  "geometry_summary": {
+    "aspect_ratio": 1.47619,
+    "building_prakriti": "AIR_FIRE",
+    "centroid_inside_polygon": true,
+    "centroid_xy": [
+      15.5,
+      10.5
+    ],
+    "devta_45_mappings": [
+      {
+        "index": 1,
+        "name": "Roga",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Weakener",
+        "zones": [
+          "NW"
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Naga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Attacker",
+        "zones": [
+          "NW",
+          "NNW"
+        ]
+      },
+      {
+        "index": 3,
+        "name": "Mukhya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Designer",
+        "zones": [
+          "NNW"
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Bhallata",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Merchandiser",
+        "zones": [
+          "NNW",
+          "N"
+        ]
+      },
+      {
+        "index": 5,
+        "name": "Soma",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Solutions",
+        "zones": [
+          "N"
+        ]
+      },
+      {
+        "index": 6,
+        "name": "Bhujaga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Doctor",
+        "zones": [
+          "N",
+          "NNE"
+        ]
+      },
+      {
+        "index": 7,
+        "name": "Aditi",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Caretaker",
+        "zones": [
+          "NNE"
+        ]
+      },
+      {
+        "index": 8,
+        "name": "Diti",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Restrainer",
+        "zones": [
+          "NNE",
+          "NE"
+        ]
+      },
+      {
+        "index": 9,
+        "name": "Shikhi",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Visionary",
+        "zones": [
+          "NE"
+        ]
+      },
+      {
+        "index": 10,
+        "name": "Parjanya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Fertiliser",
+        "zones": [
+          "NE",
+          "ENE"
+        ]
+      },
+      {
+        "index": 11,
+        "name": "Jayanta",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Go-getter",
+        "zones": [
+          "ENE"
+        ]
+      },
+      {
+        "index": 12,
+        "name": "Mahendra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Manager",
+        "zones": [
+          "ENE",
+          "E"
+        ]
+      },
+      {
+        "index": 13,
+        "name": "Surya",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Regulator",
+        "zones": [
+          "E"
+        ]
+      },
+      {
+        "index": 14,
+        "name": "Satya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Judge",
+        "zones": [
+          "E",
+          "ESE"
+        ]
+      },
+      {
+        "index": 15,
+        "name": "Bhrisha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Grinder",
+        "zones": [
+          "ESE"
+        ]
+      },
+      {
+        "index": 16,
+        "name": "Antariksha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Expander",
+        "zones": [
+          "ESE",
+          "SE"
+        ]
+      },
+      {
+        "index": 17,
+        "name": "Agni",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Uplifter",
+        "zones": [
+          "SE"
+        ]
+      },
+      {
+        "index": 18,
+        "name": "Pusha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Navigator",
+        "zones": [
+          "SE",
+          "SSE"
+        ]
+      },
+      {
+        "index": 19,
+        "name": "Vitatha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Cruncher",
+        "zones": [
+          "SSE"
+        ]
+      },
+      {
+        "index": 20,
+        "name": "Grihakshata",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Binder",
+        "zones": [
+          "SSE",
+          "S"
+        ]
+      },
+      {
+        "index": 21,
+        "name": "Yama",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Disciplinarian",
+        "zones": [
+          "S"
+        ]
+      },
+      {
+        "index": 22,
+        "name": "Gandharva",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Artist",
+        "zones": [
+          "S",
+          "SSW"
+        ]
+      },
+      {
+        "index": 23,
+        "name": "Bhringaraja",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Cleaner",
+        "zones": [
+          "SSW"
+        ]
+      },
+      {
+        "index": 24,
+        "name": "Mriga",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Hunter",
+        "zones": [
+          "SSW",
+          "SW"
+        ]
+      },
+      {
+        "index": 25,
+        "name": "Pitru",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Ancestors",
+        "zones": [
+          "SW"
+        ]
+      },
+      {
+        "index": 26,
+        "name": "Dauvarika",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Guardian",
+        "zones": [
+          "SW",
+          "WSW"
+        ]
+      },
+      {
+        "index": 27,
+        "name": "Sugriva",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Grasper",
+        "zones": [
+          "WSW"
+        ]
+      },
+      {
+        "index": 28,
+        "name": "Pushpadanta",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Guru",
+        "zones": [
+          "WSW",
+          "W"
+        ]
+      },
+      {
+        "index": 29,
+        "name": "Varuna",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Chief operator",
+        "zones": [
+          "W"
+        ]
+      },
+      {
+        "index": 30,
+        "name": "Asura",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Undercover",
+        "zones": [
+          "W",
+          "WNW"
+        ]
+      },
+      {
+        "index": 31,
+        "name": "Shosha",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Drier",
+        "zones": [
+          "WNW"
+        ]
+      },
+      {
+        "index": 32,
+        "name": "Papayakshma",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Outer",
+        "role": "Addiction",
+        "zones": [
+          "WNW",
+          "NW"
+        ]
+      },
+      {
+        "index": 33,
+        "name": "Prithvidhara",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "System architecture",
+        "zones": [
+          "NNW",
+          "N",
+          "NNE"
+        ]
+      },
+      {
+        "index": 34,
+        "name": "Aryama",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Liaison",
+        "zones": [
+          "ENE",
+          "E",
+          "ESE"
+        ]
+      },
+      {
+        "index": 35,
+        "name": "Vivasvan",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "The king",
+        "zones": [
+          "SSE",
+          "S",
+          "SSW"
+        ]
+      },
+      {
+        "index": 36,
+        "name": "Mitra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "HR and people",
+        "zones": [
+          "WSW",
+          "W",
+          "WNW"
+        ]
+      },
+      {
+        "index": 37,
+        "name": "Apa",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Nutrients",
+        "zones": [
+          "NNE",
+          "NE"
+        ]
+      },
+      {
+        "index": 38,
+        "name": "Apavatsa",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Vitamins",
+        "zones": [
+          "NE",
+          "ENE"
+        ]
+      },
+      {
+        "index": 39,
+        "name": "Savitra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Distributor",
+        "zones": [
+          "ESE",
+          "SE"
+        ]
+      },
+      {
+        "index": 40,
+        "name": "Savita",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Sponsor",
+        "zones": [
+          "SE",
+          "SSE"
+        ]
+      },
+      {
+        "index": 41,
+        "name": "Indra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Chief executor",
+        "zones": [
+          "SSW",
+          "SW"
+        ]
+      },
+      {
+        "index": 42,
+        "name": "Jaya",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Strategist",
+        "zones": [
+          "SW",
+          "WSW"
+        ]
+      },
+      {
+        "index": 43,
+        "name": "Rudra",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Controller",
+        "zones": [
+          "WNW",
+          "NW"
+        ]
+      },
+      {
+        "index": 44,
+        "name": "Rajayakshma",
+        "needs_care": true,
+        "numbering_scheme": "BK-02",
+        "ring": "Inner",
+        "role": "Choker",
+        "zones": [
+          "NW",
+          "NNW"
+        ]
+      },
+      {
+        "index": 45,
+        "name": "Brahma",
+        "needs_care": false,
+        "numbering_scheme": "BK-02",
+        "ring": "Centre",
+        "role": "The goal",
+        "zones": [
+          "CENTER"
+        ]
+      }
+    ],
+    "entrance_padas": [
+      {
+        "azimuth_deg": 349.2157,
+        "boundary_delta_deg": 0.4657,
+        "is_main_entrance": false,
+        "opening_id": "op_door_n4",
+        "pada_32": "N4",
+        "straddles_boundary": false
+      },
+      {
+        "azimuth_deg": 73.1313,
+        "boundary_delta_deg": 5.6187,
+        "is_main_entrance": true,
+        "opening_id": "op_main_e2",
+        "pada_32": "E3",
+        "straddles_boundary": false
+      }
+    ],
+    "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+    "max_balance_line_pct": 7.4545,
+    "min_balance_line_pct": 4.8093,
+    "north_anchor_mode": "BOUNDARY_N4_N5",
+    "plot_area": 651.0,
+    "room_projections": [
+      {
+        "from_polygon": false,
+        "primary_zone_16": "SW",
+        "room_id": "r_bed",
+        "room_type": "MASTER_BEDROOM",
+        "zone_area_shares_pct": {
+          "SW": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "SE",
+        "room_id": "r_kitchen",
+        "room_type": "KITCHEN",
+        "zone_area_shares_pct": {
+          "SE": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "NE",
+        "room_id": "r_pooja",
+        "room_type": "POOJA",
+        "zone_area_shares_pct": {
+          "NE": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "N",
+        "room_id": "r_store",
+        "room_type": "STOREROOM",
+        "zone_area_shares_pct": {
+          "N": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "W",
+        "room_id": "r_study",
+        "room_type": "STUDY_ROOM",
+        "zone_area_shares_pct": {
+          "W": 100.0
+        }
+      },
+      {
+        "from_polygon": false,
+        "primary_zone_16": "SSW",
+        "room_id": "r_toilet",
+        "room_type": "TOILET",
+        "zone_area_shares_pct": {
+          "SSW": 100.0
+        }
+      }
+    ],
+    "true_north_deg": 0.0,
+    "zone_area_shares_pct": {
+      "E": 7.3408,
+      "ENE": 8.6591,
+      "ESE": 8.6591,
+      "N": 3.3687,
+      "NE": 7.0125,
+      "NNE": 3.9736,
+      "NNW": 3.9736,
+      "NW": 7.0125,
+      "S": 3.3687,
+      "SE": 7.0125,
+      "SSE": 3.9736,
+      "SSW": 3.9736,
+      "SW": 7.0125,
+      "W": 7.3408,
+      "WNW": 8.6591,
+      "WSW": 8.6591
+    },
+    "zone_balance_flags": {
+      "E": "BALANCED",
+      "ENE": "EXTENSION",
+      "ESE": "EXTENSION",
+      "N": "CUT",
+      "NE": "BALANCED",
+      "NNE": "CUT",
+      "NNW": "CUT",
+      "NW": "BALANCED",
+      "S": "CUT",
+      "SE": "BALANCED",
+      "SSE": "CUT",
+      "SSW": "CUT",
+      "SW": "BALANCED",
+      "W": "BALANCED",
+      "WNW": "EXTENSION",
+      "WSW": "EXTENSION"
+    }
+  },
+  "remedy_plan": [
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "CLEAR_DEBRIS_PERFORM_SHAILYODWAR",
+      "priority": 1,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.970]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "SEPARATE_WALL_AND_LOWER_NE",
+      "priority": 2,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.1267]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "ADJUST_LENGTH_BREADTH_TO_PASS_NAVAPADARTHA",
+      "priority": 3,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.301]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "RELOCATE_WATER_BODY_TO_N_OR_NE",
+      "priority": 4,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.998]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "SHIELD_OR_SETBACK_SEPARATION",
+      "priority": 5,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.1261]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "MAINTAIN_DIRECTIONAL_BUFFER",
+      "priority": 6,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.1280]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "EXCAVATE_7_FT_CLEAR_DEBRIS",
+      "priority": 7,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.1209]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "PERFORM_SHAILYODWAR",
+      "priority": 8,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.1209]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "ALIGN_WITH_DOOR_RATIO_AUTHORITY",
+      "priority": 9,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.959]"
+      ],
+      "target_id": null
+    },
+    {
+      "cross_rule_conflict_flag": false,
+      "description": "KEEP_10_DAND_CLEARANCE",
+      "priority": 10,
+      "remedy_type": "STRUCTURAL",
+      "rule_citations": [
+        "[BK-06 | p.1305]"
+      ],
+      "target_id": null
+    }
+  ],
+  "room_color_recommendations": [
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "BLUE",
+        "BROWN",
+        "CREAM",
+        "YELLOW"
+      ],
+      "element_5": "EARTH",
+      "forbidden_colors": [
+        "GREEN",
+        "RED"
+      ],
+      "room_id": "r_bed",
+      "rule_citations": [
+        "[BK-01 | p.088]",
+        "[BK-01 | p.093]",
+        "[BK-01 | p.100]",
+        "[BK-02 | p.009]",
+        "[BK-02 | p.010]"
+      ],
+      "zone_16": "SW"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "CREAM",
+        "ORANGE",
+        "PINK",
+        "RED"
+      ],
+      "element_5": "FIRE",
+      "forbidden_colors": [
+        "BLACK",
+        "BLUE",
+        "GREEN"
+      ],
+      "room_id": "r_kitchen",
+      "rule_citations": [
+        "[BK-01 | p.088]",
+        "[BK-01 | p.093]",
+        "[BK-01 | p.100]",
+        "[BK-02 | p.009]",
+        "[BK-02 | p.010]"
+      ],
+      "zone_16": "SE"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "BLUE",
+        "CREAM",
+        "METALLIC_GOLD",
+        "WHITE",
+        "YELLOW"
+      ],
+      "element_5": "WATER",
+      "forbidden_colors": [
+        "BLACK",
+        "BROWN",
+        "GREY",
+        "RED"
+      ],
+      "room_id": "r_pooja",
+      "rule_citations": [
+        "[BK-01 | p.088]",
+        "[BK-01 | p.093]",
+        "[BK-01 | p.100]",
+        "[BK-02 | p.009]",
+        "[BK-02 | p.010]"
+      ],
+      "zone_16": "NE"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "BLUE",
+        "CREAM",
+        "GREEN"
+      ],
+      "element_5": "WATER",
+      "forbidden_colors": [
+        "RED",
+        "YELLOW"
+      ],
+      "room_id": "r_store",
+      "rule_citations": [
+        "[BK-01 | p.088]",
+        "[BK-01 | p.093]",
+        "[BK-01 | p.100]",
+        "[BK-02 | p.009]",
+        "[BK-02 | p.010]"
+      ],
+      "zone_16": "N"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "CREAM",
+        "GREEN"
+      ],
+      "element_5": "SPACE",
+      "forbidden_colors": [],
+      "room_id": "r_study",
+      "rule_citations": [
+        "[BK-01 | p.088]",
+        "[BK-01 | p.093]",
+        "[BK-01 | p.100]",
+        "[BK-02 | p.009]",
+        "[BK-02 | p.010]"
+      ],
+      "zone_16": "W"
+    },
+    {
+      "active_defects": [],
+      "allowed_colors": [
+        "BROWN",
+        "CREAM",
+        "OFF_WHITE",
+        "WHITE",
+        "YELLOW"
+      ],
+      "element_5": "EARTH",
+      "forbidden_colors": [
+        "BLUE",
+        "GREEN",
+        "RED"
+      ],
+      "room_id": "r_toilet",
+      "rule_citations": [
+        "[BK-01 | p.088]",
+        "[BK-01 | p.093]",
+        "[BK-01 | p.100]",
+        "[BK-02 | p.009]",
+        "[BK-02 | p.010]"
+      ],
+      "zone_16": "SSW"
+    }
+  ],
+  "rule_verdicts": [
+    {
+      "citation": "[BK-06 | p.112]",
+      "computed_evidence": {
+        "symptoms_found": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Properties exhibiting lightning damage, fire accidents, snakes, scorpions, owls, 7-night crow stays, pigeons, or honeycombs indicate Vastu Dosha.",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "rule_id": "RULE-BK06-0001",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Where crows stay for seven nights or more, habitat of deer,"
+    },
+    {
+      "citation": "[BK-06 | p.118]",
+      "computed_evidence": {
+        "color": "WHITE",
+        "universal_white": true
+      },
+      "conflicts_with": [],
+      "effect_summary": "Matches soil color, smell, and taste to the four classical occupational genera; white soil is auspicious for all.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0002",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Genus Color Smell Taste Brahmin White Pleasant Sweet Kshatriya Red Blood Bitter"
+    },
+    {
+      "citation": "[BK-06 | p.119]",
+      "computed_evidence": {
+        "auspicious": true,
+        "plot_shape": "RECTANGLE"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Endorses square, rectangular (elephant), round, Bhadra Peeth, bull, lion, horse, trident, linga, flag, and pot plot shapes.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0003",
+      "severity": "HIGH",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Bhadra peeth, shaped like a trident, splendid linga shaped, Shaped like a royal flag"
+    },
+    {
+      "citation": "[BK-06 | p.121]",
+      "computed_evidence": {
+        "bad_shape_openings": [],
+        "plot_shape": "RECTANGLE"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Rejects triangular, cart, fan, drum (muraj), snake, frog, supada, bow, axe, and related shapes on plots, doors, windows, and frames.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0004",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "The shapes considered sinister should not appear inside the house as well."
+    },
+    {
+      "citation": "[BK-06 | p.128]",
+      "computed_evidence": {
+        "landform_hits": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Advises avoiding river forks, boulder-filled plots, pits, crossroads, termite mounds, cremation/burial sites, and temple adjacency.",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "rule_id": "RULE-BK06-0005",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "At the scission of a river, having big boulders, at the foothills,"
+    },
+    {
+      "citation": "[BK-06 | p.143]",
+      "computed_evidence": {
+        "center_raised_tortoise": false
+      },
+      "conflicts_with": [],
+      "effect_summary": "Land raised in the center like a tortoise back leads to loss of wealth and aligns with BK-01 tortoise-plot defect.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0006",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Land shaped like tortoise results in loss of riches."
+    },
+    {
+      "citation": "[BK-06 | p.145]",
+      "computed_evidence": {
+        "pit_refill_status": "OVERFLOWS"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Refilling a 1-arm cube pit with excavated earth yields surplus for excellent soil, exact fill for mediocre soil, and shortage for inferior soil.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0007",
+      "severity": "MEDIUM",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If the sand extracted exactly refills the pit, the land is mediocre."
+    },
+    {
+      "citation": "[BK-06 | p.146]",
+      "computed_evidence": {
+        "water_level_decreased_after_100_steps": false
+      },
+      "conflicts_with": [],
+      "effect_summary": "Filling the test pit with water and walking 100 steps checks moisture retention; retained water prevents dry-soil cracking.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0008",
+      "severity": "MEDIUM",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If the water level doesn't decrease then the land is of superior quality."
+    },
+    {
+      "citation": "[BK-06 | p.147]",
+      "computed_evidence": {
+        "brightest_wick": "E",
+        "expected": "E"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Lighting four directional wicks in a ghee lamp placed inside the pit associates brightest cardinal flame with the matching genus.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0009",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Brahmin: If East wick has maximum illumination Kshatriya: If South wick has maximum illumination"
+    },
+    {
+      "citation": "[BK-06 | p.149]",
+      "computed_evidence": {
+        "germination_nights": 3.0
+      },
+      "conflicts_with": [],
+      "effect_summary": "Sowing sapta-aushadhi seeds (brihi, shaal, coriander, wheat, mustard, sesame, barley) rates fertility: <=3 nights superior, 5 mediocre, >=7 inferior.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0010",
+      "severity": "MEDIUM",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If seeds germinate within three nights, Then the land is superior for living."
+    },
+    {
+      "citation": "[BK-06 | p.152]",
+      "computed_evidence": {
+        "expected": [
+          "WHITE",
+          "E"
+        ],
+        "longest_fresh_flower": "WHITE"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Comparing freshness duration of white, red, yellow, and black flowers around the test pit assesses directional suitability.",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "rule_id": "RULE-BK06-0011",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Place white (East), red (South), yellow (West), and black (North) colored flowers"
+    },
+    {
+      "citation": "[BK-06 | p.154]",
+      "computed_evidence": {
+        "blown_sand_behavior": "RISES_UP"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Blowing a fistful of soil rates site air flow: rising upward is superior, landing at a distance mediocre, dropping immediately inferior.",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "rule_id": "RULE-BK06-0012",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Falls at the same place, then the land is inferior."
+    },
+    {
+      "citation": "[BK-06 | p.236]",
+      "computed_evidence": {
+        "slope_direction": "NE"
+      },
+      "conflicts_with": [
+        "CONFLICT-022"
+      ],
+      "effect_summary": "Slope toward E (riches), N (lineage), or NE (riches and gems) is auspicious; SE (grief), S (death), SW (grave grief), W (conflict), and NW (death) are defective.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0013",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If the land is tilted towards the Northwest, it causes death."
+    },
+    {
+      "citation": "[BK-06 | p.399]",
+      "computed_evidence": {
+        "alleyway_width": 4.0,
+        "expected_one_third": 4.0,
+        "pathway_type": "ALLEY"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Defines surrounding street width as one-third of room width and names E, W, two-sided, and four-sided alleyway layouts.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0014",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "The alleyway (street) outside the house is one- third the width of the Room."
+    },
+    {
+      "citation": "[BK-06 | p.1020]",
+      "computed_evidence": {
+        "wood_species_count": 1
+      },
+      "conflicts_with": [],
+      "effect_summary": "Prescribes a single wood species (2 average, 3 poor, >3 forbidden) and bans thorny, milky, fruit-bearing, graveyard, temple, and lightning-damaged wood.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0015",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Don't mix more than three types of tree wood for a particular house."
+    },
+    {
+      "citation": "[BK-06 | p.1041]",
+      "computed_evidence": {
+        "tree_fall_direction": "NE"
+      },
+      "conflicts_with": [],
+      "effect_summary": "When felling trees for timber, falling E, N, or NE is auspicious; SE (fire), S (fatal), SW (discord), and NW (thieves) are adverse.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0016",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If the tree plunges towards Southeast, it induces fear of fire,"
+    },
+    {
+      "citation": "[BK-06 | p.1295]",
+      "computed_evidence": {
+        "constructed_area": 651,
+        "ratio": 2.1505,
+        "vacant_area": 1400
+      },
+      "conflicts_with": [],
+      "effect_summary": "Prescribes leaving twice as much open vacant area as constructed area at settlement scale and matching inner building shapes in fortified enclosures.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0017",
+      "severity": "LOW",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A man who desires happiness must leave double the amount of land"
+    },
+    {
+      "citation": "[BK-06 | p.1246]",
+      "computed_evidence": {
+        "flaws_found": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Flags 16 structural house flaws including no openings (Andhak), basement door (Badhir), out-of-angle walls (Digvakr), low height (Chipit), and missing plinth (Shankhpal).",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "rule_id": "RULE-BK06-0018",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A home without any openings is called Andhak defect,"
+    },
+    {
+      "citation": "[BK-06 | p.1261]",
+      "computed_evidence": {
+        "brahm_vedh_hits": [
+          "CHAYA_VEDH"
+        ]
+      },
+      "conflicts_with": [
+        "CONFLICT-031"
+      ],
+      "effect_summary": "Flags corner-overlap (Kona), larger opposite door (Draga), adjacent size mismatch (Chidr), 2nd/3rd-pahar shadow (Chaya), asymmetry (Riju), and front ridge (Vansh).",
+      "evaluation_mode": "USER_ASSERTED_QUALITATIVE",
+      "rule_id": "RULE-BK06-0019",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If a nearby house or a tree or a temple casts a shadow"
+    },
+    {
+      "citation": "[BK-06 | p.1267]",
+      "computed_evidence": {
+        "common_wall_shared": true,
+        "dant_vedh": false,
+        "sanghat_vedh": true,
+        "uchavedh": false
+      },
+      "conflicts_with": [
+        "CONFLICT-031"
+      ],
+      "effect_summary": "Penalizes elevated NE (Uchavedh), shared boundary wall with half-height neighbor (Sanghat Vedh), and rock projection in front (Dant Vedh); also flags shared walls/columns.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0020",
+      "severity": "CRITICAL",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If the two houses share a common boundary wall,"
+    },
+    {
+      "citation": "[BK-06 | p.1280]",
+      "computed_evidence": {
+        "distances_dand": {
+          "N": 25.0
+        },
+        "violations": {
+          "N": 25.0
+        }
+      },
+      "conflicts_with": [],
+      "effect_summary": "Quantifies minimum clearance from nearby land defects at 30 dand (N), 40 dand (W), and 50 dand (S); notes 100 dand S and 25 dand other buffers.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0021",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "North (of the house) should be thirty Dand away from any Imperfection"
+    },
+    {
+      "citation": "[BK-06 | p.1305]",
+      "computed_evidence": {
+        "auspicious_trees": [
+          {
+            "direction": "E",
+            "species": "VAT"
+          }
+        ],
+        "vedh_trees": [
+          {
+            "direction": "E",
+            "species": "PEEPAL"
+          }
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Assigns Vat/Banyan E, Gular S, Peepal W, and Pilkhan N as auspicious; penalizes reversed fig placement, milky trees in NE/S, thorny in SW, and fruit-bearing in E/NW.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0022",
+      "severity": "MEDIUM",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "These trees are auspicious only in certain directions, like Vat in East,"
+    },
+    {
+      "citation": "[BK-06 | p.1315]",
+      "computed_evidence": {
+        "planted_before": true,
+        "shubha_trees": [
+          "COCONUT"
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Coconut, yellow oleander, flowering trees, Bengal quince (bel), pomegranate, and saffron along margins protect and bless the home when planted before construction.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0023",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A house which has coconut trees and is ornamented By flowers and yellow oleander"
+    },
+    {
+      "citation": "[BK-06 | p.1274]",
+      "computed_evidence": {
+        "reused_old_house_wood": false,
+        "sw_elevated": true
+      },
+      "conflicts_with": [],
+      "effect_summary": "Requires SW higher than NE (with S > W > N > E king-plot ratio 8:4:2:1) and strictly forbids reusing carved wood from an old house in a new house.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0024",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "The house should be elevated in the Southwest Direction, and low in the Northeast direction."
+    },
+    {
+      "citation": "[BK-06 | p.935]",
+      "computed_evidence": {
+        "ew_day2_correction": 0.1,
+        "gnomon_height_in": 12.0,
+        "standard_height_ok": true
+      },
+      "conflicts_with": [],
+      "effect_summary": "Defines a 12-inch (or 24/14/9 by genus) tapered gnomon centered in a 1-hasta circle to establish magnetic-free True E-W and N-S axes.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0025",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Divide the distance between these two points into three parts"
+    },
+    {
+      "citation": "[BK-06 | p.540]",
+      "computed_evidence": {
+        "building_type": "HOUSE",
+        "expected_grid": 81,
+        "grid_size": 81
+      },
+      "conflicts_with": [
+        "CONFLICT-030"
+      ],
+      "effect_summary": "Assigns 81-pada (Paramshaayak) for homes, 64-pada (Chandit) for temples/mandaps/towns, 100 for palaces, and 196 for wells and reservoirs.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0026",
+      "severity": "MEDIUM",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "For homes, use 81 cells or padvinyas and for towns, use 100 cells’ padvinyas."
+    },
+    {
+      "citation": "[BK-06 | p.582]",
+      "computed_evidence": {
+        "diag_ac": 37.4433,
+        "diag_bd": 37.4433,
+        "equal": true
+      },
+      "conflicts_with": [],
+      "effect_summary": "Verifies rectangularity and squareness of the marked mandala layout by confirming both corner-to-corner diagonals AC and BD are equal.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0027",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "equal then the plot is square. We can do this by using various architect software."
+    },
+    {
+      "citation": "[BK-06 | p.589]",
+      "computed_evidence": {
+        "marma_metrics": {
+          "citation": "[BK-06 | p.589]",
+          "grid_cells": 81,
+          "hasta_standard": "VKP_24IN",
+          "marma_size_in": 10.3333,
+          "marma_size_plot_unit": 0.430556,
+          "pad_length_hasta": 3.444444,
+          "pad_width_hasta": 2.333333,
+          "shira_width_in": 5.1667,
+          "vansh_width_in": 3.4444
+        },
+        "obstruction_hits": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Computes pad, marma (1/8 pad), vansh, and shira sizes on the 9x9 grid and forbids pillars, walls, beams, shoes, or used utensils at intersections.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0028",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "One-eighth part of length or breadth is the size of marma."
+    },
+    {
+      "citation": "[BK-06 | p.970]",
+      "computed_evidence": {
+        "brahmasthana_violations": [
+          "SUBTERRANEAN_SHAILYA"
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Prohibits pillars, walls, metallic screws/nails, dirt, ash, underground debris, or water bodies inside the central Brahmasthan.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0029",
+      "severity": "CRITICAL",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "No metallic objects like screws or nails are used in Brahmasthan."
+    },
+    {
+      "citation": "[BK-06 | p.367]",
+      "computed_evidence": {
+        "house_height": 15,
+        "nabhi_from_bottom": 6.0,
+        "ratio": "3_top:2_bottom"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Cites Saint Parasar dividing a house into five vertical parts to locate the Nabhi (navel) three parts from the top and two from the bottom.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0030",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Leave two parts from the bottom, What we get in the center is the navel."
+    },
+    {
+      "citation": "[BK-06 | p.1093]",
+      "computed_evidence": {
+        "bed_orientations": [
+          {
+            "fixture_id": "fx_bed_1",
+            "head_direction": "S",
+            "status": "IDEAL"
+          }
+        ],
+        "traveling": false
+      },
+      "conflicts_with": [
+        "CONFLICT-030"
+      ],
+      "effect_summary": "Prescribes sleeping head E (home/knowledge) or S (in-laws/wealth); warns N causes loss/death and W causes tension (except while traveling).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0031",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Sleeping with head in South direction blesses with Pleasure and wealth."
+    },
+    {
+      "citation": "[BK-06 | p.870]",
+      "computed_evidence": {
+        "alignment": "UTSANG",
+        "house_entry": "E",
+        "plot_entry": "E"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Rates plot-vs-house door alignment: same side (Utsang) and clockwise right (Purnabaahu) are auspicious; left (Heenbaahu) and opposite (Pratyakshaay) are defective.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0032",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "When the plot and entrance face the same direction."
+    },
+    {
+      "citation": "[BK-06 | p.943]",
+      "computed_evidence": {
+        "ideal_north_padas": [
+          "E2",
+          "E3",
+          "N3",
+          "N4",
+          "N5",
+          "S4",
+          "W5"
+        ],
+        "opening_id": "op_main_e2",
+        "pada_32": "E3"
+      },
+      "conflicts_with": [
+        "CONFLICT-026"
+      ],
+      "effect_summary": "Approves Parjanya (E2), Mahendra (E3), Grihakshat (S4), Pushpdant (W5), Mukhya (N3), Bhallat (N4), and Soma (N5); penalizes remaining 25 padas (note Aditi N8 = blemish on women).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0033",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Mukhya pad gives rise to wealth and progeny, Bhallat endows the man"
+    },
+    {
+      "citation": "[BK-06 | p.955]",
+      "computed_evidence": {
+        "building_type": "HOUSE",
+        "centered": false
+      },
+      "conflicts_with": [],
+      "effect_summary": "Forbids centering a house door on the wall axis and places residential doors left of center (viewed inside-out); temples use centered doors.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0034",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "The door for homes must be to the left of the central line"
+    },
+    {
+      "citation": "[BK-06 | p.961]",
+      "computed_evidence": {
+        "distance": 35.0,
+        "front_obstructions": [],
+        "safe_threshold": 30.0
+      },
+      "conflicts_with": [],
+      "effect_summary": "Flags road, tree (Taru Vedh), well, pole, drain, temple, or graveyard obstructions in front of the main door; cancels defect when distance > 2x house height.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0035",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If the defect is outside and at a distance that is Greater than twice the height of the house,"
+    },
+    {
+      "citation": "[BK-06 | p.964]",
+      "computed_evidence": {
+        "defective_doors": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Requires main and back doors to open fully without obstruction or self-movement and bans triangular, vehicle, soop, bow, muraj, or circular doors.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0036",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If there is a barrier at the opening of the door,"
+    },
+    {
+      "citation": "[BK-06 | p.959]",
+      "computed_evidence": {
+        "actual_ratio": 3.0,
+        "door_ratio_authority": "RATIO_2_TO_1",
+        "target_ratio": 2.0
+      },
+      "conflicts_with": [
+        "CONFLICT-027"
+      ],
+      "effect_summary": "Encodes BK-06 internal ratio conflict: Ch.2 uses H = 3W (27\" x 81\" Brahmin) whereas Ch.7 mandates H = 2W across all door classes.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0037",
+      "severity": "MEDIUM",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "But the height is always twice the width. For a forty handlong house,"
+    },
+    {
+      "citation": "[BK-06 | p.965]",
+      "computed_evidence": {
+        "door_height": 10.5,
+        "expected_two_thirds": 10.0
+      },
+      "conflicts_with": [],
+      "effect_summary": "Specifies that main door height should equal two-thirds of the house storey height; smaller or larger heights trigger wealth/authority defects.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0038",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "By default, the height of the door should be two-thirds the height of the house,"
+    },
+    {
+      "citation": "[BK-06 | p.958]",
+      "computed_evidence": {
+        "largest_other": 18.0,
+        "main_area": 36.75,
+        "shaka_frame_count": 5
+      },
+      "conflicts_with": [],
+      "effect_summary": "Requires door frame branches (shakhas) in odd counts (3, 5, 7, or 9) and mandates that the main entrance be larger than all secondary doors.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0039",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A door with branches three, five, seven, nine is auspicious."
+    },
+    {
+      "citation": "[BK-06 | p.921]",
+      "computed_evidence": {
+        "flagged_openings": []
+      },
+      "conflicts_with": [],
+      "effect_summary": "Warns against breaking new doors into existing unreinforced walls and cautions against stacking a door directly above another door.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0040",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "It is advisable to reinforce the wall if one wishes to make a door through it."
+    },
+    {
+      "citation": "[BK-06 | p.344]",
+      "computed_evidence": {
+        "matches": [
+          {
+            "room_id": "r_kitchen",
+            "type": "KITCHEN",
+            "zone_16": "SE"
+          },
+          {
+            "room_id": "r_pooja",
+            "type": "POOJA",
+            "zone_16": "NE"
+          },
+          {
+            "room_id": "r_store",
+            "type": "STOREROOM",
+            "zone_16": "N"
+          },
+          {
+            "room_id": "r_study",
+            "type": "STUDY_ROOM",
+            "zone_16": "W"
+          },
+          {
+            "room_id": "r_toilet",
+            "type": "TOILET",
+            "zone_16": "SSW"
+          }
+        ],
+        "mismatches": []
+      },
+      "conflicts_with": [
+        "CONFLICT-023",
+        "CONFLICT-024"
+      ],
+      "effect_summary": "Maps Grihavinyas rooms: worship NE, bath E, kitchen SE, milk ESE, store N, toilet S-SW, grief W-NW, couple room NW-N, medicine N-NE, delivery SW.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0041",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A toilet is ideally placed between South and Southwest directions."
+    },
+    {
+      "citation": "[BK-06 | p.350]",
+      "computed_evidence": {
+        "alind_ESWN": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "ekshaal_type": "DHANYA"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Maps 4-bit E/S/W/N verandah (alind) configurations into 16 Ekshaal typologies; marks Nand, Khar, Durmukh, Krur, Ripud, Kshay, and Aakrand adverse.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0042",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Table showing Ekshaal (one-sided rooms) and their outcome."
+    },
+    {
+      "citation": "[BK-06 | p.432]",
+      "computed_evidence": {
+        "room_build_order": [
+          "S",
+          "W",
+          "N",
+          "E"
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Prescribes sequential construction S -> W -> N -> E and labels Trishaal omissions: Hrinyanabh (no N), Sukshetra (no E, auspicious), Chulli (no S), Pakshghan (no W).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0043",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A trishaal house where East is devoid of the room is known as Sukshetra."
+    },
+    {
+      "citation": "[BK-06 | p.435]",
+      "computed_evidence": {
+        "door_sides": [
+          "E",
+          "N"
+        ],
+        "has_verandah": true,
+        "typology": "SWASTIK"
+      },
+      "conflicts_with": [
+        "CONFLICT-025"
+      ],
+      "effect_summary": "Defines Sarvatobhadra as a four-door Chaarshaal with NO verandah (conflicting with BK-01 unbroken verandah), alongside Nandyavrat, Vardhman, Swastik, and Ruchak.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0044",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "A house which has no verandah in any direction and Has doors in all four directions is called Sarvatobhadr."
+    },
+    {
+      "citation": "[BK-06 | p.521]",
+      "computed_evidence": {
+        "wall_material": "STRONG_BRICK"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Classifies 14 dwelling types by construction material (stone=Mandir, strong brick=Bhavan, feeble brick=Suman, mortar=Sudhar, wood=Manasya, grass=Kaal).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0045",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "If strong bricks are utilized to assemble a house, it is called Bhavan,"
+    },
+    {
+      "citation": "[BK-06 | p.984]",
+      "computed_evidence": {
+        "shapes": [
+          [
+            "fx_well_e",
+            "SQUARE"
+          ]
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Rates triangular, square, and round water-body shapes as supreme; bow/vase/pitcher as medium; snake/serpent/flag as poor (contrasting triangular plot ban).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0046",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Triangular, square and round shapes are supreme."
+    },
+    {
+      "citation": "[BK-06 | p.998]",
+      "computed_evidence": {
+        "bad": [
+          {
+            "direction": "E",
+            "fixture_id": "fx_well_e"
+          }
+        ],
+        "ok": [],
+        "well_authority": "BRIHAT_SAMHITA"
+      },
+      "conflicts_with": [
+        "CONFLICT-028"
+      ],
+      "effect_summary": "Bans center, SE, S, SW, and NW water bodies; captures internal BK-06 conflict where p.996 permits E/W while Garg/Vashishtha p.998 restricts strictly to N and NE.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0047",
+      "severity": "CRITICAL",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "West Fiendishness Northwest Loss of wealth North Gain in wealth Northeast Progress of kids"
+    },
+    {
+      "citation": "[BK-06 | p.1317]",
+      "computed_evidence": {
+        "flags": [
+          {
+            "color": "YELLOW",
+            "direction": "E",
+            "expected": "YELLOW",
+            "fixture_id": "fx_flag_e"
+          }
+        ]
+      },
+      "conflicts_with": [],
+      "effect_summary": "Assigns traditional directional flag/banner colors (E yellow, SE/N/ENE white, S black, SW bluish-black, W bright white/cream, NW green, WSW blood red).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0048",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "These verses explain flag/banner colors for all directions:"
+    },
+    {
+      "citation": "[BK-06 | p.538]",
+      "computed_evidence": {
+        "angula_cm": 2.54,
+        "hasta_cm": 60.96,
+        "hasta_standard": "VKP_24IN"
+      },
+      "conflicts_with": [
+        "CONFLICT-021"
+      ],
+      "effect_summary": "Defines BK-06 physical scale (1 ungal = 1 inch, 1 hasth = 24 inches = 60.96 cm, 1 dand = 4 hasth), adding a third standard alongside Acharya (45.72 cm) and Mayamata (72 cm).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0049",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "1 Hasth = 24 Ungal 1 Dand = 4 Hasth 1 Kosh = 2000 Dand"
+    },
+    {
+      "citation": "[BK-06 | p.301]",
+      "computed_evidence": {
+        "aay": 3,
+        "aay_auspicious": true,
+        "aay_citation": "[BK-06 | p.301]",
+        "aay_direction": "S",
+        "aay_gt_rinh": true,
+        "aay_name": "Simha",
+        "aay_outcome": "Auspicious (anger / fewer children)",
+        "aayu": 48,
+        "ansh": 0,
+        "ansh_auspicious": true,
+        "ansh_planet": "Venus",
+        "breadth_hasta": 21.0,
+        "breadth_hasta_int": 21,
+        "core_pass": false,
+        "dravya": 0,
+        "dravya_name": "Wealth",
+        "hasta_cm": 60.96,
+        "hasta_standard": "VKP_24IN",
+        "in_scope_11_to_32_hasta": true,
+        "length_hasta": 31.0,
+        "length_hasta_int": 31,
+        "nakshatra": 24,
+        "pind": 651,
+        "rinh": 1,
+        "tithi": 3,
+        "tithi_auspicious": true,
+        "vaar": 0,
+        "vaar_auspicious": false,
+        "vaar_day": "Saturday",
+        "vkp_aay_formula_mode": "PIND_TIMES_9_MOD_8",
+        "yog": 12
+      },
+      "conflicts_with": [
+        "CONFLICT-020"
+      ],
+      "effect_summary": "Computes all nine Vishwakarma Prakash Ayadi remainders from area Pind = L*B, enforcing Aay > Rinh and Dravya > Vyay (with mod-15 Tithi and mod-120 Aayu).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0050",
+      "severity": "CRITICAL",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Pind is multiplied by (in order) 9, 9, 6, 8, 3, 8, 8, 4, 8."
+    },
+    {
+      "citation": "[BK-06 | p.340]",
+      "computed_evidence": {
+        "ayadi_applicable": true,
+        "breadth_hasta": 21.0,
+        "construction_status": "PLANNED"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Limits residential Ayadi applicability strictly to house breadths between 11 and 32 hasta and exempts already-built houses (Shilanyas remedy at center).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0051",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Aayadi formula can only be used for a house with Breadth between eleven to thirty-two hasth."
+    },
+    {
+      "citation": "[BK-06 | p.358]",
+      "computed_evidence": {
+        "aspect_ratio": 1.47619,
+        "recommended_brick_wall_thickness": 1.3125,
+        "upper_floor_decay_ratio": "11/12"
+      },
+      "conflicts_with": [],
+      "effect_summary": "Rejects length >= 2x breadth, computes brick wall thickness as breadth/16 (exempting wood houses), and reduces upper floor height by 1/12.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0052",
+      "severity": "INFO",
+      "status": "FORMULA",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "The length of the house should not be twice or more of its breadth."
+    },
+    {
+      "citation": "[BK-06 | p.514]",
+      "computed_evidence": {
+        "beds": [
+          {
+            "aligned": true,
+            "citation": "[BK-06 | p.514]",
+            "expected_chair_width_in": 10.125,
+            "expected_height_in": 20.25,
+            "expected_width_in": 40.5,
+            "fixture_id": "fx_bed_1",
+            "height_ok": true,
+            "length_in": 81.0,
+            "mode": "STANDARD_HALF_QUARTER",
+            "universal_length_ok": true,
+            "width_ok": true
+          }
+        ],
+        "mode": "STANDARD_HALF_QUARTER"
+      },
+      "conflicts_with": [
+        "CONFLICT-029"
+      ],
+      "effect_summary": "Encodes 81\"/90\" bed standards and 1/4-bed chair width while toggling between BK-06 internal W=L/2, H=L/4 (p.514), H=L/3 (p.519), and royal W=L/2-L/16 (p.1102).",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0053",
+      "severity": "INFO",
+      "status": "IDEAL",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "The width should be half the length, The height should be half the width."
+    },
+    {
+      "citation": "[BK-06 | p.1209]",
+      "computed_evidence": {
+        "excavation_depth_ft": 4.0,
+        "shailya_items": [
+          "BONES"
+        ],
+        "shailyodwar_completed": false
+      },
+      "conflicts_with": [],
+      "effect_summary": "Cites Agni Purana recommending 7 ft excavation (or down to water/rock) to clear bones, coal, ash, hair, or iron; prescribes Shailyodwar for unknown/legacy Shailya.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0054",
+      "severity": "HIGH",
+      "status": "DEFECT",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Vedic Text Agni Puran mentions digging 7 feet deep below the surface to clear any shailya."
+    },
+    {
+      "citation": "[BK-06 | p.1311]",
+      "computed_evidence": {
+        "barrier_between": "RIVER",
+        "defect_not_visible_across_river": false
+      },
+      "conflicts_with": [],
+      "effect_summary": "Neutralizes external Vedh blemishes when separated by a wide road, wall, river, lake, mountain, deep forest, or elevation drop blocking direct line-of-sight.",
+      "evaluation_mode": "STRICT_DETERMINISTIC",
+      "rule_id": "RULE-BK06-0055",
+      "severity": "INFO",
+      "status": "ACCEPTABLE",
+      "tradition_profile": "BK-06:Classical_North_VishwakarmaPrakash",
+      "verbatim_quote": "Or there is a lake/river/mountain in between,"
+    }
+  ],
+  "rules_registry_sha256": "e721bef74c4b6bb8d7bbca7e845d98d02cdd8c518addd9f802e43d618b87e67f",
+  "summary_metrics": {
+    "balance_verdict": "MERIT_EXCEEDS_DEMERIT",
+    "demerit_count": 9,
+    "merit_count": 41,
+    "severity_counts": {
+      "CRITICAL": 4,
+      "HIGH": 4,
+      "INFO": 35,
+      "LOW": 6,
+      "MEDIUM": 6
+    },
+    "weighted_score": null,
+    "weighted_score_disclaimer": null
+  }
+}

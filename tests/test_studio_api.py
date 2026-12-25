@@ -20,13 +20,16 @@ def test_health_and_presets() -> None:
     assert r_h.status_code == 200
     assert r_h.headers.get("cache-control") == "no-store"
     h = r_h.json()
-    assert h["status"] == "ok" and h["rules_count"] == 264
-    assert h["rules_registry_sha256"] == "fe7ed992b2a02173cd3b02d5585f779bc4fc1376acd5f681ab162b72a5be6ea1"
+    assert h["status"] == "ok" and h["rules_count"] == 319
+    assert h["rules_registry_sha256"] == "e721bef74c4b6bb8d7bbca7e845d98d02cdd8c518addd9f802e43d618b87e67f"
+    assert h["per_book_counts"]["BK06"] == 55
 
     r_p = client.get("/api/presets")
     assert r_p.status_code == 200
     p = r_p.json()
     assert "MODERN_16ZONE_DEFAULT" in p["presets"]
+    assert "CLASSICAL_NORTH_VISHWAKARMA" in p["presets"]
+    assert "VKP_24IN" in p["schema_metadata"]["hasta_standard"]["enum"]
     assert "COMPARE_BOTH" in p["schema_metadata"]["gridding_method"]["enum"]
 
 
@@ -69,9 +72,14 @@ def test_compare_what_if_ayadi_and_rule_detail() -> None:
     )
     assert r_wi.status_code == 200 and len(r_wi.json()["resolved_defects"]) > 0 and r_wi.json()["introduced_defects"] == []
 
-    r_ay = client.post("/api/ayadi", json={"length": 40, "width": 30, "unit": "FEET"})
+    r_ay = client.post("/api/ayadi", json={"length": 31, "width": 21, "unit": "HASTA", "hasta_standard": "VKP_24IN"})
     assert r_ay.status_code == 200
-    assert r_ay.json()["comparison"]["ACHARYA_18IN"]["length_hasta"] != r_ay.json()["comparison"]["MAYAMATA_72CM"]["length_hasta"]
+    ay_json = r_ay.json()
+    assert ay_json["comparison"]["ACHARYA_18IN"]["hasta_cm"] == 45.72
+    assert ay_json["comparison"]["VKP_24IN"]["hasta_cm"] == 60.96
+    assert ay_json["comparison"]["MAYAMATA_72CM"]["hasta_cm"] == 72.0
+    assert ay_json["navapadartha_9"]["pind"] == 651
+    assert ay_json["navapadartha_9"]["aay"] == 3
 
     r_rule = client.get("/api/rules/RULE-BK01-0001")
     assert r_rule.status_code == 200 and r_rule.json()["citation"] == "[BK-01 | p.015]"

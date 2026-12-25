@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "HOUSE",
+    "facing_direction": "E",
+    "construction_status": "PLANNED",
+    "scale_class": "STANDARD",
+    "floors_total": 1
+  },
+  "orientation": {
+    "compass_top_edge_deg": 0.0,
+    "north_angle_deg": 0.0,
+    "north_reference_type": "TRUE_NORTH",
+    "magnetic_declination_deg": 0.0,
+    "sankhu_attributes": {
+      "sankhu_height_inches": 12.0,
+      "forenoon_shadow_point": [1.0, 2.0],
+      "day2_morning_shadow_point": [1.3, 2.0]
+    }
+  },
+  "plot": {
+    "polygon_vertices": [[0, 0], [31, 0], [31, 21], [0, 21]],
+    "length": 31,
+    "width": 21,
+    "height": 15,
+    "unit": "HASTA",
+    "shape": "RECTANGLE",
+    "slope_direction": "NE",
+    "level_profile": {
+      "elevated_side": "SW",
+      "depressed_side": "NE",
+      "sw_rooms_raised": true
+    },
+    "soil_attributes": {
+      "color": "WHITE",
+      "smell": "PLEASANT",
+      "taste": "SWEET",
+      "pit_refill_status": "OVERFLOWS",
+      "water_level_decreased_after_100_steps": false,
+      "brightest_wick": "E",
+      "germination_nights": 3,
+      "longest_fresh_flower": "WHITE",
+      "blown_sand_behavior": "RISES_UP"
+    },
+    "setbacks": {
+      "town_vacant_area": 1400,
+      "town_constructed_area": 651
+    },
+    "roads": {
+      "plot_entry_side": "E",
+      "is_corner_plot": false
+    },
+    "building_envelope": {
+      "wall_material": "STRONG_BRICK",
+      "has_verandah": true,
+      "verandah_typology": "SWASTIK",
+      "alind_sides": {"E": true, "S": false, "W": false, "N": false},
+      "room_build_order": ["S", "W", "N", "E"]
+    },
+    "site_flags": {
+      "center_raised_tortoise": false,
+      "dosha_symptoms": []
+    },
+    "shailya_profile": {
+      "detected_items": ["BONES"],
+      "excavation_depth_ft": 4.0,
+      "cleared": false,
+      "shailyodwar_completed": false
+    },
+    "vedh_profile": {
+      "common_wall_shared": true,
+      "adjacent_height_ratio": 0.5,
+      "chaya_vedh": true,
+      "dist_dand": 25.0,
+      "defect_direction": "N",
+      "front_obstruction_distance": 35.0,
+      "barrier_between": "RIVER"
+    },
+    "timber_profile": {
+      "wood_species_count": 1,
+      "wood_sources": ["SHOREA_ROBUSTA"],
+      "reused_old_house_wood": false
+    }
+  },
+  "brahmasthana": {
+    "usage": "COURTYARD",
+    "open_to_sky": true,
+    "obstructions": [],
+    "mandala_attributes": {
+      "grid_size": 81
+    }
+  },
+  "rooms": [
+    {
+      "id": "r_pooja",
+      "name": "Pooja Room",
+      "type": "POOJA",
+      "primary_direction_8": "NE",
+      "primary_zone_16": "NE",
+      "wall_colors": ["WHITE"]
+    },
+    {
+      "id": "r_kitchen",
+      "name": "Kitchen",
+      "type": "KITCHEN",
+      "primary_direction_8": "SE",
+      "primary_zone_16": "SE",
+      "wall_colors": ["ORANGE"]
+    },
+    {
+      "id": "r_toilet",
+      "name": "Toilet SSW",
+      "type": "TOILET",
+      "primary_direction_8": "SW",
+      "primary_zone_16": "SSW",
+      "wall_colors": ["CREAM"]
+    },
+    {
+      "id": "r_store",
+      "name": "Storeroom N",
+      "type": "STOREROOM",
+      "primary_direction_8": "N",
+      "primary_zone_16": "N",
+      "wall_colors": ["WHITE"]
+    },
+    {
+      "id": "r_study",
+      "name": "Study Room",
+      "type": "STUDY_ROOM",
+      "primary_direction_8": "W",
+      "primary_zone_16": "W",
+      "wall_colors": ["GREEN"]
+    },
+    {
+      "id": "r_bed",
+      "name": "Bedroom",
+      "type": "MASTER_BEDROOM",
+      "primary_direction_8": "SW",
+      "primary_zone_16": "SW",
+      "wall_colors": ["CREAM"]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_main_e2",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "wall_side": "E",
+      "wall_division_9": 3,
+      "midpoint_xy": [31.0, 15.2],
+      "width": 3.5,
+      "height": 10.5,
+      "swing_direction": "CLOCKWISE",
+      "attributes": {
+        "is_centered_on_wall": false,
+        "shaka_frame_count": 5
+      }
+    },
+    {
+      "id": "op_door_n4",
+      "kind": "EXIT_DOOR",
+      "is_main_entrance": false,
+      "wall_side": "N",
+      "wall_division_9": 4,
+      "midpoint_xy": [13.5, 21.0],
+      "width": 3.0,
+      "height": 6.0
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fx_well_e",
+      "type": "WELL",
+      "direction_8": "E",
+      "zone_16": "E",
+      "attributes": {
+        "shape": "SQUARE"
+      }
+    },
+    {
+      "id": "fx_bed_1",
+      "type": "BED",
+      "room_id": "r_bed",
+      "facing_direction": "S",
+      "attributes": {
+        "length_in": 81.0,
+        "width_in": 40.5,
+        "height_in": 20.25
+      }
+    },
+    {
+      "id": "fx_flag_e",
+      "type": "FLAG",
+      "direction_8": "E",
+      "zone_16": "E",
+      "color_family": "YELLOW"
+    }
+  ],
+  "surroundings": {
+    "adjacent_landmarks": [],
+    "pathway_attributes": {
+      "type": "ALLEY",
+      "alleyway_width": 4.0,
+      "room_width": 12.0
+    },
+    "trees_and_landscaping": {
+      "tree_fall_direction": "NE",
+      "planted_before_construction": true,
+      "trees": [
+        {"species": "VAT", "direction": "E"},
+        {"species": "PEEPAL", "direction": "E"},
+        {"species": "COCONUT", "direction": "E"}
+      ]
+    }
+  },
+  "occupants": {
+    "household_flags": {
+      "varna": "BRAHMIN",
+      "traveling": false
+    }
+  }
+}

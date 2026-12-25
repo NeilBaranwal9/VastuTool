@@ -24,13 +24,13 @@ def test_exact_63_of_63_modern_rules_registered() -> None:
     assert actual == expected
 
 
-def test_multi_profile_compare_executes_all_264_rules_with_zero_deferred() -> None:
+def test_multi_profile_compare_executes_all_319_rules_with_zero_deferred() -> None:
     prop = _load("square_10x10_north0.json")
     report = run_audit(prop, preset="DUAL_GRID_COMPARE")
     emitted_ids = {v["rule_id"] for v in report["rule_verdicts"]}
     reg = load_registry()
     assert emitted_ids == set(reg.rules_by_id.keys())
-    assert len(emitted_ids) == 264
+    assert len(emitted_ids) == 319
     assert "deferred_to_stage_8" not in report["summary_metrics"]
     conflict_ids = {c["conflict_id"] for c in report["active_conflicts"]}
     assert {"CONFLICT-014", "CONFLICT-015", "CONFLICT-016", "CONFLICT-017", "CONFLICT-018", "CONFLICT-019"}.issubset(conflict_ids)

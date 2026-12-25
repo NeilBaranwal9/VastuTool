@@ -35,7 +35,7 @@ class RuleRegistry:
             sorted(
                 rid
                 for rid in self.rules_by_id
-                if not rid.startswith("RULE-BK01-")
+                if rid.startswith(("RULE-BK02-", "RULE-BK03-", "RULE-BK04-", "RULE-BK05-"))
             )
         )
 

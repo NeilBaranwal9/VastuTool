@@ -6,6 +6,8 @@ from typing import Any, Dict, Mapping
 
 ACHARYA_ANGULA_CM = 1.905  # 3/4 inch = 0.75 * 2.54 cm [BK-01 | p.045]
 ACHARYA_HASTA_CM = 45.72   # 24 angula = 18 in = 45.72 cm
+VKP_ANGULA_CM = 2.54       # 1 ungal = 1.0 in [BK-06 | p.538, ADR-010]
+VKP_HASTA_CM = 60.96       # 24 ungal = 24 in = 60.96 cm [BK-06 | p.538]
 MAYAMATA_ANGULA_CM = 3.0   # 8 yava = 3.0 cm [BK-01 | p.045 Fig 9.01]
 MAYAMATA_HASTA_CM = 72.0   # 24 angula = 72.0 cm
 
@@ -33,6 +35,9 @@ def resolve_hasta_spec(config: Mapping[str, Any] | None = None) -> Dict[str, Any
     if std == "ACHARYA_18IN":
         hasta_cm = ACHARYA_HASTA_CM
         citation = "[BK-01 | p.045]"
+    elif std == "VKP_24IN":
+        hasta_cm = VKP_HASTA_CM
+        citation = "[BK-06 | p.538]"
     elif std == "MAYAMATA_72CM":
         hasta_cm = MAYAMATA_HASTA_CM
         citation = "[BK-01 | p.045]"

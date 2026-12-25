@@ -17,7 +17,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 GLOSSARY_PATH = REPO_ROOT / "docs" / "GLOSSARY.md"
 _ROW_RE = re.compile(r"^\|\s*`?([^|`]+?)`?\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$")
 _SEV_RANK = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "INFO": 4}
-_RULE_ID_RE = re.compile(r"RULE-BK0[1-5]-\d{4}", re.IGNORECASE)
+_RULE_ID_RE = re.compile(r"RULE-BK0[1-6]-\d{4}", re.IGNORECASE)
 
 _PLAIN_FIX: Mapping[str, str] = {
     "COLOR": "Repaint or switch the flagged wall/curtain color to a recommended family in the Colors tab.",
@@ -29,6 +29,10 @@ _PLAIN_FIX: Mapping[str, str] = {
     "PLOT": "Review cuts/extensions on the Zones bar chart and verify polygon vertices.",
     "SLOPE_LEVEL": "Check elevation/drainage notes and floor-level authority settings.",
     "MANDALA": "Keep the central Brahmasthan clear of heavy structural obstructions.",
+    "SOIL_SITE": "Review site soil, compaction, and Shailya clearing notes before foundation work.",
+    "TREES_SURROUNDINGS": "Verify surrounding tree species, shadow fall (Chaya Vedh), and road obstructions.",
+    "ORIENTATION": "Confirm magnetic declination and plot axis alignment against True North.",
+    "REMEDY": "Review cited remedial steps and conflict flags before making structural changes.",
 }
 
 

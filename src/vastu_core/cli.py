@@ -8,7 +8,7 @@ import pathlib
 import sys
 from typing import Any, Sequence
 
-from .ayadi import compute_ayadi_shadvarga
+from .ayadi import compute_ayadi_shadvarga, compute_navapadartha
 from .compare import compare_profiles
 from .config import list_presets, resolve_config
 from .engine import run_audit
@@ -58,15 +58,26 @@ def _cmd_ayadi(args: argparse.Namespace) -> int:
         "hasta_standard": args.hasta_standard,
         "custom_hasta_cm": args.custom_hasta_cm,
         "ayadi_c_parameter": args.c_param,
+        "vkp_aay_formula_mode": args.aay_mode,
     }
-    res = compute_ayadi_shadvarga(
-        float(args.length),
-        float(args.width),
-        str(args.unit).upper(),
-        cfg,
-        height=float(args.height) if args.height is not None else None,
-        thickness=float(args.thickness) if args.thickness is not None else None,
-    )
+    method = str(args.method).lower()
+    if method == "navapadartha":
+        res = compute_navapadartha(float(args.length), float(args.width), str(args.unit).upper(), cfg)
+    elif method == "both":
+        sh = compute_ayadi_shadvarga(
+            float(args.length), float(args.width), str(args.unit).upper(), cfg,
+            height=float(args.height) if args.height is not None else None,
+            thickness=float(args.thickness) if args.thickness is not None else None,
+        )
+        np_cfg = {**cfg, "hasta_standard": args.hasta_standard if args.hasta_standard != "ACHARYA_18IN" else "VKP_24IN"}
+        np_res = compute_navapadartha(float(args.length), float(args.width), str(args.unit).upper(), np_cfg)
+        res = {"shadvarga": sh, "navapadartha": np_res}
+    else:
+        res = compute_ayadi_shadvarga(
+            float(args.length), float(args.width), str(args.unit).upper(), cfg,
+            height=float(args.height) if args.height is not None else None,
+            thickness=float(args.thickness) if args.thickness is not None else None,
+        )
     return _emit_output(res, args.output)
 
 
@@ -111,6 +122,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ay.add_argument("--c-param", default="CIRCUMFERENCE")
     p_ay.add_argument("--height", type=float, default=None)
     p_ay.add_argument("--thickness", type=float, default=None)
+    p_ay.add_argument("--method", choices=["shadvarga", "navapadartha", "both"], default="shadvarga")
+    p_ay.add_argument("--aay-mode", choices=["PIND_TIMES_9_MOD_8", "PIND_MOD_8"], default="PIND_TIMES_9_MOD_8")
     p_ay.add_argument("--output", default=None)
     p_ay.set_defaults(func=_cmd_ayadi)
 

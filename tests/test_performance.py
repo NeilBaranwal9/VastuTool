@@ -33,7 +33,7 @@ def test_stress_50_rooms_200_fixtures_under_200ms(preset: str, override: dict | 
         samples_ms.append(dt_ms)
         assert len(report["room_color_recommendations"]) == 50
         if override is not None:
-            assert len(report["rule_verdicts"]) == 264
+            assert len(report["rule_verdicts"]) == 319
 
     median_ms = statistics.median(samples_ms)
     assert median_ms < 200.0, f"{preset} median {median_ms:.2f}ms exceeded 200.0ms budget (samples={samples_ms})"

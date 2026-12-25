@@ -42,6 +42,11 @@ _FIXTURE_LABELS: Dict[str, Dict[str, Any]] = {
         "category": "SAMPLE",
         "description": "Multi-story flat triggering W6 entrance, SSE bedroom, NW kitchen, and Devta numbering conflicts.",
     },
+    "vishwakarma_house_bk06": {
+        "label": "Vishwakarma House 31×21 (BK-06)",
+        "category": "SAMPLE",
+        "description": "North Indian Vishwakarma Prakash site exercising Shailya, Vedh, timber, E2/N4 doors, SSW toilet, well, trees, bed ratio, and Navapadartha.",
+    },
     "stress_50_rooms_200_fixtures": {
         "label": "Stress Benchmark (50 Rooms / 200 Fixtures)",
         "category": "BENCHMARK",

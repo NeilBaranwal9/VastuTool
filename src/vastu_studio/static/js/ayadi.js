@@ -1,6 +1,43 @@
-// Classical Ayadi Shadvarga Calculator (/api/ayadi, ADR-002 & ADR-003).
+// Classical Ayadi Shadvarga (BK-01) & Navapadartha (BK-06) Calculator (/api/ayadi, ADR-002/003/009/010).
 
 import { escapeHtml, state, statusBadgeClass } from "./state.js";
+
+function renderNavapadarthaCard(nava) {
+  if (!nava) return "";
+  const tiles = [
+    ["Aay", `${nava.aay} (${nava.aay_name})`, `${nava.aay_direction} · ${nava.aay_outcome}`, nava.aay_auspicious ? "IDEAL" : "DEFECT"],
+    ["Vaar", nava.vaar, nava.vaar_day, nava.vaar_auspicious ? "IDEAL" : "DEFECT"],
+    ["Ansh", nava.ansh, nava.ansh_planet, nava.ansh_auspicious ? "IDEAL" : "CONDITIONAL"],
+    ["Dravya", nava.dravya, nava.dravya_name, "FORMULA"],
+    ["Rinh", nava.rinh, nava.aay_gt_rinh ? "Aay > Rinh" : "Rinh >= Aay", nava.aay_gt_rinh ? "IDEAL" : "DEFECT"],
+    ["Nakshatra", nava.nakshatra, "mod 27", "FORMULA"],
+    ["Tithi", nava.tithi, nava.tithi_auspicious ? "Auspicious" : "Inauspicious", nava.tithi_auspicious ? "IDEAL" : "DEFECT"],
+    ["Yog", nava.yog, "mod 27", "FORMULA"],
+    ["Aayu", `${nava.aayu} yr`, "mod 120", "FORMULA"],
+  ].map(([lbl, val, meta, st]) => `
+    <div class="kpi-tile">
+      <div class="field-label"><span>${escapeHtml(lbl)}</span><span class="badge ${statusBadgeClass(st)}">${escapeHtml(st)}</span></div>
+      <div class="kpi-figure">${escapeHtml(val)}</div>
+      <div class="kpi-meta">${escapeHtml(meta)}</div>
+    </div>`).join("");
+
+  return `
+    <div class="card">
+      <div class="field-label">
+        <h3 class="card-title">9-Parameter Navapadartha (BK-06 Vishwakarma Prakash)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge badge-accent">${escapeHtml(nava.vkp_aay_formula_mode)} ${escapeHtml(nava.aay_citation)}</span>
+          <span class="badge ${nava.in_scope_11_to_32_hasta ? "badge-ideal" : "badge-warn"}">${nava.in_scope_11_to_32_hasta ? "11–32 hasta" : "Outside 11–32"}</span>
+        </div>
+      </div>
+      <div class="mono" style="font-size:12px;color:var(--text-secondary);">
+        Pind (L×B): <strong style="color:var(--text-primary);">${nava.length_hasta_int} × ${nava.breadth_hasta_int} = ${nava.pind}</strong> sq hasta
+        (${escapeHtml(nava.hasta_standard)}, ${nava.hasta_cm} cm) · Core pass:
+        <span class="badge ${nava.core_pass ? "badge-ideal" : "badge-defect"}">${nava.core_pass ? "PASS" : "FAIL"}</span>
+      </div>
+      <div class="ayadi-kpi-grid">${tiles}</div>
+    </div>`;
+}
 
 export function renderAyadi(actions) {
   const root = document.getElementById("ayadi-root");
@@ -8,11 +45,15 @@ export function renderAyadi(actions) {
   const f = state.ayadiForm;
   const res = state.ayadiResult;
 
-  let outputHtml = `<div class="status-banner">Enter building dimensions and click Calculate Ayadi to evaluate exact Manasara / Brihat Samhita formulas.</div>`;
+  let outputHtml = `<div class="status-banner">Enter building dimensions and click Calculate Ayadi to evaluate Manasara Shadvarga (BK-01) and Vishwakarma Navapadartha (BK-06).</div>`;
   if (res?.primary) {
     const p = res.primary;
-    const ach = res.comparison?.ACHARYA_18IN;
-    const may = res.comparison?.MAYAMATA_72CM;
+    const rows = ["ACHARYA_18IN", "VKP_24IN", "MAYAMATA_72CM"].map((std) => {
+      const r = res.comparison?.[std];
+      if (!r) return "";
+      return `<tr><td class="mono">${std}</td><td class="mono">${r.hasta_cm}</td><td class="mono">${r.angula_cm}</td><td class="mono">${r.length_hasta}</td><td class="mono">${r.breadth_hasta}</td><td class="mono">${r.aya}</td><td class="mono">${r.vyaya}</td><td class="mono">${r.yoni} (${escapeHtml(r.yoni_name)})</td><td class="mono">${r.vara ?? "n/a"}</td><td class="mono">${r.tithi ?? "n/a"}</td></tr>`;
+    }).join("");
+
     const tiles = [
       ["Aya", p.aya, p.aya_meaning, p.aya_status],
       ["Vyaya", p.vyaya, p.vyaya_meaning, p.vyaya_status],
@@ -32,7 +73,7 @@ export function renderAyadi(actions) {
     outputHtml = `
       <div class="card">
         <div class="field-label">
-          <h3 class="card-title">Shadvarga Remainders &amp; Verdicts</h3>
+          <h3 class="card-title">Shadvarga Remainders &amp; Verdicts (BK-01)</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <span class="badge badge-accent">${escapeHtml(p.hasta_standard)} (${p.hasta_cm} cm)</span>
             <span class="badge badge-neutral">c = ${escapeHtml(p.c_parameter_used)} ${escapeHtml(p.c_citation)}</span>
@@ -46,14 +87,12 @@ export function renderAyadi(actions) {
         </div>
         <div class="ayadi-kpi-grid">${tiles}</div>
       </div>
+      ${renderNavapadarthaCard(res.navapadartha_9)}
       <div class="card">
-        <div class="field-label"><h3 class="card-title">ADR-002 Unit Standard Comparison (OQ-013)</h3><span class="badge badge-neutral">1.57× scale ratio</span></div>
+        <div class="field-label"><h3 class="card-title">ADR-002 / ADR-010 Unit Standard Comparison</h3><span class="badge badge-neutral">45.72 / 60.96 / 72.0 cm</span></div>
         <div class="table-wrap"><table class="data-table">
-          <thead><tr><th>Standard</th><th>Hasta (cm)</th><th>Angula (cm)</th><th>Length (hasta)</th><th>Breadth (hasta)</th><th>Aya</th><th>Vyaya</th><th>Yoni</th><th>Vara</th><th>Tithi</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">ACHARYA_18IN</td><td class="mono">${ach.hasta_cm}</td><td class="mono">${ach.angula_cm}</td><td class="mono">${ach.length_hasta}</td><td class="mono">${ach.breadth_hasta}</td><td class="mono">${ach.aya}</td><td class="mono">${ach.vyaya}</td><td class="mono">${ach.yoni} (${ach.yoni_name})</td><td class="mono">${ach.vara ?? "n/a"}</td><td class="mono">${ach.tithi ?? "n/a"}</td></tr>
-            <tr><td class="mono">MAYAMATA_72CM</td><td class="mono">${may.hasta_cm}</td><td class="mono">${may.angula_cm}</td><td class="mono">${may.length_hasta}</td><td class="mono">${may.breadth_hasta}</td><td class="mono">${may.aya}</td><td class="mono">${may.vyaya}</td><td class="mono">${may.yoni} (${may.yoni_name})</td><td class="mono">${may.vara ?? "n/a"}</td><td class="mono">${may.tithi ?? "n/a"}</td></tr>
-          </tbody>
+          <thead><tr><th>Standard</th><th>Hasta (cm)</th><th>Angula (cm)</th><th>L (hasta)</th><th>B (hasta)</th><th>Aya</th><th>Vyaya</th><th>Yoni</th><th>Vara</th><th>Tithi</th></tr></thead>
+          <tbody>${rows}</tbody>
         </table></div>
       </div>`;
   }
@@ -61,8 +100,8 @@ export function renderAyadi(actions) {
   root.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Ayadi Shadvarga Calculator</h1>
-        <p class="page-desc">Exact Manasara &amp; Brihat Samhita modular arithmetic with explicit ADR-002 and ADR-003 toggles.</p>
+        <h1 class="page-title">Ayadi Shadvarga &amp; Navapadartha</h1>
+        <p class="page-desc">Manasara 6-parameter Shadvarga (BK-01) and Vishwakarma Prakash 9-parameter Pind Ayadi (BK-06) with ADR-002/003/009/010 toggles.</p>
       </div>
       <div style="display:flex;gap:8px;">
         <button class="btn" id="btn-ayadi-sync" type="button">Sync From Floor Plan</button>
@@ -70,14 +109,15 @@ export function renderAyadi(actions) {
       </div>
     </div>
     <div class="card">
-      <div class="row-3" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;">
+      <div class="row-3" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
         <div class="field-group"><label class="field-label">Length</label><input type="number" step="0.1" min="0.1" id="ay-length" class="mono" value="${f.length}"></div>
         <div class="field-group"><label class="field-label">Width</label><input type="number" step="0.1" min="0.1" id="ay-width" class="mono" value="${f.width}"></div>
         <div class="field-group"><label class="field-label">Unit</label><select id="ay-unit">${["FEET", "METERS", "INCHES", "CM", "HASTA", "ANGULA"].map((u) => `<option value="${u}" ${f.unit === u ? "selected" : ""}>${u}</option>`).join("")}</select></div>
         <div class="field-group"><label class="field-label">Height (optional)</label><input type="number" step="0.1" min="0.1" id="ay-height" class="mono" value="${f.height}" placeholder="For c=HEIGHT"></div>
         <div class="field-group"><label class="field-label">Thickness (optional)</label><input type="number" step="0.1" min="0.1" id="ay-thick" class="mono" value="${f.thickness}" placeholder="For c=THICKNESS"></div>
-        <div class="field-group"><label class="field-label">Hasta std (ADR-002)</label><select id="ay-hasta">${["ACHARYA_18IN", "MAYAMATA_72CM", "CUSTOM_CM"].map((u) => `<option value="${u}" ${f.hasta_standard === u ? "selected" : ""}>${u}</option>`).join("")}</select></div>
+        <div class="field-group"><label class="field-label">Hasta std (ADR-002/010)</label><select id="ay-hasta">${["ACHARYA_18IN", "VKP_24IN", "MAYAMATA_72CM", "CUSTOM_CM"].map((u) => `<option value="${u}" ${f.hasta_standard === u ? "selected" : ""}>${u}</option>`).join("")}</select></div>
         <div class="field-group"><label class="field-label">c param (ADR-003)</label><select id="ay-cparam">${["CIRCUMFERENCE", "THICKNESS", "HEIGHT"].map((u) => `<option value="${u}" ${f.ayadi_c_parameter === u ? "selected" : ""}>${u}</option>`).join("")}</select></div>
+        <div class="field-group"><label class="field-label">BK-06 Aay mode (ADR-009)</label><select id="ay-aaymode">${["PIND_TIMES_9_MOD_8", "PIND_MOD_8"].map((u) => `<option value="${u}" ${f.vkp_aay_formula_mode === u ? "selected" : ""}>${u}</option>`).join("")}</select></div>
         <div class="field-group"><label class="field-label">Custom Hasta (cm)</label><input type="number" step="0.1" min="1" id="ay-custom" class="mono" value="${f.custom_hasta_cm}" ${f.hasta_standard === "CUSTOM_CM" ? "" : "disabled"}></div>
       </div>
     </div>
@@ -96,6 +136,7 @@ export function renderAyadi(actions) {
   bind("#ay-thick", "thickness");
   bind("#ay-hasta", "hasta_standard");
   bind("#ay-cparam", "ayadi_c_parameter");
+  bind("#ay-aaymode", "vkp_aay_formula_mode");
   bind("#ay-custom", "custom_hasta_cm", Number);
   root.querySelector("#btn-ayadi-sync").onclick = () => actions.syncAyadiFromPlot();
   root.querySelector("#btn-ayadi-calc").onclick = () => actions.runAyadi();
