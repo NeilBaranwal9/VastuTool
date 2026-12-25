@@ -72,6 +72,67 @@ def project_openings(
     return tuple(results)
 
 
+def _project_single_room(
+    room: Mapping[str, Any],
+    centroid: Point2D,
+    effective_north_deg: float,
+    zone_bounds: Sequence[Tuple[str, float, float, float]],
+    clip_fn: Any,
+) -> RoomProjection:
+    """Project one room polygon (or explicit zone/direction label) to 16 zones."""
+    poly = room.get("polygon_vertices")
+    if poly and len(poly) >= 3:
+        r_area, _ = polygon_area_and_centroid(poly)
+        shares: Dict[str, float] = {}
+        for z, st, _en, sp in zone_bounds:
+            clipped_area = clip_fn(poly, centroid, st, sp, effective_north_deg)
+            pct = (clipped_area / r_area) * 100.0 if r_area > 0 else 0.0
+            if pct > 0.01:
+                shares[z] = round(pct, 4)
+        primary = max(shares.items(), key=lambda kv: (kv[1], kv[0]))[0] if shares else _dir8_to_zone16(room.get("primary_direction_8"))
+        from_poly = True
+    else:
+        primary = str(room.get("primary_zone_16") or _dir8_to_zone16(room.get("primary_direction_8")))
+        shares = {primary: 100.0}
+        from_poly = False
+    return RoomProjection(
+        room_id=str(room["id"]),
+        room_type=str(room["type"]).upper(),
+        primary_zone_16=primary,
+        zone_area_shares_pct=shares,
+        from_polygon=from_poly,
+    )
+
+
+def _project_single_fixture(
+    fx: Mapping[str, Any],
+    room_zone_by_id: Mapping[str, str],
+    centroid: Point2D,
+    effective_north_deg: float,
+    zone_bounds: Sequence[Tuple[str, float, float, float]],
+) -> FixtureProjection:
+    """Project one fixture position (or fallback room/direction label) to zone_16 and direction_8."""
+    room_id = fx.get("room_id")
+    pos = fx.get("position_xy")
+    if pos is not None:
+        az = azimuth_from_north_deg(centroid, (float(pos[0]), float(pos[1])), effective_north_deg)
+        z16, _ = _lookup_sector(az, zone_bounds)
+        d8 = ZONE_16_TO_DIR_8[z16]
+        from_pos = True
+    else:
+        z16 = fx.get("zone_16") or (room_zone_by_id.get(room_id) if room_id else None)
+        d8 = fx.get("direction_8") or (ZONE_16_TO_DIR_8.get(z16) if z16 else None)
+        from_pos = False
+    return FixtureProjection(
+        fixture_id=str(fx["id"]),
+        fixture_type=str(fx["type"]).upper(),
+        room_id=room_id,
+        zone_16=z16,
+        direction_8=d8,
+        from_position=from_pos,
+    )
+
+
 def project_rooms_and_fixtures(
     rooms: Sequence[Mapping[str, Any]],
     fixtures: Sequence[Mapping[str, Any]],
@@ -82,61 +143,13 @@ def project_rooms_and_fixtures(
     """Project rooms (multi-zone polygon overlap or explicit label) and fixtures."""
     from .zones import clip_polygon_to_wedge
 
-    room_projs: list[RoomProjection] = []
-    room_zone_by_id: Dict[str, str] = {}
-    for room in sorted(rooms, key=lambda r: str(r["id"])):
-        rid = str(room["id"])
-        rtype = str(room["type"]).upper()
-        poly = room.get("polygon_vertices")
-        if poly and len(poly) >= 3:
-            r_area, _ = polygon_area_and_centroid(poly)
-            shares: Dict[str, float] = {}
-            for z, st, _en, sp in zone_bounds:
-                clipped_area = clip_polygon_to_wedge(poly, centroid, st, sp, effective_north_deg)
-                pct = (clipped_area / r_area) * 100.0 if r_area > 0 else 0.0
-                if pct > 0.01:
-                    shares[z] = round(pct, 4)
-            primary = max(shares.items(), key=lambda kv: (kv[1], kv[0]))[0] if shares else _dir8_to_zone16(room.get("primary_direction_8"))
-            from_poly = True
-        else:
-            primary = str(room.get("primary_zone_16") or _dir8_to_zone16(room.get("primary_direction_8")))
-            shares = {primary: 100.0}
-            from_poly = False
-        room_zone_by_id[rid] = primary
-        room_projs.append(
-            RoomProjection(
-                room_id=rid,
-                room_type=rtype,
-                primary_zone_16=primary,
-                zone_area_shares_pct=shares,
-                from_polygon=from_poly,
-            )
-        )
-
-    fix_projs: list[FixtureProjection] = []
-    for fx in sorted(fixtures, key=lambda f: str(f["id"])):
-        fid = str(fx["id"])
-        ftype = str(fx["type"]).upper()
-        room_id = fx.get("room_id")
-        pos = fx.get("position_xy")
-        if pos is not None:
-            az = azimuth_from_north_deg(centroid, (float(pos[0]), float(pos[1])), effective_north_deg)
-            z16, _ = _lookup_sector(az, zone_bounds)
-            d8 = ZONE_16_TO_DIR_8[z16]
-            from_pos = True
-        else:
-            z16 = fx.get("zone_16") or (room_zone_by_id.get(room_id) if room_id else None)
-            d8 = fx.get("direction_8") or (ZONE_16_TO_DIR_8.get(z16) if z16 else None)
-            from_pos = False
-        fix_projs.append(
-            FixtureProjection(
-                fixture_id=fid,
-                fixture_type=ftype,
-                room_id=room_id,
-                zone_16=z16,
-                direction_8=d8,
-                from_position=from_pos,
-            )
-        )
-
-    return tuple(room_projs), tuple(fix_projs)
+    room_projs = tuple(
+        _project_single_room(room, centroid, effective_north_deg, zone_bounds, clip_polygon_to_wedge)
+        for room in sorted(rooms, key=lambda r: str(r["id"]))
+    )
+    room_zone_by_id = {rp.room_id: rp.primary_zone_16 for rp in room_projs}
+    fix_projs = tuple(
+        _project_single_fixture(fx, room_zone_by_id, centroid, effective_north_deg, zone_bounds)
+        for fx in sorted(fixtures, key=lambda f: str(f["id"]))
+    )
+    return room_projs, fix_projs

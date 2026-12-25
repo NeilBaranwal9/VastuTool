@@ -191,13 +191,38 @@ def _compute_slices(
     return slices, {z: round(shares[z], 4) for z in ZONE_16}, flags, min_line, max_line
 
 
+def _compute_dual_grid_diff(
+    vertices: Sequence[Sequence[float]],
+    centroid: Point2D,
+    plot_area: float,
+    eff_north: float,
+    anchor: str,
+) -> Dict[str, Any]:
+    """Compare equal-angle Shakti Chakra vs 81-Padvinyaas zone area shares."""
+    _, sh_eq, fl_eq, _, _ = _compute_slices(
+        vertices, centroid, plot_area, eff_north, "SHAKTI_CHAKRA_EQUAL_ANGLE", anchor
+    )
+    _, sh_81, fl_81, _, _ = _compute_slices(
+        vertices, centroid, plot_area, eff_north, "PADVINYAAS_81_PROJECTED", anchor
+    )
+    return {
+        z: {
+            "equal_angle_pct": sh_eq[z],
+            "padvinyaas_81_pct": sh_81[z],
+            "delta_pct": round(sh_81[z] - sh_eq[z], 4),
+            "equal_balance": fl_eq[z],
+            "padvinyaas_balance": fl_81[z],
+        }
+        for z in ZONE_16
+    }
+
+
 def build_geometry_result(
     property_input: Mapping[str, Any],
     config: Mapping[str, Any],
 ) -> GeometryResult:
     """Compute complete pure-Python 2D geometry summary for an input property."""
-    plot = property_input["plot"]
-    vertices = plot["polygon_vertices"]
+    vertices = property_input["plot"]["polygon_vertices"]
     plot_area, centroid = polygon_area_and_centroid(vertices)
     centroid_inside = point_in_polygon(centroid, vertices)
     eff_north = compute_effective_north_deg(property_input["orientation"])
@@ -210,40 +235,19 @@ def build_geometry_result(
     slices, shares, flags, min_line, max_line = _compute_slices(
         vertices, centroid, plot_area, eff_north, primary_method, anchor
     )
-
-    compare_diff: Dict[str, Any] | None = None
-    if method == "COMPARE_BOTH":
-        _, sh_eq, fl_eq, _, _ = _compute_slices(
-            vertices, centroid, plot_area, eff_north, "SHAKTI_CHAKRA_EQUAL_ANGLE", anchor
-        )
-        _, sh_81, fl_81, _, _ = _compute_slices(
-            vertices, centroid, plot_area, eff_north, "PADVINYAAS_81_PROJECTED", anchor
-        )
-        compare_diff = {
-            z: {
-                "equal_angle_pct": sh_eq[z],
-                "padvinyaas_81_pct": sh_81[z],
-                "delta_pct": round(sh_81[z] - sh_eq[z], 4),
-                "equal_balance": fl_eq[z],
-                "padvinyaas_balance": fl_81[z],
-            }
-            for z in ZONE_16
-        }
-
+    compare_diff = (
+        _compute_dual_grid_diff(vertices, centroid, plot_area, eff_north, anchor)
+        if method == "COMPARE_BOTH"
+        else None
+    )
     padas = build_pada_boundaries(anchor)
     entrances = project_openings(property_input.get("openings", []), centroid, eff_north, padas)
     zone_bounds = build_zone_boundaries(primary_method, anchor)
     rooms, fixtures = project_rooms_and_fixtures(
-        property_input.get("rooms", []),
-        property_input.get("fixtures", []),
-        centroid,
-        eff_north,
-        zone_bounds,
+        property_input.get("rooms", []), property_input.get("fixtures", []),
+        centroid, eff_north, zone_bounds,
     )
-    devtas = map_devtas_to_zones(str(config["tradition_profile"]), flags)
-    notes: list[str] = []
-    if not centroid_inside:
-        notes.append("CONCAVE_PLOT_CENTROID_OUTSIDE_POLYGON")
+    notes = () if centroid_inside else ("CONCAVE_PLOT_CENTROID_OUTSIDE_POLYGON",)
 
     return GeometryResult(
         centroid_xy=(round(centroid[0], 6), round(centroid[1], 6)),
@@ -262,7 +266,7 @@ def build_geometry_result(
         entrance_projections=entrances,
         room_projections=rooms,
         fixture_projections=fixtures,
-        devta_45_mappings=devtas,
+        devta_45_mappings=map_devtas_to_zones(str(config["tradition_profile"]), flags),
         compare_diff=compare_diff,
-        extra_notes=tuple(notes),
+        extra_notes=notes,
     )

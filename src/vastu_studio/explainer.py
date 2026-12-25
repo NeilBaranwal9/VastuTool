@@ -167,21 +167,8 @@ def _explain_ayadi(report: Mapping[str, Any]) -> Dict[str, Any]:
     }
 
 
-def explain_audit_offline(
-    audit_report: Mapping[str, Any],
-    focus_type: Optional[str] = None,
-    focus_id: Optional[str] = None,
-) -> Dict[str, Any]:
-    """Deterministically translate an AuditReport (or focused item) into plain English."""
-    if focus_type == "rule" and focus_id:
-        return _explain_single_rule(audit_report, focus_id)
-    if focus_type == "room" and focus_id:
-        return _explain_room(audit_report, focus_id)
-    if focus_type == "zone" and focus_id:
-        return _explain_zone(audit_report, focus_id)
-    if focus_type == "ayadi":
-        return _explain_ayadi(audit_report)
-
+def _build_overview_explanation(audit_report: Mapping[str, Any]) -> Dict[str, Any]:
+    """Build the plain-English overview summary for an AuditReport."""
     reg = load_registry()
     verdicts = audit_report.get("rule_verdicts") or []
     cfg = audit_report.get("active_config") or {}
@@ -231,6 +218,23 @@ def explain_audit_offline(
         "cited_rule_ids": [v["rule_id"] for v in defects[:5]],
         "glossary_terms_used": _match_glossary(terms_src, limit=5),
     }
+
+
+def explain_audit_offline(
+    audit_report: Mapping[str, Any],
+    focus_type: Optional[str] = None,
+    focus_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Deterministically translate an AuditReport (or focused item) into plain English."""
+    if focus_type == "rule" and focus_id:
+        return _explain_single_rule(audit_report, focus_id)
+    if focus_type == "room" and focus_id:
+        return _explain_room(audit_report, focus_id)
+    if focus_type == "zone" and focus_id:
+        return _explain_zone(audit_report, focus_id)
+    if focus_type == "ayadi":
+        return _explain_ayadi(audit_report)
+    return _build_overview_explanation(audit_report)
 
 
 def _offline_qa(question: str, report: Mapping[str, Any]) -> Dict[str, Any]:

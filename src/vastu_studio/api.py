@@ -145,6 +145,21 @@ def _register_meta_routes(app: FastAPI) -> None:
         return {"count": len(terms), "terms": terms}
 
 
+def _register_explain_and_project_routes(app: FastAPI) -> None:
+    @app.post("/api/explain")
+    def api_explain(req: ExplainRequest) -> Dict[str, Any]:
+        return explain_audit_offline(req.audit_report, req.focus_type, req.focus_id)
+
+    @app.post("/api/explain/chat")
+    def api_explain_chat(req: ExplainChatRequest) -> Dict[str, Any]:
+        llm_dict = req.llm_config.model_dump() if req.llm_config is not None else None
+        return answer_question(req.question, req.audit_report, llm_dict)
+
+    @app.post("/api/projects/validate")
+    def api_projects_validate(req: ProjectValidateRequest) -> Dict[str, Any]:
+        return validate_project_envelope(req.project)
+
+
 def _register_compute_routes(app: FastAPI) -> None:
     @app.post("/api/validate")
     def api_validate(req: ValidateRequest) -> Dict[str, Any]:
@@ -196,19 +211,6 @@ def _register_compute_routes(app: FastAPI) -> None:
         )
         return {"primary": primary, "comparison": {"ACHARYA_18IN": ach_cmp, "MAYAMATA_72CM": may_cmp}}
 
-    @app.post("/api/explain")
-    def api_explain(req: ExplainRequest) -> Dict[str, Any]:
-        return explain_audit_offline(req.audit_report, req.focus_type, req.focus_id)
-
-    @app.post("/api/explain/chat")
-    def api_explain_chat(req: ExplainChatRequest) -> Dict[str, Any]:
-        llm_dict = req.llm_config.model_dump() if req.llm_config is not None else None
-        return answer_question(req.question, req.audit_report, llm_dict)
-
-    @app.post("/api/projects/validate")
-    def api_projects_validate(req: ProjectValidateRequest) -> Dict[str, Any]:
-        return validate_project_envelope(req.project)
-
 
 def create_app() -> FastAPI:
     app = FastAPI(
@@ -235,6 +237,7 @@ def create_app() -> FastAPI:
     app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     _register_meta_routes(app)
     _register_compute_routes(app)
+    _register_explain_and_project_routes(app)
     return app
 
 

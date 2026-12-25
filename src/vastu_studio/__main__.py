@@ -66,7 +66,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.open:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
-    uvicorn.run("vastu_studio.api:app", host=args.host, port=port, log_level="info")
+    uvicorn.run("vastu_studio.api:app", host=args.host, port=port, log_level="info", ws="none")
     return 0
 
 
