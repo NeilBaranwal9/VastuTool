@@ -1,0 +1,10 @@
+{
+  "mutations": [
+    {
+      "op": "set_room_color",
+      "room_id": "r_kitchen",
+      "slot": "wall_colors",
+      "value": ["CREAM"]
+    }
+  ]
+}

@@ -20,7 +20,16 @@ def _extract_color_token(text: str) -> str | None:
 
 def _remedy_type_for_rule(rule_id: str, text: str) -> str:
     upper = text.upper()
-    if any(kw in upper for kw in ("TAPE", "STRIP", "IDOL", "PLANT", "LAMP", "BOWL", "MIRROR", "MARKER", "REPAINT", "COVER")):
+    zd_kw = (
+        "TAPE", "STRIP", "IDOL", "PLANT", "LAMP", "BOWL", "MIRROR", "MARKER",
+        "REPAINT", "COVER", "BULB", "PAINT", "CURTAIN", "GRILL", "SPOTLIGHT",
+        "LANTERN", "PYRAMID", "YANTRA", "ARTWORK",
+    )
+    if rule_id.startswith("RULE-BK01-"):
+        if any(kw in upper for kw in zd_kw):
+            return "ZERO_DEMOLITION"
+        return "STRUCTURAL"
+    if any(kw in upper for kw in zd_kw):
         return "ZERO_DEMOLITION"
     if rule_id.startswith("RULE-BK02-"):
         return "ZERO_DEMOLITION"

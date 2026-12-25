@@ -55,11 +55,12 @@ def _recommend_for_zone(
         allow = sorted(set(b3_allow) | {"WHITE", "OFF_WHITE"})
         forbid = [c for c in b3_forbid if c not in ("WHITE", "OFF_WHITE")]
         return allow, forbid, sorted(set(b3_cit + ["[BK-05 | p.013]"]))
-    # ROOM_FUNCTION_FIRST
+    # ROOM_FUNCTION_FIRST (BK-01 room palette precedence, CONFLICT-013)
     func_allow = list(ROOM_FUNCTION_PALETTES.get(room_type, ()))
     use_list = sorted(set(func_allow) | set(b2_pal["use"]) | {"CREAM"})
     avoid_list = sorted(set(b2_pal["avoid"]) - set(func_allow))
-    return use_list, avoid_list, ["[BK-02 | p.009]", "[BK-02 | p.010]"]
+    cits = ["[BK-01 | p.088]", "[BK-01 | p.093]", "[BK-01 | p.100]", "[BK-02 | p.009]", "[BK-02 | p.010]"]
+    return use_list, avoid_list, cits
 
 
 def _audit_surface_colors(

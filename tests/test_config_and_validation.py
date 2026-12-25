@@ -64,5 +64,7 @@ def test_registry_sha256_integrity_and_tamper_detection(tmp_path: pathlib.Path) 
 
 def test_fixture_files_all_validate_against_schema() -> None:
     for path in sorted(FIXTURES.glob("*.json")):
+        if "mutations" in path.name:
+            continue
         payload = json.loads(path.read_text(encoding="utf-8"))
         validate_property_input(payload)

@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "HOUSE",
+    "facing_direction": "E",
+    "construction_status": "PLANNED",
+    "scale_class": "LARGE",
+    "floors_total": 2
+  },
+  "orientation": {
+    "compass_top_edge_deg": 0.0,
+    "north_angle_deg": 0.0,
+    "north_reference_type": "TRUE_NORTH",
+    "magnetic_declination_deg": 0.0,
+    "measurement_solar_sign": "KANYA",
+    "sankhu_attributes": {
+      "sankhu_type": "UTTAMA",
+      "sankhu_height": 24
+    }
+  },
+  "plot": {
+    "polygon_vertices": [[0, 0], [40, 0], [40, 27], [0, 27]],
+    "length": 40,
+    "width": 27,
+    "height": 13,
+    "thickness": 2,
+    "unit": "HASTA",
+    "shape": "RECTANGLE",
+    "slope_direction": "NE",
+    "level_profile": {
+      "elevated_side": "W",
+      "depressed_side": "E",
+      "ne_elev": 0.0,
+      "nw_elev": 0.5,
+      "se_elev": 1.0,
+      "sw_elev": 1.5,
+      "floor_level_uniform": true,
+      "has_split_levels": false,
+      "sw_rooms_raised": false,
+      "compound_floor_above_road_feet": 2.5,
+      "plinth_above_compound_feet": 2.5,
+      "floor_heights_bottom_to_top": [12.0, 10.0]
+    },
+    "soil_attributes": {
+      "soil_texture": "SOFT",
+      "soil_smell_and_taste": "SWEET",
+      "soil_hollow_underneath": false,
+      "soil_pit_refill_status": "OVERFLOWS",
+      "site_ploughed_and_levelled": true,
+      "debris_cleared": true
+    },
+    "setbacks": {
+      "setback_north": 6.0,
+      "setback_south": 4.0,
+      "setback_east": 7.0,
+      "setback_west": 5.0,
+      "setback_length_axis": 5.0,
+      "setback_breadth_axis": 4.0,
+      "touches_compound_wall": false
+    },
+    "roads": {
+      "is_corner_plot": true,
+      "corner_direction": "NE",
+      "expansion_direction": "E"
+    },
+    "extensions": ["NE"],
+    "cuts": [],
+    "compound_wall": {
+      "sides_enclosed_count": 4,
+      "peg_sequence": ["NE", "NW", "SE", "SW"],
+      "road_side": "E",
+      "gate_reference_corner": "N",
+      "gate_division_9": 4,
+      "gate_sub_zone": "E_OF_NE",
+      "height_n": 5.0,
+      "height_e": 5.0,
+      "height_s": 7.0,
+      "height_w": 7.0,
+      "thickness_n": 0.75,
+      "thickness_e": 0.75,
+      "thickness_s": 1.5,
+      "thickness_w": 1.5,
+      "cardinal_alignment_deg": 0.0
+    },
+    "building_envelope": {
+      "cardinal_alignment_deg": 0.0,
+      "terrace_zones": ["N", "E"],
+      "partial_upper_floor_zone": "SW",
+      "wall_material": "BRICK",
+      "wall_thickness": 1.7
+    },
+    "site_flags": {
+      "oriented_to_cardinal_directions": true,
+      "center_raised_tortoise": false,
+      "smaller_between_bigger_plots": false,
+      "digging_sequence": ["NE", "NW", "SE", "SW"],
+      "foundation_laying_sequence": ["SW", "SE", "NW", "NE"],
+      "pooja_corner": "NE",
+      "priest_facing_direction": "E",
+      "plot_deity_offerings_completed": true,
+      "already_purchased": false,
+      "already_occupied": false
+    }
+  },
+  "brahmasthana": {
+    "usage": "COURTYARD",
+    "open_to_sky": true,
+    "obstructions": [],
+    "mandala_attributes": {
+      "grid_size": 9,
+      "vastu_mode": "STHIRA",
+      "paisacha_zone_clear": true,
+      "has_dirty_items_or_leftovers": false,
+      "has_beams_or_pillars": false
+    }
+  },
+  "rooms": [
+    {
+      "id": "r_pooja",
+      "name": "Pooja Room",
+      "type": "POOJA",
+      "primary_direction_8": "NE",
+      "primary_zone_16": "NE",
+      "wall_colors": ["WHITE"],
+      "attributes": {
+        "deity_wall": "E",
+        "worshipper_facing": "E",
+        "roof_shape": "PYRAMID",
+        "cupboard_walls": ["S", "W"],
+        "has_deceased_photos": false,
+        "is_clean": true
+      }
+    },
+    {
+      "id": "r_kitchen",
+      "name": "Kitchen",
+      "type": "KITCHEN",
+      "primary_direction_8": "SE",
+      "primary_zone_16": "SE",
+      "wall_colors": ["ORANGE"],
+      "attributes": {
+        "platform_wall": "E",
+        "platform_touches_e_or_s_wall": false,
+        "stove_zone": "SE",
+        "cook_facing_direction": "E",
+        "sink_zone": "NE",
+        "drinking_water_zone": "NE",
+        "exhaust_fan_wall": "E",
+        "mirror_wall": "E",
+        "cleaning_materials_zone": "NW",
+        "heavy_grain_stock_zone": "SW",
+        "door_sub_zone": "N_OF_NE",
+        "loft_walls": ["S", "W"]
+      }
+    },
+    {
+      "id": "r_master",
+      "name": "Master Bedroom",
+      "type": "MASTER_BEDROOM",
+      "primary_direction_8": "SW",
+      "primary_zone_16": "SW",
+      "wall_colors": ["BLUE"]
+    },
+    {
+      "id": "r_toilet",
+      "name": "Toilet NW",
+      "type": "TOILET",
+      "primary_direction_8": "NW",
+      "primary_zone_16": "NW",
+      "wall_colors": ["CREAM"],
+      "attributes": {
+        "has_window": false,
+        "has_ventilator": true,
+        "seat_axis": "N_S",
+        "mirror_walls": ["N", "E"]
+      }
+    },
+    {
+      "id": "r_living",
+      "name": "Living Room",
+      "type": "LIVING_ROOM",
+      "primary_direction_8": "N",
+      "primary_zone_16": "N",
+      "wall_colors": ["WHITE"],
+      "attributes": {
+        "inner_wall_on_konasutra": false,
+        "center_has_heavy_loads": false
+      }
+    },
+    {
+      "id": "r_dining",
+      "name": "Dining",
+      "type": "DINING",
+      "primary_direction_8": "E",
+      "primary_zone_16": "E",
+      "wall_colors": ["CREAM"]
+    },
+    {
+      "id": "r_treasury",
+      "name": "Treasury",
+      "type": "TREASURY",
+      "primary_direction_8": "N",
+      "primary_zone_16": "N"
+    },
+    {
+      "id": "r_study",
+      "name": "Study Room",
+      "type": "STUDY_ROOM",
+      "primary_direction_8": "W",
+      "primary_zone_16": "W",
+      "wall_colors": ["GREEN"]
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_main",
+      "kind": "MAIN_DOOR",
+      "is_main_entrance": true,
+      "wall_side": "E",
+      "wall_division_9": 4,
+      "midpoint_xy": [40.0, 17.5],
+      "width": 3.5,
+      "height": 7.5,
+      "swing_direction": "CLOCKWISE",
+      "attributes": {
+        "is_centered_on_wall": false,
+        "mandala_square": "MAHENDRA",
+        "sub_zone": "E_OF_NE",
+        "has_threshold": true,
+        "shaka_frame_count": 3,
+        "has_steps": true,
+        "leaf_count": 2,
+        "right_leaf_width_angula": 22,
+        "left_leaf_width_angula": 20,
+        "has_side_viewing_window": true
+      }
+    },
+    {
+      "id": "op_exit_n",
+      "kind": "EXIT_DOOR",
+      "wall_side": "N",
+      "wall_division_9": 4,
+      "width": 3.0,
+      "height": 6.5,
+      "attributes": {
+        "has_threshold": true
+      }
+    },
+    {
+      "id": "op_win_e1",
+      "kind": "WINDOW",
+      "wall_side": "E",
+      "width": 5.0,
+      "height": 4.0
+    },
+    {
+      "id": "op_win_n1",
+      "kind": "WINDOW",
+      "wall_side": "N",
+      "width": 4.0,
+      "height": 4.0
+    },
+    {
+      "id": "op_win_s1",
+      "kind": "WINDOW",
+      "wall_side": "S",
+      "width": 2.0,
+      "height": 3.0
+    },
+    {
+      "id": "op_win_w1",
+      "kind": "WINDOW",
+      "wall_side": "W",
+      "width": 2.0,
+      "height": 3.0
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "fx_well_e",
+      "type": "WELL",
+      "direction_8": "E",
+      "zone_16": "E",
+      "attributes": {
+        "intersects_marma_line": false,
+        "is_first_excavation": true,
+        "water_found_in_n_or_ne": false,
+        "is_shared_between_plots": false
+      }
+    },
+    {
+      "id": "fx_septic",
+      "type": "SEPTIC_TANK",
+      "direction_8": "NW",
+      "zone_16": "NW",
+      "attributes": {
+        "touches_compound_wall": false,
+        "touches_foundation": false
+      }
+    },
+    {
+      "id": "fx_stair",
+      "type": "STAIRCASE",
+      "direction_8": "SW",
+      "zone_16": "SW",
+      "attributes": {
+        "rotation_direction": "CLOCKWISE",
+        "start_direction": "N",
+        "end_direction": "W",
+        "internal_opposite_entrance": false,
+        "external_crosses_main_door": false,
+        "under_space_occupied": false
+      }
+    },
+    {
+      "id": "fx_bed",
+      "type": "BED",
+      "room_id": "r_master",
+      "facing_direction": "S",
+      "attributes": {
+        "room_type": "MASTER_BEDROOM",
+        "zone_in_room": "SW",
+        "touches_wall": false
+      }
+    },
+    {
+      "id": "fx_safe",
+      "type": "SAFE",
+      "room_id": "r_master",
+      "facing_direction": "N",
+      "attributes": {
+        "zone_in_room": "SW"
+      }
+    },
+    {
+      "id": "fx_balcony",
+      "type": "BALCONY",
+      "direction_8": "N",
+      "zone_16": "N"
+    }
+  ],
+  "surroundings": {
+    "veedhi_shoola_directions": ["NE"],
+    "pathway_attributes": {
+      "veedhi_shoola_sub_zones": ["E_OF_NE"]
+    },
+    "adjacent_landmarks": ["PARK"],
+    "trees_and_landscaping": {
+      "heavy_trees_zones": ["S", "W"],
+      "herbal_plants_zone": "NE",
+      "has_thorny_plants_indoors": false,
+      "tree_in_front_of_main_door": false,
+      "tree_roots_reach_foundation": false
+    }
+  },
+  "occupants": {
+    "calendar_context": {
+      "lunar_month": "CHAITRA"
+    }
+  }
+}

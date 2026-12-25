@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Mapping, Sequence
 
+from .ayadi import build_ayadi_summary
 from .colors import build_room_color_recommendations
 from .config import resolve_config
-from .evaluators import EvaluationContext, evaluate_modern_rules
+from .evaluators import EvaluationContext, evaluate_all_rules
 from .geometry import build_geometry_result
 from .registry import load_registry
 from .remedies import build_remedy_plan
@@ -55,7 +56,6 @@ def _collect_active_conflicts(
 def _compute_summary_metrics(
     verdicts: Sequence[Mapping[str, Any]],
     config: Mapping[str, Any],
-    deferred_bk01: bool,
 ) -> Dict[str, Any]:
     sev_counts = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
     merit = 0
@@ -91,12 +91,6 @@ def _compute_summary_metrics(
         "weighted_score": weighted_score,
         "weighted_score_disclaimer": disclaimer,
     }
-    if deferred_bk01:
-        summary["deferred_to_stage_8"] = {
-            "book": "BK-01",
-            "rule_count": 201,
-            "reason": "Classical 8-direction and Ayadi rule evaluators are scheduled for Stage 8 (Milestone 2).",
-        }
     return summary
 
 
@@ -156,22 +150,24 @@ def run_audit(
     registry = load_registry()
     geometry = build_geometry_result(property_input, config)
     ctx = EvaluationContext(property_input=property_input, config=config, geometry=geometry, registry=registry)
-    verdicts = evaluate_modern_rules(ctx)
+    active_profs = ctx.active_profiles()
+    verdicts = evaluate_all_rules(ctx)
+    ayadi_summary = (
+        build_ayadi_summary(property_input, config)
+        if "BK-01:Classical_8Dir_NiranjanBabu" in active_profs
+        else None
+    )
     color_recs = build_room_color_recommendations(property_input, config, geometry)
     remedy_plan = build_remedy_plan(verdicts, registry.rules_by_id, config)
     active_conflicts = _collect_active_conflicts(verdicts, config)
-    deferred_bk01 = config["tradition_profile"] in (
-        "BK-01:Classical_8Dir_NiranjanBabu",
-        "MULTI_PROFILE_COMPARE",
-    )
-    summary = _compute_summary_metrics(verdicts, config, deferred_bk01)
+    summary = _compute_summary_metrics(verdicts, config)
 
     report: Dict[str, Any] = {
         "engine_version": ENGINE_VERSION,
         "rules_registry_sha256": registry.content_sha256,
         "active_config": config,
         "geometry_summary": _geometry_dict(geometry),
-        "ayadi_summary": None,
+        "ayadi_summary": ayadi_summary,
         "rule_verdicts": verdicts,
         "room_color_recommendations": color_recs,
         "remedy_plan": remedy_plan,

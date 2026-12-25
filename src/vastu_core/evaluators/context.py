@@ -20,6 +20,7 @@ class EvaluationContext:
         prof = str(self.config["tradition_profile"])
         if prof == "MULTI_PROFILE_COMPARE":
             return {
+                "BK-01:Classical_8Dir_NiranjanBabu",
                 "BK-02:Modern_16Zone_32Entrance",
                 "BK-03:Modern_16Zone_ElementalColor",
                 "BK-04:Geometric_Gridding_Methodology",
