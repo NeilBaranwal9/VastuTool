@@ -99,3 +99,5 @@
 | `Anti-Color / Anti-Element` | Color or element belonging to an enemy/destructive element pair relative to a zone's governing element; placing either inside that zone creates a Vastu defect. | `[BK-03 | p.001]`, `[BK-03 | p.003]` |
 | `Creation Cycle (Pancha Tattva)` | Directed generative cycle of the five elements: `Space → Water → Air → Fire → Earth → Space`. | `[BK-03 | p.003]` |
 | `81 Padvinyaas` | `9 × 9` grid (`81` cells, `32` outer entrances) prescribed by `BK-04` as an unequal-angle division methodology yielding quadrant zone spans `{24.8°, 22.7°, 23.1°, 19.4°}`. | `[BK-04 | p.001]`, `[BK-04 | p.003]` |
+| `17 Vastu Zones` | Apartment evaluation framework combining the `16` outer directional zones (`N` through `NNW`) with `Centre` as the 17th zone. | `[BK-05 | p.011]` |
+| `BalanceUnit` | Normalized ideal zonal strength benchmark equal to `1.00`, paired with `LowerUnit` and `UpperUnit` cut/extension lines. | `[BK-05 | p.012]` |

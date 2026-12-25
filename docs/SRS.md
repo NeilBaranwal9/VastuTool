@@ -1,8 +1,8 @@
-# Software Requirements Specification (SRS) — VastuTool v0.4
+# Software Requirements Specification (SRS) — VastuTool v0.5
 
 Standard: IEEE 830 / ISO/IEC/IEEE 29148  
-Version: `0.4 — Stage 4 (BK-01 + BK-02 + BK-03 + BK-04)`  
-Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`)
+Version: `0.5 — Stage 5 (BK-01 through BK-05)`  
+Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`) + *AppliedVastu Flat & Apartment Vastu Reference* (`BK-05`, `BK-05:Modern_Apartment_AppliedVastu`)
 
 ---
 
@@ -481,6 +481,11 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
 | --- | --- | --- | --- | --- | --- |
 | `engine_config.gridding_method` | `enum` | none | `["EQUAL_ANGLE_SHAKTI_CHAKRA","UNEQUAL_81_PADVINYAAS","CLASSICAL_9X9_LINEAR"]` | Yes | `RULE-BK04-0001`, `RULE-BK04-0002`, `RULE-BK04-0004`–`RULE-BK04-0006` |
 | `engine_config.north_anchor_mode` | `enum` | none | `["N4_N5_BOUNDARY_AT_0","N5_SOMA_BISECTED_AT_0"]` | Yes | `RULE-BK04-0003` |
+
+### 3.5 Stage 5 — BK-05 Input Extensions
+
+| Field Path | Type | Unit | Allowed Values / Range | Required | Used By Rules |
+| --- | --- | --- | --- | --- | --- |
 
 ---
 
@@ -1811,6 +1816,44 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
   - *Boundary/Edge (rectangular 1:2 plot):* Given `plot.length = 60`, `plot.width = 30`, `gridding_method = "UNEQUAL_81_PADVINYAAS"`, when evaluated, then skip the square-plot equality assumption and require Step-1/Step-2 rectangular gridding (`FR-BK04-002`).
 - **Linked Rules:** `[RULE-BK04-0007]`
 
+### 4.11 Stage 5 — BK-05 Functional Requirements (`FR-APT`)
+
+#### `FR-BK05-001` — Apartment Main-Entrance 32-Pada Screening (`FR-APT`)
+- **Priority:** `P0`
+- **Exact Inputs:** `property.building_type`, `entrance.pada_32`
+- **Exact Deterministic Logic / Math:** When `property.building_type` is `FLAT` or `APARTMENT` under `BK-05:Modern_Apartment_AppliedVastu`, evaluate the entrance pada against `BK-05` verdicts (`W6`/`Shosha` and `W7`/`Papyashma` -> `DEFECT`, `HIGH`, `RULE-BK05-0001`, aligning with `RULE-BK03-0012`).
+- **Acceptance Tests:**
+  - *Normal (apartment):* Given `property.building_type = "FLAT"`, `entrance.pada_32 = "W6"`, when evaluated, then emit `DEFECT` (`HIGH`).
+  - *Boundary/Edge (non-apartment):* Given `property.building_type = "HOUSE"`, when evaluated under `BK-05` apartment gate, then mark `FR-BK05-001` `NOT_APPLICABLE`.
+- **Linked Rules:** `[RULE-BK05-0001]`
+
+#### `FR-BK05-002` — Apartment 17-Zone Room/Balcony Matrix, 45-Devta Index & Normalized Strength (`FR-APT`)
+- **Priority:** `P0`
+- **Exact Inputs:** `property.building_type`, `devta.name`, `balcony.zones`, `rooms.items[].type`, `zone.code_16`, `brahmasthana.usage`, `zone.all_16_area_shares_pct`, `engine_config.tradition_profile`
+- **Exact Deterministic Logic / Math:** Under `BK-05:Modern_Apartment_AppliedVastu`, index the 45 Devtas starting at `Surya` (`RULE-BK05-0002`, attaching `CONFLICT-017` and `OQ-065`), evaluate flat balconies (`E/N/NNE` `IDEAL`, `ESE/SE/S` `DEFECT`, `RULE-BK05-0003`), evaluate the 17-zone activity matrix (`16` outer zones + `Centre`, `RULE-BK05-0004`, attaching `CONFLICT-001` and `CONFLICT-018`), and classify normalized zonal strengths relative to `BalanceUnit = 1.00` (`RULE-BK05-0005`, attaching `OQ-066`).
+- **Acceptance Tests:**
+  - *Normal (apartment balcony & room):* Given `property.building_type = "FLAT"`, `balcony.zones = ["NNE"]`, `rooms.items[0] = {type: "KITCHEN", zone_16: "NW"}`, when evaluated, then return balcony `IDEAL` and kitchen `IDEAL` with `CONFLICT-018`.
+  - *Boundary/Edge (defect case):* Given `property.building_type = "FLAT"`, `balcony.zones = ["SE"]`, `rooms.items[0] = {type: "BEDROOM", zone_16: "SSE"}`, when evaluated, then emit `DEFECT` (`HIGH`) for both with `CONFLICT-018`.
+- **Linked Rules:** `[RULE-BK05-0002]`, `[RULE-BK05-0003]`, `[RULE-BK05-0004]`, `[RULE-BK05-0005]`
+
+#### `FR-BK05-003` — Apartment Neutral White/Off-White Color Fallback (`FR-APT`)
+- **Priority:** `P1`
+- **Exact Inputs:** `zone.code_16`, `color.primary_family`, `engine_config.tradition_profile`
+- **Exact Deterministic Logic / Math:** Under `BK-05:Modern_Apartment_AppliedVastu`, when no specific zone color is mandated, return `LIGHT_WHITE` / `OFF_WHITE` as the default neutral recommendation (`RULE-BK05-0006`), attaching `CONFLICT-019` (diverges from `BK-03` forbidding `WHITE` in `ENE`–`SSW`) and `OQ-052` (no RGB/hex bounds).
+- **Acceptance Tests:**
+  - *Normal (apartment default):* Given `zone.code_16 = "E"` with no specific assigned color under `BK-05`, when evaluated, then return `LIGHT_WHITE` / `OFF_WHITE` with `CONFLICT-019`.
+  - *Boundary/Edge (profile isolation):* Given `tradition_profile = "BK-03:Modern_16Zone_ElementalColor"`, when evaluated on `"E"`, then return `CREAM` instead of `WHITE` (`RULE-BK03-0021`).
+- **Linked Rules:** `[RULE-BK05-0006]`
+
+#### `FR-BK05-004` — Apartment Auspicious Indoor Plant Whitelist Check (`FR-APT`)
+- **Priority:** `P2`
+- **Exact Inputs:** `property.building_type`, `remedy.object_name`
+- **Exact Deterministic Logic / Math:** When `property.building_type` is `FLAT` or `APARTMENT`, recognize `PEACE_LILY`, `MONEY_PLANT`, `LUCKY_BAMBOO`, `JASMINE`, and `NEEM` as auspicious indoor plants (`RULE-BK05-0007`), attaching `OQ-067` (per-zone mapping visual-only on `p.019`).
+- **Acceptance Tests:**
+  - *Normal (apartment):* Given `property.building_type = "APARTMENT"`, `remedy.object_name = "PEACE_LILY"`, when evaluated, then emit `REMEDY` (`LOW`, auspicious indoor plant) with `OQ-067`.
+  - *Boundary/Edge (unlisted plant):* Given `remedy.object_name = "CACTUS"`, when checked against the `BK-05` whitelist, then return `NOT_IN_WHITELIST`.
+- **Linked Rules:** `[RULE-BK05-0007]`
+
 ---
 
 ## 5. Non-Functional Requirements (NFR)
@@ -1896,6 +1939,18 @@ All gaps and internal contradictions below are grounded strictly in `BK-01` and 
    - On a `0°` North square plot, `BK-02` assigns a uniform `6.25%` ideal mean to all 16 zones (`RULE-BK02-0002`), whereas `BK-04` expects `12` equal non-corner zones and `4` elevated corner zones (`NE`, `SE`, `SW`, `NW`; `RULE-BK04-0007`). Audit reports emit the active mode output plus explicit conflict tags (`CONFLICT-014`–`CONFLICT-016`) when comparing traditions.
 4. **Unquantified `BK-04` Details (`OQ-061`–`OQ-064`):**
    - Missing closed-form rectangular ray-extension algebra (`OQ-061`), unrounded CAD derivation for `{24.8, 22.7, 23.1, 19.4}` vs Fig 8 `22.73°` (`OQ-062`), Fig 9 flow-line threshold equations (`OQ-063`), and exact corner-to-non-corner energy multiplier (`OQ-064`). Note that `BK-01`'s `6` active `BLOCKER`s (`OQ-003`, `OQ-013`, `OQ-021`, `OQ-025`, `OQ-031`, `OQ-047`) remain open after `BK-04`.
+
+### 6.5 Stage 5 — BK-05 Apartment & Multi-Story Flat Edge Cases
+
+1. **Flat-Only Polygon vs. Building-Tower Polygon:**
+   - `BK-05` overlays its `Vastu Chakra`, `32`-division entrance ring, `45`-Devta grid, and `17`-zone evaluation directly onto the single flat interior boundary (`[BK-05 | p.005]`–`[BK-05 | p.011]`). It does not specify when to switch to the whole-tower polygon (`OQ-069`).
+2. **Cantilevered / Recessed Balconies as Cuts vs. Extensions:**
+   - Balconies in `E`, `N`, and `NNE` rate `IDEAL`, whereas `ESE`, `SE`, and `S` rate `DEFECT` (`RULE-BK05-0003`); whether balconies are included inside the flat polygon boundary when computing `BalanceUnit = 1.00` area shares (`RULE-BK05-0005`) is unstated (`OQ-066`, `OQ-069`).
+3. **Shared Walls, Lifts, Corridors & Basement Parking:**
+   - `BK-05` omits deterministic rules for shared neighboring-flat walls, lift/elevator proximity, corridor T-junctions, floor-number effects, and basement parking beneath ground-floor flats (`NOT_SPECIFIED_IN_BK05`, `OQ-069`).
+4. **Cross-Book Conflicts & Sample-Report Quarantine (`CONFLICT-017`–`CONFLICT-019`, `OQ-065`–`OQ-068`):**
+   - `CONFLICT-017` (`45`-Devta indexing starting `Surya` vs `BK-02` `Roga`, duplicate `Indra` in `OQ-065`), `CONFLICT-018` (`SSE` bedroom `DEFECT` and `NW` kitchen `IDEAL` vs `BK-02`), and `CONFLICT-019` (`WHITE`/`OFF_WHITE` neutral fallback vs `BK-03` `CREAM`-only) remain isolated via `engine_config.tradition_profile`.
+   - All client horoscopes, numerology Lo Shu grids, satellite tilt measurements, visual-only therapy/gadget stickers (`OQ-067`), wider unstated Astro-Vastu orbs up to `173°` / `112.146°` (`OQ-068`), and marketing/consultation pages (`p.001`–`p.003`, `p.008`–`p.009`, `p.014`–`p.018`, `p.020`–`p.037`) were quarantined and excluded from deterministic rules.
 
 ---
 
@@ -1991,6 +2046,27 @@ Verified metrics computed by `python scripts/verify_stage4.py` across `BK-01` (`
 | Computational Geometry Engine — Square Plot (`FR-GRD`) | `HIGH` | Equal-angle (`22.5°`/`11.25°`) and unequal `81-Padvinyaas` (`24.8°`/`22.7°`/`23.1°`/`19.4°`, summing to `360.0°`) radial partitions execute in closed-form `O(1)` geometry; pending unrounded CAD formula note (`OQ-062`), Fig 9 threshold formula (`OQ-063`), and corner-zone multiplier (`OQ-064`). |
 | Computational Geometry Engine — Rectangular/Arbitrary Plot (`FR-GRD`) | `MEDIUM` | Centered inner square `MIN(L, W)` is exact; Step-2 radial corner-extension projection lacks a published closed-form vector equation in `BK-04` (`OQ-061`). |
 
+### 7.5 Stage 5 — Corpus-Complete Feasibility Audit (`BK-01` through `BK-05`)
+
+Verified metrics computed by `python scripts/verify_stage5.py` across all five corpus sources (`295 / 295` pages):
+
+| Metric | `BK-01` | `BK-02` | `BK-03` | `BK-04` | `BK-05` | Combined Corpus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pages extracted & reviewed | `160 / 160` | `83 / 83` | `10 / 10` | `5 / 5` | `37 / 37` (`native=26`, `native+image_ocr=11`) | `295 / 295` |
+| Atomic rules extracted | `201` | `27` | `22` | `7` | `7` (`0001`–`0007`) | `264` |
+| `FULLY_DETERMINISTIC` rules | `167` (`83.08%`) | `24` (`88.89%`) | `16` (`72.73%`) | `3` (`42.86%`) | `3` (`42.86%`) | `213` (`80.68%`) |
+| `NEEDS_QUANTIFICATION` rules | `34` (`16.92%`) | `3` (`11.11%`) | `6` (`27.27%`) | `4` (`57.14%`) | `4` (`57.14%`) | `51` (`19.32%`) |
+| Verbatim quote verification | `201 / 201` | `27 / 27` | `22 / 22` | `7 / 7` | `7 / 7` | `264 / 264` exact |
+| Functional Requirements (`FR-*`) | `125` | `13` | `4` | `3` | `4` (`FR-BK05-001`–`004`) | `149` |
+| Cross-book conflicts (`CONFLICTS_LOG.md`) | — | `7` (`001`–`007`) | `6` (`008`–`013`) | `3` (`014`–`016`) | `3` (`017`–`019`) | `19` |
+| Unique `inputs_required` fields | `374` | `28` new (`2` reused) | `4` new (`5` reused) | `2` new (`8` reused) | `0` new (`11` reused) | `408` |
+| Open Questions (`OPEN_QUESTIONS.md`) | `49` | `7` | `4` | `4` | `5` (`2` `MEDIUM`, `3` `LOW`) | `69` (`6` active, `3` resolved `BLOCKER`; `29` `MEDIUM`; `31` `LOW`) |
+
+| Stage 5 Readiness Area | Rating | Concrete Justification |
+| --- | --- | --- |
+| Apartment Flat Profile (`FR-APT`) | `MEDIUM` | `17`-zone room/balcony matrix (`RULE-BK05-0003`, `0004`), `W6`/`W7` entrance check (`0001`), neutral white/off-white fallback (`0006`), and 5-plant whitelist (`0007`) execute cleanly with `0` new schema fields; lift, shared-wall, corridor T-junction, floor-number, and flat-vs-tower centroid rules are absent (`OQ-069`). |
+| Stage 6 (`SRS v1.0` Freeze & Schema Canonicalization) | `READY_WITH_DECISIONS` | All `5` corpus books (`295` pages, `264` rules, `149` FRs, `19` conflicts, `17` PyYAML-verified fences) are extracted and verified. Freezing `SRS v1.0` requires binding human/architect decisions on the `6` remaining active `BLOCKER` OQs (`OQ-003`, `OQ-013`, `OQ-021`, `OQ-025`, `OQ-031`, `OQ-047`) plus canonicalizing synonym field prefixes in Section 3. |
+
 ---
 
 ## 8. Traceability Matrix
@@ -2041,3 +2117,15 @@ Verified metrics computed by `python scripts/verify_stage4.py` across `BK-01` (`
 | `ORIENTATION` | `FR-BK04-001` | `RULE-BK04-0003` | `CONFLICT-015` | `[BK-04 | p.002]` |
 | `ZONE_16` | `FR-BK04-001` | `RULE-BK04-0005` | `CONFLICT-014` | `[BK-04 | p.003]` |
 | `BAR_CHART` | `FR-BK04-002`, `FR-BK04-003` | `RULE-BK04-0002`, `RULE-BK04-0006`, `RULE-BK04-0007` | `CONFLICT-014`, `CONFLICT-016` | `[BK-04 | p.002]`, `[BK-04 | p.003]`, `[BK-04 | p.004]` |
+
+### 8.5 Stage 5 — BK-05 Traceability Matrix
+
+| Domain | FR IDs | Rule IDs | Conflicts | Source Pages |
+| --- | --- | --- | --- | --- |
+| `ENTRANCE_32` | `FR-BK05-001` | `RULE-BK05-0001` | `NONE` | `[BK-05 | p.007]` |
+| `APARTMENT_FLAT` | `FR-BK05-002` | `RULE-BK05-0002` | `CONFLICT-017` | `[BK-05 | p.010]` |
+| `BALCONY_CUT` | `FR-BK05-002` | `RULE-BK05-0003` | `NONE` | `[BK-05 | p.011]` |
+| `ROOM_PLACEMENT` | `FR-BK05-002` | `RULE-BK05-0004` | `CONFLICT-001`, `CONFLICT-018` | `[BK-05 | p.011]` |
+| `SCORING` | `FR-BK05-002` | `RULE-BK05-0005` | `NONE` | `[BK-05 | p.012]` |
+| `COLOR` | `FR-BK05-003` | `RULE-BK05-0006` | `CONFLICT-019` | `[BK-05 | p.013]` |
+| `REMEDY` | `FR-BK05-004` | `RULE-BK05-0007` | `NONE` | `[BK-05 | p.019]` |

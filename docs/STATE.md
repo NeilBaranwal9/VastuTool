@@ -82,3 +82,20 @@ Source PDF: `books/BK-04_gridding_methodology.pdf` (5 PDF pages -> 5 sequential 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S4-B01 | p.001-p.003 | DONE | 6 | 2 | 1 | 2 | 81-Padvinyaas vs Shakti Chakra (ANSWERS OQ-054 literal 22.5/11.25 text!), square-plot bar-chart distortion, N5 bisected at 0 deg, rectangular 2-step construction, unequal CAD degree table {24.8,22.7,23.1,19.4}; CONFLICT-014..015; OQ-061..063; RULE-BK04-0001..0006 |
 | S4-B02 | p.004-p.005 | DONE | 1 | 1 | 0 | 1 | 12 equal non-corner vs 4 elevated corner zones (2 fields each, CONFLICT-016, OQ-064); p.004 conclusions/refs/bios + p.005 blank/footer NO_RULES; RULE-BK04-0007 |
+
+## Stage 5 Batches — BK-05
+
+Source PDF: `books/BK-05_appliedvastu_flats.pdf` (37 PDF pages -> 37 sequential pages, `native=26`, `native+image_ocr=11`, `ocr=0`, `low_text=0`).
+
+| Batch | Page Range | Status | New Rules Count | New Conflicts | OQs Answered | New FR Count | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S5-B01 | p.001-p.004 | DONE | 0 | 0 | 0 | 0 | NO_RULES / SAMPLE_INSTANCE_ONLY (cover/contact, 6-step consultancy workflow, TOC, sample 15-deg satellite direction sheet quarantined) |
+| S5-B02 | p.005-p.008 | DONE | 1 | 0 | 0 | 1 | p.005-006 SAMPLE_INSTANCE_ONLY; p.007 Shosha/Papyashma inauspicious flat entrance (RULE-BK05-0001, aligns w/ BK-03 W6/W7); p.008 client Dasha-Disha chart quarantined |
+| S5-B03 | p.009-p.012 | DONE | 4 | 2 | 0 | 1 | p.009 wife Dasha-Disha quarantined; p.010 45-Devta list starting Surya (CONFLICT-017, OQ-065); p.011 17-zone room+balcony matrix (CONFLICT-001, CONFLICT-018); p.012 BalanceUnit=1.00 chart (OQ-066); RULE-BK05-0002..0005 |
+| S5-B04 | p.013-p.016 | DONE | 1 | 1 | 0 | 1 | p.013 universal white/off-white neutral fallback (RULE-BK05-0006, CONFLICT-019 vs BK-03 Cream-only); p.014-016 visual-only overlays/therapy stickers quarantined (SAMPLE_INSTANCE_ONLY) |
+| S5-B05 | p.017-p.020 | DONE | 1 | 0 | 0 | 1 | p.017/018/020 visual-only plan overlays quarantined; p.019 5 auspicious indoor plants (RULE-BK05-0007, OQ-067) |
+| S5-B06 | p.021-p.024 | DONE | 0 | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (owner horoscope, planetary longitudes, hit tables quarantined; noted 185.757 deg hit > 5 deg orb vs BK-02) |
+| S5-B07 | p.025-p.028 | DONE | 0 | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (owner numerology + wife horoscope/longitudes/hit table quarantined; 125.403 deg hit > 5 deg orb noted) |
+| S5-B08 | p.029-p.032 | DONE | 0 | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (wife hit table, wife numerology, child horoscope/longitudes quarantined; logged OQ-068 for observed >5 deg hits up to 173 deg) |
+| S5-B09 | p.033-p.036 | DONE | 0 | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY / NO_RULES (p.033-035 child hit tables & numerology quarantined, 112.146 deg hit added to OQ-068; p.036 services/founders marketing page quarantined) |
+| S5-B10 | p.037-p.037 | DONE | 0 | 0 | 0 | 0 | NO_RULES (personal consultation marketing page quarantined) |
