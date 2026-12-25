@@ -95,3 +95,6 @@
 | `45 Devtas` | Concentric plot energy-field model consisting of `32` outer-ring Devtas (`Roga` through `Papayakshma`), `12` inner-ring Devtas (`Prithvidhara` through `Rajayakshma`), and `Brahma` at the Centre. | `[BK-02 | p.007]`, `[BK-02 | p.008]` |
 
 | `Astro-Vastu` | Twelve-house Placidus sidereal (Lahiri) mapping linking zodiac signs on house cusps to 12 Vastu zones, evaluated via directed forward planetary hit angles (`±5°` orb). | `[BK-02 | p.011]`, `[BK-02 | p.014]`, `[BK-02 | p.015]` |
+
+| `Anti-Color / Anti-Element` | Color or element belonging to an enemy/destructive element pair relative to a zone's governing element; placing either inside that zone creates a Vastu defect. | `[BK-03 | p.001]`, `[BK-03 | p.003]` |
+| `Creation Cycle (Pancha Tattva)` | Directed generative cycle of the five elements: `Space → Water → Air → Fire → Earth → Space`. | `[BK-03 | p.003]` |

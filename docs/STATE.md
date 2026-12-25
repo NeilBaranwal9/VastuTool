@@ -61,3 +61,15 @@ Source PDF: `books/BK-02_16zone_vastu_reference.pdf` (83 portrait A4 PDF pages -
 | S2-B15 | p.071-p.075 | DONE | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (Sample Child object identification & zone checklists; repeats RULE-BK02-0021..0023) |
 | S2-B16 | p.076-p.080 | DONE | 3 | 1 | 1 | Universal dasha planet->direction map + 90°/180° shift rule, owned-property H1..H12 room/floor map (CONFLICT-007), optional symbols for Ve/Sa/Me/Ju (OQ-053); client periods quarantined; RULE-BK02-0024..0026 |
 | S2-B17 | p.081-p.083 | DONE | 1 | 0 | 1 | p.081 SAMPLE_INSTANCE_ONLY (Child H1-H12 rooms); p.082-083 universal reversible Devta marker guide (1.4-1.6 m, no nails/screws); logged missing 32-pada verdicts (OQ-055), 5-element cycle (OQ-056), arc derivations (OQ-054); RULE-BK02-0027 |
+
+
+## Stage 3 Batches — BK-03
+
+Source PDF: `books/BK-03_elemental_color_balancing.pdf` (10 portrait A4 pages -> 10 sequential pages, `native=3`, `native+image_ocr=7`, `ocr=0`, `low_text=0`).
+
+| Batch | Page Range | Status | New Rules Count | New Conflicts | OQs Answered | New FR Count | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S3-B01 | p.001-p.003 | DONE | 8 | 1 | 1 | Core anti-color rule, 5-element colors/shapes, creation cycle + anti-element pairs (ANSWERS OQ-056! OQ-057 for Earth-Air wording), zones N..SSE (CONFLICT-008 ESE washer vs BK-01 SE); RULE-BK03-0001..0008 |
+| S3-B02 | p.004-p.006 | DONE | 5 | 2 | 1 | Zones S..NNW (OQ-058 SSE typo, CONFLICT-009 NNW awards vs BK-02 S), 11.25° 32-pada rule (PARTIALLY ANSWERS OQ-054!), entrance verdicts E1-E8/S1-S8/W1-W8/N1-N6 (CONFLICT-010 vs BK-01 9-part walls, OQ-059); RULE-BK03-0009..0013 |
+| S3-B03 | p.007-p.009 | DONE | 9 | 3 | 2 | N7/N8 (COMPLETELY ANSWERS OQ-055!), element color precedence, full Blue/Green/Red/Yellow/White/Cream/Black matrices incl. E/W (ANSWERS OQ-050 colors! OQ-052 still open, OQ-060 SW Yellow), CONFLICT-011..013, p.009 case-study quarantined; RULE-BK03-0014..0022 |
+| S3-B04 | p.010-p.010 | DONE | 0 | 0 | 0 | 0 | NO_RULES (bibliographic References 1-5 on journal p.126) |

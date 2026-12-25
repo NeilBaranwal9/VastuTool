@@ -1,8 +1,8 @@
-# Software Requirements Specification (SRS) — VastuTool v0.2
+# Software Requirements Specification (SRS) — VastuTool v0.3
 
 Standard: IEEE 830 / ISO/IEC/IEEE 29148  
-Version: `0.2 — Stage 2 (BK-01 + BK-02)`  
-Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`)
+Version: `0.3 — Stage 3 (BK-01 + BK-02 + BK-03)`  
+Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`)
 
 ---
 
@@ -463,6 +463,17 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
 | `astro.house_number` | `integer` | house index | `1..12` | No | `RULE-BK02-0025` |
 | `remedy.mount_height_m` | `number` | `METERS` | `> 0` | No | `RULE-BK02-0027` |
 | `remedy.mounting_method` | `enum` | none | `["REMOVABLE_STRIP","MUSEUM_PUTTY","SHELF","NAIL_OR_SCREW"]` | No | `RULE-BK02-0027` |
+
+### 3.3 Stage 3 — BK-03 Additional Canonical Input Fields
+
+*(Stage 1 and Stage 2 fields above are reused verbatim wherever concepts match; only genuinely new `BK-03` fields are added below.)*
+
+| Field Path | Type | Unit | Allowed Values / Range | Required | Used By Rules |
+| --- | --- | --- | --- | --- | --- |
+| `element.secondary_element` | `enum` | none | `["WATER","AIR","FIRE","EARTH","SPACE"]` | No | `RULE-BK03-0001`, `RULE-BK03-0006`, `RULE-BK03-0007` |
+| `element.shape` | `enum` | none | `["TRIANGLE","SQUARE","WAVES","CIRCULAR","RECTANGULAR"]` | Derived | `RULE-BK03-0002`–`RULE-BK03-0005` |
+| `color.primary_family` | `enum` | none | `["RED","YELLOW","BLUE","WHITE","GREEN","CREAM","BLACK","OTHER"]` | No | `RULE-BK03-0001`–`RULE-BK03-0005`, `RULE-BK03-0015`–`RULE-BK03-0022` |
+| `entrance.pada_32` | `enum` | none | `["N1".."N8","E1".."E8","S1".."S8","W1".."W8"]` | No | `RULE-BK03-0010`–`RULE-BK03-0014` |
 
 ---
 
@@ -1726,6 +1737,44 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
   - *Boundary/Edge:* Given `allow_zero_demolition_remedies = true`, `mount_height_m = 1.5`, `mounting_method = "NAIL_OR_SCREW"`, when evaluated, then emit `DEFECT`.
 - **Linked Rules:** `[RULE-BK02-0027]`
 
+### 4.9 Stage 3 — BK-03 Functional Requirements (`FR-ELM2`, `FR-CLR2`)
+
+#### `FR-BK03-001` — Five-Element Properties, Creation Cycle & Anti-Element Engine (`FR-ELM2`)
+- **Priority:** `P0`
+- **Exact Inputs:** `zone.element_5`, `element.secondary_element`, `element.shape`, `color.primary_family`, `remedy.object_name`
+- **Exact Deterministic Logic / Math:** Map canonical element colors and shapes (`FIRE->{RED,TRIANGLE}`, `EARTH->{YELLOW,SQUARE}`, `WATER->{BLUE,WAVES}`, `SPACE->{WHITE,CIRCULAR}`, `AIR->{GREEN,RECTANGULAR}`, `RULE-BK03-0002`–`RULE-BK03-0005`). Compute 5-element creation cycle `SPACE->WATER->AIR->FIRE->EARTH->SPACE` (`RULE-BK03-0006`, resolving `OQ-056`) and flag `DEFECT` (`HIGH`) for destructive/anti-element pairings `{(WATER,FIRE), (WATER,EARTH), (AIR,SPACE), (FIRE,SPACE)}` (`RULE-BK03-0007`, attaching `OQ-057` for `Earth-Air` phrasing).
+- **Acceptance Tests:**
+  - *Normal:* Given `zone.element_5 = "WATER"`, `element.secondary_element = "SPACE"`, when evaluated, then identify `SPACE` as parent creating `WATER` (friendly).
+  - *Boundary/Edge:* Given `zone.element_5 = "FIRE"`, `element.secondary_element = "WATER"`, when evaluated, then emit `DEFECT` (`HIGH`, anti-element pair).
+- **Linked Rules:** `[RULE-BK03-0002]`, `[RULE-BK03-0003]`, `[RULE-BK03-0004]`, `[RULE-BK03-0005]`, `[RULE-BK03-0006]`, `[RULE-BK03-0007]`
+
+#### `FR-BK03-002` — Zone Anti-Color Defect Detector & N–SSE Placement Check (`FR-CLR2`)
+- **Priority:** `P0`
+- **Exact Inputs:** `zone.code_16`, `zone.element_5`, `element.secondary_element`, `color.primary_family`, `rooms.items[].type`, `remedy.object_name`
+- **Exact Deterministic Logic / Math:** Derive zone element and anti-color set via `RULE-BK03-0006`–`RULE-BK03-0007`; emit `DEFECT` (`HIGH`) whenever `color.primary_family` or `element.secondary_element` conflicts with `zone.element_5` (`RULE-BK03-0001`). Check `N` through `SSE` placements (attaching `CONFLICT-008` on `ESE` washing machine/grinder vs `BK-01` `SE`, `RULE-BK03-0008`).
+- **Acceptance Tests:**
+  - *Normal:* Given `zone.code_16 = "SE"`, `zone.element_5 = "FIRE"`, `color.primary_family = "RED"`, when evaluated, then emit `IDEAL`.
+  - *Boundary/Edge:* Given `zone.code_16 = "ESE"`, `rooms.items[].type = "WASHING_MACHINE"`, when evaluated under `BK-03`, then emit `IDEAL` and attach `CONFLICT-008`.
+- **Linked Rules:** `[RULE-BK03-0001]`, `[RULE-BK03-0008]`
+
+#### `FR-BK03-003` — S–NNW Zone Attribute Check & 32-Entrance Pada Evaluator (`FR-E32`)
+- **Priority:** `P0`
+- **Exact Inputs:** `zone.code_16`, `zone.element_5`, `rooms.items[].type`, `remedy.object_name`, `entrance.pada_32`, `engine_config.zone_model`
+- **Exact Deterministic Logic / Math:** Evaluate `S` through `NNW` zone attributes/objects (`RULE-BK03-0009`, flagging `CONFLICT-001` on `SSW` toilet and `CONFLICT-009` on `NNW` awards). Divide `360°` into `32` padas of `11.25°` (`RULE-BK03-0010`, prioritizing entrance checks over interiors) and evaluate `E1`–`E8` (`RULE-BK03-0011`), `S1`–`S8` & `W1`–`W8` (`RULE-BK03-0012`), `N1`–`N6` (`RULE-BK03-0013`), and `N7`–`N8` (`RULE-BK03-0014`), attaching `CONFLICT-010` against `BK-01` 9-part linear wall entrances.
+- **Acceptance Tests:**
+  - *Normal:* Given `entrance.pada_32 = "N4"` and `engine_config.zone_model = "MODERN_16ZONE_32ENTRANCE"`, when evaluated, then emit `IDEAL` with `CONFLICT-010`.
+  - *Boundary/Edge:* Given `entrance.pada_32 = "S6"`, when evaluated, then emit `DEFECT` (`HIGH`).
+- **Linked Rules:** `[RULE-BK03-0009]`, `[RULE-BK03-0010]`, `[RULE-BK03-0011]`, `[RULE-BK03-0012]`, `[RULE-BK03-0013]`, `[RULE-BK03-0014]`
+
+#### `FR-BK03-004` — Deterministic 16-Zone Color Suitability & Element Precedence Engine (`FR-CLR2`)
+- **Priority:** `P0`
+- **Exact Inputs:** `zone.code_16`, `zone.element_5`, `rooms.items[].type`, `color.primary_family`
+- **Exact Deterministic Logic / Math:** Enforce `BK-03` element color precedence over room-function color preference (`RULE-BK03-0015`). Evaluate `color.primary_family` against the exact `BK-03` 16-zone suitability matrices (`BLUE`, `GREEN`, `RED`, `YELLOW` [attaching `OQ-060` on `SW`], `WHITE`, `RULE-BK03-0016`–`RULE-BK03-0020`), treat `CREAM` as `IDEAL` across all 16 zones (`RULE-BK03-0021`), and map `BLACK` to `WATER` triggering `DEFECT` (`HIGH`) in `FIRE` zones (`RULE-BK03-0022`). Attach `CONFLICT-011`, `CONFLICT-012`, and `CONFLICT-013` when diverging from `BK-01` or `BK-02`.
+- **Acceptance Tests:**
+  - *Normal:* Given `zone.code_16 = "NNW"`, `color.primary_family = "CREAM"`, when evaluated, then emit `IDEAL` across all 16 zones.
+  - *Boundary/Edge:* Given `zone.code_16 = "S"`, `zone.element_5 = "FIRE"`, `color.primary_family = "BLACK"`, when evaluated, then emit `DEFECT` (`HIGH`, `WATER` vs `FIRE`).
+- **Linked Rules:** `[RULE-BK03-0015]`, `[RULE-BK03-0016]`, `[RULE-BK03-0017]`, `[RULE-BK03-0018]`, `[RULE-BK03-0019]`, `[RULE-BK03-0020]`, `[RULE-BK03-0021]`, `[RULE-BK03-0022]`
+
 ---
 
 ## 5. Non-Functional Requirements (NFR)
@@ -1784,6 +1833,23 @@ All gaps and internal contradictions below are grounded strictly in `BK-01` and 
    - `OQ-056` (`BLOCKER`): `BK-02` invokes the element-feeding cycle (`"element that feeds it"`) without publishing the explicit 5-element creation/destruction matrix or canonical element shapes/colors.
    - Additional `BK-02` gaps: missing `E`/`W` color-and-metal remedy rows (`OQ-050`), missing RGB/hex codes (`OQ-052`), and missing dasha-period symbols for 5 planets (`Sun`, `Moon`, `Mars`, `Rahu`, `Ketu`, `OQ-053`).
 
+### 6.3 Stage 3 — BK-03 Edge Cases & Known Gaps
+
+1. **Element Color vs. Room-Function Conflicts (`CONFLICT-013`):**
+   - `BK-03` mandates that zone governing-element colors strictly override functional room aesthetics (`RULE-BK03-0015`). Under `BK-03:Modern_16Zone_ElementalColor`, `BLUE` bedrooms inside `SE`–`SW` and `WHITE` living rooms inside `ENE`–`SSW` trigger `DEFECT` (`HIGH`), diverging from `BK-01` room-global palettes (`RULE-BK01-0130`, `RULE-BK01-0140`). Dual-profile isolation uses `engine_config.tradition_profile`.
+2. **Multi-Zone Room Color Resolution:**
+   - When a single room spans multiple 16-zone sectors (as illustrated in the `p.009` case study, e.g., Living Room across `WNW`–`NE`), compute the intersection of allowed color sets across occupied zones. Whenever the intersection conflicts with the desired color (or is empty), recommend `CREAM` as the universal `IDEAL` fallback across all 16 zones (`RULE-BK03-0021`).
+3. **Missing Shade & Color-Space Specifications (`OQ-052`):**
+   - `[BK-03 | p.008]` `[IMAGE_OCR #3]` adds 20 named white shades (`white`, `pearl`, `alabaster`, `snow`, `ivory`, `cream`, `egg shell`, `cotton`, `chiffon`, `salt`, `lace`, `coconut`, `linen`, `bone`, `daisy`, `powder`, `frost`, `porcelain`, `parchment`, `rice`) with zero RGB, hex, or HSV ranges. Implementation cannot classify arbitrary RGB inputs into `color.primary_family` without an approved lookup table (`OQ-052`).
+4. **Source Omissions, Phrasing Ambiguities & Typos (`OQ-054`, `OQ-057`–`OQ-060`):**
+   - `OQ-060`: `SW` is omitted from both favourable and unfavourable `YELLOW` lists (`RULE-BK03-0019`, `[BK-03 | p.008]`); treat `YELLOW` in `SW` as `CONDITIONAL` rather than inferring from `EARTH` color.
+   - `OQ-057`: `"Air is an anti-element for space and vice versa so is earth."` (`[BK-03 | p.003]`) leaves the `Earth`–`Air` / `Earth`–`Space` pairing ambiguous.
+   - `OQ-058`: Item `10.` on `p.004` prints `SSE` for `South-South-West`; canonical code is mapped to `SSW`.
+   - `OQ-059`: East entrance prose (`p.005`) says `"next five directions"` before listing four padas (`E5`–`E8`).
+   - `OQ-054`: `BK-03` explicitly confirms `11.25°` per pada (`32 * 11.25° = 360°`, `RULE-BK03-0010`); literal `22.5°` text for 16 zones remains `2 * 11.25°` derived.
+5. **Cross-Book Conflicts (`CONFLICT-008`–`CONFLICT-013`):**
+   - All six new conflicts (`CONFLICT-008` `ESE` appliances vs `BK-01` `SE`, `CONFLICT-009` `NNW` awards vs `BK-02` `S`, `CONFLICT-010` 32-pada `11.25°` vs 9-part linear walls, `CONFLICT-011` `RED`/`WHITE` across `ENE`–`SW` vs `BK-02`, `CONFLICT-012` `GREEN` `SE` / `YELLOW` `NW` vs `BK-02`, `CONFLICT-013` element precedence vs `BK-01` room colors) remain tracked dual-profile via `engine_config.tradition_profile` and `engine_config.zone_model` without silent overrides.
+
 ---
 
 ## 7. Stage 1 Scope & Feasibility Assessment
@@ -1834,6 +1900,28 @@ Verified metrics computed by `python scripts/verify_stage2.py` across `BK-01` (`
 | 5-Element Cycle & Balance Remedies (`FR-ELM`, `FR-REM2`) | `MEDIUM` | Element assignments (`16` zones), metal strips (`14` zones), and reversible Devta markers (`1.4–1.6 m`, no nails) are deterministic; blocked on missing element creation/destruction cycle (`OQ-056`), missing `E`/`W` palettes (`OQ-050`), and RGB/hex bounds (`OQ-052`). |
 | Astro-Vastu Cusp & Hit Engine (`FR-Z16`, `FR-REM2`) | `HIGH` | Placidus sidereal Lahiri, sign→zone lookup, `4°` dual-sign orb, `±5°` directed forward hits, combustion orbs, and 12-house room mapping are 100% deterministic (requires local ephemeris integration during implementation). |
 
+### 7.3 Stage 3 — Combined Scope & Feasibility Audit (`BK-01 + BK-02 + BK-03`)
+
+Verified metrics computed by `python scripts/verify_stage3.py` across `BK-01` (`160` split OCR pages), `BK-02` (`83` native-text pages), and `BK-03` (`10` journal pages: `native=3`, `native+image_ocr=7`, `ocr=0`):
+
+| Metric | Stage 1 (`BK-01`) | Stage 2 (`BK-02`) | Stage 3 (`BK-03`) | Combined Total |
+| --- | --- | --- | --- | --- |
+| Pages extracted & reviewed | `160 / 160` (OCR) | `83 / 83` (native) | `10 / 10` (`native=3`, `native+image_ocr=7`) | `253 / 253` |
+| Atomic rules extracted | `201` (`0001`–`0201`) | `27` (`0001`–`0027`) | `22` (`0001`–`0022`) | `250` |
+| `FULLY_DETERMINISTIC` rules | `167` (`83.08%`) | `24` (`88.89%`) | `16` (`72.73%`) | `207` (`82.80%`) |
+| `NEEDS_QUANTIFICATION` rules | `34` (`16.92%`) | `3` (`11.11%`) | `6` (`27.27%`) | `43` (`17.20%`) |
+| Verbatim quote verification | `201 / 201` exact | `27 / 27` exact | `22 / 22` exact | `250 / 250` exact |
+| Functional Requirements (`FR-*`) | `125` (`FR-BK01-001`–`125`) | `13` (`FR-BK02-001`–`013`) | `4` (`FR-BK03-001`–`004`) | `142` |
+| Cross-book conflicts (`CONFLICTS_LOG.md`) | — | `7` (`CONFLICT-001`–`007`) | `6` (`CONFLICT-008`–`013`) | `13` |
+| Unique `inputs_required` fields | `374` | `28` new (`2` reused) | `4` new (`5` reused) | `406` (`406` Sec 3 rows) |
+| Open Questions (`OPEN_QUESTIONS.md`) | `49` (`6` active, `1` resolved `BLOCKER`) | `7` (`2` `BLOCKER` -> both resolved by `BK-03`) | `4` (`0` `BLOCKER`, `4` `LOW`) | `60` (`6` active, `3` resolved `BLOCKER`; `26` `MEDIUM`; `25` `LOW`) |
+
+| Stage 3 Module | Feasibility Rating | Concrete Justification |
+| --- | --- | --- |
+| Five-Element Cycle & Anti-Element Engine (`FR-ELM2`) | `HIGH` | `OQ-056` resolved in `BK-03` profile: full creation cycle (`SPACE -> WATER -> AIR -> FIRE -> EARTH -> SPACE`), element colors/shapes, and anti-element pairings are specified; only the `"so is earth"` wording (`OQ-057`) needs clarification. |
+| 32-Entrance Pada Verdicts (`FR-E32`) | `HIGH` | Upgraded from `LOW` (Stage 2) to `HIGH`: `OQ-055` resolved in `BK-03` profile with all 32 verdicts (`E1`–`E8`, `S1`–`S8`, `W1`–`W8`, `N1`–`N8`) and explicit `11.25°` pada width (`OQ-054` partially resolved); dual-profile conflict against `BK-01` 9-part linear walls is isolated via `CONFLICT-010`. |
+| Elemental Color Engine (`FR-CLR2`) | `MEDIUM` | Explicit zone suitability matrices cover `BLUE`, `GREEN`, `RED`, `YELLOW`, `WHITE`, universal `CREAM`, and `BLACK`=`WATER` (`OQ-050` resolved for `E`/`W` colors); held at `MEDIUM` pending RGB/hex/HSV definitions (`OQ-052`), `SW` omission in `YELLOW` (`OQ-060`), and `BK-01`/`BK-02` conflict isolation (`CONFLICT-011`–`013`). |
+
 ---
 
 ## 8. Traceability Matrix
@@ -1866,3 +1954,12 @@ Verified metrics computed by `python scripts/verify_stage2.py` across `BK-01` (`
 | `ROOM_PLACEMENT` | `FR-BK02-001`, `FR-BK02-005`, `FR-BK02-012` | `RULE-BK02-0005`, `RULE-BK02-0025` | `CONFLICT-001`, `CONFLICT-002`, `CONFLICT-003`, `CONFLICT-004`, `CONFLICT-005`, `CONFLICT-007` | `[BK-02 | p.004]`, `[BK-02 | p.077]` |
 | `COLOR` | `FR-BK02-008` | `RULE-BK02-0011` | `CONFLICT-006` | `[BK-02 | p.009]` |
 | `REMEDY` | `FR-BK02-008`, `FR-BK02-012`, `FR-BK02-013` | `RULE-BK02-0012`, `RULE-BK02-0024`, `RULE-BK02-0026`, `RULE-BK02-0027` | `CONFLICT-006` | `[BK-02 | p.010]`, `[BK-02 | p.076]`, `[BK-02 | p.082]` |
+
+### 8.3 Stage 3 — BK-03 Traceability Matrix
+
+| Domain | FR IDs | Rule IDs | Conflicts | Source Pages |
+| --- | --- | --- | --- | --- |
+| `ELEMENT_CYCLE` | `FR-BK03-001` | `RULE-BK03-0002`, `RULE-BK03-0003`, `RULE-BK03-0004`, `RULE-BK03-0005`, `RULE-BK03-0006`, `RULE-BK03-0007` | `NONE` | `[BK-03 | p.002]`, `[BK-03 | p.003]` |
+| `ZONE_16` | `FR-BK03-002`, `FR-BK03-003` | `RULE-BK03-0008`, `RULE-BK03-0009` | `CONFLICT-001`, `CONFLICT-008`, `CONFLICT-009` | `[BK-03 | p.003]`, `[BK-03 | p.004]` |
+| `ENTRANCE_32` | `FR-BK03-003` | `RULE-BK03-0010`, `RULE-BK03-0011`, `RULE-BK03-0012`, `RULE-BK03-0013`, `RULE-BK03-0014` | `CONFLICT-010` | `[BK-03 | p.004]`, `[BK-03 | p.005]`, `[BK-03 | p.006]`, `[BK-03 | p.007]` |
+| `COLOR` | `FR-BK03-002`, `FR-BK03-004` | `RULE-BK03-0001`, `RULE-BK03-0015`, `RULE-BK03-0016`, `RULE-BK03-0017`, `RULE-BK03-0018`, `RULE-BK03-0019`, `RULE-BK03-0020`, `RULE-BK03-0021`, `RULE-BK03-0022` | `CONFLICT-011`, `CONFLICT-012`, `CONFLICT-013` | `[BK-03 | p.001]`, `[BK-03 | p.007]`, `[BK-03 | p.008]`, `[BK-03 | p.009]` |
