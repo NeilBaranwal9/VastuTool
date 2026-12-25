@@ -101,3 +101,17 @@
 | `81 Padvinyaas` | `9 × 9` grid (`81` cells, `32` outer entrances) prescribed by `BK-04` as an unequal-angle division methodology yielding quadrant zone spans `{24.8°, 22.7°, 23.1°, 19.4°}`. | `[BK-04 | p.001]`, `[BK-04 | p.003]` |
 | `17 Vastu Zones` | Apartment evaluation framework combining the `16` outer directional zones (`N` through `NNW`) with `Centre` as the 17th zone. | `[BK-05 | p.011]` |
 | `BalanceUnit` | Normalized ideal zonal strength benchmark equal to `1.00`, paired with `LowerUnit` and `UpperUnit` cut/extension lines. | `[BK-05 | p.012]` |
+| `Pind` | Floor area (`length * breadth` in `hasth`) used as base operand in all nine `BK-06` Ayadi equations. | `[BK-06 | p.301]` |
+| `Navapadartha` | Nine `BK-06` Ayadi outputs derived from `Pind`: `Aay`, `Vaar`, `Ansh`, `Dravya`, `Rinh`, `Nakshatra`, `Tithi`, `Yog`, `Aayu`. | `[BK-06 | p.300]`, `[BK-06 | p.301]` |
+| `Alind` | Verandah, porch, canopy, or balcony used to classify the 16 `Ekshaal` house layouts. | `[BK-06 | p.348]`, `[BK-06 | p.1326]` |
+| `Shailya` / `Shailyodwar` | Subterranean defect (bones, coal, ash, hair, iron, wood) beneath a plot and the purification/remediation procedure clearing it. | `[BK-06 | p.1186]`, `[BK-06 | p.1216]` |
+| `Griha Vedh` | Sixteen structural house flaws (`Andhak`, `Rudhir`, `Kubj`, `Kaan`, `Badhir`, etc.) plus external `Brahm Vedh` alignment defects. | `[BK-06 | p.1246]`, `[BK-06 | p.1258]` |
+| `Vansh` / `Shira` | Major directional vein/rib lines on the 81-pada grid whose intersections define sensitive `Marma` points. | `[BK-06 | p.583]`, `[BK-06 | p.591]` |
+| `Sanghat Vedh` | Defect where two houses share a common boundary wall and one house is half the height of the other. | `[BK-06 | p.1267]` |
+| `Uchavedh` | Defect where Northeast terrain is elevated higher than prescribed slope norms. | `[BK-06 | p.1266]` |
+| `Chayavedh` | Shadow defect where a nearby house, tree, or temple casts shadow during the 2nd or 3rd `pahar` (3–9 hours after sunrise). | `[BK-06 | p.1261]` |
+| `Vriksha Vedh` | Directional tree-placement defect (e.g., Peepal in East, milky trees in NE/S, thorny trees in SW). | `[BK-06 | p.1304]`, `[BK-06 | p.1306]` |
+| `Utsang` / `Purnabaahu` | Auspicious plot-to-house entry alignments (same direction, or clockwise right of plot entry). | `[BK-06 | p.870]` |
+| `Nabhi` | Vertical navel of a building located three parts from the top and two parts from the bottom (5-part division). | `[BK-06 | p.367]` |
+| `Digmud` | Wayward plot whose cardinal facing direction cannot be ascertained. | `[BK-06 | p.238]` |
+| `Nivartan` | Classical square land measure equal to `20 hasth` per side (`BK-06`). | `[BK-06 | p.538]` |

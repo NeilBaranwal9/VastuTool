@@ -99,3 +99,278 @@ Source PDF: `books/BK-05_appliedvastu_flats.pdf` (37 PDF pages -> 37 sequential 
 | S5-B08 | p.029-p.032 | DONE | 0 | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY (wife hit table, wife numerology, child horoscope/longitudes quarantined; logged OQ-068 for observed >5 deg hits up to 173 deg) |
 | S5-B09 | p.033-p.036 | DONE | 0 | 0 | 0 | 0 | SAMPLE_INSTANCE_ONLY / NO_RULES (p.033-035 child hit tables & numerology quarantined, 112.146 deg hit added to OQ-068; p.036 services/founders marketing page quarantined) |
 | S5-B10 | p.037-p.037 | DONE | 0 | 0 | 0 | 0 | NO_RULES (personal consultation marketing page quarantined) |
+
+## Stage 12A Batches — BK-06
+
+Source PDF: `books/BK-06_vishwakarma_prakash.pdf` (1339 PDF pages -> 1339 sequential pages, `native=1255`, `native+image_ocr=61`, `ocr=23`, `low_text=37` [2.76%]).
+
+| Batch | Page Range | Status | New Rules Count | New Conflicts | OQs Answered | New FR Count | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S12-B01 | p.001-p.005 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B02 | p.006-p.010 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B03 | p.011-p.015 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B04 | p.016-p.020 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B05 | p.021-p.025 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B06 | p.026-p.030 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B07 | p.031-p.035 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B08 | p.036-p.040 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B09 | p.041-p.045 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B10 | p.046-p.050 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B11 | p.051-p.055 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B12 | p.056-p.060 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B13 | p.061-p.065 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B14 | p.066-p.070 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B15 | p.071-p.075 | DONE | 0 | 0 | 0 | 0 | NO_RULES (front matter/TOC/preface/foreword/bios) |
+| S12-B16 | p.076-p.080 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B17 | p.081-p.085 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B18 | p.086-p.090 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B19 | p.091-p.095 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B20 | p.096-p.100 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B21 | p.101-p.105 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B22 | p.106-p.110 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B23 | p.111-p.115 | DONE | 1 | 0 | 0 | 1 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0001 |
+| S12-B24 | p.116-p.120 | DONE | 2 | 0 | 0 | 2 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0002, RULE-BK06-0003 |
+| S12-B25 | p.121-p.125 | DONE | 1 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0004 |
+| S12-B26 | p.126-p.130 | DONE | 1 | 0 | 0 | 1 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0005 |
+| S12-B27 | p.131-p.135 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B28 | p.136-p.140 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B29 | p.141-p.145 | DONE | 2 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0006, RULE-BK06-0007 |
+| S12-B30 | p.146-p.150 | DONE | 3 | 0 | 0 | 1 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0008, RULE-BK06-0009, RULE-BK06-0010 |
+| S12-B31 | p.151-p.155 | DONE | 2 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined); RULE-BK06-0011, RULE-BK06-0012 |
+| S12-B32 | p.156-p.160 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B33 | p.161-p.165 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B34 | p.166-p.170 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B35 | p.171-p.175 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B36 | p.176-p.180 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B37 | p.181-p.185 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B38 | p.186-p.190 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B39 | p.191-p.195 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B40 | p.196-p.200 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B41 | p.201-p.205 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B42 | p.206-p.210 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B43 | p.211-p.215 | DONE | 0 | 0 | 0 | 0 | Ch.1 Bhumi Lakshan (land/soil/shapes; invocation & rituals quarantined) |
+| S12-B44 | p.216-p.220 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B45 | p.221-p.225 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B46 | p.226-p.230 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B47 | p.231-p.235 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B48 | p.236-p.240 | DONE | 1 | 1 | 0 | 1 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0013 |
+| S12-B49 | p.241-p.245 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B50 | p.246-p.250 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B51 | p.251-p.255 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B52 | p.256-p.260 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B53 | p.261-p.265 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B54 | p.266-p.270 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B55 | p.271-p.275 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B56 | p.276-p.280 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B57 | p.281-p.285 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B58 | p.286-p.290 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B59 | p.291-p.295 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B60 | p.296-p.300 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B61 | p.301-p.305 | DONE | 1 | 1 | 1 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0050 |
+| S12-B62 | p.306-p.310 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B63 | p.311-p.315 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B64 | p.316-p.320 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B65 | p.321-p.325 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B66 | p.326-p.330 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B67 | p.331-p.335 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B68 | p.336-p.340 | DONE | 1 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0051 |
+| S12-B69 | p.341-p.345 | DONE | 1 | 2 | 0 | 1 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0041 |
+| S12-B70 | p.346-p.350 | DONE | 1 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0042 |
+| S12-B71 | p.351-p.355 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B72 | p.356-p.360 | DONE | 1 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0052 |
+| S12-B73 | p.361-p.365 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B74 | p.366-p.370 | DONE | 1 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0030 |
+| S12-B75 | p.371-p.375 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B76 | p.376-p.380 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B77 | p.381-p.385 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B78 | p.386-p.390 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B79 | p.391-p.395 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B80 | p.396-p.400 | DONE | 1 | 0 | 0 | 1 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0014 |
+| S12-B81 | p.401-p.405 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B82 | p.406-p.410 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B83 | p.411-p.415 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B84 | p.416-p.420 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B85 | p.421-p.425 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B86 | p.426-p.430 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B87 | p.431-p.435 | DONE | 2 | 1 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined); RULE-BK06-0043, RULE-BK06-0044 |
+| S12-B88 | p.436-p.440 | DONE | 0 | 0 | 0 | 0 | Ch.2 Grihadi Vichar (slope/Ayadi/Grihavinyas/Ekshaal-Chaarshaal; astrology quarantined) |
+| S12-B89 | p.441-p.445 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B90 | p.446-p.450 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B91 | p.451-p.455 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B92 | p.456-p.460 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B93 | p.461-p.465 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B94 | p.466-p.470 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B95 | p.471-p.475 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B96 | p.476-p.480 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B97 | p.481-p.485 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B98 | p.486-p.490 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B99 | p.491-p.495 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B100 | p.496-p.500 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B101 | p.501-p.505 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B102 | p.506-p.510 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.3 Griha Arambh Muhurat astrology quarantined) |
+| S12-B103 | p.511-p.515 | DONE | 1 | 1 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined); RULE-BK06-0053 |
+| S12-B104 | p.516-p.520 | DONE | 0 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined) |
+| S12-B105 | p.521-p.525 | DONE | 1 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined); RULE-BK06-0045 |
+| S12-B106 | p.526-p.530 | DONE | 0 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined) |
+| S12-B107 | p.531-p.535 | DONE | 0 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined) |
+| S12-B108 | p.536-p.540 | DONE | 2 | 2 | 0 | 2 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined); RULE-BK06-0026, RULE-BK06-0049 |
+| S12-B109 | p.541-p.545 | DONE | 0 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined) |
+| S12-B110 | p.546-p.550 | DONE | 0 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined) |
+| S12-B111 | p.551-p.555 | DONE | 0 | 0 | 0 | 0 | Ch.4 Griha Vhah Shayan Vichar (bed/material/unit/Padvinyas; shila ritual quarantined) |
+| S12-B112 | p.556-p.560 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B113 | p.561-p.565 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B114 | p.566-p.570 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B115 | p.571-p.575 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B116 | p.576-p.580 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B117 | p.581-p.585 | DONE | 1 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined); RULE-BK06-0027 |
+| S12-B118 | p.586-p.590 | DONE | 1 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined); RULE-BK06-0028 |
+| S12-B119 | p.591-p.595 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B120 | p.596-p.600 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B121 | p.601-p.605 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B122 | p.606-p.610 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B123 | p.611-p.615 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B124 | p.616-p.620 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B125 | p.621-p.625 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B126 | p.626-p.630 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B127 | p.631-p.635 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B128 | p.636-p.640 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B129 | p.641-p.645 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B130 | p.646-p.650 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B131 | p.651-p.655 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B132 | p.656-p.660 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B133 | p.661-p.665 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B134 | p.666-p.670 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B135 | p.671-p.675 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B136 | p.676-p.680 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B137 | p.681-p.685 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B138 | p.686-p.690 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B139 | p.691-p.695 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B140 | p.696-p.700 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B141 | p.701-p.705 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B142 | p.706-p.710 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B143 | p.711-p.715 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B144 | p.716-p.720 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B145 | p.721-p.725 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B146 | p.726-p.730 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B147 | p.731-p.735 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B148 | p.736-p.740 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B149 | p.741-p.745 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B150 | p.746-p.750 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B151 | p.751-p.755 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B152 | p.756-p.760 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B153 | p.761-p.765 | DONE | 0 | 0 | 0 | 0 | Ch.5 Vastupadvinyas (grids/Marma/Vansh/Shira; mantras/yagna quarantined) |
+| S12-B154 | p.766-p.770 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B155 | p.771-p.775 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B156 | p.776-p.780 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B157 | p.781-p.785 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B158 | p.786-p.790 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B159 | p.791-p.795 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B160 | p.796-p.800 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B161 | p.801-p.805 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B162 | p.806-p.810 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B163 | p.811-p.815 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B164 | p.816-p.820 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B165 | p.821-p.825 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B166 | p.826-p.830 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B167 | p.831-p.835 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B168 | p.836-p.840 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B169 | p.841-p.845 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B170 | p.846-p.850 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B171 | p.851-p.855 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B172 | p.856-p.860 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B173 | p.861-p.865 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.6 Prasad Vidhaan temple-only rules quarantined) |
+| S12-B174 | p.866-p.870 | DONE | 1 | 0 | 0 | 1 | NO_RULES (Glossary & Disclaimer); RULE-BK06-0032 |
+| S12-B175 | p.871-p.875 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B176 | p.876-p.880 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B177 | p.881-p.885 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B178 | p.886-p.890 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B179 | p.891-p.895 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B180 | p.896-p.900 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B181 | p.901-p.905 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B182 | p.906-p.910 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B183 | p.911-p.915 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B184 | p.916-p.920 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B185 | p.921-p.925 | DONE | 1 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0040 |
+| S12-B186 | p.926-p.930 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B187 | p.931-p.935 | DONE | 1 | 0 | 0 | 1 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0025 |
+| S12-B188 | p.936-p.940 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B189 | p.941-p.945 | DONE | 1 | 1 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0033 |
+| S12-B190 | p.946-p.950 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B191 | p.951-p.955 | DONE | 1 | 0 | 0 | 1 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0034 |
+| S12-B192 | p.956-p.960 | DONE | 2 | 1 | 0 | 1 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0037, RULE-BK06-0039 |
+| S12-B193 | p.961-p.965 | DONE | 3 | 0 | 1 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0035, RULE-BK06-0036, RULE-BK06-0038 |
+| S12-B194 | p.966-p.970 | DONE | 1 | 0 | 0 | 1 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined); RULE-BK06-0029 |
+| S12-B195 | p.971-p.975 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B196 | p.976-p.980 | DONE | 0 | 0 | 0 | 0 | Ch.7 Dwar Nirman (alignment/32-pada/ratios/Dvar Vedh; muhurat quarantined) |
+| S12-B197 | p.981-p.985 | DONE | 1 | 0 | 0 | 1 | NO_RULES (Glossary & Disclaimer); RULE-BK06-0046 |
+| S12-B198 | p.986-p.990 | DONE | 0 | 0 | 0 | 0 | Ch.8 Jalashay Vichar (reservoir shapes/direction conflict; muhurat quarantined) |
+| S12-B199 | p.991-p.995 | DONE | 0 | 0 | 0 | 0 | Ch.8 Jalashay Vichar (reservoir shapes/direction conflict; muhurat quarantined) |
+| S12-B200 | p.996-p.1000 | DONE | 1 | 1 | 0 | 0 | Ch.8 Jalashay Vichar (reservoir shapes/direction conflict; muhurat quarantined); RULE-BK06-0047 |
+| S12-B201 | p.1001-p.1005 | DONE | 0 | 0 | 0 | 0 | Ch.8 Jalashay Vichar (reservoir shapes/direction conflict; muhurat quarantined) |
+| S12-B202 | p.1006-p.1010 | DONE | 0 | 0 | 0 | 0 | Ch.8 Jalashay Vichar (reservoir shapes/direction conflict; muhurat quarantined) |
+| S12-B203 | p.1011-p.1015 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B204 | p.1016-p.1020 | DONE | 1 | 0 | 0 | 1 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined); RULE-BK06-0015 |
+| S12-B205 | p.1021-p.1025 | DONE | 0 | 0 | 0 | 0 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined) |
+| S12-B206 | p.1026-p.1030 | DONE | 0 | 0 | 0 | 0 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined) |
+| S12-B207 | p.1031-p.1035 | DONE | 0 | 0 | 0 | 0 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined) |
+| S12-B208 | p.1036-p.1040 | DONE | 0 | 0 | 0 | 0 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined) |
+| S12-B209 | p.1041-p.1045 | DONE | 1 | 0 | 0 | 0 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined); RULE-BK06-0016 |
+| S12-B210 | p.1046-p.1050 | DONE | 0 | 0 | 0 | 0 | Ch.9 Vriksh Chedan Vidi (timber limit/felling direction; rituals quarantined) |
+| S12-B211 | p.1051-p.1055 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B212 | p.1056-p.1060 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B213 | p.1061-p.1065 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B214 | p.1066-p.1070 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B215 | p.1071-p.1075 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B216 | p.1076-p.1080 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B217 | p.1081-p.1085 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B218 | p.1086-p.1090 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B219 | p.1091-p.1095 | DONE | 1 | 1 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined); RULE-BK06-0031 |
+| S12-B220 | p.1096-p.1100 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B221 | p.1101-p.1105 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B222 | p.1106-p.1110 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B223 | p.1111-p.1115 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B224 | p.1116-p.1120 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B225 | p.1121-p.1125 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B226 | p.1126-p.1130 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B227 | p.1131-p.1135 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B228 | p.1136-p.1140 | DONE | 0 | 0 | 0 | 0 | Ch.10 Griha Pravesh (sleep head directions/bed ratios; ceremony/muhurat quarantined) |
+| S12-B229 | p.1141-p.1145 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B230 | p.1146-p.1150 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B231 | p.1151-p.1155 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B232 | p.1156-p.1160 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B233 | p.1161-p.1165 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B234 | p.1166-p.1170 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B235 | p.1171-p.1175 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B236 | p.1176-p.1180 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B237 | p.1181-p.1185 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Ch.11 Durglakshan fort-only rules/rituals quarantined) |
+| S12-B238 | p.1186-p.1190 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B239 | p.1191-p.1195 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B240 | p.1196-p.1200 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B241 | p.1201-p.1205 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B242 | p.1206-p.1210 | DONE | 1 | 0 | 0 | 1 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined); RULE-BK06-0054 |
+| S12-B243 | p.1211-p.1215 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B244 | p.1216-p.1220 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B245 | p.1221-p.1225 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B246 | p.1226-p.1230 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B247 | p.1231-p.1235 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B248 | p.1236-p.1240 | DONE | 0 | 0 | 0 | 0 | Ch.12 Shailyodwar (7-ft clearing/remedy; ritual prose quarantined) |
+| S12-B249 | p.1241-p.1245 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B250 | p.1246-p.1250 | DONE | 1 | 0 | 0 | 1 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0018 |
+| S12-B251 | p.1251-p.1255 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B252 | p.1256-p.1260 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B253 | p.1261-p.1265 | DONE | 1 | 1 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0019 |
+| S12-B254 | p.1266-p.1270 | DONE | 1 | 1 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0020 |
+| S12-B255 | p.1271-p.1275 | DONE | 1 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0024 |
+| S12-B256 | p.1276-p.1280 | DONE | 1 | 0 | 1 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0021 |
+| S12-B257 | p.1281-p.1285 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B258 | p.1286-p.1290 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B259 | p.1291-p.1295 | DONE | 1 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0017 |
+| S12-B260 | p.1296-p.1300 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B261 | p.1301-p.1305 | DONE | 1 | 0 | 0 | 1 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0022 |
+| S12-B262 | p.1306-p.1310 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B263 | p.1311-p.1315 | DONE | 2 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0023, RULE-BK06-0055 |
+| S12-B264 | p.1316-p.1320 | DONE | 1 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags); RULE-BK06-0048 |
+| S12-B265 | p.1321-p.1325 | DONE | 0 | 0 | 0 | 0 | Ch.13 Griha Vedh Vichar (16 flaws/Brahm Vedh/buffers/trees/flags) |
+| S12-B266 | p.1326-p.1330 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B267 | p.1331-p.1335 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |
+| S12-B268 | p.1336-p.1339 | DONE | 0 | 0 | 0 | 0 | NO_RULES (Glossary & Disclaimer) |

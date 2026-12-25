@@ -127,3 +127,36 @@ Zero unverified Vastu rules are invented here; every decision exposes a user-con
      - Verification bar: `pytest` golden-file regression covering all `264` rules, `19` conflict toggles, `6` ADR toggles, `0°/360°` wrap-around, `1:1` square vs. `1:2` rectangular plots, and byte-identical JSON determinism.
 - **Engine Config Flag & Default:** Governed by `engine_config.preset` (default: `"MODERN_16ZONE_DEFAULT"`).
 - **Consequences & Edge Cases:** Zero rule evidence is lost; Stage 7 implements one cohesive, strongly typed engine interface while preserving full traceability back to all `408` raw extraction strings and `295` source pages.
+
+---
+
+## `ADR-009` — `BK-06` Internal `Aay` Formula (`(Pind*9)%8` vs `Pind%8`) & `Navapadartha` Scope
+
+- **Status:** `ACCEPTED`
+- **Linked OQ / Conflicts:** `OQ-070` (`BLOCKER`); `CONFLICT-020`
+- **Context:** In `BK-06`, `[BK-06 | p.282]` defines `Aay = (L * B) % 8` (`25 * 23 = 575 -> 7`), whereas `[BK-06 | p.300]`–`[BK-06 | p.305]` defines `Aay = (Pind * 9) % 8` (`651 * 9 % 8 = 3`) inside the 9-parameter `Navapadartha` worked example (`Aay`, `Vaar`, `Ansh`, `Dravya`, `Rinh`, `Nakshatra`, `Tithi mod 15`, `Yog`, `Aayu mod 120`).
+- **Decision:** Expose explicit selection via `engine_config.vkp_aay_formula_mode`, defaulting to `"PIND_TIMES_9_MOD_8"` (matching the complete 9-parameter worked calculation at `[BK-06 | p.304]`) and supporting `"PIND_MOD_8"` (`[BK-06 | p.282]`). Keep `BK-01` linear 6-parameter Ayadi completely separate under `BK-01:Classical_8Dir_NiranjanBabu`.
+- **Engine Config Flag & Default:** `engine_config.vkp_aay_formula_mode`: `"PIND_TIMES_9_MOD_8"` | `"PIND_MOD_8"` (default: `"PIND_TIMES_9_MOD_8"`).
+- **Consequences & Edge Cases:** Both `BK-06` variants remain reproducible verbatim with zero silent mixing against `BK-01` Manasara formulas.
+
+---
+
+## `ADR-010` — `BK-06` `1 ungal = 1 in` (`24 in` / `60.96 cm` `Hasth`) Integration
+
+- **Status:** `ACCEPTED`
+- **Linked OQ / Conflicts:** `OQ-071` (`BLOCKER`); `CONFLICT-021` (extends `ADR-002`)
+- **Context:** `BK-06` (`[BK-06 | p.513]`, `[BK-06 | p.538]`, `[BK-06 | p.1328]`) defines `1 ungal = 1.0 in` and `1 hasth = 24 ungal = 24 in = 60.96 cm` (`1 dand = 4 hasth = 96 in`), forming a third unit standard between `ACHARYA_18IN` (`45.72 cm`) and `MAYAMATA_72CM` (`72.0 cm`).
+- **Decision:** Extend `engine_config.hasta_standard` enum with `"VKP_24IN"` (`60.96 cm`), preserving `"ACHARYA_18IN"` as the unchanged global default for `BK-01` and setting `"VKP_24IN"` as default on preset `"CLASSICAL_NORTH_VISHWAKARMA"`.
+- **Engine Config Flag & Default:** `engine_config.hasta_standard` adds `"VKP_24IN"` (global default remains `"ACHARYA_18IN"`).
+- **Consequences & Edge Cases:** Every Ayadi, Marma, and Dand computation records the active physical scale explicitly.
+
+---
+
+## `ADR-011` — `BK-06` Bed Proportion Formula Selector
+
+- **Status:** `ACCEPTED`
+- **Linked OQ / Conflicts:** `OQ-072` (`BLOCKER`); `CONFLICT-029`
+- **Context:** Within `BK-06`, `[BK-06 | p.514]` prescribes `W = L/2` and `H = L/4` (`81 x 40.5 x 20.25 in`), `[BK-06 | p.519]` states `H = L/3`, and `[BK-06 | p.1102]` defines royal bed width as `W = L/2 - (L/2)/8`.
+- **Decision:** Add `engine_config.vkp_bed_proportion_mode` defaulting to `"STANDARD_HALF_QUARTER"` (matching the printed diagram on `[BK-06 | p.515]`) with toggles `"HEIGHT_ONE_THIRD"` and `"ROYAL_MINUS_EIGHTH"`.
+- **Engine Config Flag & Default:** `engine_config.vkp_bed_proportion_mode`: `"STANDARD_HALF_QUARTER"` | `"HEIGHT_ONE_THIRD"` | `"ROYAL_MINUS_EIGHTH"` (default: `"STANDARD_HALF_QUARTER"`).
+- **Consequences & Edge Cases:** Preserves all three printed `BK-06` proportion formulas alongside `BK-01` `3:5` cot evaluation (`RULE-BK01-0187`).
