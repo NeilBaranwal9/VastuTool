@@ -99,6 +99,15 @@ export const state = {
   drawRoomColor: "CREAM",
   drawFixtureType: "STOVE",
   draftVertices: [],
+  draftWallStart: null,
+  wallThickness: "normal",
+  catalog: null,
+  catalogQuery: "",
+  selectedCatalogCode: null,
+  placementRecommendation: null,
+  placementToast: null,
+  packSelectedCodes: new Set(["GAT", "TMP", "STV", "SNK", "REF", "TLT", "BED", "SAF"]),
+  cadAnnotations: { walls: [], labels: [] },
   cursorPlanPt: [0, 0],
   selected: null,
   overlays: {
@@ -117,7 +126,9 @@ export const state = {
   accordions: {
     plan: true,
     compass: false,
-    overlays: true,
+    overlays: false,
+    catRes: true,
+    catCom: true,
   },
   blueprint: { dataUrl: null, opacity: 0.4, scalePxPerUnit: 1.0 },
   verdictFilter: { status: "ALL", severity: "ALL", book: "ALL", search: "" },
@@ -150,7 +161,10 @@ export function syncActiveFloorPointer() {
   if (state.activeFloorIdx < 0 || state.activeFloorIdx >= state.floors.length) {
     state.activeFloorIdx = 0;
   }
-  state.propertyInput = state.floors[state.activeFloorIdx].property_input;
+  const active = state.floors[state.activeFloorIdx];
+  state.propertyInput = active.property_input;
+  if (!active.cad_annotations) active.cad_annotations = { walls: [], labels: [] };
+  state.cadAnnotations = active.cad_annotations;
 }
 
 export function statusBadgeClass(status) {

@@ -470,7 +470,7 @@
 }
 .wf-sep { font-size: 10px; color: var(--text-muted); }
 
-#report-modal { justify-content: center; align-items: center; padding: 24px; }
+#report-modal, #pack-modal { justify-content: center; align-items: center; padding: 24px; }
 .report-panel {
   width: 680px;
   max-width: 100%;
@@ -484,8 +484,36 @@
   overflow: hidden;
 }
 
+.dock-left { overflow: hidden; }
+.dock-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; min-height: 0; }
+.dock-footer {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-default);
+}
+.label-popover {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--accent-primary-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  z-index: 25;
+}
+.label-popover input { width: 190px; height: 26px; }
+
 @media (max-width: 1320px) {
-  :root { --left-w: 228px; --right-w: 364px; }
+  :root { --left-w: 248px; --right-w: 360px; }
   .topbar { padding: 0 12px; gap: 8px; }
   .cad-btn { padding: 0 6px; font-size: 11px; }
   .floor-pill select { min-width: 96px; }

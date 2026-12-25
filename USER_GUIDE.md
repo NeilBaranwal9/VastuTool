@@ -36,6 +36,13 @@ Use the **floating toolbar** centered over the drafting canvas:
 - **Undo / Redo (`Ctrl+Z` / `Ctrl+Y`)** — 50-step snapshot stack for every edit on the active floor.
 - **Fit (`F`)** — recenters and zooms the floor plan cleanly into view.
 
+### Drawing Walls, Windows, Labels & Using the 45-Object Catalog
+- **Draw Tools (Left Dock):** `Wall` (2-click segment with `Thin`, `Normal`, `Thick`, `Bold` thickness presets), `Select`, `Label` (inline blueprint text popover), `Door`, and `Window` (snaps cleanly to outer plot or interior wall segments).
+- **45-Object Architectural Catalog:** Searchable **RES (`33` residential)** and **COM (`12` commercial/industrial)** inline SVG icon grids. Selecting any tile renders a live translucent **Placement Guidance Heatmap** (`Ideal` / `Acceptable` / `Avoid`) plus a Champagne **Best Spot** crosshair grounded in the active tradition (`MODERN_16ZONE_DEFAULT`, `CLASSICAL_NIRANJAN_BABU`, or `CLASSICAL_NORTH_VISHWAKARMA`).
+- **Auto-Place Best (`A`) & Auto-Layout Pack:** Click manually anywhere on the blueprint, press `A` / **Auto-Place Best** to snap to the highest-scoring collision-free coordinate, or open **Auto-Layout Pack** (`Essential Home Pack`, `Industrial / Office Pack`, or custom selection) to place multiple items deterministically with before/after defect delta and 1-click **Undo**.
+- **High-Quality PNG Export:** Click **Export PNG** in the left dock to download a `2.5x` HiDPI Midnight Graphite `.png` of your blueprint and active overlays completely offline.
+- **Delete (`Delete`/`Backspace`):** Removes any selected wall, label, room, door, window, or catalog object with full Undo/Redo support.
+
 ### Uploading a Blueprint Image or PDF
 In the left **Plan & Blueprint** accordion, click **Blueprint** to load a `PNG`, `JPG`, `WebP`, or multi-page **`PDF`** (rasterized offline in memory up to `15 MB` via PyMuPDF, zero temp files, never uploaded to any cloud). Multi-page PDFs display a page selector (`PDF Page 1/N`). Use the opacity slider to fade it underneath the SVG Shakti Chakra, `3×3`, `64-Pada Manduka`, `81-Pada Paramasayika`, `Marmsthan & Vansh Lines`, `Vastu Purusha Mandala`, and `Dual Center Offset` overlays while you trace.
 

@@ -83,9 +83,13 @@
             <div class="cad-toolbar" id="cad-toolbar" role="toolbar" aria-label="CAD drafting tools"></div>
             <svg id="cad-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive floor plan and Vastu overlay"></svg>
             <div class="canvas-status mono" id="canvas-status">
+              <span id="status-mode">SELECT</span>
+              <span>|</span>
               <span id="status-north">N 0.0°</span>
               <span>|</span>
-              <span id="status-coords">0.00, 0.00</span>
+              <span id="status-coords">0.00 m (0.0 ft), 0.00 m (0.0 ft)</span>
+              <span>|</span>
+              <span id="status-zone">Zone: —</span>
               <span>|</span>
               <span id="status-grid">Equal 16</span>
               <span class="scale-bar"><span class="scale-tick" aria-hidden="true"></span><span id="status-scale">1 m</span></span>
@@ -94,6 +98,11 @@
             <div class="canvas-poly-actions">
               <button class="btn btn-sm btn-accent hidden" id="btn-finish-poly" type="button">Close polygon</button>
               <button class="btn btn-sm hidden" id="btn-cancel-poly" type="button">Cancel</button>
+            </div>
+            <div class="label-popover hidden" id="label-popover" role="dialog" aria-label="Place blueprint label">
+              <input type="text" id="label-popover-input" placeholder="e.g. Master Suite" maxlength="48">
+              <button class="btn btn-sm btn-primary" id="label-popover-save" type="button">Place</button>
+              <button class="btn btn-sm btn-ghost" id="label-popover-cancel" type="button">Cancel</button>
             </div>
           </div>
         </section>
@@ -138,6 +147,19 @@
         <button class="btn btn-sm" id="btn-close-report" type="button">Close</button>
       </div>
       <div class="drawer-body" id="report-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="pack-modal" role="dialog" aria-modal="true" aria-label="Auto-layout placement pack">
+    <div class="report-panel">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size:14px;font-weight:500;">Auto-Layout Placement Pack</div>
+          <div style="font-size:11px;color:var(--text-secondary);">Deterministic collision-free placement using active tradition rules</div>
+        </div>
+        <button class="btn btn-sm" id="btn-close-pack" type="button">Close</button>
+      </div>
+      <div class="drawer-body" id="pack-modal-body"></div>
     </div>
   </div>
 

@@ -85,3 +85,17 @@ class AnalyticsRequest(BaseModel):
 class BlueprintPdfRequest(BaseModel):
     pdf_base64: str = Field(min_length=4)
     page: int = Field(default=1, ge=1)
+
+
+class PlacementRecommendRequest(BaseModel):
+    property_input: Dict[str, Any]
+    item_code: str = Field(min_length=2, max_length=8)
+    engine_config: Optional[Dict[str, Any]] = None
+    preset: Optional[str] = None
+
+
+class PlacementAutoRequest(BaseModel):
+    property_input: Dict[str, Any]
+    item_codes: List[str] = Field(min_length=1, max_length=45)
+    engine_config: Optional[Dict[str, Any]] = None
+    preset: Optional[str] = None

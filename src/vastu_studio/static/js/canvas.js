@@ -1,6 +1,7 @@
 // Interactive SVG drafting canvas shell (zoom, pan, drag handles, draft preview).
 
 import { applySnapAndOrtho, segmentLength } from "./cad_tools.js";
+import { activeZoneAtPoint, formatMetersFeet, renderPlacementHeatmap, renderWallDraft, renderWallsAndLabels } from "./cad_walls.js";
 import { renderEntities } from "./canvas_entities.js";
 import { renderAnalyticalOverlays } from "./canvas_grids.js";
 import { plotBounds, renderBrahmasthan, renderSecondaryOverlays, renderZoneOverlays } from "./canvas_overlays.js";
@@ -75,9 +76,18 @@ function gridLabel(method) {
   return method === "PADVINYAAS_81_PROJECTED" ? "81-Pada" : "Equal 16";
 }
 
+function modeBadgeText() {
+  if (state.tool === "wall") return `WALL · ${state.wallThickness.toUpperCase()}`;
+  if (state.tool === "catalog" && state.selectedCatalogCode) return `PLACE · ${state.selectedCatalogCode}`;
+  return state.tool.toUpperCase();
+}
+
 function updateStatusBar(effNorth) {
+  const modeEl = document.getElementById("status-mode");
+  if (modeEl) modeEl.textContent = modeBadgeText();
   document.getElementById("status-north").textContent = `N ${effNorth.toFixed(1)}°`;
-  document.getElementById("status-scale").textContent = `1 ${state.propertyInput.plot.unit.toLowerCase()}`;
+  const unitShort = state.propertyInput.plot.unit === "FEET" ? "ft" : "m";
+  document.getElementById("status-scale").textContent = `1 ${unitShort}`;
   document.getElementById("status-grid").textContent = gridLabel(state.report?.active_config?.gridding_method);
   document.getElementById("centroid-warning-badge").classList.toggle("hidden", state.overlay?.centroid_inside_polygon !== false);
   const drawing = state.tool === "plot" || state.tool === "room";
@@ -99,12 +109,15 @@ export function renderCanvas() {
   }
   svgEl("polygon", { points: verts.map(([x, y]) => `${x},${-y}`).join(" "), fill: "var(--room-fill-neutral)", stroke: "var(--text-secondary)", "stroke-width": frame.rBase * 0.01, "stroke-linejoin": "round" }, svg);
   renderZoneOverlays(svg, frame);
+  renderPlacementHeatmap(svg, frame);
   renderSecondaryOverlays(svg, frame);
   renderAnalyticalOverlays(svg, frame);
+  renderWallsAndLabels(svg, frame, callbacks.onSelect);
   renderEntities(svg, frame, { onSelect: callbacks.onSelect, onDragStart: (info) => { dragVertex = info; } });
   renderPlotHandles(svg, verts, frame.rBase);
   renderBrahmasthan(svg, frame);
   renderDraftPolygon(svg, frame.rBase);
+  renderWallDraft(svg, frame.rBase);
   updateStatusBar(frame.effNorth);
 }
 
@@ -123,10 +136,13 @@ function handleDragMove(raw) {
 function handlePointerMove(svg, e) {
   const raw = screenToPlan(svg, e.clientX, e.clientY);
   state.cursorPlanPt = raw;
+  const unit = state.propertyInput?.plot?.unit || "METERS";
   const sc = document.getElementById("status-coords");
-  if (sc) sc.textContent = `${raw[0].toFixed(2)}, ${raw[1].toFixed(2)}`;
+  if (sc) sc.textContent = `X: ${formatMetersFeet(raw[0], unit)}  Y: ${formatMetersFeet(raw[1], unit)}`;
+  const sz = document.getElementById("status-zone");
+  if (sz) sz.textContent = `Zone: ${activeZoneAtPoint(raw)}`;
   if (dragVertex) return handleDragMove(raw);
-  if (state.draftVertices.length) renderCanvas();
+  if (state.draftVertices.length || state.draftWallStart) renderCanvas();
   if (!isPanning || !panOrigin) return;
   const rect = svg.getBoundingClientRect();
   viewBox.x = panOrigin.vx - ((e.clientX - panOrigin.x) * viewBox.w) / Math.max(rect.width, 1);
@@ -145,7 +161,7 @@ function handleWheel(svg, e) {
 function handlePointerDown(svg, e) {
   if (dragVertex) return;
   if (state.tool !== "select") {
-    const anchor = state.draftVertices.length ? state.draftVertices[state.draftVertices.length - 1] : null;
+    const anchor = state.tool === "wall" ? state.draftWallStart : (state.draftVertices.length ? state.draftVertices[state.draftVertices.length - 1] : null);
     callbacks.onCanvasClick?.(applySnapAndOrtho(screenToPlan(svg, e.clientX, e.clientY), anchor));
     return;
   }

@@ -35,7 +35,7 @@ Your browser opens **VastuTool Studio** automatically. If port `8000` is already
 
 ## How to Use It (4 Simple Steps)
 
-1. **Load or draw a floor plan** — Pick a built-in sample plan, upload a local **PNG / JPG / WebP / multi-page PDF** blueprint (rasterized offline up to `15 MB`), or draw walls directly on the CAD canvas with `0.5`-unit **Snap (`G`)** and **90° Ortho Lock (`Shift`)**.
+1. **Load or draw a floor plan** — Pick a sample plan, upload a local **PNG / JPG / WebP / multi-page PDF** blueprint (rasterized offline up to `15 MB`), or draw walls (`Thin`/`Normal`/`Thick`/`Bold`), **Windows**, **Doors**, and **Labels** with `0.5`-unit **Snap (`G`)** and **90° Ortho Lock (`Shift`)**. Place from a **45-object Residential (`33`) & Commercial/Industrial (`12`) SVG icon catalog** with live **Ideal / Acceptable / Avoid** zone heatmaps, **Auto-Place Best**, **Auto-Layout Pack**, and `2.5x` offline **PNG Export**.
 2. **Set True North** — Open **North & Compass** on the left rail and drag the gold reticle (or type exact degrees `0°–359.9°` plus magnetic declination). All 16 directional wedges and verdicts recalculate live.
 3. **Read your results in plain English** —
    - **Explain** gives a plain-English summary of what is working, what needs attention, and why — in instant offline mode by default.
@@ -155,7 +155,7 @@ python -m vastu_core what-if --input tests/fixtures/square_10x10_north0.json --m
 pip install -e ".[studio,dev]"
 python -m playwright install chromium
 pytest -v
-python scripts/verify_stage15.py
+python scripts/verify_stage16.py
 ```
 
-`scripts/verify_stage15.py` runs on every push and pull request to `main` via `.github/workflows/ci.yml`, verifying frozen `v1.1-srs-freeze` / `v4.0-vishwakarma-canon` integrity, `319 / 319` rule registration, core isolation, zero external static URLs, design tokens, modularity caps, valid README links and curated screenshots, `pytest` with zero warnings, stress benchmarks, and 7 headless Playwright E2E screenshots.
+`scripts/verify_stage16.py` runs on every push and pull request to `main` via `.github/workflows/ci.yml`, verifying frozen `v1.1-srs-freeze` / `v4.0-vishwakarma-canon` integrity, `319 / 319` rule registration, `45 / 45` CAD catalog (`33` RES + `12` COM), core isolation, zero external static URLs, design tokens, modularity caps, valid README links and curated screenshots, `pytest` with zero warnings, stress/analytics/placement benchmarks, and Playwright E2E screenshots.

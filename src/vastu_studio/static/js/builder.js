@@ -2,6 +2,7 @@
 
 import { PAINT_CATALOG, getSwatchHex } from "./color_swatches.js";
 import { el, mount, svgEl } from "./dom.js";
+import { renderCatalogPaletteNodes, renderPaletteFooter } from "./palette.js";
 import { FIXTURE_TYPES, ROOM_TYPES, state } from "./state.js";
 import { fieldGroupEl, selectEl } from "./ui_kit.js";
 
@@ -52,8 +53,11 @@ function accordionEl(id, title, bodyChildren, actions) {
 
 function findSelectedItem() {
   if (!state.selected || !state.propertyInput) return null;
-  const key = state.selected.kind === "room" ? "rooms" : state.selected.kind === "opening" ? "openings" : "fixtures";
-  return (state.propertyInput[key] || []).find((x) => x.id === state.selected.id) || null;
+  const { kind, id } = state.selected;
+  if (kind === "wall") return (state.cadAnnotations.walls || []).find((x) => x.id === id) || null;
+  if (kind === "label") return (state.cadAnnotations.labels || []).find((x) => x.id === id) || null;
+  const key = kind === "room" ? "rooms" : kind === "opening" ? "openings" : "fixtures";
+  return (state.propertyInput[key] || []).find((x) => x.id === id) || null;
 }
 
 function selectedCardEl(actions) {
@@ -110,7 +114,7 @@ function planBodyEls(actions) {
     fieldGroupEl({ label: "Sample fixture", forId: "fixture-select", control: selectEl({ id: "fixture-select", value: state.activeFixtureName, options: fixtureOpts, onChange: (e) => actions.loadFixture(e.target.value) }) }),
     el("div", { class: "row-2" },
       el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Import JSON", el("input", { type: "file", id: "import-json-input", accept: ".json,application/json", hidden: true, on: { change: (e) => actions.importJson(e.target.files?.[0]) } })),
-      el("label", { class: "btn btn-sm", style: "cursor:pointer;" }, "Blueprint", el("input", { type: "file", id: "blueprint-input", accept: ".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf", hidden: true, on: { change: (e) => actions.uploadBlueprint(e.target.files?.[0]) } }))),
+      el("button", { class: "btn btn-sm", type: "button", text: "Fit View", on: { click: () => actions.fitView() } })),
     drawToolControlsEl(), pdfCtrl,
     bpCtrl,
   ];
@@ -136,8 +140,11 @@ export function renderBuilder(actions) {
     el("span", { text: lbl }),
     el("input", { type: "checkbox", checked: Boolean(state.overlays[k]), data: { overlay: k }, on: { change: (e) => actions.toggleOverlay(k, e.target.checked) } })));
   mount(dock,
-    accordionEl("plan", "Plan & Blueprint", planBodyEls(actions), actions),
-    accordionEl("compass", "North & Compass", compassBodyEls(actions), actions),
-    accordionEl("overlays", "Overlays", overlays, actions),
-    selectedCardEl(actions));
+    el("div", { class: "dock-scroll" },
+      ...renderCatalogPaletteNodes(actions),
+      accordionEl("plan", "Plan & Blueprint", planBodyEls(actions), actions),
+      accordionEl("compass", "North & Compass", compassBodyEls(actions), actions),
+      accordionEl("overlays", "Overlays", overlays, actions),
+      selectedCardEl(actions)),
+    renderPaletteFooter(actions));
 }

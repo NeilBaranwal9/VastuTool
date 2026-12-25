@@ -231,3 +231,23 @@ def test_analytics_and_pdf_blueprint_endpoints() -> None:
     assert r_p2.status_code == 200 and r_p2.json()["page"] == 2
     assert client.post("/api/blueprint/render-pdf", json={"pdf_base64": b64, "page": 5}).status_code == 422
     assert client.post("/api/blueprint/render-pdf", json={"pdf_base64": "bm90LXBkZg==", "page": 1}).status_code == 422
+
+
+def test_catalog_and_placement_endpoints() -> None:
+    r_cat = client.get("/api/catalog")
+    assert r_cat.status_code == 200
+    cat = r_cat.json()
+    assert cat["total"] == 45 and cat["res_count"] == 33 and cat["com_count"] == 12
+
+    prop = client.get("/api/fixtures/square_10x10_north0").json()["property_input"]
+    r_rec = client.post("/api/placement/recommend", json={"property_input": prop, "item_code": "STV", "preset": "MODERN_16ZONE_DEFAULT"})
+    assert r_rec.status_code == 200
+    rec = r_rec.json()
+    assert len(rec["zone_rankings"]) == 16 and rec["recommended_placement"]["zone_16"] in ("SE", "SSE")
+
+    r_auto = client.post("/api/placement/auto", json={"property_input": prop, "item_codes": ["GAT", "TMP", "STV"], "preset": "MODERN_16ZONE_DEFAULT"})
+    assert r_auto.status_code == 200
+    assert len(r_auto.json()["placements"]) == 3
+
+    assert client.post("/api/placement/recommend", json={"property_input": prop, "item_code": "NOPE"}).status_code == 422
+    assert client.post("/api/placement/auto", json={"property_input": prop, "item_codes": ["NOPE"]}).status_code == 422

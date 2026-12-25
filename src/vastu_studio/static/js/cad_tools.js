@@ -57,6 +57,7 @@ export function renderCadToolbar(actions) {
     sep(),
     cadBtn({ id: "btn-undo", label: "Undo", title: "Undo (Ctrl+Z)", disabled: !canUndo(), onClick: () => actions.undo() }),
     cadBtn({ id: "btn-redo", label: "Redo", title: "Redo (Ctrl+Y)", disabled: !canRedo(), onClick: () => actions.redo() }),
+    cadBtn({ id: "btn-delete-sel", label: "Del", title: "Delete selected (Delete)", disabled: !state.selected, onClick: () => actions.deleteSelected() }),
     sep(),
     cadBtn({ id: "btn-fit-view", label: "Fit", title: "Fit floor plan (F)", onClick: () => actions.fitView() }),
   );

@@ -16,6 +16,7 @@ import { closeSettingsDrawer, renderSettings } from "./settings.js";
 import { state } from "./state.js";
 
 let auditTimer = null;
+let pendingLabelPt = null;
 
 function renderSecondaryView(view) {
   if (view === "compare") renderCompare(actions);
@@ -82,19 +83,37 @@ function switchView(view) {
 }
 
 function commitMutation() {
-  pushSnapshot(state.propertyInput);
+  pushSnapshot(state.propertyInput, state.cadAnnotations);
   state.floors[state.activeFloorIdx].property_input = state.propertyInput;
+  state.floors[state.activeFloorIdx].cad_annotations = state.cadAnnotations;
 }
 
 const actions = createStudioActions({ commitMutation, runLiveAudit, scheduleAudit, refreshExplanation, switchView });
 
+function closeLabelPopover() {
+  pendingLabelPt = null;
+  document.getElementById("label-popover")?.classList.add("hidden");
+}
+
+function openLabelPopover(pt) {
+  pendingLabelPt = pt;
+  const pop = document.getElementById("label-popover");
+  const inp = document.getElementById("label-popover-input");
+  if (!pop || !inp) return;
+  inp.value = "";
+  pop.classList.remove("hidden");
+  inp.focus();
+}
+
 function handleKeydown(e) {
   if (e.key === "Shift") state.shiftHeld = true;
-  if (e.key === "Escape") { closeSettingsDrawer(); actions.closeReportBuilder(); state.draftVertices = []; renderCanvas(); return; }
+  if (e.key === "Escape") { closeSettingsDrawer(); actions.closeReportBuilder(); actions.closePackModal(); closeLabelPopover(); state.draftVertices = []; state.draftWallStart = null; renderCanvas(); return; }
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
   if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? actions.redo() : actions.undo(); }
   else if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); actions.redo(); }
+  else if (k === "delete" || k === "backspace") { if (state.selected) { e.preventDefault(); actions.deleteSelected(); } }
+  else if (k === "a" && state.selectedCatalogCode) { e.preventDefault(); actions.autoPlaceSelected(); }
   else if (k === "g") actions.toggleSnap();
   else if (k === "f") actions.fitView();
 }
@@ -110,6 +129,12 @@ function bindExportsAndBanner() {
   document.getElementById("btn-print-report").onclick = () => actions.openReportBuilder();
   document.getElementById("btn-close-report").onclick = () => actions.closeReportBuilder();
   document.getElementById("report-modal").addEventListener("click", (e) => { if (e.target.id === "report-modal") actions.closeReportBuilder(); });
+  document.getElementById("btn-close-pack").onclick = () => actions.closePackModal();
+  document.getElementById("pack-modal").addEventListener("click", (e) => { if (e.target.id === "pack-modal") actions.closePackModal(); });
+  const saveLbl = () => { const v = document.getElementById("label-popover-input").value; if (pendingLabelPt) actions.addLabelAt(pendingLabelPt, v); closeLabelPopover(); };
+  document.getElementById("label-popover-save").onclick = saveLbl;
+  document.getElementById("label-popover-cancel").onclick = closeLabelPopover;
+  document.getElementById("label-popover-input").addEventListener("keydown", (e) => { if (e.key === "Enter") saveLbl(); });
   document.getElementById("wf-step-plan").onclick = () => actions.focusWorkflow("plan");
   document.getElementById("wf-step-north").onclick = () => actions.focusWorkflow("north");
   document.getElementById("wf-step-space").onclick = () => actions.focusWorkflow("space");
@@ -148,6 +173,16 @@ function wireCanvas() {
     onVertexDragEnd: () => runLiveAudit(),
     async onCanvasClick(pt) {
       if (state.tool === "plot" || state.tool === "room") { state.draftVertices.push(pt); renderCanvas(); return; }
+      if (state.tool === "wall") {
+        if (!state.draftWallStart) { state.draftWallStart = pt; renderCanvas(); return; }
+        const start = state.draftWallStart;
+        state.draftWallStart = null;
+        actions.addWallSegment(start, pt);
+        return;
+      }
+      if (state.tool === "window") { await actions.addWindowAt(pt); return; }
+      if (state.tool === "label") { openLabelPopover(pt); return; }
+      if (state.tool === "catalog") { await actions.placeCatalogAtPoint(pt); return; }
       commitMutation();
       const id = `${state.tool === "opening" ? "op" : "fx"}_${Date.now().toString(36)}`;
       if (state.tool === "opening") state.propertyInput.openings = [...(state.propertyInput.openings || []), { id, kind: "DOOR", is_main_entrance: false, midpoint_xy: pt }];
@@ -168,8 +203,8 @@ function wireCanvas() {
 async function bootstrap() {
   bindGlobalUi();
   wireCanvas();
-  const [health, presetData, fixData, glossData, expStatus] = await Promise.all([api.health(), api.presets(), api.listFixtures(), api.fetchGlossary(), api.explainStatus()]);
-  Object.assign(state, { health, presets: presetData.presets, schemaMeta: presetData.schema_metadata, fixtures: fixData.fixtures, glossary: glossData.terms || [], explainStatus: expStatus });
+  const [health, presetData, fixData, glossData, expStatus, catalogData] = await Promise.all([api.health(), api.presets(), api.listFixtures(), api.fetchGlossary(), api.explainStatus(), api.catalog()]);
+  Object.assign(state, { health, presets: presetData.presets, schemaMeta: presetData.schema_metadata, fixtures: fixData.fixtures, glossary: glossData.terms || [], explainStatus: expStatus, catalog: catalogData });
   state.engineConfig = { ...state.presets.MODERN_16ZONE_DEFAULT };
   await actions.loadFixture("square_10x10_north0");
 }

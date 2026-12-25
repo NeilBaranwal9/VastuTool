@@ -9,6 +9,7 @@ import { renderCompare } from "./compare.js";
 import { addFloorFromCurrent, initProjectFromSingleFloor, loadProjectEnvelope, switchToFloor } from "./floors.js";
 import { redoSnapshot, undoSnapshot } from "./history.js";
 import { renderInspector } from "./inspector.js";
+import { createPlacementActions } from "./placement_actions.js";
 import { renderReportBuilder } from "./report_builder.js";
 import { openSettingsDrawer, renderSettings } from "./settings.js";
 import { clearStoredLlmConfig, saveBrandConfig, saveLlmConfig, state } from "./state.js";
@@ -31,13 +32,18 @@ export function createStudioActions(ctx) {
   const { commitMutation, runLiveAudit, scheduleAudit, refreshExplanation, switchView } = ctx;
   const loadAndFit = async () => { await runLiveAudit(); fitCanvasToPlot(); renderCanvas(); };
   const applyHistory = async (fn) => {
-    const snap = fn(state.propertyInput);
+    const snap = fn(state.propertyInput, state.cadAnnotations);
     if (!snap) return;
-    state.floors[state.activeFloorIdx].property_input = snap;
-    state.propertyInput = snap;
+    state.floors[state.activeFloorIdx].property_input = snap.property_input;
+    state.floors[state.activeFloorIdx].cad_annotations = snap.cad_annotations;
+    state.propertyInput = snap.property_input;
+    state.cadAnnotations = snap.cad_annotations;
+    state.draftWallStart = null;
     await runLiveAudit();
   };
-  const actions = {
+  let actions = null;
+  const placement = createPlacementActions({ commitMutation, runLiveAudit, renderBuilder, renderCanvas, renderInspector, getActions: () => actions });
+  actions = { ...placement,
     async loadFixture(name) {
       const res = await api.loadFixture(name);
       state.activeFixtureName = res.name;
@@ -89,7 +95,16 @@ export function createStudioActions(ctx) {
     },
     setBlueprintOpacity(val) { state.blueprint.opacity = val; renderCanvas(); },
     clearBlueprint() { state.blueprint.dataUrl = null; state.blueprintPdf = null; renderBuilder(actions); renderCanvas(); },
-    setTool(tool) { state.tool = tool; state.draftVertices = []; renderCadToolbar(actions); renderBuilder(actions); renderCanvas(); },
+    setTool(tool) {
+      state.tool = tool;
+      state.draftVertices = [];
+      state.draftWallStart = null;
+      if (tool !== "catalog") {
+        state.selectedCatalogCode = null;
+        state.placementRecommendation = null;
+      }
+      renderCadToolbar(actions); renderBuilder(actions); renderCanvas();
+    },
     toggleSnap() { state.snapEnabled = !state.snapEnabled; renderCadToolbar(actions); },
     toggleOrtho() { state.orthoEnabled = !state.orthoEnabled; renderCadToolbar(actions); },
     fitView() { fitCanvasToPlot(); renderCanvas(); },
@@ -98,17 +113,27 @@ export function createStudioActions(ctx) {
     toggleOverlay(key, checked) { state.overlays[key] = checked; renderCanvas(); },
     setNorthAngle(deg) { commitMutation(); state.propertyInput.orientation.north_angle_deg = Number((((Number(deg) || 0) % 360) + 360) % 360); renderBuilder(actions); scheduleAudit(60); },
     setDeclination(deg) { commitMutation(); state.propertyInput.orientation.magnetic_declination_deg = Number(deg) || 0; scheduleAudit(60); },
-    selectEntity(sel) { state.selected = sel; renderBuilder(actions); renderCanvas(); },
+    selectEntity(sel) { state.selected = sel; renderCadToolbar(actions); renderBuilder(actions); renderCanvas(); },
     async deleteSelected() {
       if (!state.selected) return;
       commitMutation();
-      const key = entityKeyForKind(state.selected.kind);
-      state.propertyInput[key] = (state.propertyInput[key] || []).filter((x) => x.id !== state.selected.id);
+      const { kind, id } = state.selected;
+      if (kind === "wall") state.cadAnnotations.walls = (state.cadAnnotations.walls || []).filter((x) => x.id !== id);
+      else if (kind === "label") state.cadAnnotations.labels = (state.cadAnnotations.labels || []).filter((x) => x.id !== id);
+      else {
+        const key = entityKeyForKind(kind);
+        state.propertyInput[key] = (state.propertyInput[key] || []).filter((x) => x.id !== id);
+      }
       state.selected = null;
+      if (kind === "wall" || kind === "label") { renderCadToolbar(actions); renderBuilder(actions); renderCanvas(); return; }
       await runLiveAudit();
     },
     async editRoomColor(roomId, color) { commitMutation(); applyRoomWallColor(roomId, color); await runLiveAudit(); },
-    async selectPreset(preset) { state.engineConfig = preset === "CUSTOM" ? { ...state.engineConfig, preset: "CUSTOM" } : { ...state.presets[preset] }; await runLiveAudit(); },
+    async selectPreset(preset) {
+      state.engineConfig = preset === "CUSTOM" ? { ...state.engineConfig, preset: "CUSTOM" } : { ...state.presets[preset] };
+      if (state.selectedCatalogCode) state.placementRecommendation = await api.placementRecommend(state.propertyInput, state.selectedCatalogCode, state.engineConfig);
+      await runLiveAudit();
+    },
     async updateConfigField(key, value) {
       state.engineConfig = { ...state.engineConfig, [key]: value };
       if (key === "hasta_standard" && value === "CUSTOM_CM" && !state.engineConfig.custom_hasta_cm) state.engineConfig.custom_hasta_cm = 48.0;

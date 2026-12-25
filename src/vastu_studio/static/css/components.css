@@ -632,3 +632,120 @@ input:disabled, select:disabled { opacity: 0.45; cursor: not-allowed; }
 .legend-inline { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .entrance-compass { width: 248px; height: 248px; max-width: 100%; display: block; }
 .brand-logo-preview { max-height: 36px; border: 1px solid var(--border-default); border-radius: var(--radius-xs); padding: 2px; background: var(--bg-app); }
+
+/* Stage 16 CAD Draw Tools, 45-Object RES/COM Palette, Heatmap & Pack Modal */
+.cad-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cad-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.draw-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.tool-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 44px;
+  padding: 4px 2px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.tool-tile:hover { color: var(--text-primary); background: var(--bg-hover); border-color: var(--border-strong); }
+.tool-tile.active { color: var(--accent-primary); background: var(--accent-primary-soft); border-color: var(--accent-primary-border); }
+.seg-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+}
+.seg-btn {
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+}
+.seg-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.seg-btn.active { color: var(--accent-secondary); background: var(--accent-secondary-soft); border-color: var(--accent-secondary-border); }
+.placement-bar {
+  padding: 8px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.placement-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
+.placement-hint { font-size: 10px; color: var(--text-secondary); line-height: 1.35; }
+.placement-actions-stack { display: flex; flex-direction: column; gap: 5px; }
+.placement-actions-stack .btn { width: 100%; }
+.placement-toast { font-size: 11px; padding: 6px 8px; border-color: var(--accent-primary-border); color: var(--text-primary); }
+.cat-acc-head { padding: 8px 12px; font-size: 11px; color: var(--accent-secondary); }
+.cat-acc-body { padding: 0 10px 10px; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 44px;
+  padding: 3px 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.cat-tile:hover { color: var(--text-primary); background: var(--bg-hover); border-color: var(--border-strong); }
+.cat-tile.active { color: var(--accent-primary); background: var(--accent-primary-soft); border-color: var(--accent-primary-border); }
+.cat-code { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.02em; }
+.cad-icon-svg { flex-shrink: 0; display: block; }
+.pack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 300px; overflow-y: auto; }
+.pack-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--bg-app);
+  font-size: 11px;
+  cursor: pointer;
+}
+.pack-item:hover { border-color: var(--border-strong); }
+.pack-item input { accent-color: var(--accent-primary); width: 13px; height: 13px; margin: 0; }
+.pack-item-name { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.canvas-status { max-width: calc(100% - 24px); overflow-x: auto; white-space: nowrap; font-size: 10px; gap: 6px; padding: 5px 8px; }

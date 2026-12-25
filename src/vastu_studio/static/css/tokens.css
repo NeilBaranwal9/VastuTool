@@ -57,6 +57,9 @@
   --zone-fire-fill: rgba(215, 134, 116, 0.12);
   --zone-earth-fill: rgba(197, 168, 117, 0.13);
   --zone-space-fill: rgba(135, 158, 186, 0.12);
+  --heatmap-ideal: rgba(131, 182, 154, 0.15);
+  --heatmap-acceptable: rgba(197, 168, 117, 0.12);
+  --heatmap-avoid: rgba(215, 125, 125, 0.14);
 
   /* Neutral Architectural Room Fill + Muted Teal Selection */
   --room-fill-neutral: rgba(232, 237, 242, 0.055);

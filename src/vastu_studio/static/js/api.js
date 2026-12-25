@@ -88,4 +88,15 @@ export const api = {
   fetchGlossary: () => requestJson("/api/glossary"),
   validateProject: (project) =>
     requestJson("/api/projects/validate", { method: "POST", body: JSON.stringify({ project }) }),
+  catalog: () => requestJson("/api/catalog"),
+  placementRecommend: (propertyInput, itemCode, engineConfig = null) =>
+    requestJson("/api/placement/recommend", {
+      method: "POST",
+      body: JSON.stringify({ property_input: propertyInput, item_code: itemCode, engine_config: engineConfig }),
+    }),
+  placementAuto: (propertyInput, itemCodes, engineConfig = null) =>
+    requestJson("/api/placement/auto", {
+      method: "POST",
+      body: JSON.stringify({ property_input: propertyInput, item_codes: itemCodes, engine_config: engineConfig }),
+    }),
 };

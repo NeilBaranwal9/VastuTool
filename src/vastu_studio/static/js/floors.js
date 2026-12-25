@@ -12,7 +12,7 @@ function deepClone(obj) {
 
 export function initProjectFromSingleFloor(name, propInput) {
   state.projectName = name || "VastuTool Project";
-  state.floors = [{ id: "floor_ground", label: "Ground Floor", floor_number: 0, property_input: deepClone(propInput) }];
+  state.floors = [{ id: "floor_ground", label: "Ground Floor", floor_number: 0, property_input: deepClone(propInput), cad_annotations: { walls: [], labels: [] } }];
   state.activeFloorIdx = 0;
   syncActiveFloorPointer();
   clearHistory();
@@ -20,7 +20,7 @@ export function initProjectFromSingleFloor(name, propInput) {
 
 export function loadProjectEnvelope(project) {
   state.projectName = project.name || "VastuTool Project";
-  state.floors = deepClone(project.floors);
+  state.floors = deepClone(project.floors).map((fl) => ({ ...fl, cad_annotations: fl.cad_annotations || { walls: [], labels: [] } }));
   state.activeFloorIdx = Number(project.active_floor_index || 0);
   if (project.engine_config) state.engineConfig = deepClone(project.engine_config);
   syncActiveFloorPointer();
@@ -66,6 +66,7 @@ export function addFloorFromCurrent() {
     label: FLOOR_LABELS[idx] || `Floor ${idx}`,
     floor_number: idx,
     property_input: emptyFloorFrom(state.propertyInput, idx),
+    cad_annotations: { walls: [], labels: [] },
   });
   state.activeFloorIdx = state.floors.length - 1;
   syncActiveFloorPointer();
