@@ -71,7 +71,7 @@
           "conflicts_with"
         ],
         "properties": {
-          "rule_id": { "type": "string", "pattern": "^RULE-BK0[1-5]-\\d{4}$" },
+          "rule_id": { "type": "string", "pattern": "^RULE-BK0[1-6]-\\d{4}$" },
           "tradition_profile": { "type": "string" },
           "status": {
             "type": "string",
