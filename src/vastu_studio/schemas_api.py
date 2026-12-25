@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -45,21 +45,30 @@ class AyadiRequest(BaseModel):
     thickness: Optional[float] = Field(default=None, gt=0)
 
 
-class ExplainRequest(BaseModel):
-    audit_report: Dict[str, Any]
-    focus_type: Optional[str] = None
-    focus_id: Optional[str] = None
-
-
 class LLMConfigModel(BaseModel):
     base_url: Optional[str] = None
     api_key: Optional[str] = None
     model: Optional[str] = None
+    temperature: Optional[float] = Field(default=0.1, ge=0.0, le=0.3)
+
+
+class ExplainRequest(BaseModel):
+    audit_report: Dict[str, Any]
+    focus_type: Optional[str] = None
+    focus_id: Optional[str] = None
+    mode: Literal["deterministic", "llm"] = "deterministic"
+    llm_config: Optional[LLMConfigModel] = None
 
 
 class ExplainChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1200)
     audit_report: Dict[str, Any]
+    mode: Literal["deterministic", "llm"] = "deterministic"
+    history: Optional[List[Dict[str, str]]] = None
+    llm_config: Optional[LLMConfigModel] = None
+
+
+class TestConnectionRequest(BaseModel):
     llm_config: Optional[LLMConfigModel] = None
 
 

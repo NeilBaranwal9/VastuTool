@@ -72,15 +72,18 @@ Open the **North & Compass** accordion on the left rail:
 
 ---
 
-## 6. Using the Grounded AI Explainer
+## 6. Using the Zero-Hardcoding Dual-Mode Explainer
 
-1. **Offline Grounded Mode (Default — Zero API key, Zero network calls):**
-   - Works instantly out of the box using `rules_registry.json`, `docs/GLOSSARY.md`, and your active `AuditReport`.
-   - Use quick-prompt chips or type questions about colors, entrance padas, zone cuts, Ayadi, remedies, or any `RULE-BKXX-XXXX` ID.
-2. **Optional BYOK / Local Ollama Mode (Opt-In):**
-   - Open **Settings → AI Explainer Provider (Optional BYOK)** and enter an OpenAI-compatible `Base URL` (for example your local Ollama endpoint `http://127.0.0.1:11434/v1` or a cloud provider), `Model`, and optional `API Key`.
-   - You can also set environment variables `VASTU_AI_BASE_URL`, `VASTU_AI_MODEL`, and `VASTU_AI_API_KEY`.
-   - The copilot receives a strict grounding prompt containing ONLY the current `AuditReport` and is instructed never to invent rules outside it. If the endpoint is unreachable, VastuTool automatically falls back to Offline Grounded Mode with a notice.
+Every explanation and Q&A response in **both** modes originates strictly from a deterministic, SHA-256-fingerprinted **`EvidencePacket`** assembled from your active `AuditReport`, `rules/rules_registry.json` (`319` rules), `docs/GLOSSARY.md`, `docs/CONFLICTS_LOG.md` (`31` conflicts), and `docs/ADR.md` (`11` ADRs).
+
+1. **Deterministic Mode (Default — Offline, Instant, Zero API Key):**
+   - Zero network calls, byte-identical output, and dynamic quick-prompt chips derived from the actual defective rooms, zones, and conflicts on the active floor.
+   - Expand **Inspect Deterministic Evidence Packet** on any card or chat reply to inspect `packet_sha256` and exact proof IDs.
+2. **LLM Grounded Mode (Opt-In — OpenAI-Compatible / Local Ollama):**
+   - Open **Settings → AI Explainer Provider**, choose a quick-fill preset (`Ollama Local`, `Groq`, `Gemini`, `OpenRouter`, or `Custom`), enter `Base URL`, `Model`, optional `API Key` (stored only in browser `localStorage`, never exported in `.vastu.json`), and `Temperature (0.0–0.3)`.
+   - Click **Test Connection** to verify endpoint reachability and latency without exposing your API key.
+   - Switch the toggle at the top of the **Explain** tab to **LLM Grounded**. Every response runs through a deterministic post-generation citation verifier (`RULE-BK*`, `CONFLICT-*`, `ADR-*`); hallucinated citations are flagged explicitly, and unreachable endpoints fall back cleanly to Deterministic Mode. Click any verified `RULE-BK*` citation pill to jump directly to that rule in **Verdicts**.
+   - Environment variables (`VASTU_AI_BASE_URL`, `VASTU_AI_MODEL`, `VASTU_AI_API_KEY`) are also supported as server defaults.
 
 ---
 

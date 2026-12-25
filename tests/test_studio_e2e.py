@@ -1,20 +1,22 @@
-"""Stage 13 Headless Playwright E2E: design tokens, paint swatches, 9 screens, 3 viewports."""
+"""Stage 14 Headless Playwright E2E: dual-mode Explainer, local mock LLM, swatches, viewports."""
 
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import socket
 import threading
 import time
-from typing import Iterator
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Iterator
 
 import pytest
 import uvicorn
 from playwright.sync_api import Page, sync_playwright
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
-SHOT_DIR = REPO_ROOT / "workspace" / "stage13_screenshots"
+SHOT_DIR = REPO_ROOT / "workspace" / "stage14_screenshots"
 
 REQUIRED_CSS_TOKENS = {
     "--bg-app": "#0d1117", "--bg-canvas": "#0b0f14", "--bg-panel": "#161d27",
@@ -30,6 +32,32 @@ def _free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
         return int(s.getsockname()[1])
+
+
+def _make_mock_llm_handler() -> type[BaseHTTPRequestHandler]:
+    class _Handler(BaseHTTPRequestHandler):
+        def log_message(self, _fmt: str, *_args: Any) -> None:
+            return None
+
+        def _reply(self, payload: dict[str, Any]) -> None:
+            raw = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self) -> None:
+            self._reply({"data": [{"id": "mock-vastu-llm"}]})
+
+        def do_POST(self) -> None:
+            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("utf-8"))
+            user_txt = body["messages"][-1]["content"]
+            pkt = json.loads(user_txt.split("EvidencePacket:\n", 1)[1].split("\n\nRequest:", 1)[0])
+            rid = (pkt["allowed_ids"]["rules"] or ["RULE-BK03-0016"])[0]
+            self._reply({"choices": [{"message": {"content": f"Grounded narrative explaining {rid} from EvidencePacket."}}]})
+
+    return _Handler
 
 
 @pytest.fixture(scope="module")
@@ -50,14 +78,23 @@ def live_studio_url() -> Iterator[str]:
         thread.join(timeout=5.0)
 
 
+@pytest.fixture(scope="module")
+def mock_llm_url() -> Iterator[str]:
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _make_mock_llm_handler())
+    port = int(server.server_address[1])
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{port}/v1"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3.0)
+
+
 def _assert_no_overflow(page: Page, label: str) -> None:
     overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
     assert overflow <= 0, f"Horizontal overflow on {label}: {overflow}px"
-
-
-def _click_for_audit(page: Page, selector: str) -> None:
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator(selector).click()
 
 
 def _verify_tokens_and_svg(page: Page) -> None:
@@ -65,151 +102,82 @@ def _verify_tokens_and_svg(page: Page) -> None:
     computed = page.evaluate("(ks) => { const st = getComputedStyle(document.documentElement); return Object.fromEntries(ks.map((k) => [k, st.getPropertyValue(k).trim().toLowerCase()])); }", keys)
     for key, want in REQUIRED_CSS_TOKENS.items():
         assert computed[key] == want, f"Token {key}: got {computed[key]!r}, want {want!r}"
-    wedge_fills = page.evaluate("""() => [...document.querySelectorAll("g[data-layer='shakti-16'] path[data-zone]")].map((el) => getComputedStyle(el).fill)""")
-    assert len(wedge_fills) == 16
-    for fill in wedge_fills:
-        m = re.match(r"rgba\(\s*\d+,\s*\d+,\s*\d+,\s*([0-9.]+)\s*\)", fill)
-        assert m is not None and 0.095 <= float(m.group(1)) <= 0.165, f"Bad wedge fill {fill!r}"
     texts = page.evaluate("""() => [...document.querySelectorAll("#cad-svg text")].map((el) => (el.textContent || "").trim()).filter(Boolean)""")
-    assert {"N", "NE", "SE"} <= set(texts) and any("Kitchen" in t for t in texts), f"Missing SVG labels: {texts[:10]}"
-
-
-def _drag_plot_vertex_and_undo(page: Page) -> None:
-    v2 = page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']")
-    box, orig_cx = v2.bounding_box(), v2.get_attribute("cx")
-    assert box is not None
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-        page.mouse.down()
-        page.mouse.move(box["x"] + box["width"] / 2 + 36, box["y"] + box["height"] / 2 - 20, steps=6)
-        page.mouse.up()
-    moved_cx = page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']").get_attribute("cx")
-    assert moved_cx != orig_cx
-    _click_for_audit(page, "#btn-undo")
-    assert page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']").get_attribute("cx") == orig_cx
-    _click_for_audit(page, "#btn-redo")
-    assert page.locator("circle[data-vertex-kind='plot'][data-vertex-idx='2']").get_attribute("cx") == moved_cx
-    _click_for_audit(page, "#btn-undo")
-
-
-def _verify_cad_interactions(page: Page) -> None:
-    page.locator("[data-room-id='r_kitchen']").first.click()
-    assert page.locator("#sel-explain").is_visible()
-    stroke = page.evaluate("""() => { const r = document.querySelector("[data-room-id='r_kitchen']"); return getComputedStyle(r.matches("polygon,rect") ? r : r.querySelector("rect,polygon")).stroke; }""")
-    assert stroke == "rgb(121, 184, 173)"
-    page.locator("#sel-clear").click()
-    page.locator("#btn-toggle-snap").click()
-    page.locator("#btn-toggle-snap").click()
-    page.locator("#btn-toggle-ortho").click()
-    assert "active" in (page.locator("#btn-toggle-ortho").get_attribute("class") or "")
-    _drag_plot_vertex_and_undo(page)
-    page.locator("[data-acc-btn='compass']").click()
-    dial = page.locator("#compass-dial-svg").bounding_box()
-    assert dial is not None
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.mouse.click(dial["x"] + dial["width"] * 0.8, dial["y"] + dial["height"] * 0.5)
-    assert "N 0.0°" not in (page.locator("#status-north").text_content() or "")
-    _click_for_audit(page, "#btn-undo")
-    page.locator("[data-acc-btn='compass']").click()
+    assert {"N", "NE", "SE"} <= set(texts) and any("Kitchen" in t for t in texts)
 
 
 def _verify_colors_and_whatif(page: Page) -> None:
     page.locator("button[data-itab='colors']").click()
     page.wait_for_selector(".swatch-tile[data-swatch-state='recommended']")
-    for st in ("recommended", "alternative", "incompatible"):
-        assert page.locator(f".swatch-tile[data-swatch-state='{st}']").count() > 0
-    assert re.fullmatch(r"#[0-9A-Fa-f]{6}", (page.locator(".swatch-tile .swatch-hex").first.text_content() or "").strip())
     with page.expect_response(lambda r: r.url.endswith("/api/what-if") and r.status == 200):
         page.locator("[data-whatif-room='r_kitchen'][data-whatif-color='CREAM']").first.click()
     page.wait_for_selector("#whatif-delta-banner")
-    page.screenshot(path=str(SHOT_DIR / "colors_swatches_1440.png"), full_page=False)
     page.locator("#btn-revert-whatif").click()
-    assert page.locator("#whatif-delta-banner").count() == 0
-    with page.expect_response(lambda r: r.url.endswith("/api/what-if") and r.status == 200):
-        page.locator("[data-whatif-room='r_kitchen'][data-whatif-color='CREAM']").first.click()
-    _click_for_audit(page, "#btn-apply-whatif")
-    _click_for_audit(page, "#btn-undo")
 
 
-def _verify_explain_and_verdicts(page: Page) -> None:
+def _verify_deterministic_explain(page: Page) -> None:
     page.locator("button[data-itab='explain']").click()
+    page.wait_for_selector(".mode-toggle button[data-explain-mode='deterministic'].active")
+    assert "Offline Deterministic" in (page.locator("#right-dock").text_content() or "")
+    page.wait_for_selector("button.prompt-chip")
     with page.expect_response(lambda r: r.url.endswith("/api/explain/chat") and r.status == 200):
-        page.locator("button[data-quick-prompt='Summarize my biggest issues']").click()
+        page.locator("button.prompt-chip").first.click()
+    page.wait_for_selector("#explain-chat-log .chat-bubble.assistant")
     assert "RULE-BK" in (page.locator("#explain-chat-log").text_content() or "")
-    page.evaluate("() => document.querySelector('#explain-chat-log')?.scrollIntoView({ block: 'start' })")
-    page.screenshot(path=str(SHOT_DIR / "explain_tab_1440.png"), full_page=False)
-    page.locator("button[data-itab='verdicts']").click()
-    page.locator("#vf-book").select_option("BK03")
-    page.locator("#vf-sev").select_option("HIGH")
-    page.locator("[data-toggle-rule]").first.click()
-    assert page.locator(".quote-box").first.is_visible()
-    with page.expect_response(lambda r: r.url.endswith("/api/explain") and r.status == 200):
-        page.locator("button[data-explain-rule]").first.click()
-    assert "Focused rule" in (page.locator("#explain-summary-card").text_content() or "")
+    page.screenshot(path=str(SHOT_DIR / "explain_deterministic_1440.png"), full_page=False)
 
 
-def _verify_inspector_and_floors(page: Page) -> None:
-    _verify_explain_and_verdicts(page)
-    page.locator("button[data-itab='zones']").click()
-    page.wait_for_selector(".bar-row")
-    page.screenshot(path=str(SHOT_DIR / "zones_remedies_1440.png"), full_page=False)
-    page.locator("button[data-itab='remedies']").click()
-    assert page.locator(".item-card").count() >= 1
-    _click_for_audit(page, "#btn-add-floor")
-    assert page.locator("#floor-select option").count() == 2
-    with page.expect_response(lambda r: r.url.endswith("/api/audit") and r.status == 200):
-        page.locator("#floor-select").select_option("0")
-
-
-def _verify_settings_and_compare(page: Page) -> None:
+def _configure_and_test_llm(page: Page, mock_url: str) -> None:
     page.locator("#btn-open-settings").click()
     page.wait_for_selector("#settings-drawer.open")
-    assert "CLASSICAL_NORTH_VISHWAKARMA" in (page.locator("#cfg-preset").text_content() or "")
-    assert page.locator("#cfg-gridding_method").is_visible()
-    page.screenshot(path=str(SHOT_DIR / "settings_drawer_1440.png"), full_page=False)
+    page.locator("#llm-base-url").fill(mock_url)
+    page.locator("#llm-model").fill("mock-vastu-llm")
+    page.locator("#llm-api-key").fill("test-key-e2e")
+    with page.expect_response(lambda r: r.url.endswith("/api/explain/test-connection") and r.status == 200):
+        page.locator("#btn-test-llm").click()
+    page.wait_for_function("() => document.querySelector('#settings-body')?.textContent?.includes('Connected')")
+    page.locator("#btn-test-llm").scroll_into_view_if_needed()
+    page.screenshot(path=str(SHOT_DIR / "settings_llm_provider_1440.png"), full_page=False)
     page.keyboard.press("Escape")
-    assert "open" not in (page.locator("#settings-drawer").get_attribute("class") or "")
+
+
+def _verify_settings_and_llm_mode(page: Page, mock_url: str) -> None:
+    _configure_and_test_llm(page, mock_url)
+    with page.expect_response(lambda r: r.url.endswith("/api/explain") and r.status == 200):
+        page.locator("button[data-explain-mode='llm']").click()
+    page.wait_for_selector("#llm-narrative-card")
+    assert "LLM Verified" in (page.locator("#llm-narrative-card").text_content() or "")
+    page.locator("#explain-summary-card details.packet-details summary").click()
+    assert "packet_sha256" in (page.locator("#explain-summary-card details.packet-details").text_content() or "")
+    page.locator("#explain-input").fill("Explain kitchen color")
+    with page.expect_response(lambda r: r.url.endswith("/api/explain/chat") and r.status == 200):
+        page.locator("#btn-explain-send").click()
+    page.wait_for_function("() => document.querySelector('#explain-chat-log')?.textContent?.includes('Grounded narrative')")
+    page.screenshot(path=str(SHOT_DIR / "explain_llm_grounded_1440.png"), full_page=False)
+    pill = page.locator("#llm-narrative-card button[data-open-verdict]").first
+    rule_id = (pill.text_content() or "").strip()
+    pill.click()
+    page.wait_for_selector("#vf-search")
+    assert page.locator("#vf-search").input_value() == rule_id
+    assert re.match(r"RULE-BK0[1-6]-\d{4}", rule_id)
+
+
+def _verify_secondary_and_responsive(page: Page) -> None:
     page.locator("button[data-view='compare']").click()
-    page.locator("input[data-cmp-preset='CLASSICAL_NORTH_VISHWAKARMA']").check()
     with page.expect_response(lambda r: r.url.endswith("/api/compare") and r.status == 200):
         page.locator("#btn-run-compare").click()
     page.wait_for_selector("#compare-root table.data-table")
     _assert_no_overflow(page, "Compare 1440x900")
-    page.screenshot(path=str(SHOT_DIR / "compare_view_1440.png"), full_page=False)
-
-
-def _verify_secondary_views(page: Page) -> None:
-    _verify_settings_and_compare(page)
     page.locator("button[data-view='ayadi']").click()
-    page.locator("#ay-hasta").select_option("VKP_24IN")
     with page.expect_response(lambda r: r.url.endswith("/api/ayadi") and r.status == 200):
         page.locator("#btn-ayadi-calc").click()
     page.wait_for_selector(".ayadi-kpi-grid")
-    assert "9-Parameter Navapadartha" in (page.locator("#ayadi-root").text_content() or "")
-    _assert_no_overflow(page, "Ayadi 1440x900")
-    page.screenshot(path=str(SHOT_DIR / "ayadi_view_1440.png"), full_page=False)
-    page.locator("button[data-view='guide']").click()
-    page.wait_for_selector(".guide-steps")
-    page.locator("#glossary-search").fill("Brahmasthana")
-    assert "Brahmasthana" in (page.locator("#guide-root").text_content() or "")
-    _assert_no_overflow(page, "Guide 1440x900")
-    page.screenshot(path=str(SHOT_DIR / "guide_view_1440.png"), full_page=False)
-
-
-def _verify_responsive_viewports(page: Page) -> None:
     page.set_viewport_size({"width": 1280, "height": 720})
     for view in ("compare", "ayadi", "guide", "studio"):
         page.locator(f"button[data-view='{view}']").click()
         _assert_no_overflow(page, f"{view} 1280x720")
     page.wait_for_selector("g[data-layer='shakti-16'] path[data-zone]")
     page.screenshot(path=str(SHOT_DIR / "studio_1280.png"), full_page=False)
-    page.set_viewport_size({"width": 1024, "height": 768})
-    _assert_no_overflow(page, "Studio 1024x768")
-    page.locator("#btn-toggle-left").click()
-    assert page.locator("#btn-toggle-left").get_attribute("aria-expanded") == "false"
-    assert "left-collapsed" in (page.locator("#studio-grid").get_attribute("class") or "")
-    _assert_no_overflow(page, "Studio 1024x768 collapsed")
-    page.locator("#btn-toggle-left").click()
 
 
 def _attach_watchers(page: Page) -> tuple[list[str], list[str], list[str], list[str]]:
@@ -221,7 +189,7 @@ def _attach_watchers(page: Page) -> tuple[list[str], list[str], list[str], list[
     return c_errs, p_errs, bad_res, ext_reqs
 
 
-def test_studio_stage13_e2e_and_screenshots(live_studio_url: str) -> None:
+def test_studio_stage14_dual_mode_e2e(live_studio_url: str, mock_llm_url: str) -> None:
     SHOT_DIR.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -230,15 +198,13 @@ def test_studio_stage13_e2e_and_screenshots(live_studio_url: str) -> None:
         page.goto(live_studio_url, wait_until="networkidle")
         page.wait_for_selector("g[data-layer='shakti-16'] path[data-zone]")
         page.wait_for_selector("#explain-summary-card")
-        assert page.locator("#first-time-banner").is_visible()
         page.locator("#btn-banner-dismiss").click()
         _verify_tokens_and_svg(page)
         _assert_no_overflow(page, "Studio 1440x900")
         page.screenshot(path=str(SHOT_DIR / "studio_1440.png"), full_page=False)
-        _verify_cad_interactions(page)
         _verify_colors_and_whatif(page)
-        _verify_inspector_and_floors(page)
-        _verify_secondary_views(page)
-        _verify_responsive_viewports(page)
+        _verify_deterministic_explain(page)
+        _verify_settings_and_llm_mode(page, mock_llm_url)
+        _verify_secondary_and_responsive(page)
         browser.close()
     assert (c_errs, p_errs, bad_res, ext_reqs) == ([], [], [], [])

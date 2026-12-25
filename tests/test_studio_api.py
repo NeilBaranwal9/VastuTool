@@ -129,7 +129,7 @@ def test_explain_and_chat_offline() -> None:
     r_ov = client.post("/api/explain", json={"audit_report": report})
     assert r_ov.status_code == 200
     ov = r_ov.json()
-    assert ov["mode"] == "offline_grounded" and len(ov["how_it_worked"]) == 3 and len(ov["top_priorities"]) > 0
+    assert ov["mode"] == "offline_grounded" and len(ov["how_it_worked"]) >= 3 and len(ov["top_priorities"]) > 0
 
     r_rule = client.post("/api/explain", json={"audit_report": report, "focus_type": "rule", "focus_id": "RULE-BK03-0016"})
     assert r_rule.status_code == 200 and r_rule.json()["citation"] == "[BK-03 | p.007]"
@@ -170,21 +170,23 @@ def _fake_http_client(captured: dict, fail: bool = False):
 
 def test_chat_mocked_byok_and_fallback(monkeypatch) -> None:
     report, captured = _square_report(), {}
-    monkeypatch.setattr("vastu_studio.explainer_chat.httpx.Client", _fake_http_client(captured))
+    monkeypatch.setattr("vastu_studio.explainer_llm.httpx.Client", _fake_http_client(captured))
     r_byok = client.post(
         "/api/explain/chat",
-        json={"question": "What should I fix?", "audit_report": report, "llm_config": {"base_url": "http://127.0.0.1:11434/v1", "model": "test-model"}},
+        json={"question": "What should I fix?", "mode": "llm", "audit_report": report, "llm_config": {"base_url": "http://127.0.0.1:11434/v1", "model": "test-model"}},
     )
     assert r_byok.status_code == 200 and r_byok.json()["mode"] == "byok_llm"
+    assert r_byok.json()["mode_used"] == "llm"
     assert "RULE-BK03-0016" in r_byok.json()["cited_rule_ids"]
     assert "strictly grounded" in captured["json"]["messages"][0]["content"].lower()
 
-    monkeypatch.setattr("vastu_studio.explainer_chat.httpx.Client", _fake_http_client({}, fail=True))
+    monkeypatch.setattr("vastu_studio.explainer_llm.httpx.Client", _fake_http_client({}, fail=True))
     r_fb = client.post(
         "/api/explain/chat",
-        json={"question": "Summarize issues", "audit_report": report, "llm_config": {"base_url": "http://127.0.0.1:11434/v1", "model": "dead"}},
+        json={"question": "Summarize issues", "mode": "llm", "audit_report": report, "llm_config": {"base_url": "http://127.0.0.1:11434/v1", "model": "dead"}},
     )
-    assert r_fb.status_code == 200 and r_fb.json()["mode"] == "offline_grounded" and "notice" in r_fb.json()
+    assert r_fb.status_code == 200 and r_fb.json()["mode"] == "offline_grounded"
+    assert r_fb.json()["mode_used"] == "deterministic_fallback" and "notice" in r_fb.json()
 
 
 def test_find_available_port_fallback_when_busy() -> None:

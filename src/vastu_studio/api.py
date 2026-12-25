@@ -21,7 +21,14 @@ from vastu_core.registry import load_registry
 from vastu_core.simulator import run_what_if
 from vastu_core.validation import SchemaValidationError, validate_property_input
 
-from .explainer import answer_question, explain_audit_offline, load_glossary
+from .explainer import (
+    FocusSpec,
+    answer_question,
+    explain_audit,
+    get_explainer_status,
+    load_glossary,
+    test_llm_connection,
+)
 from .fixtures_loader import list_fixtures, load_fixture
 from .projects import validate_project_envelope
 from .schemas_api import (
@@ -31,6 +38,7 @@ from .schemas_api import (
     ExplainChatRequest,
     ExplainRequest,
     ProjectValidateRequest,
+    TestConnectionRequest,
     ValidateRequest,
     WhatIfRequest,
 )
@@ -122,14 +130,25 @@ def _register_meta_routes(app: FastAPI) -> None:
 
 
 def _register_explain_and_project_routes(app: FastAPI) -> None:
+    @app.get("/api/explain/status")
+    def api_explain_status() -> Dict[str, Any]:
+        return get_explainer_status()
+
+    @app.post("/api/explain/test-connection")
+    def api_explain_test_connection(req: TestConnectionRequest) -> Dict[str, Any]:
+        llm_dict = req.llm_config.model_dump() if req.llm_config is not None else None
+        return test_llm_connection(llm_dict)
+
     @app.post("/api/explain")
     def api_explain(req: ExplainRequest) -> Dict[str, Any]:
-        return explain_audit_offline(req.audit_report, req.focus_type, req.focus_id)
+        llm_dict = req.llm_config.model_dump() if req.llm_config is not None else None
+        focus = FocusSpec(focus_type=req.focus_type or "overall", focus_id=req.focus_id)
+        return explain_audit(req.audit_report, focus=focus, mode=req.mode, llm_config=llm_dict)
 
     @app.post("/api/explain/chat")
     def api_explain_chat(req: ExplainChatRequest) -> Dict[str, Any]:
         llm_dict = req.llm_config.model_dump() if req.llm_config is not None else None
-        return answer_question(req.question, req.audit_report, llm_dict)
+        return answer_question(req.question, req.audit_report, mode=req.mode, llm_config=llm_dict, history=req.history)
 
     @app.post("/api/projects/validate")
     def api_projects_validate(req: ProjectValidateRequest) -> Dict[str, Any]:

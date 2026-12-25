@@ -47,15 +47,33 @@ export const api = {
     }),
   ayadi: (payload) => requestJson("/api/ayadi", { method: "POST", body: JSON.stringify(payload) }),
   ruleDetail: (ruleId) => requestJson(`/api/rules/${encodeURIComponent(ruleId)}`),
-  explainAudit: (auditReport, focusType = null, focusId = null) =>
+  explainStatus: () => requestJson("/api/explain/status"),
+  testLlmConnection: (llmConfig = null) =>
+    requestJson("/api/explain/test-connection", {
+      method: "POST",
+      body: JSON.stringify({ llm_config: llmConfig }),
+    }),
+  explainAudit: (auditReport, opts = {}) =>
     requestJson("/api/explain", {
       method: "POST",
-      body: JSON.stringify({ audit_report: auditReport, focus_type: focusType, focus_id: focusId }),
+      body: JSON.stringify({
+        audit_report: auditReport,
+        focus_type: opts.focusType || null,
+        focus_id: opts.focusId || null,
+        mode: opts.mode || "deterministic",
+        llm_config: opts.llmConfig || null,
+      }),
     }),
-  explainChat: (question, auditReport, llmConfig = null) =>
+  explainChat: (question, auditReport, opts = {}) =>
     requestJson("/api/explain/chat", {
       method: "POST",
-      body: JSON.stringify({ question, audit_report: auditReport, llm_config: llmConfig }),
+      body: JSON.stringify({
+        question,
+        audit_report: auditReport,
+        mode: opts.mode || "deterministic",
+        history: opts.history || null,
+        llm_config: opts.llmConfig || null,
+      }),
     }),
   fetchGlossary: () => requestJson("/api/glossary"),
   validateProject: (project) =>

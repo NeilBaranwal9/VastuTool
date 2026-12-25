@@ -14,6 +14,37 @@ export const FIXTURE_TYPES = [
   "SEPTIC_TANK", "WASHING_MACHINE", "BALCONY", "MIRROR", "WARDROBE", "PORTICO",
 ];
 
+const LLM_STORAGE_KEY = "vastu_llm_config";
+const DEFAULT_LLM = { base_url: "", model: "llama3.2", api_key: "", temperature: 0.1 };
+
+export function loadLlmConfig() {
+  try {
+    const raw = localStorage.getItem(LLM_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_LLM };
+    const parsed = JSON.parse(raw);
+    return { ...DEFAULT_LLM, ...parsed };
+  } catch {
+    return { ...DEFAULT_LLM };
+  }
+}
+
+export function saveLlmConfig(cfg) {
+  try {
+    localStorage.setItem(LLM_STORAGE_KEY, JSON.stringify(cfg));
+  } catch {
+    /* ignore storage quota failures */
+  }
+}
+
+export function clearStoredLlmConfig() {
+  try {
+    localStorage.removeItem(LLM_STORAGE_KEY);
+  } catch {
+    /* ignore storage failures */
+  }
+  return { ...DEFAULT_LLM };
+}
+
 export const state = {
   health: null,
   presets: {},
@@ -62,8 +93,13 @@ export const state = {
   whatIfPreview: null,
   explanation: null,
   explainFocus: null,
+  explainerMode: "deterministic",
+  explainStatus: null,
   chatLog: [],
-  llmConfig: { base_url: "", model: "llama3.2", api_key: "" },
+  llmConfig: loadLlmConfig(),
+  llmTestResult: null,
+  llmTesting: false,
+  llmShowKey: false,
   glossary: [],
   glossaryQuery: "",
   comparePresets: ["MODERN_16ZONE_DEFAULT", "CLASSICAL_NIRANJAN_BABU"],

@@ -12,7 +12,7 @@ import { renderFloorSwitcher } from "./floors.js";
 import { renderGuide } from "./guide.js";
 import { pushSnapshot } from "./history.js";
 import { renderInspector } from "./inspector.js";
-import { closeSettingsDrawer, openSettingsDrawer, renderSettings } from "./settings.js";
+import { closeSettingsDrawer, renderSettings } from "./settings.js";
 import { state } from "./state.js";
 
 let auditTimer = null;
@@ -36,7 +36,13 @@ function renderAll() {
 async function refreshExplanation() {
   if (!state.report) return;
   try {
-    state.explanation = await api.explainAudit(state.report, state.explainFocus?.type || null, state.explainFocus?.id || null);
+    const llmCfg = state.explainerMode === "llm" && state.llmConfig.base_url?.trim() ? state.llmConfig : null;
+    state.explanation = await api.explainAudit(state.report, {
+      focusType: state.explainFocus?.type || null,
+      focusId: state.explainFocus?.id || null,
+      mode: state.explainerMode,
+      llmConfig: llmCfg,
+    });
   } catch (err) {
     console.warn("Explain refresh failed:", err);
     state.explanation = null;
@@ -115,7 +121,7 @@ function bindGlobalUi() {
     renderCanvas();
   };
   document.getElementById("btn-add-floor").onclick = () => actions.addFloor();
-  document.getElementById("btn-open-settings").onclick = () => { renderSettings(actions); openSettingsDrawer(); };
+  document.getElementById("btn-open-settings").onclick = () => actions.openSettings();
   document.getElementById("btn-close-settings").onclick = closeSettingsDrawer;
   document.getElementById("settings-drawer").addEventListener("click", (e) => { if (e.target.id === "settings-drawer") closeSettingsDrawer(); });
   document.getElementById("btn-ai-explain").onclick = () => actions.explainFocus(null, null);
@@ -153,8 +159,8 @@ function wireCanvas() {
 async function bootstrap() {
   bindGlobalUi();
   wireCanvas();
-  const [health, presetData, fixData, glossData] = await Promise.all([api.health(), api.presets(), api.listFixtures(), api.fetchGlossary()]);
-  Object.assign(state, { health, presets: presetData.presets, schemaMeta: presetData.schema_metadata, fixtures: fixData.fixtures, glossary: glossData.terms || [] });
+  const [health, presetData, fixData, glossData, expStatus] = await Promise.all([api.health(), api.presets(), api.listFixtures(), api.fetchGlossary(), api.explainStatus()]);
+  Object.assign(state, { health, presets: presetData.presets, schemaMeta: presetData.schema_metadata, fixtures: fixData.fixtures, glossary: glossData.terms || [], explainStatus: expStatus });
   state.engineConfig = { ...state.presets.MODERN_16ZONE_DEFAULT };
   await actions.loadFixture("square_10x10_north0");
 }

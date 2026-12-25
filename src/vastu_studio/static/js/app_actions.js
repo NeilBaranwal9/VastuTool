@@ -9,7 +9,8 @@ import { renderCompare } from "./compare.js";
 import { addFloorFromCurrent, initProjectFromSingleFloor, loadProjectEnvelope, switchToFloor } from "./floors.js";
 import { redoSnapshot, undoSnapshot } from "./history.js";
 import { renderInspector } from "./inspector.js";
-import { state } from "./state.js";
+import { openSettingsDrawer, renderSettings } from "./settings.js";
+import { clearStoredLlmConfig, saveLlmConfig, state } from "./state.js";
 
 function optNum(val) {
   return val === "" ? null : Number(val);
@@ -40,7 +41,7 @@ export function createStudioActions(ctx) {
       const res = await api.loadFixture(name);
       state.activeFixtureName = res.name;
       initProjectFromSingleFloor(res.name, res.property_input);
-      Object.assign(state, { selected: null, whatIfPreview: null, explainFocus: null, draftVertices: [] });
+      Object.assign(state, { selected: null, whatIfPreview: null, explainFocus: null, draftVertices: [], chatLog: [] });
       await loadAndFit();
     },
     async importJson(file) {
@@ -49,15 +50,15 @@ export function createStudioActions(ctx) {
         const res = await api.validateProject(JSON.parse(await file.text()));
         state.activeFixtureName = file.name.replace(/(\.vastu)?\.json$/i, "");
         loadProjectEnvelope(res.project);
-        state.selected = null;
+        Object.assign(state, { selected: null, explainFocus: null, chatLog: [] });
         await loadAndFit();
       } catch (err) {
         state.lastError = `Import failed: ${err.message}`;
         renderInspector(actions);
       }
     },
-    async switchFloor(idx) { if (switchToFloor(idx)) { state.explainFocus = null; await loadAndFit(); } },
-    async addFloor() { addFloorFromCurrent(); state.explainFocus = null; await loadAndFit(); },
+    async switchFloor(idx) { if (switchToFloor(idx)) { Object.assign(state, { explainFocus: null, chatLog: [] }); await loadAndFit(); } },
+    async addFloor() { addFloorFromCurrent(); Object.assign(state, { explainFocus: null, chatLog: [] }); await loadAndFit(); },
     uploadBlueprint(file) {
       if (!file) return;
       const reader = new FileReader();
@@ -95,14 +96,45 @@ export function createStudioActions(ctx) {
     setVerdictFilter(key, value) { state.verdictFilter[key] = value; renderInspector(actions); },
     toggleRuleExpand(id) { if (state.expandedRules.has(id)) state.expandedRules.delete(id); else state.expandedRules.add(id); renderInspector(actions); },
     async explainFocus(type, id) { switchView("studio"); state.inspectorTab = "explain"; state.explainFocus = type ? { type, id } : null; await refreshExplanation(); renderInspector(actions); },
+    async setExplainerMode(mode) { state.explainerMode = mode === "llm" ? "llm" : "deterministic"; await refreshExplanation(); renderInspector(actions); },
+    clearChat() { state.chatLog = []; renderInspector(actions); },
+    openSettings() { renderSettings(actions); openSettingsDrawer(); },
+    openRuleInVerdicts(ruleId) {
+      switchView("studio");
+      state.inspectorTab = "verdicts";
+      state.verdictFilter = { status: "ALL", severity: "ALL", book: "ALL", search: ruleId };
+      state.expandedRules.add(ruleId);
+      renderInspector(actions);
+    },
+    updateLlmConfig(patch) { Object.assign(state.llmConfig, patch); saveLlmConfig(state.llmConfig); renderInspector(actions); },
+    toggleLlmKeyVisibility() { state.llmShowKey = !state.llmShowKey; renderSettings(actions); },
+    async testLlmConnection() {
+      state.llmTesting = true;
+      renderSettings(actions);
+      try {
+        state.llmTestResult = await api.testLlmConnection(state.llmConfig);
+      } catch (err) {
+        state.llmTestResult = { ok: false, latency_ms: 0, error: err.message || "Request failed" };
+      }
+      state.llmTesting = false;
+      renderSettings(actions);
+    },
+    clearLlmCredentials() { state.llmConfig = clearStoredLlmConfig(); state.llmTestResult = null; state.llmShowKey = false; renderSettings(actions); renderInspector(actions); },
     refreshExplainUi() { renderInspector(actions); },
     async askExplainer(question) {
       if (!state.report) return;
+      const history = state.chatLog.slice(-6).map((m) => ({ role: m.role, content: m.text }));
       state.chatLog.push({ role: "user", text: question });
       renderInspector(actions);
-      const llm = state.llmConfig.base_url?.trim() ? state.llmConfig : null;
-      const res = await api.explainChat(question, state.report, llm);
-      state.chatLog.push({ role: "assistant", text: res.answer, mode: res.mode, cited_rule_ids: res.cited_rule_ids || [], notice: res.notice });
+      const useLlm = state.explainerMode === "llm";
+      const llm = useLlm && state.llmConfig.base_url?.trim() ? state.llmConfig : null;
+      const res = await api.explainChat(question, state.report, { mode: state.explainerMode, llmConfig: llm, history });
+      state.chatLog.push({
+        role: "assistant", text: res.answer, mode: res.mode, mode_used: res.mode_used,
+        cited_rule_ids: res.cited_rule_ids || [], cited_conflict_ids: res.cited_conflict_ids || [],
+        cited_adr_ids: res.cited_adr_ids || [], notice: res.notice,
+        grounding_report: res.grounding_report, evidence_packet: res.evidence_packet,
+      });
       renderInspector(actions);
       const body = document.querySelector("#right-dock .inspector-body");
       if (body) body.scrollTop = body.scrollHeight;

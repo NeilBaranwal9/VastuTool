@@ -56,21 +56,57 @@ function settingItemEl(def, cfg, actions) {
     controlInputEl(def, cfg, actions));
 }
 
+function testStatusBadgeEl() {
+  if (state.llmTesting) return badgeEl("Testing...", "badge-info");
+  const r = state.llmTestResult;
+  if (!r) return badgeEl("Offline default", "badge-ideal");
+  if (r.ok) return badgeEl(`Connected · ${r.latency_ms} ms`, "badge-ideal");
+  return badgeEl("Connection failed", "badge-critical");
+}
+
+function providerPresetRowEl(actions) {
+  const presets = state.explainStatus?.provider_presets || [];
+  if (!presets.length) return null;
+  const pick = (p) => {
+    const patch = p.id === "custom" ? {} : { base_url: p.base_url, model: p.model };
+    if (p.id !== "custom") { actions.updateLlmConfig(patch); renderSettings(actions); }
+  };
+  return el("div", { class: "provider-presets" }, presets.map((p) => el("button", {
+    class: "btn btn-sm", type: "button", data: { llmPreset: p.id }, text: p.label,
+    on: { click: () => pick(p) },
+  })));
+}
+
 function aiProviderSectionEl(actions) {
   const llm = state.llmConfig;
   const setField = (key, fallback = "") => (e) => {
-    llm[key] = key === "api_key" ? e.target.value : (e.target.value.trim() || fallback);
-    if (key !== "api_key") actions.refreshExplainUi();
+    const raw = key === "api_key" ? e.target.value : key === "temperature" ? Number(e.target.value) : (e.target.value.trim() || fallback);
+    actions.updateLlmConfig({ [key]: raw });
   };
+  const keyInput = el("input", {
+    type: state.llmShowKey ? "text" : "password", id: "llm-api-key", class: "mono",
+    value: llm.api_key, placeholder: "Optional (browser only)", on: { change: setField("api_key") },
+  });
+  const keyCtrl = el("div", { class: "key-row" }, keyInput, el("button", {
+    class: "btn btn-sm", id: "btn-toggle-key", type: "button",
+    text: state.llmShowKey ? "Hide" : "Show", on: { click: () => actions.toggleLlmKeyVisibility() },
+  }));
+  const errNote = state.llmTestResult?.error ? el("div", { class: "status-banner error", id: "llm-test-error", text: state.llmTestResult.error }) : null;
   return el("div", { class: "settings-section" },
     el("h3", { class: "settings-section-title", text: "AI Explainer Provider" }),
     el("div", { class: "setting-item", style: "border-color:var(--accent-primary-border);" },
-      el("div", { class: "field-label" }, el("span", { text: "Optional BYOK / local Ollama" }), badgeEl("Offline default", "badge-ideal")),
-      el("div", { style: "font-size:11px;color:var(--text-secondary);", text: "Leave Base URL blank for 100% offline grounded explanations. Supports Ollama or any OpenAI-compatible API." }),
+      el("div", { class: "field-label" }, el("span", { text: "OpenAI-compatible / Ollama" }), testStatusBadgeEl()),
+      el("div", { style: "font-size:11px;color:var(--text-secondary);", text: "Stored only in browser localStorage; never exported into .vastu.json." }),
+      providerPresetRowEl(actions),
       fieldGroupEl({ label: "Base URL", forId: "llm-base-url", control: el("input", { type: "text", id: "llm-base-url", class: "mono", value: llm.base_url, placeholder: "Blank for offline mode", on: { change: setField("base_url") } }) }),
       el("div", { class: "row-2" },
         fieldGroupEl({ label: "Model", forId: "llm-model", control: el("input", { type: "text", id: "llm-model", class: "mono", value: llm.model, on: { change: setField("model", "llama3.2") } }) }),
-        fieldGroupEl({ label: "API key", forId: "llm-api-key", control: el("input", { type: "password", id: "llm-api-key", class: "mono", value: llm.api_key, placeholder: "Optional", on: { change: setField("api_key") } }) }))));
+        fieldGroupEl({ label: "Temp (0.0-0.3)", forId: "llm-temp", control: el("input", { type: "number", id: "llm-temp", class: "mono", min: 0, max: 0.3, step: 0.05, value: llm.temperature ?? 0.1, on: { change: setField("temperature", 0.1) } }) })),
+      fieldGroupEl({ label: "API key", forId: "llm-api-key", control: keyCtrl }),
+      errNote,
+      el("div", { class: "row-2" },
+        el("button", { class: "btn btn-sm btn-accent", id: "btn-test-llm", type: "button", disabled: state.llmTesting, text: "Test Connection", on: { click: () => actions.testLlmConnection() } }),
+        el("button", { class: "btn btn-sm btn-danger", id: "btn-clear-llm", type: "button", text: "Clear Credentials", on: { click: () => actions.clearLlmCredentials() } }))));
 }
 
 export function renderSettings(actions) {
