@@ -1,0 +1,104 @@
+{
+  "derived.geometry.zone_16": {
+    "type": "string",
+    "unit": "enum_zone_16",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Computed 16-zone sector code (N through NNW) from centroid, True North, and active gridding_method."
+  },
+  "derived.geometry.zone_area_share_pct": {
+    "type": "number",
+    "unit": "percent",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Percentage of plot polygon area contained in a given 16-zone sector (RULE-BK02-0003)."
+  },
+  "derived.geometry.all_16_zone_area_shares_pct": {
+    "type": "array<number>",
+    "unit": "percent",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Length-16 vector of computed zone area shares summing to 100.0 (RULE-BK02-0002, RULE-BK04-0005)."
+  },
+  "derived.geometry.zone_balance_status": {
+    "type": "string",
+    "unit": "enum_CUT_BALANCED_EXTENSION",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Zone classification against dynamic Lines of Balance (RULE-BK02-0003)."
+  },
+  "derived.geometry.entrance_pada_32": {
+    "type": "string",
+    "unit": "enum_pada_32",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Computed 32-entrance pada code (N1..W8) from door midpoint, True North, and north_anchor_mode (RULE-BK02-0006, RULE-BK03-0010, RULE-BK04-0003)."
+  },
+  "derived.geometry.plot_aspect_ratio": {
+    "type": "number",
+    "unit": "ratio",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Computed max(length, width) / min(length, width) for rectangular distortion checks (RULE-BK04-0004)."
+  },
+  "derived.geometry.building_prakriti": {
+    "type": "string",
+    "unit": "enum_prakriti",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Top two summed Fire/Air/Water zone groups (RULE-BK02-0008)."
+  },
+  "derived.lookup.zone_element_5": {
+    "type": "string",
+    "unit": "enum_element_5",
+    "module": "DERIVED_LOOKUP",
+    "description": "Governing Pancha Tattva element mapped from zone_16 (RULE-BK02-0004)."
+  },
+  "derived.lookup.element_shape": {
+    "type": "string",
+    "unit": "enum_shape",
+    "module": "DERIVED_LOOKUP",
+    "description": "Canonical geometric shape mapped from element_5 (RULE-BK03-0002 through RULE-BK03-0005)."
+  },
+  "derived.lookup.devta_45": {
+    "type": "string",
+    "unit": "enum_devta_45",
+    "module": "DERIVED_LOOKUP",
+    "description": "Assigned Devta energy field mapped from zone/pada coordinates (RULE-BK02-0009, RULE-BK05-0002)."
+  },
+  "derived.lookup.devta_element_clashes_with_zone": {
+    "type": "boolean",
+    "unit": "boolean",
+    "module": "DERIVED_LOOKUP",
+    "description": "Whether a Devta's governing element conflicts with its occupied zone element (RULE-BK02-0010)."
+  },
+  "derived.ayadi.aya_status": {
+    "type": "string",
+    "unit": "enum_verdict",
+    "module": "DERIVED_AYADI",
+    "description": "Computed Aya remainder verdict from (l * 8) % 12 (RULE-BK01-0052)."
+  },
+  "derived.ayadi.vyaya_status": {
+    "type": "string",
+    "unit": "enum_verdict",
+    "module": "DERIVED_AYADI",
+    "description": "Computed Vyaya remainder verdict from (b * 9) % 10 (RULE-BK01-0053)."
+  },
+  "derived.ayadi.rksa_status": {
+    "type": "string",
+    "unit": "enum_verdict",
+    "module": "DERIVED_AYADI",
+    "description": "Computed Rksa/Nakshatra remainder verdict from (l * 8) % 27 (RULE-BK01-0055)."
+  },
+  "derived.ayadi.yoni_status": {
+    "type": "string",
+    "unit": "enum_verdict",
+    "module": "DERIVED_AYADI",
+    "description": "Computed Yoni remainder verdict from (b * 3) % 8 or (l * b) % 8 (RULE-BK01-0056, RULE-BK01-0057)."
+  },
+  "derived.audit.total_merit_score": {
+    "type": "integer",
+    "unit": "count",
+    "module": "DERIVED_LOOKUP",
+    "description": "Aggregated merit count or configurable weighted score (RULE-BK01-0004, ADR-001)."
+  },
+  "derived.audit.total_demerit_score": {
+    "type": "integer",
+    "unit": "count",
+    "module": "DERIVED_LOOKUP",
+    "description": "Aggregated demerit count or configurable weighted score (RULE-BK01-0004, ADR-001)."
+  }
+}

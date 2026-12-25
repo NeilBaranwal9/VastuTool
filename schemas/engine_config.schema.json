@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vastutool.local/schemas/engine_config.schema.json",
+  "title": "VastuTool Deterministic Engine Configuration",
+  "description": "Multi-tradition, multi-algorithm calculation configuration encoding presets and toggles for CONFLICT-001 through CONFLICT-019 and ADR-001 through ADR-007.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["preset", "tradition_profile"],
+  "$defs": {
+    "presets": {
+      "description": "Reference default values for every named preset.",
+      "const": {
+        "MODERN_16ZONE_DEFAULT": {
+          "tradition_profile": "BK-02:Modern_16Zone_32Entrance",
+          "zone_model": "MODERN_16_ZONE",
+          "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+          "north_anchor_mode": "BOUNDARY_N4_N5",
+          "color_precedence_mode": "ELEMENT_OVERRIDES_ROOM",
+          "allow_zero_demolition_remedies": true,
+          "remedy_mode": "BOTH",
+          "scoring_mode": "SEVERITY_TIER_ONLY",
+          "hasta_standard": "ACHARYA_18IN",
+          "ayadi_c_parameter": "CIRCUMFERENCE",
+          "well_authority": "BRIHAT_SAMHITA",
+          "mahadwara_counting_order": "CLOCKWISE_PERIMETER",
+          "bk01_ch16_precedence": "CHAPTER_16_CANON",
+          "include_advisory_rules": true
+        },
+        "CLASSICAL_NIRANJAN_BABU": {
+          "tradition_profile": "BK-01:Classical_8Dir_NiranjanBabu",
+          "zone_model": "CLASSICAL_8_DIR",
+          "gridding_method": "PADVINYAAS_81_PROJECTED",
+          "north_anchor_mode": "BISECT_N5_SOMA",
+          "color_precedence_mode": "ROOM_FUNCTION_FIRST",
+          "allow_zero_demolition_remedies": false,
+          "remedy_mode": "STRUCTURAL_ONLY",
+          "scoring_mode": "SEVERITY_TIER_ONLY",
+          "hasta_standard": "ACHARYA_18IN",
+          "ayadi_c_parameter": "CIRCUMFERENCE",
+          "well_authority": "BRIHAT_SAMHITA",
+          "mahadwara_counting_order": "CLOCKWISE_PERIMETER",
+          "bk01_ch16_precedence": "CHAPTER_16_CANON",
+          "include_advisory_rules": true
+        },
+        "ELEMENTAL_COLOR_STRICT": {
+          "tradition_profile": "BK-03:Modern_16Zone_ElementalColor",
+          "zone_model": "MODERN_16_ZONE",
+          "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+          "north_anchor_mode": "BOUNDARY_N4_N5",
+          "color_precedence_mode": "NEUTRAL_FALLBACK_CREAM",
+          "allow_zero_demolition_remedies": true,
+          "remedy_mode": "ZERO_DEMOLITION_ONLY",
+          "scoring_mode": "SEVERITY_TIER_ONLY",
+          "include_advisory_rules": true
+        },
+        "APPLIEDVASTU_APARTMENT": {
+          "tradition_profile": "BK-05:Modern_Apartment_AppliedVastu",
+          "zone_model": "MODERN_16_ZONE",
+          "gridding_method": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+          "north_anchor_mode": "BOUNDARY_N4_N5",
+          "color_precedence_mode": "NEUTRAL_FALLBACK_WHITE",
+          "allow_zero_demolition_remedies": true,
+          "remedy_mode": "ZERO_DEMOLITION_ONLY",
+          "scoring_mode": "SEVERITY_TIER_ONLY",
+          "include_advisory_rules": true
+        },
+        "DUAL_GRID_COMPARE": {
+          "tradition_profile": "MULTI_PROFILE_COMPARE",
+          "zone_model": "PADA_81_GRID",
+          "gridding_method": "COMPARE_BOTH",
+          "north_anchor_mode": "BISECT_N5_SOMA",
+          "color_precedence_mode": "ELEMENT_OVERRIDES_ROOM",
+          "allow_zero_demolition_remedies": true,
+          "remedy_mode": "BOTH",
+          "scoring_mode": "SEVERITY_TIER_ONLY",
+          "include_advisory_rules": true
+        }
+      }
+    }
+  },
+  "properties": {
+    "preset": {
+      "type": "string",
+      "enum": [
+        "MODERN_16ZONE_DEFAULT",
+        "CLASSICAL_NIRANJAN_BABU",
+        "ELEMENTAL_COLOR_STRICT",
+        "APPLIEDVASTU_APARTMENT",
+        "DUAL_GRID_COMPARE",
+        "CUSTOM"
+      ],
+      "default": "MODERN_16ZONE_DEFAULT"
+    },
+    "tradition_profile": {
+      "type": "string",
+      "enum": [
+        "BK-01:Classical_8Dir_NiranjanBabu",
+        "BK-02:Modern_16Zone_32Entrance",
+        "BK-03:Modern_16Zone_ElementalColor",
+        "BK-04:Geometric_Gridding_Methodology",
+        "BK-05:Modern_Apartment_AppliedVastu",
+        "MULTI_PROFILE_COMPARE"
+      ],
+      "description": "Governs CONFLICT-001..005, CONFLICT-007..013, and CONFLICT-017..019."
+    },
+    "zone_model": {
+      "type": "string",
+      "enum": ["CLASSICAL_8_DIR", "MODERN_16_ZONE", "PADA_81_GRID"],
+      "default": "MODERN_16_ZONE"
+    },
+    "gridding_method": {
+      "type": "string",
+      "enum": ["SHAKTI_CHAKRA_EQUAL_ANGLE", "PADVINYAAS_81_PROJECTED", "COMPARE_BOTH"],
+      "default": "SHAKTI_CHAKRA_EQUAL_ANGLE",
+      "description": "Governs CONFLICT-014 and CONFLICT-016."
+    },
+    "north_anchor_mode": {
+      "type": "string",
+      "enum": ["BOUNDARY_N4_N5", "BISECT_N5_SOMA"],
+      "default": "BOUNDARY_N4_N5",
+      "description": "Governs CONFLICT-015."
+    },
+    "color_precedence_mode": {
+      "type": "string",
+      "enum": ["ELEMENT_OVERRIDES_ROOM", "ROOM_FUNCTION_FIRST", "NEUTRAL_FALLBACK_WHITE", "NEUTRAL_FALLBACK_CREAM"],
+      "default": "ELEMENT_OVERRIDES_ROOM",
+      "description": "Governs CONFLICT-011, CONFLICT-012, CONFLICT-013, and CONFLICT-019."
+    },
+    "allow_zero_demolition_remedies": {
+      "type": "boolean",
+      "default": true,
+      "description": "Governs CONFLICT-006 (colored tapes, metal strips, symbolic objects)."
+    },
+    "remedy_mode": {
+      "type": "string",
+      "enum": ["ZERO_DEMOLITION_ONLY", "STRUCTURAL_ONLY", "BOTH"],
+      "default": "BOTH"
+    },
+    "scoring_mode": {
+      "type": "string",
+      "enum": ["SEVERITY_TIER_ONLY", "CONFIGURABLE_WEIGHTED"],
+      "default": "SEVERITY_TIER_ONLY",
+      "description": "ADR-001 (closes OQ-003)."
+    },
+    "severity_weights": {
+      "type": "object",
+      "description": "ADR-001 optional weight vector keyed by CRITICAL, HIGH, MEDIUM, LOW, INFO.",
+      "propertyNames": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+      "additionalProperties": { "type": "number", "minimum": 0 },
+      "default": { "CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1, "INFO": 0 }
+    },
+    "hasta_standard": {
+      "type": "string",
+      "enum": ["ACHARYA_18IN", "MAYAMATA_72CM", "CUSTOM_CM"],
+      "default": "ACHARYA_18IN",
+      "description": "ADR-002 (closes OQ-013)."
+    },
+    "custom_hasta_cm": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "default": null,
+      "description": "ADR-002 custom hasta conversion in centimeters when hasta_standard is CUSTOM_CM."
+    },
+    "ayadi_c_parameter": {
+      "type": "string",
+      "enum": ["CIRCUMFERENCE", "THICKNESS", "HEIGHT"],
+      "default": "CIRCUMFERENCE",
+      "description": "ADR-003 (closes OQ-021)."
+    },
+    "ayadi_variant": {
+      "type": "string",
+      "enum": ["MANASARA", "BRIHAT_SAMHITA"],
+      "default": "MANASARA"
+    },
+    "ayadi_target_entity": {
+      "type": "string",
+      "enum": ["BUILDING", "SITE"],
+      "default": "BUILDING"
+    },
+    "tithi_pournima_mode": {
+      "type": "string",
+      "enum": ["MOD_30_TABLE", "MOD_15_FOLDED"],
+      "default": "MOD_30_TABLE"
+    },
+    "measurement_unit": {
+      "type": "string",
+      "enum": ["FEET", "METERS", "CM", "INCHES", "HASTA", "ANGULA"],
+      "default": "FEET"
+    },
+    "well_authority": {
+      "type": "string",
+      "enum": ["BRIHAT_SAMHITA", "MAYAMATA"],
+      "default": "BRIHAT_SAMHITA",
+      "description": "ADR-004 (closes OQ-025)."
+    },
+    "door_ratio_authority": {
+      "type": "string",
+      "enum": ["RATIO_2_TO_1", "RATIO_3_TO_1"],
+      "default": "RATIO_2_TO_1"
+    },
+    "floor_level_authority": {
+      "type": "string",
+      "enum": ["UNIFORM_CLASSICAL", "SW_RAISED_MODERN"],
+      "default": "UNIFORM_CLASSICAL"
+    },
+    "main_door_authority": {
+      "type": "string",
+      "enum": ["CH16_SINGLE_DOOR", "SEC_IV_QNA_VARIANT"],
+      "default": "CH16_SINGLE_DOOR"
+    },
+    "storey_height_formula": {
+      "type": "string",
+      "enum": ["VEENA_SERIES", "ONE_TWELFTH_DECAY"],
+      "default": "VEENA_SERIES"
+    },
+    "mahadwara_counting_order": {
+      "type": "string",
+      "enum": ["CLOCKWISE_PERIMETER", "COUNTERCLOCKWISE_PERIMETER"],
+      "default": "CLOCKWISE_PERIMETER",
+      "description": "ADR-005 (closes OQ-031)."
+    },
+    "bk01_ch16_precedence": {
+      "type": "string",
+      "enum": ["CHAPTER_16_CANON", "SEC_V_SAMPLE_PLANS"],
+      "default": "CHAPTER_16_CANON",
+      "description": "ADR-006 (closes OQ-047)."
+    },
+    "include_advisory_rules": {
+      "type": "boolean",
+      "default": true,
+      "description": "ADR-007 runtime inclusion toggle for NEEDS_QUANTIFICATION rules."
+    }
+  }
+}

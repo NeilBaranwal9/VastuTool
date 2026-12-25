@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vastutool.local/schemas/audit_report.schema.json",
+  "title": "VastuTool Deterministic Audit Report",
+  "description": "Byte-identical canonical output contract produced by vastu_core.evaluator for identical (PropertyInput, EngineConfig) inputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "engine_version",
+    "rules_registry_sha256",
+    "active_config",
+    "geometry_summary",
+    "rule_verdicts",
+    "room_color_recommendations",
+    "remedy_plan",
+    "active_conflicts",
+    "summary_metrics"
+  ],
+  "properties": {
+    "engine_version": { "type": "string" },
+    "rules_registry_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "active_config": { "$ref": "engine_config.schema.json" },
+    "geometry_summary": {
+      "type": "object",
+      "required": ["centroid_xy", "plot_area", "aspect_ratio", "zone_area_shares_pct"],
+      "properties": {
+        "centroid_xy": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "plot_area": { "type": "number", "minimum": 0 },
+        "aspect_ratio": { "type": "number", "exclusiveMinimum": 0 },
+        "true_north_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "zone_area_shares_pct": { "type": "object", "additionalProperties": { "type": "number" } },
+        "zone_balance_flags": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "enum": ["CUT", "BALANCED", "EXTENSION"] }
+        },
+        "entrance_padas": { "type": "array", "items": { "type": "object" } },
+        "devta_45_mappings": { "type": "array", "items": { "type": "object" } },
+        "building_prakriti": { "type": ["string", "null"] }
+      }
+    },
+    "ayadi_summary": {
+      "type": ["object", "null"],
+      "properties": {
+        "hasta_standard": { "type": "string" },
+        "hasta_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "ayadi_c_parameter": { "type": "string" },
+        "aya": { "type": "integer" },
+        "vyaya": { "type": "integer" },
+        "rksa": { "type": "integer" },
+        "yoni": { "type": "integer" },
+        "vara": { "type": ["integer", "null"] },
+        "tithi": { "type": ["integer", "null"] },
+        "vayas": { "type": "integer" }
+      }
+    },
+    "rule_verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "tradition_profile",
+          "status",
+          "severity",
+          "evaluation_mode",
+          "computed_evidence",
+          "effect_summary",
+          "citation",
+          "verbatim_quote",
+          "conflicts_with"
+        ],
+        "properties": {
+          "rule_id": { "type": "string", "pattern": "^RULE-BK0[1-5]-\\d{4}$" },
+          "tradition_profile": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["IDEAL", "ACCEPTABLE", "CONDITIONAL", "DEFECT", "FORMULA", "REMEDY", "NOT_APPLICABLE", "MISSING_OPTIONAL_INPUT"]
+          },
+          "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+          "evaluation_mode": {
+            "type": "string",
+            "enum": ["STRICT_DETERMINISTIC", "USER_ASSERTED_QUALITATIVE", "ADVISORY_NEEDS_QUANTIFICATION"]
+          },
+          "computed_evidence": { "type": "object" },
+          "effect_summary": { "type": "string" },
+          "citation": { "type": "string" },
+          "verbatim_quote": { "type": "string" },
+          "conflicts_with": { "type": "array", "items": { "type": "string" } },
+          "open_questions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "room_color_recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["room_id", "zone_16", "element_5", "allowed_colors", "forbidden_colors", "rule_citations"],
+        "properties": {
+          "room_id": { "type": "string" },
+          "zone_16": { "type": "string" },
+          "element_5": { "type": "string" },
+          "allowed_colors": { "type": "array", "items": { "type": "string" } },
+          "forbidden_colors": { "type": "array", "items": { "type": "string" } },
+          "active_defects": { "type": "array", "items": { "type": "string" } },
+          "rule_citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "remedy_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["remedy_type", "priority", "description", "cross_rule_conflict_flag", "rule_citations"],
+        "properties": {
+          "remedy_type": { "type": "string", "enum": ["ZERO_DEMOLITION", "STRUCTURAL"] },
+          "priority": { "type": "integer", "minimum": 1 },
+          "target_id": { "type": ["string", "null"] },
+          "description": { "type": "string" },
+          "cross_rule_conflict_flag": { "type": "boolean" },
+          "rule_citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "active_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conflict_id", "config_flag", "active_value"],
+        "properties": {
+          "conflict_id": { "type": "string", "pattern": "^CONFLICT-\\d{3}$" },
+          "config_flag": { "type": "string" },
+          "active_value": { "type": "string" }
+        }
+      }
+    },
+    "summary_metrics": {
+      "type": "object",
+      "required": ["severity_counts", "merit_count", "demerit_count", "balance_verdict"],
+      "properties": {
+        "severity_counts": {
+          "type": "object",
+          "properties": {
+            "CRITICAL": { "type": "integer", "minimum": 0 },
+            "HIGH": { "type": "integer", "minimum": 0 },
+            "MEDIUM": { "type": "integer", "minimum": 0 },
+            "LOW": { "type": "integer", "minimum": 0 },
+            "INFO": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "merit_count": { "type": "integer", "minimum": 0 },
+        "demerit_count": { "type": "integer", "minimum": 0 },
+        "balance_verdict": { "type": "string", "enum": ["MERIT_EXCEEDS_DEMERIT", "BALANCED_TIE", "DEMERIT_EXCEEDS_MERIT"] },
+        "weighted_score": { "type": ["number", "null"] },
+        "weighted_score_disclaimer": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

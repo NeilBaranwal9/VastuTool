@@ -1,8 +1,9 @@
-# Software Requirements Specification (SRS) — VastuTool v0.5
+# Software Requirements Specification (SRS) — VastuTool v1.0 (FROZEN BASELINE)
 
 Standard: IEEE 830 / ISO/IEC/IEEE 29148  
-Version: `0.5 — Stage 5 (BK-01 through BK-05)`  
-Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`) + *AppliedVastu Flat & Apartment Vastu Reference* (`BK-05`, `BK-05:Modern_Apartment_AppliedVastu`)
+Version: `v1.0 — FROZEN BASELINE (Stages 1–6 Complete)`  
+Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`) + *AppliedVastu Flat & Apartment Vastu Reference* (`BK-05`, `BK-05:Modern_Apartment_AppliedVastu`)  
+Freeze Gate: [ADR.md](./ADR.md) (`ADR-001`–`ADR-008`) | `schemas/*.schema.json` | `rules/rules_registry.json` | Git tag `v1.0-srs-freeze`
 
 ---
 
@@ -2065,7 +2066,14 @@ Verified metrics computed by `python scripts/verify_stage5.py` across all five c
 | Stage 5 Readiness Area | Rating | Concrete Justification |
 | --- | --- | --- |
 | Apartment Flat Profile (`FR-APT`) | `MEDIUM` | `17`-zone room/balcony matrix (`RULE-BK05-0003`, `0004`), `W6`/`W7` entrance check (`0001`), neutral white/off-white fallback (`0006`), and 5-plant whitelist (`0007`) execute cleanly with `0` new schema fields; lift, shared-wall, corridor T-junction, floor-number, and flat-vs-tower centroid rules are absent (`OQ-069`). |
-| Stage 6 (`SRS v1.0` Freeze & Schema Canonicalization) | `READY_WITH_DECISIONS` | All `5` corpus books (`295` pages, `264` rules, `149` FRs, `19` conflicts, `17` PyYAML-verified fences) are extracted and verified. Freezing `SRS v1.0` requires binding human/architect decisions on the `6` remaining active `BLOCKER` OQs (`OQ-003`, `OQ-013`, `OQ-021`, `OQ-025`, `OQ-031`, `OQ-047`) plus canonicalizing synonym field prefixes in Section 3. |
+| Stage 6 (`SRS v1.0` Freeze & Schema Canonicalization) | `FROZEN_READY_FOR_BUILD` | All `5` corpus books (`295` pages, `264` rules, `149` FRs, `19` conflicts, `17` PyYAML-verified fences) are compiled into `rules/rules_registry.json`. All `9` `BLOCKER` OQs are resolved (`3` by corpus sources, `6` by `ADR-001`–`ADR-006`). Active `BLOCKER` count is `0`. |
+
+### 7.6 Stage 6 — SRS v1.0 Freeze Sign-Off
+
+- **Status:** `FROZEN_READY_FOR_BUILD` (Git tag `v1.0-srs-freeze`)
+- **Active `BLOCKER` Open Questions:** `0` (`9 / 9` closed: `OQ-016`, `OQ-055`, `OQ-056` by corpus sources; `OQ-003` [`ADR-001`], `OQ-013` [`ADR-002`], `OQ-021` [`ADR-003`], `OQ-025` [`ADR-004`], `OQ-031` [`ADR-005`], `OQ-047` [`ADR-006`] by ADRs).
+- **Schema Normalization & Compression:** `408` raw `inputs_required` strings mapped `100%` via `schemas/field_alias_map.json` into **`93`** leaf fields in `schemas/property_input.schema.json`, **`25`** leaf fields in `schemas/engine_config.schema.json` (**`118`** total canonical input/config leaves, meeting `<= 120`), and **`17`** computed intermediate entries in `schemas/derived_fields.json`.
+- **Compiled Rule Registry (`rules/rules_registry.json`):** `264` deterministic entries (`213` `STRICT_DETERMINISTIC` + `51` `ADVISORY_NEEDS_QUANTIFICATION`), sorted by `rule_id`, `content_sha256`: `fe7ed992b2a02173cd3b02d5585f779bc4fc1376acd5f681ab162b72a5be6ea1` (byte-identical across repeated runs).
 
 ---
 
@@ -2129,3 +2137,39 @@ Verified metrics computed by `python scripts/verify_stage5.py` across all five c
 | `SCORING` | `FR-BK05-002` | `RULE-BK05-0005` | `NONE` | `[BK-05 | p.012]` |
 | `COLOR` | `FR-BK05-003` | `RULE-BK05-0006` | `CONFLICT-019` | `[BK-05 | p.013]` |
 | `REMEDY` | `FR-BK05-004` | `RULE-BK05-0007` | `NONE` | `[BK-05 | p.019]` |
+
+---
+
+## 9. Frozen Engineering Architecture & Implementation Roadmap (Stage 7+)
+
+### 9.1 Locked Reference Repository Layout (Stage 7+)
+
+Application code begins strictly in Stage 7 under this pure offline Python `3.12+` architecture (`ADR-008`, zero network, database, or LLM dependencies inside `vastu_core`):
+
+```text
+src/vastu_core/
+  geometry/          # Polygon centroid, True North wrap (0/360), Shakti Chakra (22.5/11.25), 81-Padvinyaas projection, cuts/extensions bar chart
+  ayadi/             # Exact integer modulo Ayadi Shadvarga & Vayas calculator (ADR-002 hasta_standard, ADR-003 ayadi_c_parameter)
+  rules/             # Registry loader (rules/rules_registry.json) & pure predicate evaluator (PropertyInput, EngineConfig) -> AuditReport
+  colors/            # 5-element cycle, 16-zone suitability matrices, room-vs-element precedence (CONFLICT-011..013, CONFLICT-019)
+  remedies/          # Structural vs zero-demolition remedy planner with cross-rule conflict flagging (CONFLICT-006)
+  cli.py             # Offline JSON-in / JSON-out runner validating against schemas/*.schema.json
+tests/
+  golden/            # Golden-file pytest fixtures covering all 264 rules, 19 conflict toggles, 6 ADR toggles, 0/360 wrap, 1:1 vs 1:2 plots
+```
+
+### 9.2 Frozen Canonical Contracts
+
+- **Input Payload:** [property_input.schema.json](../schemas/property_input.schema.json) (JSON Schema Draft 2020-12, `93` leaf fields)
+- **Configuration & Presets:** [engine_config.schema.json](../schemas/engine_config.schema.json) (JSON Schema Draft 2020-12, `25` leaf fields; presets: `MODERN_16ZONE_DEFAULT`, `CLASSICAL_NIRANJAN_BABU`, `ELEMENTAL_COLOR_STRICT`, `APPLIEDVASTU_APARTMENT`, `DUAL_GRID_COMPARE`, `CUSTOM`)
+- **Output Contract:** [audit_report.schema.json](../schemas/audit_report.schema.json) (JSON Schema Draft 2020-12)
+- **Intermediate Fields:** [derived_fields.json](../schemas/derived_fields.json) (`17` computed fields)
+- **Alias Normalization:** [field_alias_map.json](../schemas/field_alias_map.json) (`408 / 408` raw inputs mapped)
+- **Compiled Rule Registry:** [rules_registry.json](../rules/rules_registry.json) (`264` rules, `content_sha256: fe7ed992b2a02173cd3b02d5585f779bc4fc1376acd5f681ab162b72a5be6ea1`)
+- **Architecture Decisions:** [ADR.md](./ADR.md) (`ADR-001`–`ADR-008`)
+
+### 9.3 Phased Build Milestones (Stage 7–9)
+
+1. **Stage 7 — Milestone 1 (Core Geometry + 16-Zone/32-Entrance + Color Engine):** Implement `src/vastu_core/` geometry, color, evaluator, and CLI validating against `property_input.schema.json`, `engine_config.schema.json`, and `audit_report.schema.json`; ship `pytest` golden-file regression suite verifying byte-identical determinism (`NFR-001`, `NFR-007`).
+2. **Stage 8 — Milestone 2 (Classical 8-Dir, Ayadi Math, Multi-Tradition Diff & What-If Simulator):** Complete all `264`-rule evaluators, `BK-01` Ayadi module (`ADR-002`, `ADR-003`), `81`-Padvinyaas vs. Shakti Chakra side-by-side comparison (`CONFLICT-014`–`CONFLICT-016`), and What-If remedy delta simulation.
+3. **Stage 9 — Milestone 3 (Interactive Floor-Plan Studio UI):** Build a dark, minimal interactive studio supporting floor-plan upload, polygon/room tracing, True North compass alignment, live 16-zone / 32-entrance Shakti Chakra overlay, room color swatches (presentation layer isolated per `ADR-007`), and deterministic PDF/JSON consultant export.

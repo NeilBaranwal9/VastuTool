@@ -1,0 +1,2042 @@
+{
+  "apartment.entry_sub_zone": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Apartment entry sub-zone",
+    "target_schema": "property_input"
+  },
+  "apartment.furniture_clears_n_e_and_brahmasthana": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Apartment room attribute: apartment.furniture_clears_n_e_and_brahmasthana",
+    "target_schema": "property_input"
+  },
+  "apartment.has_negative_wall_art": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Apartment room attribute: apartment.has_negative_wall_art",
+    "target_schema": "property_input"
+  },
+  "apartment.kitchen_zone": {
+    "canonical_path": "rooms[].primary_direction_8",
+    "notes": "Room direction alias: apartment.kitchen_zone",
+    "target_schema": "property_input"
+  },
+  "apartment.master_bedroom_zone": {
+    "canonical_path": "rooms[].primary_direction_8",
+    "notes": "Room direction alias: apartment.master_bedroom_zone",
+    "target_schema": "property_input"
+  },
+  "apartment.n_e_wall_art_themes": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Apartment room attribute: apartment.n_e_wall_art_themes",
+    "target_schema": "property_input"
+  },
+  "apartment.openings_n_e_gt_s_w": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Aggregate N+E vs S+W openings comparison",
+    "target_schema": "property_input"
+  },
+  "astro.angular_distance_from_sun_deg": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.angular_distance_from_sun_deg",
+    "target_schema": "property_input"
+  },
+  "astro.aspect_angle_deg": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.aspect_angle_deg",
+    "target_schema": "property_input"
+  },
+  "astro.caster_longitude_deg": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.caster_longitude_deg",
+    "target_schema": "property_input"
+  },
+  "astro.caster_planet": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.caster_planet",
+    "target_schema": "property_input"
+  },
+  "astro.distance_to_sign_boundary_deg": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.distance_to_sign_boundary_deg",
+    "target_schema": "property_input"
+  },
+  "astro.house_number": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.house_number",
+    "target_schema": "property_input"
+  },
+  "astro.house_system": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.house_system",
+    "target_schema": "property_input"
+  },
+  "astro.sign": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.sign",
+    "target_schema": "property_input"
+  },
+  "astro.target_longitude_deg": {
+    "canonical_path": "occupants.astro_chart",
+    "notes": "Astro-Vastu input: astro.target_longitude_deg",
+    "target_schema": "property_input"
+  },
+  "audit.total_demerit_score": {
+    "canonical_path": "derived.audit.total_demerit_score",
+    "notes": "Computed demerit tally/weighted score (ADR-001)",
+    "target_schema": "derived_fields"
+  },
+  "audit.total_merit_score": {
+    "canonical_path": "derived.audit.total_merit_score",
+    "notes": "Computed merit tally/weighted score (ADR-001)",
+    "target_schema": "derived_fields"
+  },
+  "ayadi.aya_status": {
+    "canonical_path": "derived.ayadi.aya_status",
+    "notes": "Computed Aya verdict",
+    "target_schema": "derived_fields"
+  },
+  "ayadi.rksa_status": {
+    "canonical_path": "derived.ayadi.rksa_status",
+    "notes": "Computed Rksa verdict",
+    "target_schema": "derived_fields"
+  },
+  "ayadi.vyaya_status": {
+    "canonical_path": "derived.ayadi.vyaya_status",
+    "notes": "Computed Vyaya verdict",
+    "target_schema": "derived_fields"
+  },
+  "ayadi.yoni_status": {
+    "canonical_path": "derived.ayadi.yoni_status",
+    "notes": "Computed Yoni verdict",
+    "target_schema": "derived_fields"
+  },
+  "balcony.sw_has_grills_and_curtains": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: balcony.sw_has_grills_and_curtains",
+    "target_schema": "property_input"
+  },
+  "balcony.zones": {
+    "canonical_path": "fixtures[].direction_8",
+    "notes": "Fixture direction: balcony.zones",
+    "target_schema": "property_input"
+  },
+  "basement.height": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: basement.height",
+    "target_schema": "property_input"
+  },
+  "basement.is_residential_use": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: basement.is_residential_use",
+    "target_schema": "property_input"
+  },
+  "basement.zone": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: basement.zone",
+    "target_schema": "property_input"
+  },
+  "bathrooms.bathtub_head_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.bathtub_head_direction",
+    "target_schema": "property_input"
+  },
+  "bathrooms.bathtub_side": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.bathtub_side",
+    "target_schema": "property_input"
+  },
+  "bathrooms.door_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.door_zone",
+    "target_schema": "property_input"
+  },
+  "bathrooms.drain_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.drain_direction",
+    "target_schema": "property_input"
+  },
+  "bathrooms.floor_material": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.floor_material",
+    "target_schema": "property_input"
+  },
+  "bathrooms.floor_slope_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.floor_slope_direction",
+    "target_schema": "property_input"
+  },
+  "bathrooms.geyser_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.geyser_zone",
+    "target_schema": "property_input"
+  },
+  "bathrooms.mirror_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.mirror_wall",
+    "target_schema": "property_input"
+  },
+  "bathrooms.tap_shower_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.tap_shower_zone",
+    "target_schema": "property_input"
+  },
+  "bathrooms.washing_stone_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.washing_stone_zone",
+    "target_schema": "property_input"
+  },
+  "bathrooms.window_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: bathrooms.window_wall",
+    "target_schema": "property_input"
+  },
+  "brahmasthana.has_beams_or_pillars": {
+    "canonical_path": "brahmasthana.obstructions",
+    "notes": "Beam/pillar entries in obstructions array",
+    "target_schema": "property_input"
+  },
+  "brahmasthana.has_dirty_items_or_leftovers": {
+    "canonical_path": "brahmasthana.obstructions",
+    "notes": "Debris/dirty items in obstructions array",
+    "target_schema": "property_input"
+  },
+  "brahmasthana.has_skylight": {
+    "canonical_path": "brahmasthana.open_to_sky",
+    "notes": "Normalized alias",
+    "target_schema": "property_input"
+  },
+  "brahmasthana.usage": {
+    "canonical_path": "brahmasthana.usage",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "building.breadth": {
+    "canonical_path": "plot.width",
+    "notes": "Building breadth mapped to plot.width",
+    "target_schema": "property_input"
+  },
+  "building.breadth_ayadi": {
+    "canonical_path": "plot.width",
+    "notes": "Ayadi building breadth converted via engine_config.hasta_standard",
+    "target_schema": "property_input"
+  },
+  "building.cardinal_alignment_deg": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.cardinal_alignment_deg",
+    "target_schema": "property_input"
+  },
+  "building.circumference_or_height_ayadi": {
+    "canonical_path": "plot.height",
+    "notes": "Ayadi c-input selected by engine_config.ayadi_c_parameter (ADR-003)",
+    "target_schema": "property_input"
+  },
+  "building.east_wall_segment": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.east_wall_segment",
+    "target_schema": "property_input"
+  },
+  "building.facing_direction": {
+    "canonical_path": "property.facing_direction",
+    "notes": "Normalized under property",
+    "target_schema": "property_input"
+  },
+  "building.floor_heights_bottom_to_top": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Building level/height field: building.floor_heights_bottom_to_top",
+    "target_schema": "property_input"
+  },
+  "building.floor_level_uniform": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Building level/height field: building.floor_level_uniform",
+    "target_schema": "property_input"
+  },
+  "building.ground_floor_height": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Building level/height field: building.ground_floor_height",
+    "target_schema": "property_input"
+  },
+  "building.has_split_levels": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Building level/height field: building.has_split_levels",
+    "target_schema": "property_input"
+  },
+  "building.height": {
+    "canonical_path": "plot.height",
+    "notes": "Building height mapped to plot.height",
+    "target_schema": "property_input"
+  },
+  "building.length": {
+    "canonical_path": "plot.length",
+    "notes": "Building dimension stored in plot.length when building scope active",
+    "target_schema": "property_input"
+  },
+  "building.length_ayadi": {
+    "canonical_path": "plot.length",
+    "notes": "Ayadi building length converted via engine_config.hasta_standard",
+    "target_schema": "property_input"
+  },
+  "building.partial_upper_floor_zone": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.partial_upper_floor_zone",
+    "target_schema": "property_input"
+  },
+  "building.plinth_above_compound_feet": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Building level/height field: building.plinth_above_compound_feet",
+    "target_schema": "property_input"
+  },
+  "building.prakriti": {
+    "canonical_path": "derived.geometry.building_prakriti",
+    "notes": "Computed top-2 Fire/Air/Water sums",
+    "target_schema": "derived_fields"
+  },
+  "building.setback_breadth_axis": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.setback_breadth_axis",
+    "target_schema": "property_input"
+  },
+  "building.setback_east": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.setback_east",
+    "target_schema": "property_input"
+  },
+  "building.setback_length_axis": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.setback_length_axis",
+    "target_schema": "property_input"
+  },
+  "building.setback_north": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.setback_north",
+    "target_schema": "property_input"
+  },
+  "building.setback_south": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.setback_south",
+    "target_schema": "property_input"
+  },
+  "building.setback_west": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.setback_west",
+    "target_schema": "property_input"
+  },
+  "building.sw_rooms_raised": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Building level/height field: building.sw_rooms_raised",
+    "target_schema": "property_input"
+  },
+  "building.terrace_zones": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.terrace_zones",
+    "target_schema": "property_input"
+  },
+  "building.touches_compound_wall": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Setback field: building.touches_compound_wall",
+    "target_schema": "property_input"
+  },
+  "building.verandah_typology": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.verandah_typology",
+    "target_schema": "property_input"
+  },
+  "building.wall_material": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.wall_material",
+    "target_schema": "property_input"
+  },
+  "building.wall_thickness": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Building envelope/basement field: building.wall_thickness",
+    "target_schema": "property_input"
+  },
+  "calendar.is_adhika_masa": {
+    "canonical_path": "occupants.calendar_context",
+    "notes": "Calendar input: calendar.is_adhika_masa",
+    "target_schema": "property_input"
+  },
+  "calendar.lunar_month": {
+    "canonical_path": "occupants.calendar_context",
+    "notes": "Calendar input: calendar.lunar_month",
+    "target_schema": "property_input"
+  },
+  "calendar.nakshatra": {
+    "canonical_path": "occupants.calendar_context",
+    "notes": "Calendar input: calendar.nakshatra",
+    "target_schema": "property_input"
+  },
+  "calendar.tithi_number": {
+    "canonical_path": "occupants.calendar_context",
+    "notes": "Calendar input: calendar.tithi_number",
+    "target_schema": "property_input"
+  },
+  "calendar.weekday": {
+    "canonical_path": "occupants.calendar_context",
+    "notes": "Calendar input: calendar.weekday",
+    "target_schema": "property_input"
+  },
+  "children_room.bed_head_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: children_room.bed_head_direction",
+    "target_schema": "property_input"
+  },
+  "children_room.bed_touches_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: children_room.bed_touches_wall",
+    "target_schema": "property_input"
+  },
+  "children_room.bed_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: children_room.bed_zone",
+    "target_schema": "property_input"
+  },
+  "children_room.desk_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: children_room.desk_zone",
+    "target_schema": "property_input"
+  },
+  "children_room.door_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: children_room.door_wall",
+    "target_schema": "property_input"
+  },
+  "children_room.study_facing_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: children_room.study_facing_direction",
+    "target_schema": "property_input"
+  },
+  "color.primary_family": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Canonical color family applied to room or surface",
+    "target_schema": "property_input"
+  },
+  "colors.bedroom_bulb_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.bedroom_bulb_color",
+    "target_schema": "property_input"
+  },
+  "colors.bedroom_wall_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.bedroom_wall_color",
+    "target_schema": "property_input"
+  },
+  "colors.children_room_bulb_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.children_room_bulb_color",
+    "target_schema": "property_input"
+  },
+  "colors.dining_wall_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.dining_wall_color",
+    "target_schema": "property_input"
+  },
+  "colors.kitchen_wall_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.kitchen_wall_color",
+    "target_schema": "property_input"
+  },
+  "colors.living_room_wall_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.living_room_wall_color",
+    "target_schema": "property_input"
+  },
+  "colors.pooja_room_wall_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.pooja_room_wall_color",
+    "target_schema": "property_input"
+  },
+  "colors.study_room_wall_color": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.study_room_wall_color",
+    "target_schema": "property_input"
+  },
+  "colors.toilet_wall_shade": {
+    "canonical_path": "rooms[].wall_colors",
+    "notes": "Room color/bulb field: colors.toilet_wall_shade",
+    "target_schema": "property_input"
+  },
+  "compound_wall.cardinal_alignment_deg": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.cardinal_alignment_deg",
+    "target_schema": "property_input"
+  },
+  "compound_wall.gate_reference_corner": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.gate_reference_corner",
+    "target_schema": "property_input"
+  },
+  "compound_wall.gate_segment_index_1_to_9": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.gate_segment_index_1_to_9",
+    "target_schema": "property_input"
+  },
+  "compound_wall.gate_sub_zone": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.gate_sub_zone",
+    "target_schema": "property_input"
+  },
+  "compound_wall.height_e": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.height_e",
+    "target_schema": "property_input"
+  },
+  "compound_wall.height_n": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.height_n",
+    "target_schema": "property_input"
+  },
+  "compound_wall.height_s": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.height_s",
+    "target_schema": "property_input"
+  },
+  "compound_wall.height_w": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.height_w",
+    "target_schema": "property_input"
+  },
+  "compound_wall.peg_sequence": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.peg_sequence",
+    "target_schema": "property_input"
+  },
+  "compound_wall.road_side": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.road_side",
+    "target_schema": "property_input"
+  },
+  "compound_wall.sides_enclosed_count": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.sides_enclosed_count",
+    "target_schema": "property_input"
+  },
+  "compound_wall.thickness_e": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.thickness_e",
+    "target_schema": "property_input"
+  },
+  "compound_wall.thickness_n": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.thickness_n",
+    "target_schema": "property_input"
+  },
+  "compound_wall.thickness_s": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.thickness_s",
+    "target_schema": "property_input"
+  },
+  "compound_wall.thickness_w": {
+    "canonical_path": "plot.compound_wall",
+    "notes": "Compound wall field: compound_wall.thickness_w",
+    "target_schema": "property_input"
+  },
+  "construction.digging_sequence": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: construction.digging_sequence",
+    "target_schema": "property_input"
+  },
+  "construction.foundation_laying_sequence": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: construction.foundation_laying_sequence",
+    "target_schema": "property_input"
+  },
+  "construction.pooja_corner": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: construction.pooja_corner",
+    "target_schema": "property_input"
+  },
+  "construction.priest_facing_direction": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: construction.priest_facing_direction",
+    "target_schema": "property_input"
+  },
+  "devta.element_clashes_with_zone": {
+    "canonical_path": "derived.lookup.devta_element_clashes_with_zone",
+    "notes": "Computed element clash flag",
+    "target_schema": "derived_fields"
+  },
+  "devta.name": {
+    "canonical_path": "derived.lookup.devta_45",
+    "notes": "Assigned Devta from 45-Devta grid",
+    "target_schema": "derived_fields"
+  },
+  "dimensions.length_angula": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: dimensions.length_angula",
+    "target_schema": "property_input"
+  },
+  "dimensions.length_hasta": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: dimensions.length_hasta",
+    "target_schema": "property_input"
+  },
+  "dimensions.length_value": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: dimensions.length_value",
+    "target_schema": "property_input"
+  },
+  "dimensions.object_type": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: dimensions.object_type",
+    "target_schema": "property_input"
+  },
+  "dining.drain_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.drain_direction",
+    "target_schema": "property_input"
+  },
+  "dining.fridge_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.fridge_zone",
+    "target_schema": "property_input"
+  },
+  "dining.head_seat_sub_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.head_seat_sub_zone",
+    "target_schema": "property_input"
+  },
+  "dining.mirror_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.mirror_wall",
+    "target_schema": "property_input"
+  },
+  "dining.table_shape": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.table_shape",
+    "target_schema": "property_input"
+  },
+  "dining.table_touches_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.table_touches_wall",
+    "target_schema": "property_input"
+  },
+  "dining.wall_painting_subjects": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.wall_painting_subjects",
+    "target_schema": "property_input"
+  },
+  "dining.wash_basin_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: dining.wash_basin_zone",
+    "target_schema": "property_input"
+  },
+  "drawing_room.deceased_photos_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: drawing_room.deceased_photos_wall",
+    "target_schema": "property_input"
+  },
+  "drawing_room.has_prohibited_art": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: drawing_room.has_prohibited_art",
+    "target_schema": "property_input"
+  },
+  "drawing_room.n_e_art_subjects": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: drawing_room.n_e_art_subjects",
+    "target_schema": "property_input"
+  },
+  "element.secondary_element": {
+    "canonical_path": "fixtures[].element_5",
+    "notes": "Secondary/intrusive element in zone",
+    "target_schema": "property_input"
+  },
+  "element.shape": {
+    "canonical_path": "derived.lookup.element_shape",
+    "notes": "Canonical shape lookup from element_5",
+    "target_schema": "derived_fields"
+  },
+  "engine_config.allow_zero_demolition_remedies": {
+    "canonical_path": "allow_zero_demolition_remedies",
+    "notes": "Direct toggle (CONFLICT-006)",
+    "target_schema": "engine_config"
+  },
+  "engine_config.angula_standard": {
+    "canonical_path": "hasta_standard",
+    "notes": "Normalized via ADR-002 (1 hasta = 24 angula)",
+    "target_schema": "engine_config"
+  },
+  "engine_config.ayadi_target_entity": {
+    "canonical_path": "ayadi_target_entity",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.ayadi_variant": {
+    "canonical_path": "ayadi_variant",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.door_ratio_authority": {
+    "canonical_path": "door_ratio_authority",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.floor_level_authority": {
+    "canonical_path": "floor_level_authority",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.gridding_method": {
+    "canonical_path": "gridding_method",
+    "notes": "Direct config enum (CONFLICT-014, CONFLICT-016)",
+    "target_schema": "engine_config"
+  },
+  "engine_config.main_door_authority": {
+    "canonical_path": "main_door_authority",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.measurement_unit": {
+    "canonical_path": "measurement_unit",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.north_anchor_mode": {
+    "canonical_path": "north_anchor_mode",
+    "notes": "Direct config enum (CONFLICT-015)",
+    "target_schema": "engine_config"
+  },
+  "engine_config.storey_height_formula": {
+    "canonical_path": "storey_height_formula",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.tithi_pournima_mode": {
+    "canonical_path": "tithi_pournima_mode",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.tradition_profile": {
+    "canonical_path": "tradition_profile",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.well_authority": {
+    "canonical_path": "well_authority",
+    "notes": "Direct config enum (ADR-004)",
+    "target_schema": "engine_config"
+  },
+  "engine_config.zone_model": {
+    "canonical_path": "zone_model",
+    "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "entrance.pada_32": {
+    "canonical_path": "derived.geometry.entrance_pada_32",
+    "notes": "Computed 32-pada entrance code",
+    "target_schema": "derived_fields"
+  },
+  "fixtures.bed.head_direction": {
+    "canonical_path": "fixtures[].facing_direction",
+    "notes": "Fixture facing/head direction: fixtures.bed.head_direction",
+    "target_schema": "property_input"
+  },
+  "fixtures.bed.room_type": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.bed.room_type",
+    "target_schema": "property_input"
+  },
+  "fixtures.bed.touches_wall": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.bed.touches_wall",
+    "target_schema": "property_input"
+  },
+  "fixtures.bed.zone_in_room": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.bed.zone_in_room",
+    "target_schema": "property_input"
+  },
+  "fixtures.dressing_table.zone_in_room": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.dressing_table.zone_in_room",
+    "target_schema": "property_input"
+  },
+  "fixtures.heavy_or_structural_points": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.heavy_or_structural_points",
+    "target_schema": "property_input"
+  },
+  "fixtures.mirrors[].shape": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture shape attribute: fixtures.mirrors[].shape",
+    "target_schema": "property_input"
+  },
+  "fixtures.mirrors[].wall_side": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.mirrors[].wall_side",
+    "target_schema": "property_input"
+  },
+  "fixtures.safe.facing_open_direction": {
+    "canonical_path": "fixtures[].facing_direction",
+    "notes": "Fixture facing/head direction: fixtures.safe.facing_open_direction",
+    "target_schema": "property_input"
+  },
+  "fixtures.safe.zone_in_room": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.safe.zone_in_room",
+    "target_schema": "property_input"
+  },
+  "fixtures.septic_tank.touches_compound_wall": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.septic_tank.touches_compound_wall",
+    "target_schema": "property_input"
+  },
+  "fixtures.septic_tank.touches_foundation": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.septic_tank.touches_foundation",
+    "target_schema": "property_input"
+  },
+  "fixtures.septic_tank.zone": {
+    "canonical_path": "fixtures[].direction_8",
+    "notes": "Fixture direction: fixtures.septic_tank.zone",
+    "target_schema": "property_input"
+  },
+  "fixtures.sump.breadth": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.sump.breadth",
+    "target_schema": "property_input"
+  },
+  "fixtures.sump.depth": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.sump.depth",
+    "target_schema": "property_input"
+  },
+  "fixtures.sump.is_inside_building": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.sump.is_inside_building",
+    "target_schema": "property_input"
+  },
+  "fixtures.sump.length": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.sump.length",
+    "target_schema": "property_input"
+  },
+  "fixtures.sump.shape": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture shape attribute: fixtures.sump.shape",
+    "target_schema": "property_input"
+  },
+  "fixtures.sump.sub_zone": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.sump.sub_zone",
+    "target_schema": "property_input"
+  },
+  "fixtures.wardrobe.zone_in_room": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.wardrobe.zone_in_room",
+    "target_schema": "property_input"
+  },
+  "fixtures.water_tank.east_side_length": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.water_tank.east_side_length",
+    "target_schema": "property_input"
+  },
+  "fixtures.water_tank.north_side_length": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.water_tank.north_side_length",
+    "target_schema": "property_input"
+  },
+  "fixtures.water_tank.south_side_length": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.water_tank.south_side_length",
+    "target_schema": "property_input"
+  },
+  "fixtures.water_tank.west_side_length": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.water_tank.west_side_length",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.in_ne_of_both_plots": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.in_ne_of_both_plots",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.intersects_marma_line": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.intersects_marma_line",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.is_first_excavation": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.is_first_excavation",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.is_shared_between_plots": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.is_shared_between_plots",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.sub_zone": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.sub_zone",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.type": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.type",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.water_found_in_n_or_ne": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: fixtures.well.water_found_in_n_or_ne",
+    "target_schema": "property_input"
+  },
+  "fixtures.well.zone": {
+    "canonical_path": "fixtures[].direction_8",
+    "notes": "Fixture direction: fixtures.well.zone",
+    "target_schema": "property_input"
+  },
+  "furniture.cot.foot_shape": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: furniture.cot.foot_shape",
+    "target_schema": "property_input"
+  },
+  "furniture.cot.leg_height_inches": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: furniture.cot.leg_height_inches",
+    "target_schema": "property_input"
+  },
+  "furniture.cot.legs_straight": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: furniture.cot.legs_straight",
+    "target_schema": "property_input"
+  },
+  "furniture.cot.length": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: furniture.cot.length",
+    "target_schema": "property_input"
+  },
+  "furniture.cot.width": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: furniture.cot.width",
+    "target_schema": "property_input"
+  },
+  "guest_room.bed_head_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: guest_room.bed_head_direction",
+    "target_schema": "property_input"
+  },
+  "guest_room.bed_touches_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: guest_room.bed_touches_wall",
+    "target_schema": "property_input"
+  },
+  "guest_room.bed_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: guest_room.bed_zone",
+    "target_schema": "property_input"
+  },
+  "guest_room.table_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: guest_room.table_wall",
+    "target_schema": "property_input"
+  },
+  "household.female_in_6th_pregnancy_month": {
+    "canonical_path": "occupants.household_flags",
+    "notes": "Household condition: household.female_in_6th_pregnancy_month",
+    "target_schema": "property_input"
+  },
+  "household.member_seriously_ill": {
+    "canonical_path": "occupants.household_flags",
+    "notes": "Household condition: household.member_seriously_ill",
+    "target_schema": "property_input"
+  },
+  "kitchen.cleaning_materials_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.cleaning_materials_zone",
+    "target_schema": "property_input"
+  },
+  "kitchen.cook_facing_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.cook_facing_direction",
+    "target_schema": "property_input"
+  },
+  "kitchen.door_sub_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.door_sub_zone",
+    "target_schema": "property_input"
+  },
+  "kitchen.drinking_water_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.drinking_water_zone",
+    "target_schema": "property_input"
+  },
+  "kitchen.exhaust_fan_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.exhaust_fan_wall",
+    "target_schema": "property_input"
+  },
+  "kitchen.heavy_grain_stock_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.heavy_grain_stock_zone",
+    "target_schema": "property_input"
+  },
+  "kitchen.large_window_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.large_window_wall",
+    "target_schema": "property_input"
+  },
+  "kitchen.loft_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.loft_walls",
+    "target_schema": "property_input"
+  },
+  "kitchen.mirror_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.mirror_wall",
+    "target_schema": "property_input"
+  },
+  "kitchen.platform_touches_e_or_s_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.platform_touches_e_or_s_wall",
+    "target_schema": "property_input"
+  },
+  "kitchen.platform_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.platform_wall",
+    "target_schema": "property_input"
+  },
+  "kitchen.room_zone": {
+    "canonical_path": "rooms[].primary_direction_8",
+    "notes": "Room direction alias: kitchen.room_zone",
+    "target_schema": "property_input"
+  },
+  "kitchen.sink_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.sink_zone",
+    "target_schema": "property_input"
+  },
+  "kitchen.small_window_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.small_window_wall",
+    "target_schema": "property_input"
+  },
+  "kitchen.stove_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: kitchen.stove_zone",
+    "target_schema": "property_input"
+  },
+  "landscaping.garden_zone": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.garden_zone",
+    "target_schema": "property_input"
+  },
+  "landscaping.grafting_season": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.grafting_season",
+    "target_schema": "property_input"
+  },
+  "landscaping.has_thorny_plants_indoors": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.has_thorny_plants_indoors",
+    "target_schema": "property_input"
+  },
+  "landscaping.heavy_trees_zones": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.heavy_trees_zones",
+    "target_schema": "property_input"
+  },
+  "landscaping.herbal_plants_zone": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.herbal_plants_zone",
+    "target_schema": "property_input"
+  },
+  "landscaping.plant_branch_stage": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.plant_branch_stage",
+    "target_schema": "property_input"
+  },
+  "landscaping.rock_garden_zone": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.rock_garden_zone",
+    "target_schema": "property_input"
+  },
+  "landscaping.sapling_spacing_feet": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.sapling_spacing_feet",
+    "target_schema": "property_input"
+  },
+  "landscaping.tree_causes_vedha_to_main_door": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.tree_causes_vedha_to_main_door",
+    "target_schema": "property_input"
+  },
+  "landscaping.tree_fall_direction": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.tree_fall_direction",
+    "target_schema": "property_input"
+  },
+  "landscaping.tree_in_front_of_main_door": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.tree_in_front_of_main_door",
+    "target_schema": "property_input"
+  },
+  "landscaping.tree_roots_reach_foundation": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.tree_roots_reach_foundation",
+    "target_schema": "property_input"
+  },
+  "landscaping.trees_in_ne_count": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.trees_in_ne_count",
+    "target_schema": "property_input"
+  },
+  "landscaping.trees_protected_with_walls": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: landscaping.trees_protected_with_walls",
+    "target_schema": "property_input"
+  },
+  "living_room.breadth": {
+    "canonical_path": "rooms[].dimensions",
+    "notes": "Room breadth for living_room",
+    "target_schema": "property_input"
+  },
+  "living_room.center_has_heavy_loads": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.center_has_heavy_loads",
+    "target_schema": "property_input"
+  },
+  "living_room.deity_photo_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.deity_photo_zone",
+    "target_schema": "property_input"
+  },
+  "living_room.door_sub_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.door_sub_zone",
+    "target_schema": "property_input"
+  },
+  "living_room.heavy_furniture_zones": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.heavy_furniture_zones",
+    "target_schema": "property_input"
+  },
+  "living_room.heavy_plants_zones": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.heavy_plants_zones",
+    "target_schema": "property_input"
+  },
+  "living_room.inner_wall_on_konasutra": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.inner_wall_on_konasutra",
+    "target_schema": "property_input"
+  },
+  "living_room.light_furniture_zones": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.light_furniture_zones",
+    "target_schema": "property_input"
+  },
+  "living_room.master_seat_facing": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.master_seat_facing",
+    "target_schema": "property_input"
+  },
+  "living_room.master_seat_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.master_seat_zone",
+    "target_schema": "property_input"
+  },
+  "living_room.mirror_and_scenery_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.mirror_and_scenery_walls",
+    "target_schema": "property_input"
+  },
+  "living_room.spacious_on_right_at_entry": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: living_room.spacious_on_right_at_entry",
+    "target_schema": "property_input"
+  },
+  "mandala.grid_size": {
+    "canonical_path": "brahmasthana.mandala_attributes",
+    "notes": "Mandala field: mandala.grid_size",
+    "target_schema": "property_input"
+  },
+  "mandala.paisacha_free_all_round": {
+    "canonical_path": "brahmasthana.mandala_attributes",
+    "notes": "Mandala field: mandala.paisacha_free_all_round",
+    "target_schema": "property_input"
+  },
+  "mandala.paisacha_zone_clear": {
+    "canonical_path": "brahmasthana.mandala_attributes",
+    "notes": "Mandala field: mandala.paisacha_zone_clear",
+    "target_schema": "property_input"
+  },
+  "mandala.vastu_mode": {
+    "canonical_path": "brahmasthana.mandala_attributes",
+    "notes": "Mandala field: mandala.vastu_mode",
+    "target_schema": "property_input"
+  },
+  "muhurtha.benefics_in_kendra_trikona": {
+    "canonical_path": "occupants.muhurtha_context",
+    "notes": "Muhurtha flag: muhurtha.benefics_in_kendra_trikona",
+    "target_schema": "property_input"
+  },
+  "muhurtha.eighth_house_vacant_unafflicted": {
+    "canonical_path": "occupants.muhurtha_context",
+    "notes": "Muhurtha flag: muhurtha.eighth_house_vacant_unafflicted",
+    "target_schema": "property_input"
+  },
+  "muhurtha.lagna_modality": {
+    "canonical_path": "occupants.muhurtha_context",
+    "notes": "Muhurtha flag: muhurtha.lagna_modality",
+    "target_schema": "property_input"
+  },
+  "muhurtha.malefics_in_3_6_11": {
+    "canonical_path": "occupants.muhurtha_context",
+    "notes": "Muhurtha flag: muhurtha.malefics_in_3_6_11",
+    "target_schema": "property_input"
+  },
+  "muhurtha.sun_sign_modality": {
+    "canonical_path": "occupants.muhurtha_context",
+    "notes": "Muhurtha flag: muhurtha.sun_sign_modality",
+    "target_schema": "property_input"
+  },
+  "occupancy.is_partially_rented": {
+    "canonical_path": "property.is_partially_rented",
+    "notes": "Normalized under property",
+    "target_schema": "property_input"
+  },
+  "occupancy.owner_retained_zone": {
+    "canonical_path": "property.owner_retained_zone",
+    "notes": "Normalized under property",
+    "target_schema": "property_input"
+  },
+  "openings.area_east": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.area_east",
+    "target_schema": "property_input"
+  },
+  "openings.area_north": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.area_north",
+    "target_schema": "property_input"
+  },
+  "openings.area_south": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.area_south",
+    "target_schema": "property_input"
+  },
+  "openings.area_west": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.area_west",
+    "target_schema": "property_input"
+  },
+  "openings.door_sides": {
+    "canonical_path": "openings[].wall_side",
+    "notes": "Wall side metadata: openings.door_sides",
+    "target_schema": "property_input"
+  },
+  "openings.doors[].has_threshold": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.doors[].has_threshold",
+    "target_schema": "property_input"
+  },
+  "openings.doors[].swing_direction_from_inside": {
+    "canonical_path": "openings[].swing_direction",
+    "notes": "Door swing: openings.doors[].swing_direction_from_inside",
+    "target_schema": "property_input"
+  },
+  "openings.doors_all_four_sides_in_4th_zone": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.doors_all_four_sides_in_4th_zone",
+    "target_schema": "property_input"
+  },
+  "openings.exit_door.directly_opposite_main_door": {
+    "canonical_path": "openings[].aligned_with_opposite_opening",
+    "notes": "Opposite cross-ventilation alignment",
+    "target_schema": "property_input"
+  },
+  "openings.exit_door.reference_corner": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.exit_door.reference_corner",
+    "target_schema": "property_input"
+  },
+  "openings.exit_door.segment_index_1_to_9": {
+    "canonical_path": "openings[].wall_division_9",
+    "notes": "9-division index: openings.exit_door.segment_index_1_to_9",
+    "target_schema": "property_input"
+  },
+  "openings.exit_door.wall_side": {
+    "canonical_path": "openings[].wall_side",
+    "notes": "Wall side metadata: openings.exit_door.wall_side",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.area": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.area",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.decoration_height_inches": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.decoration_height_inches",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.decoration_motif": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.decoration_motif",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.has_side_viewing_window": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.has_side_viewing_window",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.has_steps": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.has_steps",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.height": {
+    "canonical_path": "openings[].height",
+    "notes": "Opening height: openings.main_door.height",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.is_centered_on_wall": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.is_centered_on_wall",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.leaf_count": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.leaf_count",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.left_leaf_width_angula": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.left_leaf_width_angula",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.mandala_square": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.mandala_square",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.reference_corner": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.reference_corner",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.right_leaf_width_angula": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.right_leaf_width_angula",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.segment_index_1_to_9": {
+    "canonical_path": "openings[].wall_division_9",
+    "notes": "9-division index: openings.main_door.segment_index_1_to_9",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.shaka_frame_count": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.shaka_frame_count",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.sub_zone": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.main_door.sub_zone",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.swing_direction_from_inside": {
+    "canonical_path": "openings[].swing_direction",
+    "notes": "Door swing: openings.main_door.swing_direction_from_inside",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.wall_side": {
+    "canonical_path": "openings[].wall_side",
+    "notes": "Wall side metadata: openings.main_door.wall_side",
+    "target_schema": "property_input"
+  },
+  "openings.main_door.width": {
+    "canonical_path": "openings[].width",
+    "notes": "Opening width: openings.main_door.width",
+    "target_schema": "property_input"
+  },
+  "openings.master_bedroom_door.wall_side": {
+    "canonical_path": "openings[].wall_side",
+    "notes": "Wall side metadata: openings.master_bedroom_door.wall_side",
+    "target_schema": "property_input"
+  },
+  "openings.other_doors_max_area": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.other_doors_max_area",
+    "target_schema": "property_input"
+  },
+  "openings.window_count": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Opening metadata: openings.window_count",
+    "target_schema": "property_input"
+  },
+  "orientation.afternoon_shadow_point": {
+    "canonical_path": "orientation.sankhu_attributes",
+    "notes": "Sankhu/shadow field: orientation.afternoon_shadow_point",
+    "target_schema": "property_input"
+  },
+  "orientation.compass_top_edge_deg": {
+    "canonical_path": "orientation.compass_top_edge_deg",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "orientation.forenoon_shadow_point": {
+    "canonical_path": "orientation.sankhu_attributes",
+    "notes": "Sankhu/shadow field: orientation.forenoon_shadow_point",
+    "target_schema": "property_input"
+  },
+  "orientation.magnetic_declination_deg": {
+    "canonical_path": "orientation.magnetic_declination_deg",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "orientation.measurement_solar_sign": {
+    "canonical_path": "orientation.measurement_solar_sign",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "orientation.sankhu_base_square_side_inches": {
+    "canonical_path": "orientation.sankhu_attributes",
+    "notes": "Sankhu/shadow field: orientation.sankhu_base_square_side_inches",
+    "target_schema": "property_input"
+  },
+  "orientation.sankhu_height": {
+    "canonical_path": "orientation.sankhu_attributes",
+    "notes": "Sankhu/shadow field: orientation.sankhu_height",
+    "target_schema": "property_input"
+  },
+  "orientation.sankhu_type": {
+    "canonical_path": "orientation.sankhu_attributes",
+    "notes": "Sankhu/shadow field: orientation.sankhu_type",
+    "target_schema": "property_input"
+  },
+  "parking.car_facing_direction": {
+    "canonical_path": "fixtures[].facing_direction",
+    "notes": "Fixture facing/head direction: parking.car_facing_direction",
+    "target_schema": "property_input"
+  },
+  "parking.in_cellar_ne": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: parking.in_cellar_ne",
+    "target_schema": "property_input"
+  },
+  "parking.portico_has_ne_pillar": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: parking.portico_has_ne_pillar",
+    "target_schema": "property_input"
+  },
+  "parking.portico_is_cantilever": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: parking.portico_is_cantilever",
+    "target_schema": "property_input"
+  },
+  "parking.portico_roof_drop_feet": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: parking.portico_roof_drop_feet",
+    "target_schema": "property_input"
+  },
+  "parking.portico_touches_compound_wall": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: parking.portico_touches_compound_wall",
+    "target_schema": "property_input"
+  },
+  "parking.portico_touches_main_building": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: parking.portico_touches_main_building",
+    "target_schema": "property_input"
+  },
+  "parking.portico_zone": {
+    "canonical_path": "fixtures[].direction_8",
+    "notes": "Fixture direction: parking.portico_zone",
+    "target_schema": "property_input"
+  },
+  "pathway.breadth": {
+    "canonical_path": "surroundings.pathway_attributes",
+    "notes": "Pathway metadata: pathway.breadth",
+    "target_schema": "property_input"
+  },
+  "pathway.type": {
+    "canonical_path": "surroundings.pathway_attributes",
+    "notes": "Pathway metadata: pathway.type",
+    "target_schema": "property_input"
+  },
+  "plot.already_occupied": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.already_occupied",
+    "target_schema": "property_input"
+  },
+  "plot.already_purchased": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.already_purchased",
+    "target_schema": "property_input"
+  },
+  "plot.center_raised_tortoise": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.center_raised_tortoise",
+    "target_schema": "property_input"
+  },
+  "plot.compound_floor_above_road_feet": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.compound_floor_above_road_feet",
+    "target_schema": "property_input"
+  },
+  "plot.corner_cuts": {
+    "canonical_path": "plot.cuts",
+    "notes": "Normalized alias to plot.cuts",
+    "target_schema": "property_input"
+  },
+  "plot.corner_direction": {
+    "canonical_path": "plot.roads",
+    "notes": "Road/corner metadata: plot.corner_direction",
+    "target_schema": "property_input"
+  },
+  "plot.corner_elevations.ne": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.corner_elevations.ne",
+    "target_schema": "property_input"
+  },
+  "plot.corner_elevations.nw": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.corner_elevations.nw",
+    "target_schema": "property_input"
+  },
+  "plot.corner_elevations.se": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.corner_elevations.se",
+    "target_schema": "property_input"
+  },
+  "plot.corner_elevations.sw": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.corner_elevations.sw",
+    "target_schema": "property_input"
+  },
+  "plot.debris_cleared": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Soil/site-prep field: plot.debris_cleared",
+    "target_schema": "property_input"
+  },
+  "plot.depressed_side": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.depressed_side",
+    "target_schema": "property_input"
+  },
+  "plot.elevated_side": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Plot elevation field: plot.elevated_side",
+    "target_schema": "property_input"
+  },
+  "plot.expansion_direction": {
+    "canonical_path": "plot.roads",
+    "notes": "Road/corner metadata: plot.expansion_direction",
+    "target_schema": "property_input"
+  },
+  "plot.extensions": {
+    "canonical_path": "plot.extensions",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "plot.facing_direction": {
+    "canonical_path": "property.facing_direction",
+    "notes": "Normalized plot facing direction",
+    "target_schema": "property_input"
+  },
+  "plot.is_corner_plot": {
+    "canonical_path": "plot.roads",
+    "notes": "Road/corner metadata: plot.is_corner_plot",
+    "target_schema": "property_input"
+  },
+  "plot.is_very_big_plot": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.is_very_big_plot",
+    "target_schema": "property_input"
+  },
+  "plot.length": {
+    "canonical_path": "plot.length",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "plot.oriented_to_cardinal_directions": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.oriented_to_cardinal_directions",
+    "target_schema": "property_input"
+  },
+  "plot.polygon_vertices": {
+    "canonical_path": "plot.polygon_vertices",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "plot.shape": {
+    "canonical_path": "plot.shape",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "plot.site_ploughed_and_levelled": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Soil/site-prep field: plot.site_ploughed_and_levelled",
+    "target_schema": "property_input"
+  },
+  "plot.slope_direction": {
+    "canonical_path": "plot.slope_direction",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "plot.smaller_between_bigger_plots": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.smaller_between_bigger_plots",
+    "target_schema": "property_input"
+  },
+  "plot.soil_hollow_underneath": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Soil/site-prep field: plot.soil_hollow_underneath",
+    "target_schema": "property_input"
+  },
+  "plot.soil_pit_refill_status": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Soil/site-prep field: plot.soil_pit_refill_status",
+    "target_schema": "property_input"
+  },
+  "plot.soil_smell_and_taste": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Soil/site-prep field: plot.soil_smell_and_taste",
+    "target_schema": "property_input"
+  },
+  "plot.soil_texture": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Soil/site-prep field: plot.soil_texture",
+    "target_schema": "property_input"
+  },
+  "plot.tilt_angle_deg": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: plot.tilt_angle_deg",
+    "target_schema": "property_input"
+  },
+  "plot.width": {
+    "canonical_path": "plot.width",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "pooja.cupboard_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.cupboard_walls",
+    "target_schema": "property_input"
+  },
+  "pooja.deity_facing_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.deity_facing_direction",
+    "target_schema": "property_input"
+  },
+  "pooja.deity_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.deity_wall",
+    "target_schema": "property_input"
+  },
+  "pooja.has_deceased_photos": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.has_deceased_photos",
+    "target_schema": "property_input"
+  },
+  "pooja.has_east_window_above_deity": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.has_east_window_above_deity",
+    "target_schema": "property_input"
+  },
+  "pooja.has_unmaintained_sacred_relics": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.has_unmaintained_sacred_relics",
+    "target_schema": "property_input"
+  },
+  "pooja.inside_bedroom": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.inside_bedroom",
+    "target_schema": "property_input"
+  },
+  "pooja.inside_kitchen": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.inside_kitchen",
+    "target_schema": "property_input"
+  },
+  "pooja.is_clean": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.is_clean",
+    "target_schema": "property_input"
+  },
+  "pooja.roof_shape": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.roof_shape",
+    "target_schema": "property_input"
+  },
+  "pooja.sub_zone_in_kitchen": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.sub_zone_in_kitchen",
+    "target_schema": "property_input"
+  },
+  "pooja.worshipper_facing": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: pooja.worshipper_facing",
+    "target_schema": "property_input"
+  },
+  "property.building_type": {
+    "canonical_path": "property.building_type",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "property.construction_status": {
+    "canonical_path": "property.construction_status",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "property.scale_class": {
+    "canonical_path": "property.scale_class",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "remedies.applied_items": {
+    "canonical_path": "applied_remedies[].item_name",
+    "notes": "Normalized into applied_remedies array",
+    "target_schema": "property_input"
+  },
+  "remedy.metal_type": {
+    "canonical_path": "applied_remedies[].metal_type",
+    "notes": "Direct alias",
+    "target_schema": "property_input"
+  },
+  "remedy.mount_height_m": {
+    "canonical_path": "applied_remedies[].mount_height_m",
+    "notes": "Direct alias",
+    "target_schema": "property_input"
+  },
+  "remedy.mounting_method": {
+    "canonical_path": "applied_remedies[].mounting_method",
+    "notes": "Direct alias",
+    "target_schema": "property_input"
+  },
+  "remedy.object_name": {
+    "canonical_path": "applied_remedies[].item_name",
+    "notes": "Normalized into applied_remedies array",
+    "target_schema": "property_input"
+  },
+  "remedy.strip_color": {
+    "canonical_path": "applied_remedies[].color_family",
+    "notes": "Normalized to color_family enum",
+    "target_schema": "property_input"
+  },
+  "rooms.attached_toilet.zone_in_room": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.attached_toilet.zone_in_room",
+    "target_schema": "property_input"
+  },
+  "rooms.general.adult_sleep_head": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.adult_sleep_head",
+    "target_schema": "property_input"
+  },
+  "rooms.general.bed_in_center": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.bed_in_center",
+    "target_schema": "property_input"
+  },
+  "rooms.general.bed_under_beam": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.bed_under_beam",
+    "target_schema": "property_input"
+  },
+  "rooms.general.child_sleep_head": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.child_sleep_head",
+    "target_schema": "property_input"
+  },
+  "rooms.general.door_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.door_zone",
+    "target_schema": "property_input"
+  },
+  "rooms.general.family_seating_facing": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.family_seating_facing",
+    "target_schema": "property_input"
+  },
+  "rooms.general.guest_seating_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.guest_seating_zone",
+    "target_schema": "property_input"
+  },
+  "rooms.general.master_seating_facing": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.master_seating_facing",
+    "target_schema": "property_input"
+  },
+  "rooms.general.master_seating_sub_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.master_seating_sub_zone",
+    "target_schema": "property_input"
+  },
+  "rooms.general.master_seating_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.master_seating_zone",
+    "target_schema": "property_input"
+  },
+  "rooms.general.ne_corner_has_loads": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.ne_corner_has_loads",
+    "target_schema": "property_input"
+  },
+  "rooms.general.sleep_head_direction": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.sleep_head_direction",
+    "target_schema": "property_input"
+  },
+  "rooms.general.storage_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.general.storage_walls",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].door_sub_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].door_sub_zone",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].has_ventilator": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].has_ventilator",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].has_window": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].has_window",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].primary_occupant_is_child": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].primary_occupant_is_child",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].se_corner_appeasement_item": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].se_corner_appeasement_item",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].touches_compound_wall": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].touches_compound_wall",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].touches_main_building": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: rooms.items[].touches_main_building",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].type": {
+    "canonical_path": "rooms[].type",
+    "notes": "Direct array field",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].zone": {
+    "canonical_path": "rooms[].primary_direction_8",
+    "notes": "Normalized 8-direction room field",
+    "target_schema": "property_input"
+  },
+  "rooms.items[].zone_16": {
+    "canonical_path": "rooms[].primary_zone_16",
+    "notes": "Normalized 16-zone room field",
+    "target_schema": "property_input"
+  },
+  "site_rituals.plot_deity_offerings_completed": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Site condition/ritual flag: site_rituals.plot_deity_offerings_completed",
+    "target_schema": "property_input"
+  },
+  "staircase.end_direction": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.end_direction",
+    "target_schema": "property_input"
+  },
+  "staircase.external_crosses_main_door": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.external_crosses_main_door",
+    "target_schema": "property_input"
+  },
+  "staircase.internal_opposite_entrance": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.internal_opposite_entrance",
+    "target_schema": "property_input"
+  },
+  "staircase.is_external": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.is_external",
+    "target_schema": "property_input"
+  },
+  "staircase.is_lightweight": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.is_lightweight",
+    "target_schema": "property_input"
+  },
+  "staircase.rotation_direction": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.rotation_direction",
+    "target_schema": "property_input"
+  },
+  "staircase.shape": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture shape attribute: staircase.shape",
+    "target_schema": "property_input"
+  },
+  "staircase.start_direction": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.start_direction",
+    "target_schema": "property_input"
+  },
+  "staircase.touches_main_building": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.touches_main_building",
+    "target_schema": "property_input"
+  },
+  "staircase.under_space_occupied": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.under_space_occupied",
+    "target_schema": "property_input"
+  },
+  "staircase.width_feet": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Fixture metadata: staircase.width_feet",
+    "target_schema": "property_input"
+  },
+  "staircase.zone": {
+    "canonical_path": "fixtures[].direction_8",
+    "notes": "Fixture direction: staircase.zone",
+    "target_schema": "property_input"
+  },
+  "store_room.daily_grains_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: store_room.daily_grains_zone",
+    "target_schema": "property_input"
+  },
+  "store_room.heavy_provisions_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: store_room.heavy_provisions_zone",
+    "target_schema": "property_input"
+  },
+  "store_room.loft_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: store_room.loft_walls",
+    "target_schema": "property_input"
+  },
+  "store_room.north_window_area": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: store_room.north_window_area",
+    "target_schema": "property_input"
+  },
+  "store_room.oils_dairy_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: store_room.oils_dairy_zone",
+    "target_schema": "property_input"
+  },
+  "store_room.west_window_area": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: store_room.west_window_area",
+    "target_schema": "property_input"
+  },
+  "surroundings.adjacent_landmarks": {
+    "canonical_path": "surroundings.adjacent_landmarks",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "surroundings.hill_mound_heavy_trees_side": {
+    "canonical_path": "surroundings.heavy_side",
+    "notes": "Normalized alias",
+    "target_schema": "property_input"
+  },
+  "surroundings.stream_or_river_side": {
+    "canonical_path": "surroundings.water_body_side",
+    "notes": "Normalized alias",
+    "target_schema": "property_input"
+  },
+  "surroundings.terrain_type": {
+    "canonical_path": "surroundings.terrain_type",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "surroundings.tree_covered_with_anthills": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: surroundings.tree_covered_with_anthills",
+    "target_schema": "property_input"
+  },
+  "surroundings.tree_type": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Landscaping/tree field: surroundings.tree_type",
+    "target_schema": "property_input"
+  },
+  "surroundings.veedhi_shoola_directions": {
+    "canonical_path": "surroundings.veedhi_shoola_directions",
+    "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "toilets.detached_from_main_building": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: toilets.detached_from_main_building",
+    "target_schema": "property_input"
+  },
+  "toilets.mirror_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: toilets.mirror_walls",
+    "target_schema": "property_input"
+  },
+  "toilets.north_window_area": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: toilets.north_window_area",
+    "target_schema": "property_input"
+  },
+  "toilets.seat_axis": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: toilets.seat_axis",
+    "target_schema": "property_input"
+  },
+  "toilets.west_window_area": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: toilets.west_window_area",
+    "target_schema": "property_input"
+  },
+  "verandah.expanse_right_gt_left_at_entry": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: verandah.expanse_right_gt_left_at_entry",
+    "target_schema": "property_input"
+  },
+  "verandah.furniture_zones": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: verandah.furniture_zones",
+    "target_schema": "property_input"
+  },
+  "verandah.large_window_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: verandah.large_window_walls",
+    "target_schema": "property_input"
+  },
+  "verandah.mirror_walls": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: verandah.mirror_walls",
+    "target_schema": "property_input"
+  },
+  "verandah.shoe_rack_zone": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Room/sub-fixture attribute: verandah.shoe_rack_zone",
+    "target_schema": "property_input"
+  },
+  "zone.all_16_area_shares_pct": {
+    "canonical_path": "derived.geometry.all_16_zone_area_shares_pct",
+    "notes": "Computed 16-zone area share vector",
+    "target_schema": "derived_fields"
+  },
+  "zone.area_share_pct": {
+    "canonical_path": "derived.geometry.zone_area_share_pct",
+    "notes": "Computed single-zone area share pct",
+    "target_schema": "derived_fields"
+  },
+  "zone.balance_status": {
+    "canonical_path": "derived.geometry.zone_balance_status",
+    "notes": "Computed CUT/BALANCED/EXTENSION status",
+    "target_schema": "derived_fields"
+  },
+  "zone.code_16": {
+    "canonical_path": "derived.geometry.zone_16",
+    "notes": "Computed 16-zone sector code",
+    "target_schema": "derived_fields"
+  },
+  "zone.element_5": {
+    "canonical_path": "derived.lookup.zone_element_5",
+    "notes": "Computed element_5 from zone_16",
+    "target_schema": "derived_fields"
+  }
+}

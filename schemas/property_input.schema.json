@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vastutool.local/schemas/property_input.schema.json",
+  "title": "VastuTool Canonical Property Input",
+  "description": "Normalized input contract for standalone plots, houses, buildings, flats, and apartments across BK-01 through BK-05.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "property", "orientation", "plot"],
+  "$defs": {
+    "direction_8": {
+      "type": "string",
+      "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW", "CENTER"]
+    },
+    "zone_16": {
+      "type": "string",
+      "enum": ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+    },
+    "color_family": {
+      "type": "string",
+      "enum": [
+        "RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "INDIGO", "VIOLET",
+        "WHITE", "CREAM", "OFF_WHITE", "BLACK", "GREY", "BROWN", "PINK",
+        "METALLIC_GOLD", "METALLIC_SILVER", "METALLIC_COPPER", "OTHER"
+      ]
+    },
+    "point_2d": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "element_5": {
+      "type": "string",
+      "enum": ["WATER", "AIR", "FIRE", "EARTH", "SPACE"]
+    }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["building_type"],
+      "properties": {
+        "building_type": {
+          "type": "string",
+          "enum": ["HOUSE", "FLAT", "APARTMENT", "PLOT_ONLY", "COMMERCIAL", "OFFICE", "TEMPLE", "OTHER"]
+        },
+        "floor_number": { "type": "integer" },
+        "floors_total": { "type": "integer", "minimum": 1 },
+        "facing_direction": { "$ref": "#/$defs/direction_8" },
+        "usage_category": { "type": "string" },
+        "construction_status": {
+          "type": "string",
+          "enum": ["PLANNED", "UNDER_CONSTRUCTION", "EXISTING", "OCCUPIED"]
+        },
+        "scale_class": { "type": "string", "enum": ["SMALL", "STANDARD", "LARGE", "VERY_BIG"] },
+        "is_partially_rented": { "type": "boolean" },
+        "owner_retained_zone": { "$ref": "#/$defs/direction_8" }
+      }
+    },
+    "orientation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compass_top_edge_deg"],
+      "properties": {
+        "north_angle_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "north_reference_type": { "type": "string", "enum": ["TRUE_NORTH", "MAGNETIC_NORTH", "SANKHU_SOLAR"] },
+        "magnetic_declination_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "compass_top_edge_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "measurement_solar_sign": { "type": "string" },
+        "sankhu_attributes": {
+          "type": "object",
+          "description": "Gnomon (Sankhu) shadow-measurement parameters from BK-01 Ch.7."
+        }
+      }
+    },
+    "plot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["polygon_vertices", "unit"],
+      "properties": {
+        "polygon_vertices": { "type": "array", "items": { "$ref": "#/$defs/point_2d" }, "minItems": 3 },
+        "built_up_polygon_vertices": { "type": "array", "items": { "$ref": "#/$defs/point_2d" }, "minItems": 3 },
+        "length": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "thickness": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "enum": ["FEET", "METERS", "CM", "INCHES", "HASTA", "ANGULA"] },
+        "shape": {
+          "type": "string",
+          "enum": ["SQUARE", "RECTANGLE", "TRIANGLE", "CIRCLE", "L_SHAPE", "POLYGON", "GAUMUKHA", "SHERMUKHA", "IRREGULAR"]
+        },
+        "slope_direction": { "$ref": "#/$defs/direction_8" },
+        "level_profile": {
+          "type": "object",
+          "description": "Elevation, depressed/elevated sides, corner elevations, plinth/floor uniformity, split levels, and floor heights."
+        },
+        "soil_attributes": {
+          "type": "object",
+          "description": "Soil texture, smell, taste, hollow check, pit refill status, clearing, and ploughing state."
+        },
+        "setbacks": {
+          "type": "object",
+          "description": "Per-side open space setbacks (north, south, east, west, length/breadth axis, compound touch flags)."
+        },
+        "roads": {
+          "type": "object",
+          "description": "Road sides, corner-plot indicator, corner direction, and expansion direction."
+        },
+        "extensions": { "type": "array", "items": { "$ref": "#/$defs/direction_8" } },
+        "cuts": { "type": "array", "items": { "$ref": "#/$defs/direction_8" } },
+        "compound_wall": {
+          "type": "object",
+          "description": "Compound wall heights, thicknesses, peg sequence, enclosure count, gate position, and alignment."
+        },
+        "building_envelope": {
+          "type": "object",
+          "description": "Envelope flags including alignment, wall material/segment, verandah typology, partial upper floor, terraces, and basement."
+        },
+        "site_flags": {
+          "type": "object",
+          "description": "Purchase/occupancy flags, tortoise raise, very-big plot, smaller-between-bigger, Paisacha clearance, and pre-construction rituals."
+        }
+      }
+    },
+    "brahmasthana": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "usage": { "type": "string" },
+        "obstructions": { "type": "array", "items": { "type": "string" } },
+        "open_to_sky": { "type": "boolean" },
+        "mandala_attributes": {
+          "type": "object",
+          "description": "Grid size, Vastu mode (STHIRA/CHARA), and Paisacha ring clearance flags."
+        }
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "polygon_vertices": { "type": "array", "items": { "$ref": "#/$defs/point_2d" }, "minItems": 3 },
+          "primary_direction_8": { "$ref": "#/$defs/direction_8" },
+          "primary_zone_16": { "$ref": "#/$defs/zone_16" },
+          "wall_colors": { "type": "array", "items": { "$ref": "#/$defs/color_family" } },
+          "ceiling_color": { "$ref": "#/$defs/color_family" },
+          "floor_color": { "$ref": "#/$defs/color_family" },
+          "curtain_color": { "$ref": "#/$defs/color_family" },
+          "floor_level": { "type": "number" },
+          "dimensions": { "type": "object" },
+          "attributes": {
+            "type": "object",
+            "description": "Room-level structural and qualitative flags (windows, ventilators, lofts, drains, slopes, seating, lighting, artwork, occupant role)."
+          }
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["DOOR", "MAIN_DOOR", "EXIT_DOOR", "WINDOW", "VENTILATOR", "GATE"] },
+          "is_main_entrance": { "type": "boolean" },
+          "wall_side": { "$ref": "#/$defs/direction_8" },
+          "wall_division_9": { "type": "integer", "minimum": 1, "maximum": 9 },
+          "midpoint_xy": { "$ref": "#/$defs/point_2d" },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": "number", "exclusiveMinimum": 0 },
+          "swing_direction": { "type": "string", "enum": ["CLOCKWISE", "COUNTERCLOCKWISE", "SLIDING", "OTHER"] },
+          "door_count_total": { "type": "integer", "minimum": 0 },
+          "aligned_with_opposite_opening": { "type": "boolean" },
+          "obstructions": { "type": "array", "items": { "type": "string" } },
+          "attributes": {
+            "type": "object",
+            "description": "Reference corner, sub-zone, mandala square, threshold, shaka count, steps, leaf widths, motifs, side window, aggregate areas."
+          }
+        }
+      }
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "room_id": { "type": "string" },
+          "position_xy": { "$ref": "#/$defs/point_2d" },
+          "direction_8": { "$ref": "#/$defs/direction_8" },
+          "zone_16": { "$ref": "#/$defs/zone_16" },
+          "facing_direction": { "$ref": "#/$defs/direction_8" },
+          "climb_direction": { "$ref": "#/$defs/direction_8" },
+          "color_family": { "$ref": "#/$defs/color_family" },
+          "material": { "type": "string" },
+          "element_5": { "$ref": "#/$defs/element_5" },
+          "attributes": {
+            "type": "object",
+            "description": "Fixture dimensions, shape, wall contact, tank/well/sump/septic flags, stair/parking/balcony/cot/mirror/devta/dimension metadata."
+          }
+        }
+      }
+    },
+    "surroundings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "veedhi_shoola_directions": { "type": "array", "items": { "$ref": "#/$defs/direction_8" } },
+        "adjacent_landmarks": { "type": "array", "items": { "type": "string" } },
+        "heavy_side": { "$ref": "#/$defs/direction_8" },
+        "water_body_side": { "$ref": "#/$defs/direction_8" },
+        "terrain_type": { "type": "string" },
+        "trees_and_landscaping": {
+          "type": "object",
+          "description": "Garden zones, tree positions, spacing, vedha, felling direction, grafting stage/season, anthills, and rock garden flags."
+        },
+        "pathway_attributes": {
+          "type": "object",
+          "description": "Surrounding pathway typology and breadth from BK-01."
+        }
+      }
+    },
+    "occupants": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calendar_context": {
+          "type": "object",
+          "description": "Lunar month, tithi, weekday, nakshatra, adhika masa for Chara Vastu and Ayadi checks."
+        },
+        "muhurtha_context": {
+          "type": "object",
+          "description": "Electional astrology flags referenced by BK-01 foundation/entry rules."
+        },
+        "astro_chart": {
+          "type": "object",
+          "description": "Optional sidereal Placidus Lahiri chart inputs (house system, sign, planet, longitudes, orb distances, house number) for BK-02 Astro-Vastu."
+        },
+        "household_flags": {
+          "type": "object",
+          "description": "Occupant condition flags referenced by BK-01 (serious illness, sixth-month pregnancy)."
+        }
+      }
+    },
+    "applied_remedies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_name"],
+        "properties": {
+          "item_name": { "type": "string" },
+          "zone_16": { "$ref": "#/$defs/zone_16" },
+          "color_family": { "$ref": "#/$defs/color_family" },
+          "metal_type": { "type": "string" },
+          "mount_height_m": { "type": "number", "exclusiveMinimum": 0 },
+          "mounting_method": { "type": "string", "enum": ["REMOVABLE_STRIP", "MUSEUM_PUTTY", "SHELF", "NAIL_OR_SCREW", "OTHER"] }
+        }
+      }
+    }
+  }
+}
