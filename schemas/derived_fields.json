@@ -100,5 +100,17 @@
     "unit": "count",
     "module": "DERIVED_LOOKUP",
     "description": "Aggregated demerit count or configurable weighted score (RULE-BK01-0004, ADR-001)."
+  },
+  "derived.ayadi.navapadartha_9": {
+    "type": "object",
+    "unit": "remainders",
+    "module": "DERIVED_AYADI",
+    "description": "Nine Vishwakarma Prakash area-based (Pind = L * B) Ayadi remainders (RULE-BK06-0050, ADR-009)."
+  },
+  "derived.geometry.marma_size": {
+    "type": "number",
+    "unit": "plot_unit",
+    "module": "DERIVED_GEOMETRY",
+    "description": "Marma vulnerable point width equal to 1/8 of the larger 9x9 pad dimension (RULE-BK06-0028)."
   }
 }

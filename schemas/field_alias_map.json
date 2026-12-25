@@ -204,6 +204,16 @@
     "notes": "Normalized alias",
     "target_schema": "property_input"
   },
+  "brahmasthana.mandala_attributes": {
+    "canonical_path": "brahmasthana.mandala_attributes",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "brahmasthana.obstructions": {
+    "canonical_path": "brahmasthana.obstructions",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "brahmasthana.usage": {
     "canonical_path": "brahmasthana.usage",
     "notes": "Direct field",
@@ -549,6 +559,26 @@
     "notes": "Site condition/ritual flag: construction.priest_facing_direction",
     "target_schema": "property_input"
   },
+  "derived.ayadi.navapadartha_9": {
+    "canonical_path": "derived.ayadi.navapadartha_9",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "derived_fields"
+  },
+  "derived.geometry.entrance_pada_32": {
+    "canonical_path": "derived.geometry.entrance_pada_32",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "derived_fields"
+  },
+  "derived.geometry.marma_size": {
+    "canonical_path": "derived.geometry.marma_size",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "derived_fields"
+  },
+  "derived.geometry.plot_aspect_ratio": {
+    "canonical_path": "derived.geometry.plot_aspect_ratio",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "derived_fields"
+  },
   "devta.element_clashes_with_zone": {
     "canonical_path": "derived.lookup.devta_element_clashes_with_zone",
     "notes": "Computed element clash flag",
@@ -679,6 +709,11 @@
     "notes": "Direct config enum (CONFLICT-014, CONFLICT-016)",
     "target_schema": "engine_config"
   },
+  "engine_config.hasta_standard": {
+    "canonical_path": "hasta_standard",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "engine_config"
+  },
   "engine_config.main_door_authority": {
     "canonical_path": "main_door_authority",
     "notes": "Direct config enum",
@@ -707,6 +742,16 @@
   "engine_config.tradition_profile": {
     "canonical_path": "tradition_profile",
     "notes": "Direct config enum",
+    "target_schema": "engine_config"
+  },
+  "engine_config.vkp_aay_formula_mode": {
+    "canonical_path": "vkp_aay_formula_mode",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "engine_config"
+  },
+  "engine_config.vkp_bed_proportion_mode": {
+    "canonical_path": "vkp_bed_proportion_mode",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "engine_config"
   },
   "engine_config.well_authority": {
@@ -882,6 +927,31 @@
   "fixtures.well.zone": {
     "canonical_path": "fixtures[].direction_8",
     "notes": "Fixture direction: fixtures.well.zone",
+    "target_schema": "property_input"
+  },
+  "fixtures[].attributes": {
+    "canonical_path": "fixtures[].attributes",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "fixtures[].color_family": {
+    "canonical_path": "fixtures[].color_family",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "fixtures[].direction_8": {
+    "canonical_path": "fixtures[].direction_8",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "fixtures[].facing_direction": {
+    "canonical_path": "fixtures[].facing_direction",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "fixtures[].type": {
+    "canonical_path": "fixtures[].type",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "property_input"
   },
   "furniture.cot.foot_shape": {
@@ -1199,6 +1269,11 @@
     "notes": "Normalized under property",
     "target_schema": "property_input"
   },
+  "occupants.household_flags": {
+    "canonical_path": "occupants.household_flags",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "openings.area_east": {
     "canonical_path": "openings[].attributes",
     "notes": "Opening metadata: openings.area_east",
@@ -1364,6 +1439,46 @@
     "notes": "Opening metadata: openings.window_count",
     "target_schema": "property_input"
   },
+  "openings[].attributes": {
+    "canonical_path": "openings[].attributes",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].height": {
+    "canonical_path": "openings[].height",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].is_main_entrance": {
+    "canonical_path": "openings[].is_main_entrance",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].kind": {
+    "canonical_path": "openings[].kind",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].obstructions": {
+    "canonical_path": "openings[].obstructions",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].wall_division_9": {
+    "canonical_path": "openings[].wall_division_9",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].wall_side": {
+    "canonical_path": "openings[].wall_side",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "openings[].width": {
+    "canonical_path": "openings[].width",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "orientation.afternoon_shadow_point": {
     "canonical_path": "orientation.sankhu_attributes",
     "notes": "Sankhu/shadow field: orientation.afternoon_shadow_point",
@@ -1387,6 +1502,11 @@
   "orientation.measurement_solar_sign": {
     "canonical_path": "orientation.measurement_solar_sign",
     "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "orientation.sankhu_attributes": {
+    "canonical_path": "orientation.sankhu_attributes",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "property_input"
   },
   "orientation.sankhu_base_square_side_inches": {
@@ -1464,6 +1584,11 @@
     "notes": "Site condition/ritual flag: plot.already_purchased",
     "target_schema": "property_input"
   },
+  "plot.building_envelope": {
+    "canonical_path": "plot.building_envelope",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "plot.center_raised_tortoise": {
     "canonical_path": "plot.site_flags",
     "notes": "Site condition/ritual flag: plot.center_raised_tortoise",
@@ -1534,6 +1659,11 @@
     "notes": "Normalized plot facing direction",
     "target_schema": "property_input"
   },
+  "plot.height": {
+    "canonical_path": "plot.height",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "plot.is_corner_plot": {
     "canonical_path": "plot.roads",
     "notes": "Road/corner metadata: plot.is_corner_plot",
@@ -1549,6 +1679,11 @@
     "notes": "Direct field",
     "target_schema": "property_input"
   },
+  "plot.level_profile": {
+    "canonical_path": "plot.level_profile",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "plot.oriented_to_cardinal_directions": {
     "canonical_path": "plot.site_flags",
     "notes": "Site condition/ritual flag: plot.oriented_to_cardinal_directions",
@@ -1559,9 +1694,29 @@
     "notes": "Direct field",
     "target_schema": "property_input"
   },
+  "plot.roads": {
+    "canonical_path": "plot.roads",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "plot.setbacks": {
+    "canonical_path": "plot.setbacks",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "plot.shailya_profile": {
+    "canonical_path": "plot.shailya_profile",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "plot.shape": {
     "canonical_path": "plot.shape",
     "notes": "Direct field",
+    "target_schema": "property_input"
+  },
+  "plot.site_flags": {
+    "canonical_path": "plot.site_flags",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "property_input"
   },
   "plot.site_ploughed_and_levelled": {
@@ -1577,6 +1732,11 @@
   "plot.smaller_between_bigger_plots": {
     "canonical_path": "plot.site_flags",
     "notes": "Site condition/ritual flag: plot.smaller_between_bigger_plots",
+    "target_schema": "property_input"
+  },
+  "plot.soil_attributes": {
+    "canonical_path": "plot.soil_attributes",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "property_input"
   },
   "plot.soil_hollow_underneath": {
@@ -1599,9 +1759,29 @@
     "notes": "Soil/site-prep field: plot.soil_texture",
     "target_schema": "property_input"
   },
+  "plot.thickness": {
+    "canonical_path": "plot.thickness",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "plot.tilt_angle_deg": {
     "canonical_path": "plot.site_flags",
     "notes": "Site condition/ritual flag: plot.tilt_angle_deg",
+    "target_schema": "property_input"
+  },
+  "plot.timber_profile": {
+    "canonical_path": "plot.timber_profile",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "plot.unit": {
+    "canonical_path": "plot.unit",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "plot.vedh_profile": {
+    "canonical_path": "plot.vedh_profile",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "property_input"
   },
   "plot.width": {
@@ -1834,6 +2014,31 @@
     "notes": "Normalized 16-zone room field",
     "target_schema": "property_input"
   },
+  "rooms[].attributes": {
+    "canonical_path": "rooms[].attributes",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "rooms[].dimensions": {
+    "canonical_path": "rooms[].dimensions",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "rooms[].primary_direction_8": {
+    "canonical_path": "rooms[].primary_direction_8",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "rooms[].primary_zone_16": {
+    "canonical_path": "rooms[].primary_zone_16",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
+  "rooms[].type": {
+    "canonical_path": "rooms[].type",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "site_rituals.plot_deity_offerings_completed": {
     "canonical_path": "plot.site_flags",
     "notes": "Site condition/ritual flag: site_rituals.plot_deity_offerings_completed",
@@ -1939,6 +2144,11 @@
     "notes": "Normalized alias",
     "target_schema": "property_input"
   },
+  "surroundings.pathway_attributes": {
+    "canonical_path": "surroundings.pathway_attributes",
+    "notes": "Canonical path reused directly by BK-06",
+    "target_schema": "property_input"
+  },
   "surroundings.stream_or_river_side": {
     "canonical_path": "surroundings.water_body_side",
     "notes": "Normalized alias",
@@ -1957,6 +2167,11 @@
   "surroundings.tree_type": {
     "canonical_path": "surroundings.trees_and_landscaping",
     "notes": "Landscaping/tree field: surroundings.tree_type",
+    "target_schema": "property_input"
+  },
+  "surroundings.trees_and_landscaping": {
+    "canonical_path": "surroundings.trees_and_landscaping",
+    "notes": "Canonical path reused directly by BK-06",
     "target_schema": "property_input"
   },
   "surroundings.veedhi_shoola_directions": {

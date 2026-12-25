@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Deterministically compile all 264 rules from VASTU_RULES_HANDBOOK.md into rules/rules_registry.json.
+"""Deterministically compile all rules (BK-01 through BK-06) from VASTU_RULES_HANDBOOK.md into rules/rules_registry.json.
 
-Reads the 17 verified YAML fenced blocks in docs/VASTU_RULES_HANDBOOK.md and resolves
+Reads every verified standalone YAML fenced block in docs/VASTU_RULES_HANDBOOK.md and resolves
 every raw inputs_required field via schemas/field_alias_map.json. Guarantees byte-identical
 output across repeated executions (sorted keys, indent=2, UTF-8, LF line endings, zero timestamps).
 """
@@ -54,8 +54,8 @@ def compile_registry() -> Dict[str, object]:
     alias_map: Dict[str, Dict[str, str]] = json.loads(ALIAS_MAP_PATH.read_text(encoding="utf-8"))
     raw_rules = extract_yaml_rules(hb_text)
 
-    if len(raw_rules) != 264:
-        raise ValueError(f"Expected 264 rules, found {len(raw_rules)}")
+    if len(raw_rules) < 264:
+        raise ValueError(f"Expected >= 264 rules (BK-01..BK-06), found {len(raw_rules)}")
 
     compiled_rules: List[Dict[str, object]] = []
     seen_ids = set()
@@ -126,7 +126,7 @@ def compile_registry() -> Dict[str, object]:
 
     per_book: Dict[str, int] = {}
     for r in compiled_rules:
-        prefix = str(r["rule_id"]).split("-")[1]  # BK01..BK05
+        prefix = str(r["rule_id"]).split("-")[1]  # BK01..BK06
         per_book[prefix] = per_book.get(prefix, 0) + 1
 
     return {
@@ -137,7 +137,7 @@ def compile_registry() -> Dict[str, object]:
         },
         "per_book_counts": dict(sorted(per_book.items())),
         "rules": compiled_rules,
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "total_rules": len(compiled_rules),
     }
 

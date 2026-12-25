@@ -1,9 +1,9 @@
-# Software Requirements Specification (SRS) — VastuTool v1.0 (FROZEN BASELINE)
+# Software Requirements Specification (SRS) — VastuTool v1.1 (CORPUS EXPANSION CANDIDATE)
 
 Standard: IEEE 830 / ISO/IEC/IEEE 29148  
-Version: `v1.0 — FROZEN BASELINE (Stages 1–6 Complete)`  
-Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`) + *AppliedVastu Flat & Apartment Vastu Reference* (`BK-05`, `BK-05:Modern_Apartment_AppliedVastu`)  
-Freeze Gate: [ADR.md](./ADR.md) (`ADR-001`–`ADR-008`) | `schemas/*.schema.json` | `rules/rules_registry.json` | Git tag `v1.0-srs-freeze`
+Version: `v1.1 — CORPUS EXPANSION CANDIDATE (Stages 1–12A)`  
+Source Material: *Handbook of Vastu* (`BK-01`, `BK-01:Classical_8Dir_NiranjanBabu`) + *16-Zone Vastu Shastra & Remedial Audit Reference (MahaVastu Method)* (`BK-02`, `BK-02:Modern_16Zone_32Entrance`) + *Elemental Balancing Through Colours in Vastu Shastra* (`BK-03`, `BK-03:Modern_16Zone_ElementalColor`) + *Correct Vastu Energy Zone Gridding Methodology* (`BK-04`, `BK-04:Geometric_Gridding_Methodology`) + *AppliedVastu Flat & Apartment Vastu Reference* (`BK-05`, `BK-05:Modern_Apartment_AppliedVastu`) + *The Vishwakarma Prakash Retold (Ancient Science of Vastu)* (`BK-06`, `BK-06:Classical_North_VishwakarmaPrakash`)  
+Freeze Gate: [ADR.md](./ADR.md) (`ADR-001`–`ADR-008`+) | `schemas/*.schema.json` | `rules/rules_registry.json` | Branch `stage-12-bk06`
 
 ---
 
@@ -487,6 +487,19 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
 
 | Field Path | Type | Unit | Allowed Values / Range | Required | Used By Rules |
 | --- | --- | --- | --- | --- | --- |
+
+### 3.6 Stage 12A — BK-06 Additional Canonical Input Fields
+
+| Field Path | Type | Unit | Allowed Values / Range | Required | Used By Rules |
+| --- | --- | --- | --- | --- | --- |
+| `plot.shailya_profile` | `object` | none | `{excavation_depth_ft, detected_items, cleared, shailyodwar_completed}` | No | `RULE-BK06-0029`, `RULE-BK06-0054` |
+| `plot.vedh_profile` | `object` | none | `{flaws_16, brahm_vedh_flags, common_wall_shared, adjacent_height_ratio, dist_dand, barrier_between}` | No | `RULE-BK06-0018`–`0021`, `0035`, `0055` |
+| `plot.timber_profile` | `object` | none | `{wood_species_count, wood_sources, reused_old_house_wood}` | No | `RULE-BK06-0015`, `RULE-BK06-0024` |
+| `engine_config.vkp_aay_formula_mode` | `enum` | none | `["PIND_TIMES_9_MOD_8", "PIND_MOD_8"]` | No | `RULE-BK06-0050` (`ADR-009`) |
+| `engine_config.vkp_bed_proportion_mode` | `enum` | none | `["STANDARD_HALF_QUARTER", "HEIGHT_ONE_THIRD", "ROYAL_MINUS_EIGHTH"]` | No | `RULE-BK06-0053` (`ADR-011`) |
+| `engine_config.hasta_standard` (extended) | `enum` | none | adds `"VKP_24IN"` (`60.96 cm`) | No | `RULE-BK06-0049` (`ADR-010`) |
+| `derived.ayadi.navapadartha_9` | `object` | none | `{pind, aay, vaar, ansh, dravya, rinh, nakshatra, tithi, yog, aayu}` | Derived | `RULE-BK06-0050` |
+| `derived.geometry.marma_size` | `number` | `plot.unit` | `max(pad_len, pad_wid) / 8` | Derived | `RULE-BK06-0028` |
 
 ---
 
@@ -1855,6 +1868,188 @@ This Software Requirements Specification (SRS) defines requirements for Stage 1 
   - *Boundary/Edge (unlisted plant):* Given `remedy.object_name = "CACTUS"`, when checked against the `BK-05` whitelist, then return `NOT_IN_WHITELIST`.
 - **Linked Rules:** `[RULE-BK05-0007]`
 
+### 4.12 Stage 12A — BK-06 Functional Requirements (`FR-VKP`)
+
+#### `FR-BK06-001` — Site Symptoms & Warning Indicators
+- **Priority:** `P1`
+- **Exact Inputs:** `plot.site_flags, surroundings.adjacent_landmarks`
+- **Exact Deterministic Logic / Math:** Emit DEFECT for lightning damage, fire, snakes, scorpions, owls, 7-night crows, pigeons, or honeycombs.
+- **Acceptance Tests:**
+  - *Normal:* Given honeycomb present, when audited, then DEFECT (HIGH) citing RULE-BK06-0001.
+  - *Boundary/Edge:* Given clean site flags, when audited, then zero symptom defect.
+- **Linked Rules:** `[RULE-BK06-0001]`
+
+#### `FR-BK06-002` — Soil Genus Sensory Classification & 1-Arm Pit Tests
+- **Priority:** `P2`
+- **Exact Inputs:** `plot.soil_attributes, occupants.household_flags`
+- **Exact Deterministic Logic / Math:** Evaluate varna color/smell/taste, 1-arm pit refill (OVERFLOWS/JUST_FILLS/INSUFFICIENT), and 100-step moisture retention.
+- **Acceptance Tests:**
+  - *Normal:* Given pit_refill_status='OVERFLOWS' and water retained, when evaluated, then IDEAL.
+  - *Boundary/Edge:* Given pit_refill_status='INSUFFICIENT', when evaluated, then DEFECT recommending compaction/replacement.
+- **Linked Rules:** `[RULE-BK06-0002, RULE-BK06-0007, RULE-BK06-0008]`
+
+#### `FR-BK06-003` — Plot Shape Auspicious/Inauspicious & Tortoise Check
+- **Priority:** `P1`
+- **Exact Inputs:** `plot.shape, openings[].attributes, plot.site_flags`
+- **Exact Deterministic Logic / Math:** Accept SQUARE/RECTANGLE/CIRCLE/BHADRA_PEETH; reject TRIANGLE/CART/FAN/MURAJ/SNAKE/FROG/SUPADA on plots/doors/frames and center-raised tortoise plots.
+- **Acceptance Tests:**
+  - *Normal:* Given plot.shape='SQUARE', when checked, then IDEAL.
+  - *Boundary/Edge:* Given plot.shape='TRIANGLE', when checked, then DEFECT (HIGH) noting fire-element exception.
+- **Linked Rules:** `[RULE-BK06-0003, RULE-BK06-0004, RULE-BK06-0006]`
+
+#### `FR-BK06-004` — Undesirable Landforms & Surrounding Buffers in Dand
+- **Priority:** `P1`
+- **Exact Inputs:** `surroundings.adjacent_landmarks, surroundings.terrain_type, plot.vedh_profile`
+- **Exact Deterministic Logic / Math:** Reject river forks, boulders, deep pits, crossroads, burial/cremation, termite mounds; clear N>30, W>40, S>50 dand.
+- **Acceptance Tests:**
+  - *Normal:* Given dir='S' and dist_dand=60, when evaluated, then ACCEPTABLE.
+  - *Boundary/Edge:* Given dir='S' and dist_dand=25, when evaluated, then DEFECT (HIGH).
+- **Linked Rules:** `[RULE-BK06-0005, RULE-BK06-0021]`
+
+#### `FR-BK06-005` — Soil Lamp, 7-Seed Germination, Flower & Sand Tests
+- **Priority:** `P2`
+- **Exact Inputs:** `plot.soil_attributes, occupants.household_flags`
+- **Exact Deterministic Logic / Math:** Evaluate 4-wick flame, Jivantta germination (<=3 IDEAL, <=5 ACCEPTABLE, >=7 DEFECT), flower freshness, and blown-sand behavior.
+- **Acceptance Tests:**
+  - *Normal:* Given germination_nights=3, when evaluated, then IDEAL.
+  - *Boundary/Edge:* Given germination_nights=7, when evaluated, then DEFECT.
+- **Linked Rules:** `[RULE-BK06-0009, RULE-BK06-0010, RULE-BK06-0011, RULE-BK06-0012]`
+
+#### `FR-BK06-006` — 8-Direction Plot Slope & SW-to-NE Elevation Order
+- **Priority:** `P0`
+- **Exact Inputs:** `plot.slope_direction, plot.level_profile, plot.timber_profile`
+- **Exact Deterministic Logic / Math:** Approve E/N/NE slopes; flag SE/S/SW/W/NW (CONFLICT-022); enforce SW higher than NE and ban reused carved wood.
+- **Acceptance Tests:**
+  - *Normal:* Given plot.slope_direction='NE', when evaluated, then IDEAL.
+  - *Boundary/Edge:* Given plot.slope_direction='NW', when evaluated, then DEFECT (HIGH) citing CONFLICT-022.
+- **Linked Rules:** `[RULE-BK06-0013, RULE-BK06-0024]`
+
+#### `FR-BK06-007` — Alleyway 1/3 Width & 2:1 Open-to-Built Ratio
+- **Priority:** `P2`
+- **Exact Inputs:** `surroundings.pathway_attributes, rooms[].dimensions, plot.shape, plot.setbacks`
+- **Exact Deterministic Logic / Math:** Check alleyway width == room_width/3 (Soshneish/Saayaashrya/Savastmabh/Susthith) and town vacant_area >= 2*constructed_area.
+- **Acceptance Tests:**
+  - *Normal:* Given vacant_area=200 and built=100, when checked, then IDEAL.
+  - *Boundary/Edge:* Given vacant_area=120 and built=100, when checked, then CONDITIONAL.
+- **Linked Rules:** `[RULE-BK06-0014, RULE-BK06-0017]`
+
+#### `FR-BK06-008` — Timber Species Limit & Tree Felling Direction
+- **Priority:** `P1`
+- **Exact Inputs:** `plot.timber_profile, surroundings.trees_and_landscaping`
+- **Exact Deterministic Logic / Math:** Enforce 1 wood species ideal (<=3 max) banning thorny/milky/fruit/graveyard/lightning wood; rate felling E/N/NE ideal.
+- **Acceptance Tests:**
+  - *Normal:* Given wood_species_count=1 and fall='E', when checked, then IDEAL.
+  - *Boundary/Edge:* Given wood_species_count=4, when checked, then DEFECT.
+- **Linked Rules:** `[RULE-BK06-0015, RULE-BK06-0016]`
+
+#### `FR-BK06-009` — Sixteen Griha Vedh, Brahm Vedh & Shared-Wall Checks
+- **Priority:** `P1`
+- **Exact Inputs:** `plot.vedh_profile, openings[].kind, plot.level_profile, surroundings.adjacent_landmarks`
+- **Exact Deterministic Logic / Math:** Detect 16 named flaws, Kona/Draga/Chidr/Chaya/Riju/Vansh Vedh, Uchavedh, Sanghat Vedh common wall, and Dant Vedh (CONFLICT-031).
+- **Acceptance Tests:**
+  - *Normal:* Given common_wall_shared=true and adjacent_height_ratio=0.5, when evaluated, then DEFECT (CRITICAL).
+  - *Boundary/Edge:* Given detached equal-height walls and normal NE, when evaluated, then zero Vedh defect.
+- **Linked Rules:** `[RULE-BK06-0018, RULE-BK06-0019, RULE-BK06-0020]`
+
+#### `FR-BK06-010` — Vriksha Vedh Directional Tree Rules & Shubha Vriksha
+- **Priority:** `P1`
+- **Exact Inputs:** `surroundings.trees_and_landscaping`
+- **Exact Deterministic Logic / Math:** Approve Vat E, Gular S, Peepal W, Pilkhan N, Coconut/Bel/Pomegranate/Saffron; penalize reversed figs, milky NE/S, thorny SW, fruit E/NW.
+- **Acceptance Tests:**
+  - *Normal:* Given Vat in E and Coconut planted pre-build, when checked, then IDEAL.
+  - *Boundary/Edge:* Given thorny tree in SW or Peepal in E, when checked, then DEFECT.
+- **Linked Rules:** `[RULE-BK06-0022, RULE-BK06-0023]`
+
+#### `FR-BK06-011` — Sankhu Two-Day Shadow Axis & Diagonal Squareness
+- **Priority:** `P1`
+- **Exact Inputs:** `orientation.sankhu_attributes, orientation.compass_top_edge_deg, plot.polygon_vertices`
+- **Exact Deterministic Logic / Math:** Compute 1/3 morning-shadow interpolation for E-W axis and check diagonal equality AC == BD at 90 degrees.
+- **Acceptance Tests:**
+  - *Normal:* Given |AC - BD| == 0.0, when checked, then IDEAL squareness.
+  - *Boundary/Edge:* Given |AC - BD| > EPS, when checked, then DEFECT recommending peg realignment.
+- **Linked Rules:** `[RULE-BK06-0025, RULE-BK06-0027]`
+
+#### `FR-BK06-012` — Padvinyas Grid Count, Marma/Vansh/Shira & Nabhi
+- **Priority:** `P0`
+- **Exact Inputs:** `property.building_type, brahmasthana.mandala_attributes, plot.length, plot.width, plot.height, brahmasthana.obstructions, derived.geometry.marma_size`
+- **Exact Deterministic Logic / Math:** Assign 81 home / 64 temple / 100 palace / 196 water; compute marma=max(pad)/8, vansh_in=pad_hasta, shira=1.5*vansh, nabhi=2/5 height; forbid loads on intersections.
+- **Acceptance Tests:**
+  - *Normal:* Given 54x54 hasta plot, when computed, then pad=6 hasta and marma=18 in.
+  - *Boundary/Edge:* Given column placed on Marma intersection, when checked, then DEFECT (CRITICAL).
+- **Linked Rules:** `[RULE-BK06-0026, RULE-BK06-0028, RULE-BK06-0030]`
+
+#### `FR-BK06-013` — Brahmasthan Zero-Obstruction / Zero-Metal & Sleeping Head
+- **Priority:** `P0`
+- **Exact Inputs:** `brahmasthana.usage, brahmasthana.obstructions, plot.shailya_profile, fixtures[].type, fixtures[].facing_direction, rooms[].attributes`
+- **Exact Deterministic Logic / Math:** Ban pillars, walls, screws/nails, dirt, ash, and water in Brahmasthan; rate sleep head E/S ideal, N death, W tension at home (CONFLICT-030).
+- **Acceptance Tests:**
+  - *Normal:* Given metallic_screws_nails in Brahmasthan, when checked, then DEFECT (CRITICAL).
+  - *Boundary/Edge:* Given sleep head='S' at home, when checked, then IDEAL; head='N' yields DEFECT.
+- **Linked Rules:** `[RULE-BK06-0029, RULE-BK06-0031]`
+
+#### `FR-BK06-014` — Plot-to-House Entry Alignment & 32-Pada North Verdicts
+- **Priority:** `P0`
+- **Exact Inputs:** `openings[].wall_side, plot.roads, derived.geometry.entrance_pada_32, openings[].is_main_entrance`
+- **Exact Deterministic Logic / Math:** Score Utsang/Purnabaahu vs Heenbaahu/Pratyakshaay and evaluate 32 padas (approving E2/E3/S4/W5/N3/N4/N5; CONFLICT-026).
+- **Acceptance Tests:**
+  - *Normal:* Given main door in Mukhya (N3), when evaluated, then IDEAL.
+  - *Boundary/Edge:* Given main door in Aditi (N7/N8), when evaluated under BK-06, then DEFECT (CONFLICT-026).
+- **Linked Rules:** `[RULE-BK06-0032, RULE-BK06-0033]`
+
+#### `FR-BK06-015` — Off-Center Door, Dvar Vedh 2x Height & Door Defects
+- **Priority:** `P1`
+- **Exact Inputs:** `property.building_type, openings[].is_main_entrance, openings[].wall_division_9, openings[].obstructions, openings[].attributes, plot.height, plot.building_envelope`
+- **Exact Deterministic Logic / Math:** Enforce off-center left door for houses, cancel front Vedh when distance > 2*house_height, check full swing/rectangular shape/odd shakhas/no unreinforced wall cut.
+- **Acceptance Tests:**
+  - *Normal:* Given road obstruction at 2.5*house_height, when evaluated, then ACCEPTABLE.
+  - *Boundary/Edge:* Given centered house door or partial opening, when evaluated, then DEFECT.
+- **Linked Rules:** `[RULE-BK06-0034, RULE-BK06-0035, RULE-BK06-0036, RULE-BK06-0039, RULE-BK06-0040]`
+
+#### `FR-BK06-016` — Door Ratios (3:1 vs 2:1 & 2/3 House Height)
+- **Priority:** `P1`
+- **Exact Inputs:** `openings[].width, openings[].height, plot.height, engine_config.door_ratio_authority`
+- **Exact Deterministic Logic / Math:** Check H=3*W (Ch.2) or H=2*W (Ch.7) per door_ratio_authority (CONFLICT-027) and main door height == 2/3 house height.
+- **Acceptance Tests:**
+  - *Normal:* Given door_ratio_authority='RATIO_2_TO_1', W=3, H=6, when checked, then IDEAL.
+  - *Boundary/Edge:* Given door_ratio_authority='RATIO_3_TO_1', W=3, H=6, when checked, then DEFECT.
+- **Linked Rules:** `[RULE-BK06-0037, RULE-BK06-0038]`
+
+#### `FR-BK06-017` — Grihavinyas Rooms, Ekshaal, Trishaal & Chaarshaal
+- **Priority:** `P0`
+- **Exact Inputs:** `rooms[].type, rooms[].primary_direction_8, rooms[].primary_zone_16, plot.building_envelope, openings[].wall_side`
+- **Exact Deterministic Logic / Math:** Evaluate Grihavinyas room zones (toilet SSW, store N; CONFLICT-023/024), 16 Ekshaal alind types, S->W->N->E build order, and Sarvatobhadra without verandah (CONFLICT-025), plus 14 material classes.
+- **Acceptance Tests:**
+  - *Normal:* Given toilet in SSW and pooja in NE, when evaluated under BK-06, then IDEAL.
+  - *Boundary/Edge:* Given 4-door Chaarshaal with no verandah, when classified under BK-06, then SARVATOBHADRA.
+- **Linked Rules:** `[RULE-BK06-0041, RULE-BK06-0042, RULE-BK06-0043, RULE-BK06-0044, RULE-BK06-0045]`
+
+#### `FR-BK06-018` — Water Body Shapes, E/W Authority & Flag Colors
+- **Priority:** `P0`
+- **Exact Inputs:** `fixtures[].type, fixtures[].attributes, fixtures[].direction_8, fixtures[].color_family, engine_config.well_authority`
+- **Exact Deterministic Logic / Math:** Approve triangle/square/circle reservoirs; ban center/SE/S/SW/NW and toggle E/W via well_authority (CONFLICT-028); map directional flag colors.
+- **Acceptance Tests:**
+  - *Normal:* Given well in NE, when evaluated, then IDEAL regardless of well_authority.
+  - *Boundary/Edge:* Given well in E and well_authority='BRIHAT_SAMHITA', when evaluated, then DEFECT.
+- **Linked Rules:** `[RULE-BK06-0046, RULE-BK06-0047, RULE-BK06-0048]`
+
+#### `FR-BK06-019` — BK-06 Units, Pind 9-Param Ayadi, Bounds & Bed Ratios
+- **Priority:** `P0`
+- **Exact Inputs:** `plot.unit, plot.length, plot.width, plot.thickness, plot.level_profile, property.construction_status, fixtures[].type, fixtures[].attributes, engine_config.hasta_standard, engine_config.vkp_aay_formula_mode, engine_config.ayadi_variant, engine_config.vkp_bed_proportion_mode, derived.ayadi.navapadartha_9, derived.geometry.plot_aspect_ratio`
+- **Exact Deterministic Logic / Math:** Compute VKP_24IN scale (ADR-010), 9-param Pind Ayadi with ADR-009 Aay toggle, 11..32 hasta scope, L<2B, wall=B/16, floor decay 1/12, and ADR-011 bed ratios.
+- **Acceptance Tests:**
+  - *Normal:* Given 31x21 hasta (Pind=651) and PIND_TIMES_9_MOD_8, when computed, then Aay=3, Vaar=0, Nakshatra=24, Tithi=3, Yog=12, Aayu=48.
+  - *Boundary/Edge:* Given breadth_hasta=40, when checked, then flagged EXEMPT_FROM_AYADI_REBUILD.
+- **Linked Rules:** `[RULE-BK06-0049, RULE-BK06-0050, RULE-BK06-0051, RULE-BK06-0052, RULE-BK06-0053]`
+
+#### `FR-BK06-020` — Shailya 7-Ft Clearing & External Vedh Natural Barriers
+- **Priority:** `P1`
+- **Exact Inputs:** `plot.shailya_profile, brahmasthana.obstructions, plot.vedh_profile, surroundings.adjacent_landmarks`
+- **Exact Deterministic Logic / Math:** Enforce >= 7 ft subterranean clearing (or Shailyodwar) and neutralize external Vedh when separated by wall, wide road, river, lake, or mountain.
+- **Acceptance Tests:**
+  - *Normal:* Given excavation_depth_ft=7.5, when checked, then CLEARED_7_FT.
+  - *Boundary/Edge:* Given barrier_between_defect_and_house='RIVER', when checked, then ACCEPTABLE.
+- **Linked Rules:** `[RULE-BK06-0054, RULE-BK06-0055]`
+
 ---
 
 ## 5. Non-Functional Requirements (NFR)
@@ -1954,6 +2149,13 @@ All gaps and internal contradictions below are grounded strictly in `BK-01` and 
    - All client horoscopes, numerology Lo Shu grids, satellite tilt measurements, visual-only therapy/gadget stickers (`OQ-067`), wider unstated Astro-Vastu orbs up to `173°` / `112.146°` (`OQ-068`), and marketing/consultation pages (`p.001`–`p.003`, `p.008`–`p.009`, `p.014`–`p.018`, `p.020`–`p.037`) were quarantined and excluded from deterministic rules.
 
 ---
+
+### 6.6 Stage 12A — BK-06 Classical North Indian Edge Cases
+
+- **Unit Scale Tri-Fork (`ADR-002` / `ADR-010`):** Physical `hasth` varies across `45.72 cm` (`ACHARYA_18IN`), `60.96 cm` (`VKP_24IN`), and `72.0 cm` (`MAYAMATA_72CM`).
+- **Dual `Pind` `Aay` Formula (`ADR-009`):** `BK-06` prints both `Pind % 8` (`p.282`) and `(Pind * 9) % 8` (`p.300`); never blend silently.
+- **Truncated Prose & Typo Gaps:** Ghee storage pair (`OQ-073`), qualitative landform/flaw counts (`OQ-074`), `64`/`81`/`100` grid table variation (`OQ-075`), and `shira` `0.5x` vs `1.5x` wording (`OQ-076`) remain explicitly tagged.
+- **Quarantined Material:** Pure Muhurat astrology (`Ch.3`), temple idol sanctum rules (`Ch.6`), housewarming rituals (`Ch.10`), animal sacrifices, and ivory references (`p.1338–1339` disclaimer) are excluded from residential evaluation.
 
 ## 7. Stage 1 Scope & Feasibility Assessment
 
@@ -2077,6 +2279,14 @@ Verified metrics computed by `python scripts/verify_stage5.py` across all five c
 
 ---
 
+### 7.7 Stage 12A — Corpus v1.1 Freeze Sign-Off (`BK-01` through `BK-06`)
+
+- **Combined Corpus:** `6` sources (`BK-01`–`BK-06`), `1634` extracted pages (`295 + 1339`), **`319` rules** (`264` prior + `55` `BK-06`: `49` `FULLY_DETERMINISTIC`, `6` `NEEDS_QUANTIFICATION`).
+- **Functional Requirements:** `169` total (`149` prior + `20` `FR-BK06-001`–`FR-BK06-020`).
+- **Conflicts & ADRs:** `31` tracked cross-book conflicts (`CONFLICT-001`–`CONFLICT-031`), `11` ADRs (`ADR-001`–`ADR-011`), **`0` active `BLOCKER` OQs**.
+- **Canonical Schema:** `96` `property_input` leaves (`93 + 3`), `27` `engine_config` leaves (`25 + 2`), `19` `derived_fields` entries (`17 + 2`).
+- **Feasibility Rating:** `HIGH` across `BK-06` geometry, `Pind` Ayadi math, doors, `Grihavinyas`, water/trees, `Shailya`, and `Vedh` checks; Stage 12B implements all `RULE-BK06-*` evaluators and Studio preset `CLASSICAL_NORTH_VISHWAKARMA`.
+
 ## 8. Traceability Matrix
 
 | Domain | FR IDs | Rule IDs | Source Page Citations |
@@ -2137,6 +2347,25 @@ Verified metrics computed by `python scripts/verify_stage5.py` across all five c
 | `SCORING` | `FR-BK05-002` | `RULE-BK05-0005` | `NONE` | `[BK-05 | p.012]` |
 | `COLOR` | `FR-BK05-003` | `RULE-BK05-0006` | `CONFLICT-019` | `[BK-05 | p.013]` |
 | `REMEDY` | `FR-BK05-004` | `RULE-BK05-0007` | `NONE` | `[BK-05 | p.019]` |
+
+---
+
+### 8.6 Stage 12A — BK-06 Traceability Matrix
+
+| Domain | FR IDs | Rule IDs | Conflicts | Source Pages |
+| --- | --- | --- | --- | --- |
+| `COLOR` | `FR-BK06-018` | `RULE-BK06-0048` | `NONE` | `[BK-06 | p.1317]` |
+| `ENTRANCE` | `FR-BK06-014`, `FR-BK06-015`, `FR-BK06-016` | `RULE-BK06-0032`, `RULE-BK06-0033`, `RULE-BK06-0034`, `RULE-BK06-0035`, `RULE-BK06-0036`, `RULE-BK06-0037`, `RULE-BK06-0038`, `RULE-BK06-0039`, `RULE-BK06-0040` | `CONFLICT-026`, `CONFLICT-027` | `[BK-06 | p.870]`, `[BK-06 | p.921]`, `[BK-06 | p.943]`, `[BK-06 | p.955]`, `[BK-06 | p.958]`, `[BK-06 | p.959]`, `[BK-06 | p.961]`, `[BK-06 | p.964]`, `[BK-06 | p.965]` |
+| `MANDALA` | `FR-BK06-011`, `FR-BK06-012`, `FR-BK06-013`, `FR-BK06-017` | `RULE-BK06-0026`, `RULE-BK06-0027`, `RULE-BK06-0028`, `RULE-BK06-0029`, `RULE-BK06-0030`, `RULE-BK06-0044` | `CONFLICT-025`, `CONFLICT-030` | `[BK-06 | p.367]`, `[BK-06 | p.435]`, `[BK-06 | p.540]`, `[BK-06 | p.582]`, `[BK-06 | p.589]`, `[BK-06 | p.970]` |
+| `ORIENTATION` | `FR-BK06-011`, `FR-BK06-013` | `RULE-BK06-0025`, `RULE-BK06-0031` | `CONFLICT-030` | `[BK-06 | p.1093]`, `[BK-06 | p.935]` |
+| `PLOT` | `FR-BK06-001`, `FR-BK06-003`, `FR-BK06-004`, `FR-BK06-007`, `FR-BK06-009` | `RULE-BK06-0001`, `RULE-BK06-0003`, `RULE-BK06-0004`, `RULE-BK06-0005`, `RULE-BK06-0006`, `RULE-BK06-0014`, `RULE-BK06-0017`, `RULE-BK06-0018`, `RULE-BK06-0019`, `RULE-BK06-0020`, `RULE-BK06-0021` | `CONFLICT-031` | `[BK-06 | p.112]`, `[BK-06 | p.119]`, `[BK-06 | p.121]`, `[BK-06 | p.1246]`, `[BK-06 | p.1261]`, `[BK-06 | p.1267]`, `[BK-06 | p.1280]`, `[BK-06 | p.128]`, `[BK-06 | p.1295]`, `[BK-06 | p.143]`, `[BK-06 | p.399]` |
+| `PROPORTION_AYADI` | `FR-BK06-019` | `RULE-BK06-0049`, `RULE-BK06-0050`, `RULE-BK06-0051`, `RULE-BK06-0052`, `RULE-BK06-0053` | `CONFLICT-020`, `CONFLICT-021`, `CONFLICT-029` | `[BK-06 | p.301]`, `[BK-06 | p.340]`, `[BK-06 | p.358]`, `[BK-06 | p.514]`, `[BK-06 | p.538]` |
+| `REMEDY` | `FR-BK06-020` | `RULE-BK06-0054`, `RULE-BK06-0055` | `NONE` | `[BK-06 | p.1209]`, `[BK-06 | p.1311]` |
+| `ROOM_PLACEMENT` | `FR-BK06-017` | `RULE-BK06-0041`, `RULE-BK06-0042`, `RULE-BK06-0043`, `RULE-BK06-0045` | `CONFLICT-023`, `CONFLICT-024` | `[BK-06 | p.344]`, `[BK-06 | p.350]`, `[BK-06 | p.432]`, `[BK-06 | p.521]` |
+| `SLOPE_LEVEL` | `FR-BK06-006` | `RULE-BK06-0013`, `RULE-BK06-0024` | `CONFLICT-022` | `[BK-06 | p.1274]`, `[BK-06 | p.236]` |
+| `SOIL_SITE` | `FR-BK06-002`, `FR-BK06-005` | `RULE-BK06-0002`, `RULE-BK06-0007`, `RULE-BK06-0008`, `RULE-BK06-0009`, `RULE-BK06-0010`, `RULE-BK06-0011`, `RULE-BK06-0012` | `NONE` | `[BK-06 | p.118]`, `[BK-06 | p.145]`, `[BK-06 | p.146]`, `[BK-06 | p.147]`, `[BK-06 | p.149]`, `[BK-06 | p.152]`, `[BK-06 | p.154]` |
+| `TREES_SURROUNDINGS` | `FR-BK06-008`, `FR-BK06-010` | `RULE-BK06-0015`, `RULE-BK06-0016`, `RULE-BK06-0022`, `RULE-BK06-0023` | `NONE` | `[BK-06 | p.1020]`, `[BK-06 | p.1041]`, `[BK-06 | p.1305]`, `[BK-06 | p.1315]` |
+| `WATER_FIRE` | `FR-BK06-018` | `RULE-BK06-0046`, `RULE-BK06-0047` | `CONFLICT-028` | `[BK-06 | p.984]`, `[BK-06 | p.998]` |
 
 ---
 
