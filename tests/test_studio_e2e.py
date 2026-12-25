@@ -8,7 +8,7 @@ import threading
 import time
 from typing import Iterator
 
-import fitz
+import pymupdf
 import pytest
 import uvicorn
 from playwright.sync_api import Page, sync_playwright
@@ -42,9 +42,9 @@ def live_studio_url() -> Iterator[str]:
 
 
 def _make_sample_pdf(path: pathlib.Path) -> pathlib.Path:
-    with fitz.open() as doc:
+    with pymupdf.open() as doc:
         p1 = doc.new_page(width=300, height=220)
-        p1.draw_rect(fitz.Rect(20, 20, 280, 200), color=(0.2, 0.5, 0.5), width=2)
+        p1.draw_rect(pymupdf.Rect(20, 20, 280, 200), color=(0.2, 0.5, 0.5), width=2)
         p1.insert_text((30, 45), "Sample Plan P1")
         p2 = doc.new_page(width=300, height=220)
         p2.insert_text((30, 45), "Sample Plan P2")

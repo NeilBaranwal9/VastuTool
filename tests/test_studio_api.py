@@ -210,7 +210,7 @@ def test_index_html_served_offline() -> None:
 
 def test_analytics_and_pdf_blueprint_endpoints() -> None:
     import base64
-    import fitz
+    import pymupdf
 
     prop = client.get("/api/fixtures/square_10x10_north0").json()["property_input"]
     r_ok = client.post("/api/analytics", json={"property_input": prop, "preset": "MODERN_16ZONE_DEFAULT"})
@@ -219,7 +219,7 @@ def test_analytics_and_pdf_blueprint_endpoints() -> None:
     assert len(body["zones_8"]) == 8 and len(body["padas_32"]) == 32 and len(body["devtas_45"]) == 45
     assert client.post("/api/analytics", json={"property_input": {"schema_version": "1.0.0"}}).status_code == 422
 
-    with fitz.open() as doc:
+    with pymupdf.open() as doc:
         doc.new_page(width=200, height=150).insert_text((20, 40), "Floor Plan Page 1")
         doc.new_page(width=200, height=150).insert_text((20, 40), "Floor Plan Page 2")
         pdf_bytes = doc.tobytes()

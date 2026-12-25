@@ -1,18 +1,18 @@
-"""Offline in-memory PDF blueprint rasterizer using PyMuPDF (fitz)."""
+"""Offline in-memory PDF blueprint rasterizer using PyMuPDF."""
 
 from __future__ import annotations
 
 import base64
 from typing import Any, Dict
 
-import fitz
+import pymupdf
 
 MAX_PDF_BYTES = 15 * 1024 * 1024
 BASE_DPI = 180.0
 MAX_LONG_EDGE_PX = 2400.0
 
 
-def _compute_render_scale(page: fitz.Page) -> float:
+def _compute_render_scale(page: pymupdf.Page) -> float:
     rect = page.rect
     base_scale = BASE_DPI / 72.0
     longest_pt = max(float(rect.width), float(rect.height), 1.0)
@@ -32,7 +32,7 @@ def render_pdf_blueprint(pdf_bytes: bytes, page_number: int = 1) -> Dict[str, An
     """Rasterize one page of a PDF blueprint cleanly in memory to a PNG data URL."""
     _validate_pdf_bytes(pdf_bytes)
     try:
-        with fitz.open(stream=pdf_bytes, filetype="pdf") as doc:
+        with pymupdf.open(stream=pdf_bytes, filetype="pdf") as doc:
             page_count = int(doc.page_count)
             if page_count < 1:
                 raise ValueError("PDF contains zero pages")
@@ -40,7 +40,7 @@ def render_pdf_blueprint(pdf_bytes: bytes, page_number: int = 1) -> Dict[str, An
                 raise ValueError(f"Requested page {page_number} is out of range (1..{page_count})")
             page = doc.load_page(page_number - 1)
             scale = _compute_render_scale(page)
-            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
             png_bytes = pix.tobytes("png")
             b64 = base64.b64encode(png_bytes).decode("ascii")
             return {
@@ -50,7 +50,7 @@ def render_pdf_blueprint(pdf_bytes: bytes, page_number: int = 1) -> Dict[str, An
                 "page": int(page_number),
                 "page_count": page_count,
             }
-    except (fitz.FileDataError, RuntimeError) as exc:
+    except (pymupdf.FileDataError, RuntimeError) as exc:
         raise ValueError(f"Invalid or unreadable PDF: {exc}") from exc
 
 
