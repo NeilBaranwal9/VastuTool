@@ -135,16 +135,11 @@ MUTATORS: Mapping[str, MutatorFn] = {
 }
 
 
-def _compute_delta(base: Dict[str, Any], mut: Dict[str, Any]) -> Dict[str, Any]:
-    bm = {v["rule_id"]: v for v in base["rule_verdicts"]}
-    mm = {v["rule_id"]: v for v in mut["rule_verdicts"]}
-    all_ids = sorted(set(bm) | set(mm))
-
+def _diff_verdicts(bm: Mapping[str, Any], mm: Mapping[str, Any]) -> tuple[list, list, list]:
     resolved, introduced, changed = [], [], []
-    for rid in all_ids:
+    for rid in sorted(set(bm) | set(mm)):
         bv, mv = bm.get(rid), mm.get(rid)
-        bs = bv["status"] if bv else "ABSENT"
-        ms = mv["status"] if mv else "ABSENT"
+        bs, ms = (bv["status"] if bv else "ABSENT"), (mv["status"] if mv else "ABSENT")
         if bs == ms:
             continue
         rec = {"rule_id": rid, "from_status": bs, "to_status": ms, "severity": (mv or bv)["severity"]}
@@ -153,40 +148,35 @@ def _compute_delta(base: Dict[str, Any], mut: Dict[str, Any]) -> Dict[str, Any]:
             resolved.append(rec)
         elif bs != "DEFECT" and ms == "DEFECT":
             introduced.append(rec)
+    return resolved, introduced, changed
 
+
+def _diff_colors(base: Dict[str, Any], mut: Dict[str, Any], resolved: list, introduced: list) -> list:
     bc = {r["room_id"]: r["active_defects"] for r in base["room_color_recommendations"]}
     mc = {r["room_id"]: r["active_defects"] for r in mut["room_color_recommendations"]}
-    color_delta = [
-        {"room_id": rid, "before": bc.get(rid, []), "after": mc.get(rid, [])}
-        for rid in sorted(set(bc) | set(mc))
-        if bc.get(rid, []) != mc.get(rid, [])
-    ]
+    color_delta = [{"room_id": rid, "before": bc.get(rid, []), "after": mc.get(rid, [])} for rid in sorted(set(bc) | set(mc)) if bc.get(rid, []) != mc.get(rid, [])]
     for cd in color_delta:
         if len(cd["after"]) < len(cd["before"]) and not any(x["rule_id"] == f"COLOR:{cd['room_id']}" for x in resolved):
             resolved.append({"rule_id": f"COLOR:{cd['room_id']}", "from_status": "DEFECT", "to_status": "RESOLVED", "severity": "HIGH"})
         elif len(cd["after"]) > len(cd["before"]):
             introduced.append({"rule_id": f"COLOR:{cd['room_id']}", "from_status": "CLEAR", "to_status": "DEFECT", "severity": "HIGH"})
+    return color_delta
 
-    b_sev = base["summary_metrics"]["severity_counts"]
-    m_sev = mut["summary_metrics"]["severity_counts"]
-    sev_delta = {k: m_sev[k] - b_sev[k] for k in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")}
-    net_imp = (
-        len(resolved) > len(introduced)
-        or (len(resolved) == len(introduced) and mut["summary_metrics"]["demerit_count"] < base["summary_metrics"]["demerit_count"])
+
+def _compute_delta(base: Dict[str, Any], mut: Dict[str, Any]) -> Dict[str, Any]:
+    resolved, introduced, changed = _diff_verdicts(
+        {v["rule_id"]: v for v in base["rule_verdicts"]},
+        {v["rule_id"]: v for v in mut["rule_verdicts"]},
     )
+    color_delta = _diff_colors(base, mut, resolved, introduced)
+    b_sev, m_sev = base["summary_metrics"]["severity_counts"], mut["summary_metrics"]["severity_counts"]
+    sev_delta = {k: m_sev[k] - b_sev[k] for k in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")}
+    net_imp = len(resolved) > len(introduced) or (len(resolved) == len(introduced) and mut["summary_metrics"]["demerit_count"] < base["summary_metrics"]["demerit_count"])
     return {
-        "baseline_summary": base["summary_metrics"],
-        "mutated_summary": mut["summary_metrics"],
-        "resolved_defects": resolved,
-        "introduced_defects": introduced,
-        "changed_verdicts": changed,
-        "severity_tier_delta": sev_delta,
-        "room_color_delta": color_delta,
-        "remedy_plan_delta": {
-            "before_count": len(base["remedy_plan"]),
-            "after_count": len(mut["remedy_plan"]),
-            "count_delta": len(mut["remedy_plan"]) - len(base["remedy_plan"]),
-        },
+        "baseline_summary": base["summary_metrics"], "mutated_summary": mut["summary_metrics"],
+        "resolved_defects": resolved, "introduced_defects": introduced, "changed_verdicts": changed,
+        "severity_tier_delta": sev_delta, "room_color_delta": color_delta,
+        "remedy_plan_delta": {"before_count": len(base["remedy_plan"]), "after_count": len(mut["remedy_plan"]), "count_delta": len(mut["remedy_plan"]) - len(base["remedy_plan"])},
         "ayadi_delta": {"before": base["ayadi_summary"], "after": mut["ayadi_summary"]},
         "net_improvement": net_imp,
     }

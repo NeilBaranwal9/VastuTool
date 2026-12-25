@@ -217,56 +217,29 @@ def _compute_dual_grid_diff(
     }
 
 
-def build_geometry_result(
-    property_input: Mapping[str, Any],
-    config: Mapping[str, Any],
-) -> GeometryResult:
+def build_geometry_result(property_input: Mapping[str, Any], config: Mapping[str, Any]) -> GeometryResult:
     """Compute complete pure-Python 2D geometry summary for an input property."""
     vertices = property_input["plot"]["polygon_vertices"]
     plot_area, centroid = polygon_area_and_centroid(vertices)
     centroid_inside = point_in_polygon(centroid, vertices)
     eff_north = compute_effective_north_deg(property_input["orientation"])
-    aspect_ratio = compute_aspect_ratio(vertices, eff_north)
-
-    method = str(config["gridding_method"])
-    anchor = str(config["north_anchor_mode"])
-    primary_method = "SHAKTI_CHAKRA_EQUAL_ANGLE" if method == "COMPARE_BOTH" else method
-
-    slices, shares, flags, min_line, max_line = _compute_slices(
-        vertices, centroid, plot_area, eff_north, primary_method, anchor
-    )
-    compare_diff = (
-        _compute_dual_grid_diff(vertices, centroid, plot_area, eff_north, anchor)
-        if method == "COMPARE_BOTH"
-        else None
-    )
-    padas = build_pada_boundaries(anchor)
-    entrances = project_openings(property_input.get("openings", []), centroid, eff_north, padas)
-    zone_bounds = build_zone_boundaries(primary_method, anchor)
+    method, anchor = str(config["gridding_method"]), str(config["north_anchor_mode"])
+    primary = "SHAKTI_CHAKRA_EQUAL_ANGLE" if method == "COMPARE_BOTH" else method
+    slices, shares, flags, min_line, max_line = _compute_slices(vertices, centroid, plot_area, eff_north, primary, anchor)
+    compare_diff = _compute_dual_grid_diff(vertices, centroid, plot_area, eff_north, anchor) if method == "COMPARE_BOTH" else None
+    entrances = project_openings(property_input.get("openings", []), centroid, eff_north, build_pada_boundaries(anchor))
     rooms, fixtures = project_rooms_and_fixtures(
         property_input.get("rooms", []), property_input.get("fixtures", []),
-        centroid, eff_north, zone_bounds,
+        centroid, eff_north, build_zone_boundaries(primary, anchor),
     )
-    notes = () if centroid_inside else ("CONCAVE_PLOT_CENTROID_OUTSIDE_POLYGON",)
-
     return GeometryResult(
         centroid_xy=(round(centroid[0], 6), round(centroid[1], 6)),
-        centroid_inside_polygon=centroid_inside,
-        plot_area=round(plot_area, 6),
-        aspect_ratio=round(aspect_ratio, 6),
-        true_north_deg=round(eff_north, 4),
-        gridding_method=method,
-        north_anchor_mode=anchor,
-        zone_slices=slices,
-        zone_area_shares_pct=shares,
-        zone_balance_flags=flags,
-        min_balance_line_pct=min_line,
-        max_balance_line_pct=max_line,
-        building_prakriti=compute_building_prakriti(shares),
-        entrance_projections=entrances,
-        room_projections=rooms,
-        fixture_projections=fixtures,
+        centroid_inside_polygon=centroid_inside, plot_area=round(plot_area, 6),
+        aspect_ratio=round(compute_aspect_ratio(vertices, eff_north), 6), true_north_deg=round(eff_north, 4),
+        gridding_method=method, north_anchor_mode=anchor, zone_slices=slices,
+        zone_area_shares_pct=shares, zone_balance_flags=flags, min_balance_line_pct=min_line,
+        max_balance_line_pct=max_line, building_prakriti=compute_building_prakriti(shares),
+        entrance_projections=entrances, room_projections=rooms, fixture_projections=fixtures,
         devta_45_mappings=map_devtas_to_zones(str(config["tradition_profile"]), flags),
-        compare_diff=compare_diff,
-        extra_notes=notes,
+        compare_diff=compare_diff, extra_notes=() if centroid_inside else ("CONCAVE_PLOT_CENTROID_OUTSIDE_POLYGON",),
     )

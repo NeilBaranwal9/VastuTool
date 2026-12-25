@@ -28,33 +28,30 @@ ANGULA_PER_RAJU = 832.0     # 8 * 4 * 26 angula (= 52 ft at 0.75 in/angula)
 YAVA_PER_ANGULA = 8.0
 
 
+_FIXED_HASTA: Mapping[str, Tuple[float, str]] = {
+    "ACHARYA_18IN": (ACHARYA_HASTA_CM, "[BK-01 | p.045]"),
+    "VKP_24IN": (VKP_HASTA_CM, "[BK-06 | p.538]"),
+    "MAYAMATA_72CM": (MAYAMATA_HASTA_CM, "[BK-01 | p.045]"),
+}
+
+
 def resolve_hasta_spec(config: Mapping[str, Any] | None = None) -> Dict[str, Any]:
     """Resolve active Hasta / Angula standard from engine_config (ADR-002)."""
     cfg = config or {}
     std = str(cfg.get("hasta_standard", "ACHARYA_18IN")).upper()
-    if std == "ACHARYA_18IN":
-        hasta_cm = ACHARYA_HASTA_CM
-        citation = "[BK-01 | p.045]"
-    elif std == "VKP_24IN":
-        hasta_cm = VKP_HASTA_CM
-        citation = "[BK-06 | p.538]"
-    elif std == "MAYAMATA_72CM":
-        hasta_cm = MAYAMATA_HASTA_CM
-        citation = "[BK-01 | p.045]"
+    if std in _FIXED_HASTA:
+        hasta_cm, citation = _FIXED_HASTA[std]
     elif std == "CUSTOM_CM":
         raw = cfg.get("custom_hasta_cm")
         if raw is None or float(raw) <= 0.0:
             raise ValueError("custom_hasta_cm must be a positive number when hasta_standard == 'CUSTOM_CM'")
-        hasta_cm = float(raw)
-        citation = "ADR-002 (CUSTOM_CM)"
+        hasta_cm, citation = float(raw), "ADR-002 (CUSTOM_CM)"
     else:
         raise ValueError(f"Unsupported hasta_standard: {std}")
     return {
-        "hasta_standard": std,
-        "hasta_cm": round(hasta_cm, 6),
+        "hasta_standard": std, "hasta_cm": round(hasta_cm, 6),
         "angula_cm": round(hasta_cm / ANGULA_PER_HASTA, 6),
-        "ratio_to_acharya": round(hasta_cm / ACHARYA_HASTA_CM, 6),
-        "citation": citation,
+        "ratio_to_acharya": round(hasta_cm / ACHARYA_HASTA_CM, 6), "citation": citation,
     }
 
 

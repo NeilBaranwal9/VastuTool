@@ -27,29 +27,31 @@ _CROSS_BOOK_PAIR_CHECKS = (
 )
 
 
+_CONFLICT_CONFIG_KEYS = {
+    "CONFLICT-006": "allow_zero_demolition_remedies",
+    "CONFLICT-013": "color_precedence_mode",
+    "CONFLICT-019": "color_precedence_mode",
+    "CONFLICT-020": "vkp_aay_formula_mode",
+    "CONFLICT-021": "hasta_standard",
+    "CONFLICT-029": "vkp_bed_proportion_mode",
+}
+_ALWAYS_DIFF_CONFLICTS = frozenset({
+    "CONFLICT-001", "CONFLICT-018", "CONFLICT-023", "CONFLICT-024",
+    "CONFLICT-025", "CONFLICT-026", "CONFLICT-031",
+})
+
+
 def _pair_has_config_diff(cid: str, reports: Mapping[str, Dict[str, Any]], presets: Sequence[str]) -> bool:
-    if cid == "CONFLICT-006":
-        return len({reports[p]["active_config"]["allow_zero_demolition_remedies"] for p in presets}) > 1
-    if cid in ("CONFLICT-013", "CONFLICT-019"):
-        return len({reports[p]["active_config"]["color_precedence_mode"] for p in presets}) > 1
-    if cid == "CONFLICT-020":
-        return len({reports[p]["active_config"]["vkp_aay_formula_mode"] for p in presets}) > 1
-    if cid == "CONFLICT-021":
-        return len({reports[p]["active_config"]["hasta_standard"] for p in presets}) > 1
-    if cid == "CONFLICT-029":
-        return len({reports[p]["active_config"]["vkp_bed_proportion_mode"] for p in presets}) > 1
-    return cid in ("CONFLICT-001", "CONFLICT-018", "CONFLICT-023", "CONFLICT-024", "CONFLICT-025", "CONFLICT-026", "CONFLICT-031")
+    key = _CONFLICT_CONFIG_KEYS.get(cid)
+    if key:
+        return len({reports[p]["active_config"][key] for p in presets}) > 1
+    return cid in _ALWAYS_DIFF_CONFLICTS
 
 
-def _detect_semantic_conflicts(
-    reports: Mapping[str, Dict[str, Any]],
-    presets: Sequence[str],
-) -> List[Dict[str, Any]]:
-    """Surface cross-tradition disagreements keyed to CONFLICT-001..031."""
-    diffs: List[Dict[str, Any]] = []
-    verdicts_by_p = {p: {v["rule_id"]: v for v in reports[p]["rule_verdicts"]} for p in presets}
-    all_rids = sorted({rid for vmap in verdicts_by_p.values() for rid in vmap})
+def _collect_verdict_divergences(verdicts_by_p: Mapping[str, Dict[str, Any]], presets: Sequence[str]) -> List[Dict[str, Any]]:
     registry = load_registry()
+    all_rids = sorted({rid for vmap in verdicts_by_p.values() for rid in vmap})
+    diffs: List[Dict[str, Any]] = []
     for rid in all_rids:
         statuses = {p: verdicts_by_p[p][rid]["status"] for p in presets if rid in verdicts_by_p[p]}
         if len(set(statuses.values())) > 1:
@@ -59,13 +61,21 @@ def _detect_semantic_conflicts(
                 "statuses_by_preset": statuses, "conflicts_with": list(rule.get("conflicts_with", [])),
                 "citation": rule["citation"],
             })
+    return diffs
 
+
+def _pair_statuses(verdicts_by_p: Mapping[str, Dict[str, Any]], presets: Sequence[str], rid: str) -> Dict[str, str]:
+    return {p: verdicts_by_p[p][rid]["status"] for p in presets if rid in verdicts_by_p[p]}
+
+
+def _detect_semantic_conflicts(reports: Mapping[str, Dict[str, Any]], presets: Sequence[str]) -> List[Dict[str, Any]]:
+    """Surface cross-tradition disagreements keyed to CONFLICT-001..031."""
+    verdicts_by_p = {p: {v["rule_id"]: v for v in reports[p]["rule_verdicts"]} for p in presets}
+    diffs = _collect_verdict_divergences(verdicts_by_p, presets)
     for cid, dom, r_a, r_b, desc in _CROSS_BOOK_PAIR_CHECKS:
-        st_a = {p: verdicts_by_p[p][r_a]["status"] for p in presets if r_a in verdicts_by_p[p]}
-        st_b = {p: verdicts_by_p[p][r_b]["status"] for p in presets if r_b in verdicts_by_p[p]}
-        if not (st_a and st_b):
-            continue
-        if len(set(st_a.values()) | set(st_b.values())) > 1 or _pair_has_config_diff(cid, reports, presets):
+        st_a, st_b = _pair_statuses(verdicts_by_p, presets, r_a), _pair_statuses(verdicts_by_p, presets, r_b)
+        has_diff = len(set(st_a.values()) | set(st_b.values())) > 1 or _pair_has_config_diff(cid, reports, presets)
+        if st_a and st_b and has_diff:
             diffs.append({
                 "kind": "CROSS_BOOK_CONFLICT", "conflict_id": cid, "domain": dom,
                 "description": desc, "rule_pair": [r_a, r_b], "statuses_a": st_a, "statuses_b": st_b,
@@ -73,31 +83,25 @@ def _detect_semantic_conflicts(
     return diffs
 
 
-def _compare_colors(reports: Mapping[str, Dict[str, Any]], presets: Sequence[str]) -> List[Dict[str, Any]]:
-    by_preset = {
-        p: {r["room_id"]: r for r in reports[p]["room_color_recommendations"]}
-        for p in presets
+def _color_entry(rec: Mapping[str, Any]) -> Dict[str, Any]:
+    return {
+        "zone_16": rec["zone_16"], "allowed_colors": rec["allowed_colors"],
+        "forbidden_colors": rec["forbidden_colors"], "active_defects": rec["active_defects"],
     }
-    room_ids = sorted({rid for m in by_preset.values() for rid in m})
+
+
+def _entries_differ(entries: Mapping[str, Dict[str, Any]]) -> bool:
+    allow_sets = {tuple(e["allowed_colors"]) for e in entries.values()}
+    forbid_sets = {tuple(e["forbidden_colors"]) for e in entries.values()}
+    return len(allow_sets) > 1 or len(forbid_sets) > 1
+
+
+def _compare_colors(reports: Mapping[str, Dict[str, Any]], presets: Sequence[str]) -> List[Dict[str, Any]]:
+    by_preset = {p: {r["room_id"]: r for r in reports[p]["room_color_recommendations"]} for p in presets}
     out: List[Dict[str, Any]] = []
-    for rid in room_ids:
-        entries = {
-            p: {
-                "zone_16": by_preset[p][rid]["zone_16"],
-                "allowed_colors": by_preset[p][rid]["allowed_colors"],
-                "forbidden_colors": by_preset[p][rid]["forbidden_colors"],
-                "active_defects": by_preset[p][rid]["active_defects"],
-            }
-            for p in presets
-            if rid in by_preset[p]
-        }
-        allow_sigs = {tuple(e["allowed_colors"]) for e in entries.values()}
-        forbid_sigs = {tuple(e["forbidden_colors"]) for e in entries.values()}
-        out.append({
-            "room_id": rid,
-            "differs_across_presets": len(allow_sigs) > 1 or len(forbid_sigs) > 1,
-            "by_preset": entries,
-        })
+    for rid in sorted({rid for m in by_preset.values() for rid in m}):
+        entries = {p: _color_entry(by_preset[p][rid]) for p in presets if rid in by_preset[p]}
+        out.append({"room_id": rid, "differs_across_presets": _entries_differ(entries), "by_preset": entries})
     return out
 
 

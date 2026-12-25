@@ -154,15 +154,28 @@ def _r0157(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO" if ok else "MEDIUM", evidence={"terrace_zones": sorted(terr), "partial_upper_floor_zone": puf})
 
 
+def _small_setbacks_ok(e: float, n: float, w: float, s: float) -> bool:
+    has_margin = e >= 3 and n >= 3 and w >= 2 and s >= 2
+    zero_all = (e, n, w, s) == (0, 0, 0, 0)
+    return has_margin or zero_all
+
+
 def _r0188(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     sb = c.plot.get("setbacks") or {}
     area_sqft = c.plot_area_sqft()
     keys = ("setback_east", "setback_north", "setback_west", "setback_south")
     if area_sqft is None or area_sqft > 600.0 or not all(k in sb for k in keys):
         return c.missing_opt(rule, "small_plot_setbacks (<=600 sq.ft)")
-    e, n, w, s = (float(sb[k]) for k in keys)
-    ok = (e >= 3 and n >= 3 and w >= 2 and s >= 2) or (e == 0 and n == 0 and w == 0 and s == 0)
-    return c.emit(rule, "ACCEPTABLE" if ok else "CONDITIONAL", severity="INFO" if ok else "MEDIUM", evidence={"area_sqft": round(area_sqft, 2), "setbacks": {k: sb[k] for k in keys}})
+    ok = _small_setbacks_ok(*(float(sb[k]) for k in keys))
+    ev = {"area_sqft": round(area_sqft, 2), "setbacks": {k: sb[k] for k in keys}}
+    return c.emit(rule, "ACCEPTABLE" if ok else "CONDITIONAL", severity="INFO" if ok else "MEDIUM", evidence=ev)
+
+
+def _paisacha_40x60_ok(sb: Dict[str, Any], pf: bool) -> bool:
+    ew_min = 5 + 5 / 12
+    ns_ok = float(sb["setback_north"]) >= 6.5 and float(sb["setback_south"]) >= 6.5
+    ew_ok = float(sb["setback_east"]) >= ew_min and float(sb["setback_west"]) >= ew_min
+    return pf and ns_ok and ew_ok
 
 
 def _r0191(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
@@ -171,10 +184,10 @@ def _r0191(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     keys = ("setback_north", "setback_south", "setback_east", "setback_west")
     if l_v is None or w_v is None or not all(k in sb for k in keys):
         return c.missing_opt(rule, "plot.setbacks (40x60 paisacha)")
-    pf = bool((c.brahma.get("mandala_attributes") or {}).get("paisacha_free_all_round", False))
-    if not (float(l_v) == 60.0 and float(w_v) == 40.0):
+    if (float(l_v), float(w_v)) != (60.0, 40.0):
         return c.emit(rule, "NOT_APPLICABLE", severity="INFO", evidence={"length": l_v, "width": w_v, "note": "40x60 ft reference check"})
-    ok = float(sb["setback_north"]) >= 6.5 and float(sb["setback_south"]) >= 6.5 and float(sb["setback_east"]) >= (5 + 5 / 12) and float(sb["setback_west"]) >= (5 + 5 / 12) and pf
+    pf = bool((c.brahma.get("mandala_attributes") or {}).get("paisacha_free_all_round", False))
+    ok = _paisacha_40x60_ok(sb, pf)
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO" if ok else "MEDIUM", evidence={"paisacha_free_all_round": pf})
 
 
@@ -223,19 +236,20 @@ def _r0029(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"elevated_side": elev, "depressed_side": dep})
 
 
+def _corner_elev_status(ne: float, nw: float, se: float, sw: float) -> str:
+    if sw >= se >= nw >= ne:
+        return "IDEAL"
+    top, low = max(ne, nw, se, sw), min(ne, nw, se, sw)
+    is_bad = ne == top or se == low or nw < ne or sw == low
+    return "DEFECT" if is_bad else "CONDITIONAL"
+
+
 def _r0030(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
     lp = c.plot.get("level_profile") or {}
     keys = ("ne_elev", "nw_elev", "se_elev", "sw_elev")
-    has = all(k in lp for k in keys)
-    if not has:
+    if not all(k in lp for k in keys):
         return c.advisory(rule, False, "CONDITIONAL", {"present_keys": sorted(lp.keys())})
-    ne, nw, se, sw = (float(lp[k]) for k in keys)
-    if sw >= se >= nw >= ne:
-        st = "IDEAL"
-    elif ne == max(ne, nw, se, sw) or se == min(ne, nw, se, sw) or nw < ne or sw == min(ne, nw, se, sw):
-        st = "DEFECT"
-    else:
-        st = "CONDITIONAL"
+    st = _corner_elev_status(*(float(lp[k]) for k in keys))
     return c.advisory(rule, True, st, {k: lp[k] for k in keys}, severity="HIGH" if st == "DEFECT" else "INFO")
 
 
@@ -247,19 +261,29 @@ def _r0093(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "DEFECT" if bad else "IDEAL", severity="HIGH" if bad else "INFO", evidence={"has_split_levels": lp.get("has_split_levels"), "floor_level_uniform": lp.get("floor_level_uniform")})
 
 
+def _bath_slope_ok(at: Dict[str, Any]) -> bool:
+    return norm_upper(at.get("window_wall")) == "E" and norm_upper(at.get("floor_slope_direction")) in ("N", "E", "NE")
+
+
+def _bath_has_slope_attrs(room: Dict[str, Any]) -> bool:
+    at = room.get("attributes") or {}
+    return "window_wall" in at or "floor_slope_direction" in at
+
+
+def _partition_baths(baths: list[Dict[str, Any]]) -> tuple[list[str], list[str]]:
+    ok_l = [str(b["id"]) for b in baths if _bath_slope_ok(b.get("attributes") or {})]
+    bad_l = [str(b["id"]) for b in baths if not _bath_slope_ok(b.get("attributes") or {})]
+    return ok_l, bad_l
+
+
 def _r0112(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    baths = c.rooms("BATH")
-    if not baths:
+    all_baths = c.rooms("BATH")
+    if not all_baths:
         return c.missing_opt(rule, "rooms[type=BATH].attributes")
-    checked, ok_l, bad_l = False, [], []
-    for b in baths:
-        at = b.get("attributes") or {}
-        if "window_wall" in at or "floor_slope_direction" in at:
-            checked = True
-            ok = norm_upper(at.get("window_wall")) == "E" and norm_upper(at.get("floor_slope_direction")) in ("N", "E", "NE")
-            (ok_l if ok else bad_l).append(str(b["id"]))
-    if not checked:
+    baths = [b for b in all_baths if _bath_has_slope_attrs(b)]
+    if not baths:
         return c.missing_opt(rule, "rooms[type=BATH].attributes.window_wall")
+    ok_l, bad_l = _partition_baths(baths)
     return c.emit(rule, "IDEAL" if not bad_l else "CONDITIONAL", severity="INFO" if not bad_l else "MEDIUM", evidence={"ok": ok_l, "non_ideal": bad_l})
 
 

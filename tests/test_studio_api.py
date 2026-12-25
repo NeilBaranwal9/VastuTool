@@ -119,10 +119,13 @@ def test_glossary_and_project_validation() -> None:
     assert client.post("/api/projects/validate", json={"project": proj_bad}).status_code == 422
 
 
-def test_explain_and_chat_offline_plus_mocked_byok(monkeypatch) -> None:
+def _square_report() -> dict:
     prop = client.get("/api/fixtures/square_10x10_north0").json()["property_input"]
-    report = client.post("/api/audit", json={"property_input": prop, "preset": "MODERN_16ZONE_DEFAULT"}).json()["report"]
+    return client.post("/api/audit", json={"property_input": prop, "preset": "MODERN_16ZONE_DEFAULT"}).json()["report"]
 
+
+def test_explain_and_chat_offline() -> None:
+    report = _square_report()
     r_ov = client.post("/api/explain", json={"audit_report": report})
     assert r_ov.status_code == 200
     ov = r_ov.json()
@@ -137,8 +140,10 @@ def test_explain_and_chat_offline_plus_mocked_byok(monkeypatch) -> None:
     r_chat = client.post("/api/explain/chat", json={"question": "Summarize my biggest issues", "audit_report": report})
     assert r_chat.status_code == 200 and r_chat.json()["mode"] == "offline_grounded" and len(r_chat.json()["cited_rule_ids"]) > 0
 
-    # Mocked BYOK LLM success verifying grounding system prompt
-    captured = {}
+
+def test_chat_mocked_byok_and_fallback(monkeypatch) -> None:
+    report = _square_report()
+    captured: dict = {}
 
     class _FakeResp:
         def raise_for_status(self):
@@ -171,7 +176,6 @@ def test_explain_and_chat_offline_plus_mocked_byok(monkeypatch) -> None:
     assert "RULE-BK03-0016" in r_byok.json()["cited_rule_ids"]
     assert "strictly grounded" in captured["json"]["messages"][0]["content"].lower()
 
-    # Mocked BYOK failure gracefully falls back to offline_grounded
     class _FailClient(_FakeClient):
         def post(self, url, headers=None, json=None):
             raise ConnectionError("offline")

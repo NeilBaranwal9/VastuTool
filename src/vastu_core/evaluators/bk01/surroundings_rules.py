@@ -59,13 +59,19 @@ def _r0151(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence=dict(tl))
 
 
+def _garden_ideal(tl: Dict[str, Any], sp: float | None, nak: str) -> bool:
+    spacing_ok = sp is not None and abs(sp - 6.0) <= 0.5
+    nak_ok = not nak or nak in PLANTING_NAKSHATRAS
+    return norm_upper(tl.get("garden_zone")) == "NW" and spacing_ok and nak_ok
+
+
 def _r0163(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     tl = c.surr.get("trees_and_landscaping") or {}
     if "garden_zone" not in tl and "sapling_spacing_feet" not in tl:
         return c.missing_opt(rule, "surroundings.trees_and_landscaping.garden_zone")
     nak = norm_upper((c.occ.get("calendar_context") or {}).get("nakshatra"))
     sp = float(tl["sapling_spacing_feet"]) if "sapling_spacing_feet" in tl else None
-    ok = norm_upper(tl.get("garden_zone")) == "NW" and (sp is not None and abs(sp - 6.0) <= 0.5) and (not nak or nak in PLANTING_NAKSHATRAS)
+    ok = _garden_ideal(tl, sp, nak)
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"garden_zone": tl.get("garden_zone"), "sapling_spacing_feet": sp, "nakshatra": nak})
 
 

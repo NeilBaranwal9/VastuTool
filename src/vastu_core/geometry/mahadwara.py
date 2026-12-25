@@ -101,6 +101,14 @@ def normalized_wall_pos_to_div9(
     return apply_counting_order(cw_div, counting_order)
 
 
+def _resolve_kusumadanta(prec: str, div: int, sq_upper: str | None) -> Tuple[str, str, bool, str, str] | None:
+    if prec == "SEC_V_SAMPLE_PLANS" and (sq_upper == "KUSUMADANTA" or div == 4):
+        return ("Kusumadanta", "Section V sample-plan placement on North wall (conflicts with Ch.16)", True, "CONDITIONAL", "OQ-047")
+    if sq_upper == "KUSUMADANTA":
+        return ("", "Chapter 16 assigns Kusumadanta to West wall part 4, not North wall", False, "DEFECT", "OQ-047")
+    return None
+
+
 def evaluate_mahadwara_division(
     wall_side: str,
     raw_division_9: int,
@@ -115,51 +123,22 @@ def evaluate_mahadwara_division(
         raise ValueError(f"wall_side must be cardinal N/E/S/W, got {wall_side}")
     div = apply_counting_order(raw_division_9, counting_order)
     prec = ch16_precedence.upper()
-    exalted_map = CH16_EXALTED_PARTS[side]
-    sq_upper = str(asserted_square).upper().strip() if asserted_square else None
-
-    if div in exalted_map:
-        deity, effect = exalted_map[div]
-        exalted = True
-    else:
-        deity = f"{side}_PART_{div}"
-        effect = "Non-exalted Mahadwara wall division"
-        exalted = False
-
-    internal_conflict: str | None = None
+    deity, effect = CH16_EXALTED_PARTS[side].get(div, (f"{side}_PART_{div}", "Non-exalted Mahadwara wall division"))
+    exalted = div in CH16_EXALTED_PARTS[side]
     verdict = "IDEAL" if exalted else "CONDITIONAL"
-
-    # ADR-006: Kusumadanta West part 4 (Ch.16 canon) vs North wall (Section V sample plans)
-    if side == "N" and (sq_upper == "KUSUMADANTA" or (prec == "SEC_V_SAMPLE_PLANS" and div == 4)):
-        if prec == "SEC_V_SAMPLE_PLANS":
-            deity = "Kusumadanta"
-            effect = "Section V sample-plan placement on North wall (conflicts with Ch.16)"
-            exalted = True
-            verdict = "CONDITIONAL"
-            internal_conflict = "OQ-047"
-        else:
-            if sq_upper == "KUSUMADANTA":
-                verdict = "DEFECT"
-                exalted = False
-                effect = "Chapter 16 assigns Kusumadanta to West wall part 4, not North wall"
-                internal_conflict = "OQ-047"
-    elif div == 5 and side != "N" and side != "W":
-        # Exact middle of East/South walls flagged per p.074/p.078
-        verdict = "DEFECT"
-        effect = "Exact middle of building wall avoided per [BK-01 | p.074]"
-
+    internal_conflict: str | None = None
+    sq_upper = str(asserted_square).upper().strip() if asserted_square else None
+    override = _resolve_kusumadanta(prec, div, sq_upper) if side == "N" else None
+    if override:
+        ov_deity, effect, exalted, verdict, internal_conflict = override
+        deity = ov_deity or deity
+    elif div == 5 and side not in ("N", "W"):
+        verdict, effect = "DEFECT", "Exact middle of building wall avoided per [BK-01 | p.074]"
     return {
-        "wall_side": side,
-        "raw_division_9": raw_division_9,
-        "effective_division_9": div,
-        "counting_order": counting_order.upper(),
-        "ch16_precedence": prec,
-        "deity": deity,
-        "exalted": exalted,
-        "is_middle_division": div == 5,
-        "verdict": verdict,
-        "effect": effect,
-        "internal_conflict": internal_conflict,
+        "wall_side": side, "raw_division_9": raw_division_9, "effective_division_9": div,
+        "counting_order": counting_order.upper(), "ch16_precedence": prec, "deity": deity,
+        "exalted": exalted, "is_middle_division": div == 5, "verdict": verdict,
+        "effect": effect, "internal_conflict": internal_conflict,
     }
 
 

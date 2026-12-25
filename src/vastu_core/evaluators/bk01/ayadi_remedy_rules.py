@@ -250,15 +250,20 @@ def _r0141(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"items": items})
 
 
+def _sw_balcony_mitigated(bals: list[Dict[str, Any]], c: BK01Context) -> bool:
+    sw_items = [b for b in bals if c.fix_dir8(b) == "SW"]
+    return all((b.get("attributes") or {}).get("sw_has_grills_and_curtains") is True for b in sw_items)
+
+
 def _r0156(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     bals = c.fixtures("BALCONY")
     if not bals:
         return c.missing_opt(rule, "fixtures[BALCONY]")
-    zones = {c.fix_dir8(b) for b in bals if c.fix_dir8(b)}
+    zones = {z for b in bals if (z := c.fix_dir8(b))}
     if zones.issubset({"N", "E"}):
         return c.emit(rule, "IDEAL", severity="INFO", evidence={"zones": sorted(zones)})
     if "SW" in zones:
-        mit = all((b.get("attributes") or {}).get("sw_has_grills_and_curtains") is True for b in bals if c.fix_dir8(b) == "SW")
+        mit = _sw_balcony_mitigated(bals, c)
         return c.emit(rule, "CONDITIONAL" if mit else "DEFECT", severity="INFO" if mit else "HIGH", evidence={"zones": sorted(zones), "sw_mitigated": mit})
     return c.emit(rule, "DEFECT", severity="MEDIUM", evidence={"zones": sorted(zones)})
 

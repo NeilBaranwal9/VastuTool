@@ -29,26 +29,32 @@ def _advisory_or_user(ctx: EvaluationContext, rule: Dict[str, Any], has_input: b
     return make_verdict(rule, evaluation_mode="USER_ASSERTED_QUALITATIVE", **kw)
 
 
+def _upper_flag_hits(mapping: Dict[str, Any], allowed: set[str] | frozenset[str]) -> set[str]:
+    return {k.upper() for k, v in mapping.items() if v is True and k.upper() in allowed}
+
+
 def _r0001(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | None:
     flags = ctx.property_input["plot"].get("site_flags") or {}
-    raw_syms = set(str(x).upper() for x in (flags.get("dosha_symptoms") or []))
-    hits = sorted((raw_syms & BAD_SITE_SYMPTOMS) | {k.upper() for k, v in flags.items() if v is True and k.upper() in BAD_SITE_SYMPTOMS})
+    raw_syms = {str(x).upper() for x in (flags.get("dosha_symptoms") or [])}
+    hits = sorted((raw_syms & BAD_SITE_SYMPTOMS) | _upper_flag_hits(flags, BAD_SITE_SYMPTOMS))
     if not hits and "dosha_symptoms" not in flags:
         return _advisory_or_user(ctx, rule, False, computed_evidence={"symptoms_found": []})
     st = "DEFECT" if hits else "ACCEPTABLE"
     return _advisory_or_user(ctx, rule, True, status=st, severity="HIGH" if hits else "INFO", computed_evidence={"symptoms_found": hits})
 
 
+def _soil_triple(soil: Dict[str, Any]) -> tuple[str, str, str]:
+    return tuple(str(soil.get(k) or "").upper() for k in ("color", "smell", "taste"))  # type: ignore[return-value]
+
+
 def _r0002(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     soil = ctx.property_input["plot"].get("soil_attributes") or {}
     hh = (ctx.property_input.get("occupants") or {}).get("household_flags") or {}
     varna = str(hh.get("varna") or "").upper()
-    color = str(soil.get("color") or "").upper()
-    smell = str(soil.get("smell") or "").upper()
-    taste = str(soil.get("taste") or "").upper()
+    color, smell, taste = _soil_triple(soil)
     if color == "WHITE":
         return make_verdict(rule, status="IDEAL", computed_evidence={"color": color, "universal_white": True})
-    if varna in SOIL_BY_VARNA and (color or smell or taste):
+    if varna in SOIL_BY_VARNA and any((color, smell, taste)):
         matched = (color, smell, taste) == SOIL_BY_VARNA[varna]
         return make_verdict(rule, status="IDEAL" if matched else "CONDITIONAL", computed_evidence={"varna": varna, "matched": matched})
     return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"varna": varna or None})
@@ -104,9 +110,13 @@ def _r0008(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="DEFECT" if bool(dec) else "IDEAL", computed_evidence={"water_level_decreased_after_100_steps": bool(dec)})
 
 
+def _household_varna(ctx: EvaluationContext) -> str:
+    return str(((ctx.property_input.get("occupants") or {}).get("household_flags") or {}).get("varna") or "").upper()
+
+
 def _r0009(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     wick = str((ctx.property_input["plot"].get("soil_attributes") or {}).get("brightest_wick") or "").upper()
-    varna = str(((ctx.property_input.get("occupants") or {}).get("household_flags") or {}).get("varna") or "").upper()
+    varna = _household_varna(ctx)
     if not wick or varna not in LAMP_WICK_BY_VARNA:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"brightest_wick": wick or None, "varna": varna or None})
     ok = wick == LAMP_WICK_BY_VARNA[varna]
@@ -192,32 +202,38 @@ def _r0019(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | Non
     return _advisory_or_user(ctx, rule, True, status="DEFECT" if hits else "ACCEPTABLE", severity="HIGH" if hits else "INFO", computed_evidence={"brahm_vedh_hits": hits})
 
 
+def _is_sanghat_vedh(shared: bool, adj_ratio: Any) -> bool:
+    return shared and adj_ratio is not None and abs(float(adj_ratio) - 0.5) <= 0.1
+
+
 def _r0020(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     vp = ctx.property_input["plot"].get("vedh_profile") or {}
     lp = ctx.property_input["plot"].get("level_profile") or {}
     ne_high = bool(vp.get("uchavedh") or lp.get("elevated_side") == "NE")
     shared = bool(vp.get("common_wall_shared", False))
-    adj_ratio = vp.get("adjacent_height_ratio")
-    sanghat = shared and adj_ratio is not None and abs(float(adj_ratio) - 0.5) <= 0.1
+    sanghat = _is_sanghat_vedh(shared, vp.get("adjacent_height_ratio"))
     dant = bool(vp.get("dant_vedh", False))
-    bad = ne_high or sanghat or shared or dant
-    return make_verdict(
-        rule, status="DEFECT" if bad else "ACCEPTABLE",
-        severity="CRITICAL" if bad else "INFO",
-        computed_evidence={"uchavedh": ne_high, "sanghat_vedh": sanghat, "common_wall_shared": shared, "dant_vedh": dant},
-    )
+    bad = any((ne_high, sanghat, shared, dant))
+    ev = {"uchavedh": ne_high, "sanghat_vedh": sanghat, "common_wall_shared": shared, "dant_vedh": dant}
+    return make_verdict(rule, status="DEFECT" if bad else "ACCEPTABLE", severity="CRITICAL" if bad else "INFO", computed_evidence=ev)
+
+
+def _extract_dand_map(vp: Dict[str, Any]) -> Dict[str, Any] | None:
+    dmap = vp.get("defect_distances_dand")
+    if isinstance(dmap, dict) and dmap:
+        return dmap
+    d, side = vp.get("dist_dand"), str(vp.get("defect_direction") or "").upper()
+    return {side: d} if (d is not None and side in DAND_SAFE_BUFFERS) else None
 
 
 def _r0021(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    vp = ctx.property_input["plot"].get("vedh_profile") or {}
-    dmap = vp.get("defect_distances_dand")
-    if not isinstance(dmap, dict) or not dmap:
-        d = vp.get("dist_dand")
-        side = str(vp.get("defect_direction") or "").upper()
-        if d is None or side not in DAND_SAFE_BUFFERS:
-            return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"defect_distances_dand": None})
-        dmap = {side: d}
-    violations = {k: v for k, v in dmap.items() if str(k).upper() in DAND_SAFE_BUFFERS and float(v) <= DAND_SAFE_BUFFERS[str(k).upper()]}
+    dmap = _extract_dand_map(ctx.property_input["plot"].get("vedh_profile") or {})
+    if dmap is None:
+        return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"defect_distances_dand": None})
+    violations = {
+        k: v for k, v in dmap.items()
+        if str(k).upper() in DAND_SAFE_BUFFERS and float(v) <= DAND_SAFE_BUFFERS[str(k).upper()]
+    }
     return make_verdict(rule, status="DEFECT" if violations else "ACCEPTABLE", severity="HIGH" if violations else "INFO", computed_evidence={"distances_dand": dmap, "violations": violations})
 
 

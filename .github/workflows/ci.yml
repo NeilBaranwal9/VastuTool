@@ -33,5 +33,5 @@ jobs:
           pip install -e ".[studio,dev]"
           python -m playwright install --with-deps chromium
 
-      - name: Run Stage 12B release verification gate
-        run: python scripts/verify_stage12b.py
+      - name: Run Stage 13 release verification gate
+        run: python scripts/verify_stage13.py

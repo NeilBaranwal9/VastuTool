@@ -243,19 +243,21 @@ def _r0026(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | Non
     return make_verdict(rule, status="REMEDY", evaluation_mode="ADVISORY_NEEDS_QUANTIFICATION", open_questions=("OQ-053",), computed_evidence={"listed_planets": sorted(DASHA_SYMBOLS.keys())})
 
 
-def _r0027(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    if not ctx.config.get("allow_zero_demolition_remedies", True):
-        return make_verdict(rule, status="NOT_APPLICABLE", effect_summary="Zero-demolition remedies disabled.")
-    remedies = ctx.property_input.get("applied_remedies", [])
-    bad = []
-    good = []
+def _check_remedy_markers(remedies: list[Dict[str, Any]]) -> tuple[list[Dict[str, Any]], list[Dict[str, Any]]]:
+    valid, invalid = [], []
     for rem in remedies:
-        mh = rem.get("mount_height_m")
-        mm = rem.get("mounting_method")
+        mh, mm = rem.get("mount_height_m"), rem.get("mounting_method")
         if mh is None and mm is None:
             continue
         ok = (mh is not None and 1.4 <= float(mh) <= 1.6) and mm in ("REMOVABLE_STRIP", "MUSEUM_PUTTY", "SHELF")
-        (good if ok else bad).append({"item_name": rem["item_name"], "mount_height_m": mh, "mounting_method": mm})
+        (valid if ok else invalid).append({"item_name": rem["item_name"], "mount_height_m": mh, "mounting_method": mm})
+    return valid, invalid
+
+
+def _r0027(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
+    if not ctx.config.get("allow_zero_demolition_remedies", True):
+        return make_verdict(rule, status="NOT_APPLICABLE", effect_summary="Zero-demolition remedies disabled.")
+    good, bad = _check_remedy_markers(ctx.property_input.get("applied_remedies", []))
     if not good and not bad:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"height_range_m": [1.4, 1.6]})
     return make_verdict(rule, status="DEFECT" if bad else "IDEAL", severity="LOW", computed_evidence={"valid_markers": good, "invalid_markers": bad})

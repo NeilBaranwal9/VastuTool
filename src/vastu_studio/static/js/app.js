@@ -1,4 +1,4 @@
-// App bootstrap: multi-floor projects, CAD Undo/Redo/Snap/Ortho, Explain tab, Guide view.
+// App bootstrap: multi-floor projects, CAD tools, Explain tab, collapsible left dock.
 
 import { api } from "./api.js";
 import { renderAyadi } from "./ayadi.js";
@@ -61,8 +61,12 @@ function scheduleAudit(delay = 80) {
 
 function switchView(view) {
   state.activeView = view;
-  document.querySelectorAll(".nav-tab[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-  document.querySelectorAll(".workspace-view").forEach((el) => el.classList.toggle("active", el.id === `view-${view}`));
+  document.querySelectorAll(".nav-tab[data-view]").forEach((b) => {
+    const active = b.dataset.view === view;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+  document.querySelectorAll(".workspace-view").forEach((node) => node.classList.toggle("active", node.id === `view-${view}`));
   if (view === "studio") { fitCanvasToPlot(); renderCanvas(); }
   else if (view === "compare") renderCompare(actions);
   else if (view === "ayadi") renderAyadi(actions);
@@ -90,8 +94,7 @@ const actions = {
   async importJson(file) {
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text());
-      const res = await api.validateProject(parsed);
+      const res = await api.validateProject(JSON.parse(await file.text()));
       state.activeFixtureName = file.name.replace(/(\.vastu)?\.json$/i, "");
       loadProjectEnvelope(res.project);
       state.selected = null;
@@ -103,20 +106,8 @@ const actions = {
       renderInspector(actions);
     }
   },
-  async switchFloor(idx) {
-    if (!switchToFloor(idx)) return;
-    state.explainFocus = null;
-    await runLiveAudit();
-    fitCanvasToPlot();
-    renderCanvas();
-  },
-  async addFloor() {
-    addFloorFromCurrent();
-    state.explainFocus = null;
-    await runLiveAudit();
-    fitCanvasToPlot();
-    renderCanvas();
-  },
+  async switchFloor(idx) { if (switchToFloor(idx)) { state.explainFocus = null; await runLiveAudit(); fitCanvasToPlot(); renderCanvas(); } },
+  async addFloor() { addFloorFromCurrent(); state.explainFocus = null; await runLiveAudit(); fitCanvasToPlot(); renderCanvas(); },
   uploadBlueprint(file) {
     if (!file) return;
     const reader = new FileReader();
@@ -144,12 +135,7 @@ const actions = {
     await runLiveAudit();
   },
   toggleOverlay(key, checked) { state.overlays[key] = checked; renderCanvas(); },
-  setNorthAngle(deg) {
-    commitMutation();
-    state.propertyInput.orientation.north_angle_deg = Number((((Number(deg) || 0) % 360) + 360) % 360);
-    renderBuilder(actions);
-    scheduleAudit(60);
-  },
+  setNorthAngle(deg) { commitMutation(); state.propertyInput.orientation.north_angle_deg = Number((((Number(deg) || 0) % 360) + 360) % 360); renderBuilder(actions); scheduleAudit(60); },
   setDeclination(deg) { commitMutation(); state.propertyInput.orientation.magnetic_declination_deg = Number(deg) || 0; scheduleAudit(60); },
   selectEntity(sel) { state.selected = sel; renderBuilder(actions); renderCanvas(); },
   async deleteSelected() {
@@ -166,11 +152,7 @@ const actions = {
     if (room) room.wall_colors = [color];
     await runLiveAudit();
   },
-  async selectPreset(preset) {
-    if (preset === "CUSTOM") state.engineConfig = { ...state.engineConfig, preset: "CUSTOM" };
-    else if (state.presets[preset]) state.engineConfig = { ...state.presets[preset] };
-    await runLiveAudit();
-  },
+  async selectPreset(preset) { state.engineConfig = preset === "CUSTOM" ? { ...state.engineConfig, preset: "CUSTOM" } : { ...state.presets[preset] }; await runLiveAudit(); },
   async updateConfigField(key, value) {
     state.engineConfig = { ...state.engineConfig, [key]: value };
     if (key === "hasta_standard" && value === "CUSTOM_CM" && !state.engineConfig.custom_hasta_cm) state.engineConfig.custom_hasta_cm = 48.0;
@@ -178,18 +160,8 @@ const actions = {
   },
   setInspectorTab(tab) { state.inspectorTab = tab; renderInspector(actions); },
   setVerdictFilter(key, value) { state.verdictFilter[key] = value; renderInspector(actions); },
-  toggleRuleExpand(id) {
-    if (state.expandedRules.has(id)) state.expandedRules.delete(id);
-    else state.expandedRules.add(id);
-    renderInspector(actions);
-  },
-  async explainFocus(type, id) {
-    switchView("studio");
-    state.inspectorTab = "explain";
-    state.explainFocus = type ? { type, id } : null;
-    await refreshExplanation();
-    renderInspector(actions);
-  },
+  toggleRuleExpand(id) { if (state.expandedRules.has(id)) state.expandedRules.delete(id); else state.expandedRules.add(id); renderInspector(actions); },
+  async explainFocus(type, id) { switchView("studio"); state.inspectorTab = "explain"; state.explainFocus = type ? { type, id } : null; await refreshExplanation(); renderInspector(actions); },
   refreshExplainUi() { renderInspector(actions); },
   async askExplainer(question) {
     if (!state.report) return;
@@ -228,8 +200,7 @@ const actions = {
     state.ayadiResult = await api.ayadi({
       length: Number(f.length), width: Number(f.width), unit: f.unit,
       hasta_standard: f.hasta_standard, custom_hasta_cm: f.hasta_standard === "CUSTOM_CM" ? Number(f.custom_hasta_cm) : null,
-      ayadi_c_parameter: f.ayadi_c_parameter, ayadi_variant: f.ayadi_variant,
-      vkp_aay_formula_mode: f.vkp_aay_formula_mode,
+      ayadi_c_parameter: f.ayadi_c_parameter, ayadi_variant: f.ayadi_variant, vkp_aay_formula_mode: f.vkp_aay_formula_mode,
       height: f.height === "" ? null : Number(f.height), thickness: f.thickness === "" ? null : Number(f.thickness),
     });
     renderAyadi(actions);
@@ -239,20 +210,31 @@ const actions = {
 
 function bindGlobalUi() {
   document.querySelectorAll(".nav-tab[data-view]").forEach((b) => { b.onclick = () => switchView(b.dataset.view); });
+  document.getElementById("btn-toggle-left").onclick = (e) => {
+    state.leftCollapsed = !state.leftCollapsed;
+    document.getElementById("studio-grid").classList.toggle("left-collapsed", state.leftCollapsed);
+    e.currentTarget.setAttribute("aria-expanded", String(!state.leftCollapsed));
+    fitCanvasToPlot();
+    renderCanvas();
+  };
   document.getElementById("btn-add-floor").onclick = () => actions.addFloor();
   document.getElementById("btn-open-settings").onclick = () => { renderSettings(actions); openSettingsDrawer(); };
   document.getElementById("btn-close-settings").onclick = closeSettingsDrawer;
   document.getElementById("settings-drawer").addEventListener("click", (e) => { if (e.target.id === "settings-drawer") closeSettingsDrawer(); });
   document.getElementById("btn-ai-explain").onclick = () => actions.explainFocus(null, null);
 
+  const expBtn = document.getElementById("btn-export-menu");
   const expMenu = document.getElementById("export-dropdown");
-  document.getElementById("btn-export-menu").onclick = (e) => { e.stopPropagation(); expMenu.classList.toggle("open"); };
-  window.addEventListener("click", () => expMenu.classList.remove("open"));
+  expBtn.onclick = (e) => {
+    e.stopPropagation();
+    const open = expMenu.classList.toggle("open");
+    expBtn.setAttribute("aria-expanded", String(open));
+  };
+  window.addEventListener("click", () => { expMenu.classList.remove("open"); expBtn.setAttribute("aria-expanded", "false"); });
   document.getElementById("btn-save-project").onclick = saveProjectJson;
   document.getElementById("btn-export-input").onclick = exportInputJson;
   document.getElementById("btn-export-audit").onclick = exportAuditJson;
   document.getElementById("btn-print-report").onclick = printConsultantReport;
-
   document.getElementById("btn-finish-poly").onclick = () => { if (state.draftVertices.length >= 3) document.getElementById("cad-svg").dispatchEvent(new MouseEvent("dblclick")); };
   document.getElementById("btn-cancel-poly").onclick = () => { state.draftVertices = []; renderCanvas(); };
 
@@ -267,8 +249,8 @@ function bindGlobalUi() {
     if (e.key === "Escape") { closeSettingsDrawer(); state.draftVertices = []; renderCanvas(); }
     if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? actions.redo() : actions.undo(); }
     else if (!inInput && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); actions.redo(); }
-    else if (!inInput && e.key.toLowerCase() === "g") { actions.toggleSnap(); }
-    else if (!inInput && e.key.toLowerCase() === "f") { actions.fitView(); }
+    else if (!inInput && e.key.toLowerCase() === "g") actions.toggleSnap();
+    else if (!inInput && e.key.toLowerCase() === "f") actions.fitView();
   });
   window.addEventListener("keyup", (e) => { if (e.key === "Shift") state.shiftHeld = false; });
 }
@@ -301,14 +283,9 @@ function wireCanvas() {
 async function bootstrap() {
   bindGlobalUi();
   wireCanvas();
-  const [health, presetData, fixData, glossData] = await Promise.all([
-    api.health(), api.presets(), api.listFixtures(), api.fetchGlossary(),
-  ]);
-  state.health = health;
-  state.presets = presetData.presets;
-  state.schemaMeta = presetData.schema_metadata;
-  state.fixtures = fixData.fixtures;
-  state.glossary = glossData.terms || [];
+  const [health, presetData, fixData, glossData] = await Promise.all([api.health(), api.presets(), api.listFixtures(), api.fetchGlossary()]);
+  state.health = health; state.presets = presetData.presets; state.schemaMeta = presetData.schema_metadata;
+  state.fixtures = fixData.fixtures; state.glossary = glossData.terms || [];
   state.engineConfig = { ...state.presets.MODERN_16ZONE_DEFAULT };
   await actions.loadFixture("square_10x10_north0");
 }

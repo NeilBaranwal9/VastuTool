@@ -47,21 +47,33 @@ def _r0016(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="DEFECT" if fdir in SLOPE_DEFECT_DIRS else "CONDITIONAL", computed_evidence={"tree_fall_direction": fdir})
 
 
-def _r0022(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    tl = (ctx.property_input.get("surroundings") or {}).get("trees_and_landscaping") or {}
-    trees = tl.get("trees") or []
+def _classify_tree(item: Dict[str, Any]) -> tuple[str, Dict[str, str]] | None:
+    sp = str(item.get("species") or "").upper()
+    dr = str(item.get("direction") or "").upper()
+    if (dr, sp) in VRIKSHA_BAD_PAIRS:
+        return ("bad", {"species": sp, "direction": dr})
+    if VRIKSHA_GOOD_SIDE.get(sp) == dr:
+        return ("good", {"species": sp, "direction": dr})
+    return None
+
+
+def _partition_trees(trees: List[Dict[str, Any]]) -> tuple[List[Dict[str, str]], List[Dict[str, str]]]:
     bad: List[Dict[str, str]] = []
     good: List[Dict[str, str]] = []
     for item in trees:
-        sp = str(item.get("species") or "").upper()
-        dr = str(item.get("direction") or "").upper()
-        if (dr, sp) in VRIKSHA_BAD_PAIRS:
-            bad.append({"species": sp, "direction": dr})
-        elif VRIKSHA_GOOD_SIDE.get(sp) == dr:
-            good.append({"species": sp, "direction": dr})
+        tag = _classify_tree(item)
+        if tag is not None:
+            (bad if tag[0] == "bad" else good).append(tag[1])
+    return bad, good
+
+
+def _r0022(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
+    trees = ((ctx.property_input.get("surroundings") or {}).get("trees_and_landscaping") or {}).get("trees") or []
     if not trees:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"trees": []})
-    return make_verdict(rule, status="DEFECT" if bad else ("IDEAL" if good else "ACCEPTABLE"), severity="MEDIUM" if bad else "INFO", computed_evidence={"vedh_trees": bad, "auspicious_trees": good})
+    bad, good = _partition_trees(trees)
+    st = "DEFECT" if bad else ("IDEAL" if good else "ACCEPTABLE")
+    return make_verdict(rule, status=st, severity="MEDIUM" if bad else "INFO", computed_evidence={"vedh_trees": bad, "auspicious_trees": good})
 
 
 def _r0023(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
@@ -99,14 +111,21 @@ def _r0042(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="IDEAL" if good else "DEFECT", severity="INFO" if good else "MEDIUM", computed_evidence={"ekshaal_type": name, "alind_ESWN": list(key)})
 
 
+def _room_dirs_missing_sw(dirs: set[str]) -> bool:
+    return (bool(dirs) and "S" not in dirs) or (len(dirs) >= 3 and "W" not in dirs)
+
+
+def _room_build_order(ctx: EvaluationContext) -> list[str]:
+    return [str(x).upper() for x in ((ctx.property_input["plot"].get("building_envelope") or {}).get("room_build_order") or [])]
+
+
 def _r0043(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    env = ctx.property_input["plot"].get("building_envelope") or {}
-    order = [str(x).upper() for x in (env.get("room_build_order") or [])]
+    order = _room_build_order(ctx)
     if order:
-        ok = order[:len(["S", "W", "N", "E"])] == ["S", "W", "N", "E"][:len(order)]
+        ok = order[:4] == ["S", "W", "N", "E"][:len(order)]
         return make_verdict(rule, status="IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", computed_evidence={"room_build_order": order})
     dirs = {str(r.get("primary_direction_8") or "").upper() for r in ctx.property_input.get("rooms", [])}
-    bad = ("S" not in dirs and bool(dirs)) or ("W" not in dirs and len(dirs) >= 3)
+    bad = _room_dirs_missing_sw(dirs)
     return make_verdict(rule, status="DEFECT" if bad else "ACCEPTABLE", severity="MEDIUM" if bad else "INFO", computed_evidence={"room_directions": sorted(dirs)})
 
 
@@ -118,32 +137,44 @@ def _r0045(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status=st, severity="INFO", computed_evidence={"wall_material": mat})
 
 
+_WATER_TYPES = frozenset({"WELL", "SUMP", "POND", "RESERVOIR", "WATER_TANK", "UNDERGROUND_TANK"})
+_BAD_WELL_DIRS = frozenset({"CENTER", "SE", "S", "SW", "NW"})
+
+
+def _classify_reservoir_shapes(shapes: list[tuple[Any, str]]) -> str:
+    non_empty = [s for _, s in shapes if s]
+    valid = RESERVOIR_SUPREME_SHAPES | RESERVOIR_MEDIUM_SHAPES
+    if any(s not in valid for s in non_empty):
+        return "DEFECT"
+    return "IDEAL" if all(s in RESERVOIR_SUPREME_SHAPES for s in non_empty) else "ACCEPTABLE"
+
+
 def _r0046(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    wtypes = {"WELL", "SUMP", "POND", "RESERVOIR", "WATER_TANK", "UNDERGROUND_TANK"}
-    items = [fx for fx in ctx.property_input.get("fixtures", []) if str(fx.get("type", "")).upper() in wtypes]
+    items = [fx for fx in ctx.property_input.get("fixtures", []) if str(fx.get("type", "")).upper() in _WATER_TYPES]
     if not items:
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={})
     shapes = [(fx["id"], str((fx.get("attributes") or {}).get("shape") or "").upper()) for fx in items]
-    if all(not s for _, s in shapes):
+    if not any(s for _, s in shapes):
         return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"shapes": shapes})
-    bad = [fid for fid, s in shapes if s and s not in RESERVOIR_SUPREME_SHAPES and s not in RESERVOIR_MEDIUM_SHAPES]
-    st = "DEFECT" if bad else ("IDEAL" if all(s in RESERVOIR_SUPREME_SHAPES for _, s in shapes if s) else "ACCEPTABLE")
-    return make_verdict(rule, status=st, severity="MEDIUM" if bad else "INFO", computed_evidence={"shapes": shapes})
+    st = _classify_reservoir_shapes(shapes)
+    return make_verdict(rule, status=st, severity="MEDIUM" if st == "DEFECT" else "INFO", computed_evidence={"shapes": shapes})
+
+
+def _is_well_dir_bad(direction: str, auth: str) -> bool:
+    return direction in _BAD_WELL_DIRS or (auth == "BRIHAT_SAMHITA" and direction in ("E", "W"))
+
+
+def _partition_wells(fprojs: list[Any], auth: str) -> tuple[list[Dict[str, Any]], list[Dict[str, Any]]]:
+    entries = [{"fixture_id": fp.fixture_id, "direction": str(fp.direction_8 or "").upper()} for fp in fprojs]
+    return [e for e in entries if _is_well_dir_bad(e["direction"], auth)], [e for e in entries if not _is_well_dir_bad(e["direction"], auth)]
 
 
 def _r0047(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
-    wtypes = {"WELL", "SUMP", "POND", "RESERVOIR", "WATER_TANK", "UNDERGROUND_TANK"}
-    fprojs = [fp for fp in ctx.geometry.fixture_projections if fp.fixture_type in wtypes]
-    if not fprojs:
-        return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"well_authority": ctx.config["well_authority"]})
+    fprojs = [fp for fp in ctx.geometry.fixture_projections if fp.fixture_type in _WATER_TYPES]
     auth = str(ctx.config["well_authority"]).upper()
-    bad, ok = [], []
-    for fp in fprojs:
-        d = str(fp.direction_8 or "").upper()
-        if d in ("CENTER", "SE", "S", "SW", "NW") or (auth == "BRIHAT_SAMHITA" and d in ("E", "W")):
-            bad.append({"fixture_id": fp.fixture_id, "direction": d})
-        else:
-            ok.append({"fixture_id": fp.fixture_id, "direction": d})
+    if not fprojs:
+        return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={"well_authority": auth})
+    bad, ok = _partition_wells(fprojs, auth)
     return make_verdict(rule, status="DEFECT" if bad else "IDEAL", severity="CRITICAL" if bad else "INFO", computed_evidence={"well_authority": auth, "bad": bad, "ok": ok})
 
 
@@ -203,16 +234,22 @@ def _r0053(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status="IDEAL" if all_ok else "DEFECT", severity="INFO" if all_ok else "LOW", computed_evidence={"mode": mode, "beds": checked})
 
 
+def _shailya_status(items: list[str], depth: float, done: bool) -> tuple[str, str]:
+    if items and depth < 7.0 and not done:
+        return ("DEFECT", "HIGH")
+    return ("REMEDY" if (done or depth >= 7.0) else "ACCEPTABLE", "INFO")
+
+
 def _r0054(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     sp = ctx.property_input["plot"].get("shailya_profile") or {}
+    if not sp:
+        return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={})
     items = sorted({str(x).upper() for x in (sp.get("detected_items") or [])} & SHAILYA_ITEMS)
     depth = float(sp.get("excavation_depth_ft") or 0.0)
     done = bool(sp.get("shailyodwar_completed", False))
-    if not items and not sp:
-        return make_verdict(rule, status="MISSING_OPTIONAL_INPUT", computed_evidence={})
-    if items and depth < 7.0 and not done:
-        return make_verdict(rule, status="DEFECT", severity="HIGH", computed_evidence={"shailya_items": items, "excavation_depth_ft": depth, "shailyodwar_completed": done})
-    return make_verdict(rule, status="REMEDY" if (done or depth >= 7.0) else "ACCEPTABLE", severity="INFO", computed_evidence={"shailya_items": items, "excavation_depth_ft": depth, "shailyodwar_completed": done})
+    st, sev = _shailya_status(items, depth, done)
+    ev = {"shailya_items": items, "excavation_depth_ft": depth, "shailyodwar_completed": done}
+    return make_verdict(rule, status=st, severity=sev, computed_evidence=ev)
 
 
 def _r0055(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:

@@ -55,38 +55,40 @@ def _r0002(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | Non
     )
 
 
+def _balcony_hits(ctx: EvaluationContext, zone_set: frozenset[str]) -> list[Dict[str, str]]:
+    return [
+        {"fixture_id": b.fixture_id, "zone_16": b.zone_16}
+        for b in ctx.geometry.fixture_projections
+        if b.fixture_type == "BALCONY" and b.zone_16 in zone_set
+    ]
+
+
 def _r0003(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     if not _is_apartment(ctx):
         return make_verdict(rule, status="NOT_APPLICABLE", severity="INFO")
-    balconies = [fx for fx in ctx.geometry.fixture_projections if fx.fixture_type == "BALCONY"]
-    good = []
-    bad = []
-    for b in balconies:
-        if b.zone_16 in BK05_BALCONY_DEFECT:
-            bad.append({"fixture_id": b.fixture_id, "zone_16": b.zone_16})
-        elif b.zone_16 in BK05_BALCONY_IDEAL:
-            good.append({"fixture_id": b.fixture_id, "zone_16": b.zone_16})
+    bad = _balcony_hits(ctx, BK05_BALCONY_DEFECT)
+    good = _balcony_hits(ctx, BK05_BALCONY_IDEAL)
     if not good and not bad:
         return make_verdict(rule, status="NOT_APPLICABLE", severity="INFO", computed_evidence={"balconies_evaluated": []})
     return make_verdict(rule, status="DEFECT" if bad else "IDEAL", severity="HIGH" if bad else "INFO", computed_evidence={"ideal": good, "defects": bad})
 
 
+def _evaluated_bk05_rooms(ctx: EvaluationContext) -> list[Dict[str, Any]]:
+    evaluated = [
+        {"room_id": rp.room_id, "type": room_type_alias(rp.room_type), "zone_16": rp.primary_zone_16, "verdict": v}
+        for rp in ctx.geometry.room_projections
+        if (v := BK05_ROOM_VERDICTS.get(rp.primary_zone_16, {}).get(room_type_alias(rp.room_type)))
+    ]
+    if str((ctx.property_input.get("brahmasthana") or {}).get("usage") or "").upper() == "OPEN_AREA":
+        evaluated.append({"zone_16": "CENTER", "type": "OPEN_AREA", "verdict": "IDEAL"})
+    return evaluated
+
+
 def _r0004(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     if not _is_apartment(ctx):
         return make_verdict(rule, status="NOT_APPLICABLE", severity="INFO")
-    evaluated = []
-    defects = []
-    for rp in ctx.geometry.room_projections:
-        rtype = room_type_alias(rp.room_type)
-        v = BK05_ROOM_VERDICTS.get(rp.primary_zone_16, {}).get(rtype)
-        if v:
-            rec = {"room_id": rp.room_id, "type": rtype, "zone_16": rp.primary_zone_16, "verdict": v}
-            evaluated.append(rec)
-            if v == "DEFECT":
-                defects.append(rec)
-    centre_usage = str((ctx.property_input.get("brahmasthana") or {}).get("usage") or "").upper()
-    if centre_usage == "OPEN_AREA":
-        evaluated.append({"zone_16": "CENTER", "type": "OPEN_AREA", "verdict": "IDEAL"})
+    evaluated = _evaluated_bk05_rooms(ctx)
+    defects = [rec for rec in evaluated if rec["verdict"] == "DEFECT"]
     status = "DEFECT" if defects else ("IDEAL" if evaluated else "NOT_APPLICABLE")
     return make_verdict(rule, status=status, severity="HIGH" if defects else "INFO", computed_evidence={"evaluated": evaluated, "defects": defects})
 

@@ -31,24 +31,25 @@ def _room_colors_iter(ctx: EvaluationContext):
         yield str(room["id"]), str(room["type"]).upper(), zone, elem, colors
 
 
-def _r0001(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
+def _find_fixture_anti_clashes(ctx: EvaluationContext) -> list[Dict[str, Any]]:
+    raw_by_id = {str(f["id"]): f for f in ctx.property_input.get("fixtures", [])}
     clashes: list[Dict[str, Any]] = []
-    for rid, _rt, zone, elem, colors in _room_colors_iter(ctx):
-        for col in colors:
-            c_elem = COLOR_TO_ELEMENT_BK03.get(col)
-            if c_elem and frozenset({c_elem, elem}) in BK03_ANTI_PAIRS:
-                clashes.append({"room_id": rid, "zone_16": zone, "zone_element": elem, "color": col, "color_element": c_elem})
     for fx in ctx.geometry.fixture_projections:
-        raw_fx = next((f for f in ctx.property_input.get("fixtures", []) if str(f["id"]) == fx.fixture_id), {})
-        sec = raw_fx.get("element_5")
-        if sec and fx.zone_16:
-            ze = ZONE_16_TO_ELEMENT[fx.zone_16]
-            if frozenset({sec, ze}) in BK03_ANTI_PAIRS:
-                clashes.append({"fixture_id": fx.fixture_id, "zone_16": fx.zone_16, "zone_element": ze, "secondary_element": sec})
+        sec = raw_by_id.get(fx.fixture_id, {}).get("element_5")
+        if sec and fx.zone_16 and frozenset({sec, ZONE_16_TO_ELEMENT[fx.zone_16]}) in BK03_ANTI_PAIRS:
+            clashes.append({"fixture_id": fx.fixture_id, "zone_16": fx.zone_16, "zone_element": ZONE_16_TO_ELEMENT[fx.zone_16], "secondary_element": sec})
+    return clashes
+
+
+def _r0001(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
+    clashes = [
+        {"room_id": rid, "zone_16": zone, "zone_element": elem, "color": col, "color_element": COLOR_TO_ELEMENT_BK03[col]}
+        for rid, _rt, zone, elem, colors in _room_colors_iter(ctx)
+        for col in colors
+        if col in COLOR_TO_ELEMENT_BK03 and frozenset({COLOR_TO_ELEMENT_BK03[col], elem}) in BK03_ANTI_PAIRS
+    ] + _find_fixture_anti_clashes(ctx)
     return make_verdict(
-        rule,
-        status="DEFECT" if clashes else "IDEAL",
-        severity="HIGH" if clashes else "INFO",
+        rule, status="DEFECT" if clashes else "IDEAL", severity="HIGH" if clashes else "INFO",
         effect_summary=f"Detected {len(clashes)} anti-color / anti-element clash(es)." if clashes else "No anti-color or anti-element clashes detected.",
         computed_evidence={"clashes": clashes},
     )
@@ -112,24 +113,21 @@ def _r0010(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     )
 
 
+_VERDICT_PRIORITY = {"IDEAL": 0, "ACCEPTABLE": 1, "CONDITIONAL": 2, "DEFECT": 3}
+
+
 def _pada_group_handler(allowed_padas: Tuple[str, ...]) -> RuleHandler:
     allowed_set = set(allowed_padas)
 
     def _handler(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
         hits = []
-        worst = "IDEAL"
         for ep in ctx.geometry.entrance_projections:
             if ep.pada_32 in allowed_set:
                 verdict, desc = BK03_PADA_VERDICTS[ep.pada_32]
                 hits.append({"opening_id": ep.opening_id, "pada_32": ep.pada_32, "verdict": verdict, "effect": desc, "straddles_boundary": ep.straddles_boundary})
-                if verdict == "DEFECT":
-                    worst = "DEFECT"
-                elif verdict == "CONDITIONAL" and worst != "DEFECT":
-                    worst = "CONDITIONAL"
-                elif verdict == "ACCEPTABLE" and worst == "IDEAL":
-                    worst = "ACCEPTABLE"
         if not hits:
             return make_verdict(rule, status="NOT_APPLICABLE", severity="INFO", computed_evidence={"evaluated_padas": list(allowed_padas), "matches": []})
+        worst = max((h["verdict"] for h in hits), key=lambda v: _VERDICT_PRIORITY.get(v, 0))
         return make_verdict(rule, status=worst, severity="HIGH" if worst == "DEFECT" else "INFO", computed_evidence={"matches": hits})
 
     return _handler
@@ -147,31 +145,34 @@ def _r0015(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any]:
     return make_verdict(rule, status=status, severity="HIGH" if status == "DEFECT" else "INFO", computed_evidence={"color_precedence_mode": mode, "violations": violations})
 
 
+def _classify_color_match(zone: str, mat: Dict[str, Any]) -> str:
+    if zone in mat["forbid"]:
+        return "DEFECT"
+    return "IDEAL" if zone in mat["allow"] else "CONDITIONAL"
+
+
+def _color_mode(advisory: bool, has_matches: bool) -> str:
+    if not advisory:
+        return "STRICT_DETERMINISTIC"
+    return "USER_ASSERTED_QUALITATIVE" if has_matches else "ADVISORY_NEEDS_QUANTIFICATION"
+
+
+def _color_matches(ctx: EvaluationContext, color_name: str, mat: Dict[str, Any]) -> list[Dict[str, str]]:
+    return [
+        {"room_id": rid, "zone_16": zone, "result": _classify_color_match(zone, mat)}
+        for rid, _rt, zone, _e, colors in _room_colors_iter(ctx)
+        if color_name in colors
+    ]
+
+
 def _color_matrix_handler(color_name: str, advisory: bool = False, oqs: Tuple[str, ...] = ()) -> RuleHandler:
     def _handler(ctx: EvaluationContext, rule: Dict[str, Any]) -> Dict[str, Any] | None:
         if advisory and not is_advisory_enabled(ctx):
             return None
-        mat = BK03_COLOR_MATRICES[color_name]
-        matches = []
-        status = "NOT_APPLICABLE"
-        for rid, _rt, zone, _elem, colors in _room_colors_iter(ctx):
-            if color_name not in colors:
-                continue
-            if zone in mat["forbid"]:
-                res = "DEFECT"
-                status = "DEFECT"
-            elif zone in mat["allow"]:
-                res = "IDEAL"
-                if status == "NOT_APPLICABLE":
-                    status = "IDEAL"
-            else:
-                res = "CONDITIONAL"
-                if status != "DEFECT":
-                    status = "CONDITIONAL"
-            matches.append({"room_id": rid, "zone_16": zone, "result": res})
-        mode = "USER_ASSERTED_QUALITATIVE" if (advisory and matches) else ("ADVISORY_NEEDS_QUANTIFICATION" if advisory else "STRICT_DETERMINISTIC")
+        matches = _color_matches(ctx, color_name, BK03_COLOR_MATRICES[color_name])
+        status = max((m["result"] for m in matches), key=lambda v: _VERDICT_PRIORITY.get(v, 0)) if matches else "NOT_APPLICABLE"
         sev = "HIGH" if status == "DEFECT" else "INFO"
-        return make_verdict(rule, status=status, severity=sev, evaluation_mode=mode, open_questions=oqs, computed_evidence={"color": color_name, "matches": matches})
+        return make_verdict(rule, status=status, severity=sev, evaluation_mode=_color_mode(advisory, bool(matches)), open_questions=oqs, computed_evidence={"color": color_name, "matches": matches})
 
     return _handler
 

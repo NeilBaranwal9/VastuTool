@@ -80,6 +80,32 @@ def _target_id_from_verdict(verdict: Mapping[str, Any]) -> str | None:
     return None
 
 
+def _candidates_for_verdict(
+    verdict: Mapping[str, Any],
+    rule: Mapping[str, Any],
+    config: Mapping[str, Any],
+) -> List[Tuple[Tuple[int, str, str], Dict[str, Any]]]:
+    if verdict["status"] not in ("DEFECT", "REMEDY"):
+        return []
+    rems = [r for r in (rule.get("recommendations", {}).get("remedies") or []) if r and r != "NONE"]
+    if not rems:
+        return []
+    rid = str(verdict["rule_id"])
+    target_zone = _target_zone_from_verdict(verdict)
+    target_id = _target_id_from_verdict(verdict) or None
+    sev_rank = -SEVERITY_ORDER.get(str(verdict["severity"]), 1)
+    out = []
+    for rem_text in rems:
+        rem_type = _remedy_type_for_rule(rid, rem_text)
+        if _allowed_by_mode(rem_type, config):
+            out.append(((sev_rank, str(rule["domain"]), rid), {
+                "remedy_type": rem_type, "priority": 1, "target_id": target_id,
+                "description": str(rem_text), "cross_rule_conflict_flag": _detect_color_conflict(rem_text, target_zone),
+                "rule_citations": [str(rule["citation"])],
+            }))
+    return out
+
+
 def build_remedy_plan(
     verdicts: Sequence[Mapping[str, Any]],
     rules_by_id: Mapping[str, Mapping[str, Any]],
@@ -87,35 +113,7 @@ def build_remedy_plan(
 ) -> List[Dict[str, Any]]:
     """Build deterministically prioritized, conflict-checked remedies from DEFECT/REMEDY verdicts."""
     candidates: List[Tuple[Tuple[int, str, str], Dict[str, Any]]] = []
-    for v in verdicts:
-        if v["status"] not in ("DEFECT", "REMEDY"):
-            continue
-        rid = str(v["rule_id"])
-        rule = rules_by_id[rid]
-        remedies_list = [r for r in (rule.get("recommendations", {}).get("remedies") or []) if r and r != "NONE"]
-        if not remedies_list:
-            continue
-        target_zone = _target_zone_from_verdict(v)
-        target_id = _target_id_from_verdict(v) or None
-        sev_rank = -SEVERITY_ORDER.get(str(v["severity"]), 1)
-        for rem_text in remedies_list:
-            rem_type = _remedy_type_for_rule(rid, rem_text)
-            if not _allowed_by_mode(rem_type, config):
-                continue
-            cross_conflict = _detect_color_conflict(rem_text, target_zone)
-            item = {
-                "remedy_type": rem_type,
-                "priority": 1,
-                "target_id": target_id,
-                "description": str(rem_text),
-                "cross_rule_conflict_flag": cross_conflict,
-                "rule_citations": [str(rule["citation"])],
-            }
-            candidates.append(((sev_rank, str(rule["domain"]), rid), item))
-
+    for verdict in verdicts:
+        candidates.extend(_candidates_for_verdict(verdict, rules_by_id[str(verdict["rule_id"])], config))
     candidates.sort(key=lambda pair: pair[0])
-    plan: List[Dict[str, Any]] = []
-    for idx, (_sort_key, item) in enumerate(candidates, 1):
-        item["priority"] = idx
-        plan.append(item)
-    return plan
+    return [{**item, "priority": idx} for idx, (_k, item) in enumerate(candidates, 1)]

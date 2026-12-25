@@ -1,6 +1,6 @@
 # VastuTool
 
-Offline, deterministic Vastu Shastra calculation engine (`319` source-cited rules across `6` texts) and Obsidian-dark interactive Floor-Plan Studio, modeled after *Jagannatha Hora*'s multi-tradition calculation transparency.
+Offline, deterministic Vastu Shastra calculation engine (`319` source-cited rules across `6` texts) and **Midnight Graphite + Champagne + Muted Teal** architectural CAD Floor-Plan Studio, modeled after *Jagannatha Hora*'s multi-tradition calculation transparency.
 
 ![VastuTool Studio](assets/screenshots/studio_1440.png)
 
@@ -13,7 +13,7 @@ Offline, deterministic Vastu Shastra calculation engine (`319` source-cited rule
 - **Explicit Multi-Tradition Resolution (`CONFLICT-001`..`031`)**: Every cross-book disagreement (e.g., `SW`/`NW`/`SSE`/`SSW`/`N` room rules, `WHITE`/`RED`/`BLUE` color precedence, `WELL` authority, `45`-Devta numbering, `6.25%` vs corner-weighted bar charts, North vs South entrance padas, `Shadvarga` vs `Navapadartha`) is an explicit `EngineConfig` toggle with zero silent overrides.
 - **Room Color & Remedy Planners**: Canonical color-family enum evaluation (`ADR-007`, isolated from RGB hex swatches) paired with prioritized zero-demolition and structural remedies plus cross-rule conflict annotations.
 - **What-If Simulator & Multi-Tradition Compare**: Non-mutating room color/fixture/orientation mutations reporting resolved vs introduced defects, plus side-by-side comparison across `2` to `5` tradition presets.
-- **Interactive CAD Floor-Plan Studio (`src/vastu_studio/`)**: Offline FastAPI + zero-CDN SVG drafting workbench with draggable plot/room vertex handles, `0.5`-unit snap-to-grid (`G`), `90°` ortho lock (`Shift`), `50`-step undo/redo (`Ctrl+Z` / `Ctrl+Y`), local blueprint image underlay, and multi-floor `.vastu.json` project envelopes.
+- **Interactive CAD Floor-Plan Studio (`src/vastu_studio/`)**: Offline FastAPI + zero-CDN SVG drafting workbench on Midnight Graphite (`#0D1117`/`#161D27`/`#202A36`), Champagne (`#C5A875`), and Muted Teal (`#79B8AD`), with `10%–16%` translucent directional wedges, neutral room fills + corner paint dots, named architectural paint swatches (`Recommended` / `Alternative` / `Incompatible`), draggable plot/room vertex handles, `0.5`-unit snap-to-grid (`G`), `90°` ortho lock (`Shift`), `50`-step undo/redo (`Ctrl+Z` / `Ctrl+Y`), local blueprint underlay, collapsible left dock, and multi-floor `.vastu.json` project envelopes.
 - **Grounded Dual-Mode AI Explainer**: Offline deterministic plain-English overview, focused `rule`/`room`/`zone`/`ayadi` breakdowns, and grounded Q&A referencing `rules/rules_registry.json` and `docs/GLOSSARY.md` by default (`0` network calls), with opt-in BYOK OpenAI-compatible LLM support and graceful offline fallback.
 
 ## System Architecture
@@ -39,7 +39,7 @@ flowchart LR
 | Cross-Book Conflicts | `31` explicit toggles (`CONFLICT-001`–`CONFLICT-031`) |
 | Architecture Decisions | `11` ADRs (`0` active blockers; `rules_registry.json` SHA-256 `e721bef74c4b6bb8d7bbca7e845d98d02cdd8c518addd9f802e43d618b87e67f`) |
 | Schema Normalization | `451` raw rule inputs → `123` canonical leaves (`96` property input + `27` engine config) + `19` derived |
-| Stress Benchmark (`50` rooms, `200` fixtures) | `25.62 ms` median (`MODERN_16ZONE_DEFAULT`) / `45.87 ms` median (`DUAL_GRID_COMPARE` + `MULTI_PROFILE_COMPARE`, all `319` rules) — budget `< 200 ms` |
+| Stress Benchmark (`50` rooms, `200` fixtures) | `24.28 ms` median (`MODERN_16ZONE_DEFAULT`) / `44.52 ms` median (`DUAL_GRID_COMPARE` + `MULTI_PROFILE_COMPARE`, all `319` rules) — budget `< 200 ms` |
 | External Network Requests | `0` (offline core & zero-CDN Studio) |
 
 ## Quickstart
@@ -99,13 +99,17 @@ Every school disagreement and unresolved textual convention is exposed in `schem
 
 ## Interface Gallery
 
-| Grounded AI Explainer | Multi-Tradition Compare |
+| Real Architectural Paint Swatches & What-If | Grounded AI Explainer |
 | :---: | :---: |
-| ![Explain Tab](assets/screenshots/explain_tab.png) | ![Compare View](assets/screenshots/compare_view.png) |
+| ![Colors & Paint Swatches](assets/screenshots/colors_swatches_1440.png) | ![Explain Tab](assets/screenshots/explain_tab.png) |
 
-| Ayadi Shadvarga (`ADR-002` / `ADR-003`) | Settings & Conflict Toggles |
+| Multi-Tradition Compare | Ayadi Shadvarga (`ADR-002` / `ADR-003`) |
 | :---: | :---: |
-| ![Ayadi View](assets/screenshots/ayadi_view.png) | ![Settings Drawer](assets/screenshots/settings_drawer.png) |
+| ![Compare View](assets/screenshots/compare_view.png) | ![Ayadi View](assets/screenshots/ayadi_view.png) |
+
+| Settings & Conflict Toggles | |
+| :---: | :---: |
+| ![Settings Drawer](assets/screenshots/settings_drawer.png) | |
 
 ## Documentation & Governance
 
@@ -122,7 +126,7 @@ Every school disagreement and unresolved textual convention is exposed in `schem
 
 ```powershell
 pytest -v
-python scripts/verify_stage12b.py
+python scripts/verify_stage13.py
 ```
 
-`scripts/verify_stage12b.py` enforces frozen `v1.1-srs-freeze` baseline integrity (`docs/`, `schemas/`, `rules/` SHA-256), `319 / 319` rule registration, core isolation, zero external static URLs, modularity caps (`<= 380` lines/Python file, `<= 60` lines/Python function, `<= 400` lines/JS file), valid README links and curated assets, valid `.github/workflows/ci.yml`, `pytest` passing with `0` failures / `0` skipped / `0` warnings, dual `< 200 ms` stress benchmarks across all `319` rules, and fresh Playwright E2E screenshots. GitHub Actions runs this exact gate on every push and pull request to `main`.
+`scripts/verify_stage13.py` enforces frozen `v1.1-srs-freeze` baseline integrity (`docs/`, `schemas/`, `rules/` SHA-256) and `v4.0-vishwakarma-canon` golden snapshot immutability (`tests/golden/`), `319 / 319` rule registration, core isolation, zero external static URLs, pinned Midnight Graphite / Champagne / Muted Teal tokens with zero colored glow shadows and zero direct `.innerHTML` outside `dom.js`, repo-wide modularity & complexity caps (`<= 340` lines/Python file, `<= 50` lines/Python function, `CC <= 10`, nesting `<= 4`, `<= 340` lines/JS file), valid README links and 6 curated assets, valid `.github/workflows/ci.yml`, `pytest` passing with `0` failures / `0` skipped / `0` warnings, dual `< 200 ms` stress benchmarks across all `319` rules, and all 9 fresh Playwright E2E screenshots. GitHub Actions runs this exact gate on every push and pull request to `main`.

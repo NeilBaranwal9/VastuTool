@@ -50,26 +50,32 @@ def _segments_intersect_proper(a: Point2D, b: Point2D, c: Point2D, d: Point2D) -
     return False
 
 
+def _pts_equal(a: Point2D, b: Point2D) -> bool:
+    return abs(a[0] - b[0]) <= EPS and abs(a[1] - b[1]) <= EPS
+
+
+def _assert_non_intersecting(cleaned: Sequence[Point2D]) -> None:
+    n = len(cleaned)
+    for i in range(n):
+        a, b = cleaned[i], cleaned[(i + 1) % n]
+        for j in range(i + 2, n):
+            if (j + 1) % n == i:
+                continue
+            if _segments_intersect_proper(a, b, cleaned[j], cleaned[(j + 1) % n]):
+                raise ValueError(f"Polygon is self-intersecting between edges {i} and {j}")
+
+
 def _ensure_simple_polygon(pts: Sequence[Point2D]) -> list[Point2D]:
     cleaned: list[Point2D] = []
     for x, y in pts:
         p = (float(x), float(y))
-        if not cleaned or (abs(p[0] - cleaned[-1][0]) > EPS or abs(p[1] - cleaned[-1][1]) > EPS):
+        if not cleaned or not _pts_equal(p, cleaned[-1]):
             cleaned.append(p)
-    if len(cleaned) >= 2 and abs(cleaned[0][0] - cleaned[-1][0]) <= EPS and abs(cleaned[0][1] - cleaned[-1][1]) <= EPS:
+    if len(cleaned) >= 2 and _pts_equal(cleaned[0], cleaned[-1]):
         cleaned.pop()
     if len(cleaned) < 3:
         raise ValueError("Polygon must have at least 3 distinct vertices")
-
-    n = len(cleaned)
-    for i in range(n):
-        a, b = cleaned[i], cleaned[(i + 1) % n]
-        for j in range(i + 1, n):
-            if j == i or (j + 1) % n == i or j == (i + 1) % n:
-                continue
-            c, d = cleaned[j], cleaned[(j + 1) % n]
-            if _segments_intersect_proper(a, b, c, d):
-                raise ValueError(f"Polygon is self-intersecting between edges {i} and {j}")
+    _assert_non_intersecting(cleaned)
     return cleaned
 
 

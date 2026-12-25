@@ -65,45 +65,23 @@ def _collect_active_conflicts(
     ]
 
 
-def _compute_summary_metrics(
-    verdicts: Sequence[Mapping[str, Any]],
-    config: Mapping[str, Any],
-) -> Dict[str, Any]:
+def _weighted_balance(verdicts: Sequence[Mapping[str, Any]], weights: Mapping[str, Any]) -> float:
+    pos = sum(float(weights.get(v["severity"], 0)) for v in verdicts if v["status"] in ("IDEAL", "ACCEPTABLE"))
+    neg = sum(float(weights.get(v["severity"], 0)) for v in verdicts if v["status"] == "DEFECT")
+    return round(pos - neg, 4)
+
+
+def _compute_summary_metrics(verdicts: Sequence[Mapping[str, Any]], config: Mapping[str, Any]) -> Dict[str, Any]:
     sev_counts = {"CRITICAL": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
-    merit = 0
-    demerit = 0
     for v in verdicts:
         sev_counts[str(v["severity"])] += 1
-        if v["status"] in ("IDEAL", "ACCEPTABLE"):
-            merit += 1
-        elif v["status"] == "DEFECT":
-            demerit += 1
-
-    if merit > demerit:
-        balance = "MERIT_EXCEEDS_DEMERIT"
-    elif merit < demerit:
-        balance = "DEMERIT_EXCEEDS_MERIT"
-    else:
-        balance = "BALANCED_TIE"
-
-    weighted_score = None
-    disclaimer = None
-    if config.get("scoring_mode") == "CONFIGURABLE_WEIGHTED":
-        weights = config["severity_weights"]
-        pos = sum(float(weights.get(v["severity"], 0)) for v in verdicts if v["status"] in ("IDEAL", "ACCEPTABLE"))
-        neg = sum(float(weights.get(v["severity"], 0)) for v in verdicts if v["status"] == "DEFECT")
-        weighted_score = round(pos - neg, 4)
-        disclaimer = "Engineering heuristic using caller-configured severity weights (ADR-001), not scriptural."
-
-    summary: Dict[str, Any] = {
-        "severity_counts": sev_counts,
-        "merit_count": merit,
-        "demerit_count": demerit,
-        "balance_verdict": balance,
-        "weighted_score": weighted_score,
-        "weighted_score_disclaimer": disclaimer,
-    }
-    return summary
+    merit = sum(1 for v in verdicts if v["status"] in ("IDEAL", "ACCEPTABLE"))
+    demerit = sum(1 for v in verdicts if v["status"] == "DEFECT")
+    balance = "MERIT_EXCEEDS_DEMERIT" if merit > demerit else ("DEMERIT_EXCEEDS_MERIT" if merit < demerit else "BALANCED_TIE")
+    use_weighted = config.get("scoring_mode") == "CONFIGURABLE_WEIGHTED"
+    weighted_score = _weighted_balance(verdicts, config["severity_weights"]) if use_weighted else None
+    disclaimer = "Engineering heuristic using caller-configured severity weights (ADR-001), not scriptural." if use_weighted else None
+    return {"severity_counts": sev_counts, "merit_count": merit, "demerit_count": demerit, "balance_verdict": balance, "weighted_score": weighted_score, "weighted_score_disclaimer": disclaimer}
 
 
 def _geometry_dict(geometry) -> Dict[str, Any]:
@@ -150,58 +128,30 @@ def _geometry_dict(geometry) -> Dict[str, Any]:
     return out
 
 
-def run_audit(
-    property_input: Dict[str, Any],
-    engine_config: Dict[str, Any] | None = None,
-    *,
-    preset: str | None = None,
-) -> Dict[str, Any]:
+def run_audit(property_input: Dict[str, Any], engine_config: Dict[str, Any] | None = None, *, preset: str | None = None) -> Dict[str, Any]:
     """Run a pure offline deterministic Vastu audit and return a validated AuditReport dict."""
     validate_property_input(property_input)
     config = resolve_config(engine_config, preset_override=preset)
     registry = load_registry()
     geometry = build_geometry_result(property_input, config)
     plot = property_input.get("plot") or {}
-    navapadartha_9 = None
-    marma_metrics = None
-    if plot.get("length") is not None and plot.get("width") is not None:
-        navapadartha_9 = compute_navapadartha(
-            float(plot["length"]), float(plot["width"]), str(plot.get("unit", "FEET")), config
-        )
-        marma_metrics = compute_marma_metrics(
-            float(plot["length"]), float(plot["width"]), str(plot.get("unit", "FEET")), config
-        )
+    has_dims = plot.get("length") is not None and plot.get("width") is not None
+    unit = str(plot.get("unit", "FEET"))
     ctx = EvaluationContext(
-        property_input=property_input,
-        config=config,
-        geometry=geometry,
-        registry=registry,
-        navapadartha_9=navapadartha_9,
-        marma_metrics=marma_metrics,
+        property_input=property_input, config=config, geometry=geometry, registry=registry,
+        navapadartha_9=compute_navapadartha(float(plot["length"]), float(plot["width"]), unit, config) if has_dims else None,
+        marma_metrics=compute_marma_metrics(float(plot["length"]), float(plot["width"]), unit, config) if has_dims else None,
     )
-    active_profs = ctx.active_profiles()
     verdicts = evaluate_all_rules(ctx)
-    ayadi_summary = (
-        build_ayadi_summary(property_input, config)
-        if "BK-01:Classical_8Dir_NiranjanBabu" in active_profs
-        else None
-    )
-    color_recs = build_room_color_recommendations(property_input, config, geometry)
-    remedy_plan = build_remedy_plan(verdicts, registry.rules_by_id, config)
-    active_conflicts = _collect_active_conflicts(verdicts, config)
-    summary = _compute_summary_metrics(verdicts, config)
-
+    ayadi_summary = build_ayadi_summary(property_input, config) if "BK-01:Classical_8Dir_NiranjanBabu" in ctx.active_profiles() else None
     report: Dict[str, Any] = {
-        "engine_version": ENGINE_VERSION,
-        "rules_registry_sha256": registry.content_sha256,
-        "active_config": config,
-        "geometry_summary": _geometry_dict(geometry),
-        "ayadi_summary": ayadi_summary,
-        "rule_verdicts": verdicts,
-        "room_color_recommendations": color_recs,
-        "remedy_plan": remedy_plan,
-        "active_conflicts": active_conflicts,
-        "summary_metrics": summary,
+        "engine_version": ENGINE_VERSION, "rules_registry_sha256": registry.content_sha256,
+        "active_config": config, "geometry_summary": _geometry_dict(geometry),
+        "ayadi_summary": ayadi_summary, "rule_verdicts": verdicts,
+        "room_color_recommendations": build_room_color_recommendations(property_input, config, geometry),
+        "remedy_plan": build_remedy_plan(verdicts, registry.rules_by_id, config),
+        "active_conflicts": _collect_active_conflicts(verdicts, config),
+        "summary_metrics": _compute_summary_metrics(verdicts, config),
     }
     validate_audit_report(report)
     return report

@@ -83,18 +83,37 @@ def _r0067(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", evidence={"pooja_corner": sf.get("pooja_corner"), "priest_facing": sf.get("priest_facing_direction")})
 
 
+def _muhurtha_calendar_ok(cal: Dict[str, Any]) -> bool:
+    checks = (
+        norm_upper(cal.get("lunar_month")) in MUHURTHA_MONTHS,
+        cal.get("is_adhika_masa") is False,
+        norm_upper(cal.get("nakshatra")) in MUHURTHA_NAKSHATRAS,
+        cal.get("tithi_number") in MUHURTHA_TITHIS,
+        norm_upper(cal.get("weekday")) in MUHURTHA_WEEKDAYS,
+    )
+    return all(checks)
+
+
+def _muhurtha_chart_ok(muh: Dict[str, Any], hh: Dict[str, Any]) -> bool:
+    checks = (
+        norm_upper(muh.get("lagna_modality")) == "FIXED",
+        norm_upper(muh.get("sun_sign_modality")) == "FIXED",
+        muh.get("malefics_in_3_6_11") is True,
+        muh.get("benefics_in_kendra_trikona") is True,
+        muh.get("eighth_house_vacant_unafflicted") is True,
+        hh.get("female_in_6th_pregnancy_month") is False,
+        hh.get("member_seriously_ill") is False,
+    )
+    return all(checks)
+
+
 def _r0068(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    cal, muh, hh = c.occ.get("calendar_context") or {}, c.occ.get("muhurtha_context") or {}, c.occ.get("household_flags") or {}
+    cal = c.occ.get("calendar_context") or {}
+    muh = c.occ.get("muhurtha_context") or {}
+    hh = c.occ.get("household_flags") or {}
     if not (cal or muh or hh):
         return c.missing_opt(rule, "occupants.calendar_context/muhurtha_context")
-    ok = (
-        norm_upper(cal.get("lunar_month")) in MUHURTHA_MONTHS and cal.get("is_adhika_masa") is False
-        and norm_upper(cal.get("nakshatra")) in MUHURTHA_NAKSHATRAS and cal.get("tithi_number") in MUHURTHA_TITHIS
-        and norm_upper(cal.get("weekday")) in MUHURTHA_WEEKDAYS and norm_upper(muh.get("lagna_modality")) == "FIXED"
-        and norm_upper(muh.get("sun_sign_modality")) == "FIXED" and muh.get("malefics_in_3_6_11") is True
-        and muh.get("benefics_in_kendra_trikona") is True and muh.get("eighth_house_vacant_unafflicted") is True
-        and hh.get("female_in_6th_pregnancy_month") is False and hh.get("member_seriously_ill") is False
-    )
+    ok = _muhurtha_calendar_ok(cal) and _muhurtha_chart_ok(muh, hh)
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", evidence={"calendar": dict(cal), "household": dict(hh)})
 
 
@@ -126,8 +145,13 @@ def _r0064(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "DEFECT" if dirty else "IDEAL", severity="CRITICAL" if dirty else "INFO", evidence={"grid_size": gsize, "brahmasthana_ratio": round(brahmasthana_ratio(gsize), 4), "dirty_or_obstructed": dirty})
 
 
+def _is_marma_fixture(fix: Dict[str, Any]) -> bool:
+    at = fix.get("attributes") or {}
+    return at.get("intersects_marma_line") is True or at.get("on_marma_point") is True
+
+
 def _r0066(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    bad = [str(f["id"]) for f in c.all_fixtures if (f.get("attributes") or {}).get("intersects_marma_line") is True or (f.get("attributes") or {}).get("on_marma_point") is True]
+    bad = [str(f["id"]) for f in c.all_fixtures if _is_marma_fixture(f)]
     obs = [str(x) for x in (c.brahma.get("obstructions") or []) if norm_upper(x) in ("NAIL", "PILLAR", "PEG", "HEAVY_OBJECT")]
     hit = bool(bad or obs)
     return c.emit(rule, "DEFECT" if hit else "ACCEPTABLE", severity="CRITICAL" if hit else "INFO", evidence={"marma_fixtures": bad, "brahmasthana_marma_obs": obs})

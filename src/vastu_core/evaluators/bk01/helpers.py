@@ -172,44 +172,57 @@ class BK01Context:
         return self.emit(rule, "NOT_APPLICABLE", severity="INFO", evidence={"absent_optional_input": key})
 
 
+def _group_by_key(items: Sequence[Mapping[str, Any]], field: str, norm_fn: Callable[[str], str]) -> Dict[str, Tuple[Mapping[str, Any], ...]]:
+    grouped: Dict[str, list[Mapping[str, Any]]] = {}
+    for item in items:
+        grouped.setdefault(norm_fn(str(item.get(field, ""))), []).append(item)
+    return {k: tuple(v) for k, v in grouped.items()}
+
+
+def _proj_map(projs: Sequence[Any], key_attr: str) -> Dict[str, Any]:
+    return {getattr(p, key_attr): p for p in projs}
+
+
 def build_bk01_context(ctx: EvaluationContext) -> BK01Context:
     """Index property_input once for fast evaluation across all 201 BK-01 rules."""
     prop = ctx.property_input
-    rooms = tuple(prop.get("rooms") or ())
-    fixtures = tuple(prop.get("fixtures") or ())
-    openings = tuple(prop.get("openings") or ())
-
-    r_by_t: Dict[str, list[Mapping[str, Any]]] = {}
-    for r in rooms:
-        r_by_t.setdefault(room_type_alias(str(r.get("type", ""))), []).append(r)
-
-    f_by_t: Dict[str, list[Mapping[str, Any]]] = {}
-    for f in fixtures:
-        f_by_t.setdefault(norm_upper(f.get("type", "")), []).append(f)
-
-    o_by_k: Dict[str, list[Mapping[str, Any]]] = {}
-    for o in openings:
-        o_by_k.setdefault(norm_upper(o.get("kind", "")), []).append(o)
-
+    rooms, fixtures, openings = tuple(prop.get("rooms") or ()), tuple(prop.get("fixtures") or ()), tuple(prop.get("openings") or ())
     return BK01Context(
-        base=ctx,
-        prop=prop,
-        plot=prop.get("plot") or {},
-        brahma=prop.get("brahmasthana") or {},
-        surr=prop.get("surroundings") or {},
-        occ=prop.get("occupants") or {},
-        config=ctx.config,
+        base=ctx, prop=prop, plot=prop.get("plot") or {}, brahma=prop.get("brahmasthana") or {},
+        surr=prop.get("surroundings") or {}, occ=prop.get("occupants") or {}, config=ctx.config,
         ayadi=build_ayadi_summary(prop, ctx.config),
-        room_proj_map={rp.room_id: rp for rp in ctx.geometry.room_projections},
-        fix_proj_map={fp.fixture_id: fp for fp in ctx.geometry.fixture_projections},
-        rooms_by_type={k: tuple(v) for k, v in r_by_t.items()},
-        fixtures_by_type={k: tuple(v) for k, v in f_by_t.items()},
-        openings_by_kind={k: tuple(v) for k, v in o_by_k.items()},
-        all_rooms=rooms,
-        all_fixtures=fixtures,
-        all_openings=openings,
+        room_proj_map=_proj_map(ctx.geometry.room_projections, "room_id"),
+        fix_proj_map=_proj_map(ctx.geometry.fixture_projections, "fixture_id"),
+        rooms_by_type=_group_by_key(rooms, "type", room_type_alias),
+        fixtures_by_type=_group_by_key(fixtures, "type", norm_upper),
+        openings_by_kind=_group_by_key(openings, "kind", norm_upper),
+        all_rooms=rooms, all_fixtures=fixtures, all_openings=openings,
         applied_remedies=tuple(prop.get("applied_remedies") or ()),
     )
+
+
+def _record_attr(ok: bool, entry: str, passed: list[str], failed: list[str]) -> None:
+    (passed if ok else failed).append(entry)
+
+
+def _check_attr_group(oid: str, attrs: Mapping[str, Any], mapping: Mapping[str, Any], pred: Callable[[Any, Any], bool], passed: list[str], failed: list[str]) -> bool:
+    hit = False
+    for k, target in mapping.items():
+        if k in attrs:
+            hit = True
+            _record_attr(pred(attrs[k], target), f"{oid}.{k}={attrs[k]}", passed, failed)
+    return hit
+
+
+def _match_in_set(val: Any, allowed: frozenset[str]) -> bool:
+    return norm_set(val).issubset(allowed) if isinstance(val, list) else norm_upper(val) in allowed
+
+
+def _eval_obj_attrs(oid: str, attrs: Mapping[str, Any], eq_map: Mapping[str, Any], in_map: Mapping[str, frozenset[str]], forb_map: Mapping[str, Any], passed: list[str], failed: list[str]) -> bool:
+    h1 = _check_attr_group(oid, attrs, eq_map, lambda v, w: v == w, passed, failed)
+    h2 = _check_attr_group(oid, attrs, in_map, _match_in_set, passed, failed)
+    h3 = _check_attr_group(oid, attrs, forb_map, lambda v, b: v != b, passed, failed)
+    return h1 or h2 or h3
 
 
 def check_sub_attrs(
@@ -219,27 +232,8 @@ def check_sub_attrs(
     forbidden_eq: Mapping[str, Any] | None = None,
 ) -> Tuple[bool, list[str], list[str]]:
     """Evaluate boolean/enum/subset attributes across a list of rooms or fixtures."""
-    matched = False
     passed: list[str] = []
     failed: list[str] = []
     eq_map = dict(expected_eq) if isinstance(expected_eq, Mapping) else {}
-    in_map = expected_in or {}
-    forb_map = forbidden_eq or {}
-    for obj in objs:
-        attrs = obj.get("attributes") or {}
-        oid = str(obj.get("id", "unknown"))
-        for k, want in eq_map.items():
-            if k in attrs:
-                matched = True
-                (passed if attrs[k] == want else failed).append(f"{oid}.{k}={attrs[k]}")
-        for k, allowed in in_map.items():
-            if k in attrs:
-                matched = True
-                val = attrs[k]
-                ok = norm_set(val).issubset(allowed) if isinstance(val, list) else norm_upper(val) in allowed
-                (passed if ok else failed).append(f"{oid}.{k}={val}")
-        for k, bad_val in forb_map.items():
-            if k in attrs:
-                matched = True
-                (failed if attrs[k] == bad_val else passed).append(f"{oid}.{k}={attrs[k]}")
-    return matched, passed, failed
+    hits = [_eval_obj_attrs(str(o.get("id", "unknown")), o.get("attributes") or {}, eq_map, expected_in or {}, forbidden_eq or {}, passed, failed) for o in objs]
+    return any(hits), passed, failed

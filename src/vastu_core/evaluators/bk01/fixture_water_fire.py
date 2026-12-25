@@ -91,6 +91,19 @@ def _r0073(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"sub_zones": subs})
 
 
+def _eval_wells(c: BK01Context, wells: list, table: Mapping, alt_table: Mapping, alt_name: str) -> tuple[list, bool, list]:
+    evals, any_def, oqs = [], False, []
+    for w in wells:
+        d = c.fix_dir8(w) or "UNKNOWN"
+        st, msg = table.get(d, ("CONDITIONAL", "Direction unspecified"))
+        alt_st, alt_msg = alt_table.get(d, ("CONDITIONAL", "Direction unspecified"))
+        any_def = any_def or (st == "DEFECT")
+        if st != alt_st:
+            oqs.append("OQ-025")
+        evals.append({"fixture_id": str(w["id"]), "direction_8": d, "status": st, "result": msg, "alternate_authority": alt_name, "alternate_status": alt_st, "alternate_result": alt_msg})
+    return evals, any_def, oqs
+
+
 def _well_authority_rule(authority: str) -> BK01Handler:
     table = WELL_BRIHAT_RESULTS if authority == "BRIHAT_SAMHITA" else WELL_MAYAMATA_RESULTS
     alt_table = WELL_MAYAMATA_RESULTS if authority == "BRIHAT_SAMHITA" else WELL_BRIHAT_RESULTS
@@ -103,31 +116,26 @@ def _well_authority_rule(authority: str) -> BK01Handler:
             return c.missing_opt(rule, "fixtures[WELL/SUMP]")
         if active != authority:
             return c.emit(rule, "NOT_APPLICABLE", severity="INFO", evidence={"active_well_authority": active, "rule_authority": authority})
-        evals, any_def, oqs = [], False, []
-        for w in wells:
-            d = c.fix_dir8(w) or "UNKNOWN"
-            st, msg = table.get(d, ("CONDITIONAL", "Direction unspecified"))
-            alt_st, alt_msg = alt_table.get(d, ("CONDITIONAL", "Direction unspecified"))
-            if st == "DEFECT":
-                any_def = True
-            if st != alt_st:
-                oqs.append("OQ-025")
-            evals.append({"fixture_id": str(w["id"]), "direction_8": d, "status": st, "result": msg, "alternate_authority": alt_name, "alternate_status": alt_st, "alternate_result": alt_msg})
+        evals, any_def, oqs = _eval_wells(c, wells, table, alt_table, alt_name)
         return c.emit(rule, "DEFECT" if any_def else "IDEAL", severity="HIGH" if any_def else "INFO", evidence={"well_authority": active, "evaluations": evals}, open_questions=oqs)
     return _fn
+
+
+def _sump_ratio_matches(at: Mapping[str, Any], pl: Any, pw: Any) -> bool:
+    if norm_upper(at.get("shape")) == "SQUARE":
+        return True
+    if not (pl and pw and at.get("length") and at.get("breadth")):
+        return False
+    sr = float(at["length"]) / float(at["breadth"])
+    return abs(sr - float(pl) / float(pw)) <= 0.05 or abs(sr - float(pw) / float(pl)) <= 0.05
 
 
 def _r0076(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
     sumps = c.fixtures("SUMP")
     at = (sumps[0].get("attributes") or {}) if sumps else {}
-    has = "shape" in at or ("length" in at and "breadth" in at)
-    if not has:
+    if "shape" not in at and not ("length" in at and "breadth" in at):
         return c.advisory(rule, False, "CONDITIONAL", {"sumps_found": len(sumps)})
-    pl, pw = c.plot.get("length"), c.plot.get("width")
-    ok = norm_upper(at.get("shape")) == "SQUARE"
-    if not ok and pl and pw and at.get("length") and at.get("breadth"):
-        sr = float(at["length"]) / float(at["breadth"])
-        ok = abs(sr - float(pl) / float(pw)) <= 0.05 or abs(sr - float(pw) / float(pl)) <= 0.05
+    ok = _sump_ratio_matches(at, c.plot.get("length"), c.plot.get("width"))
     return c.advisory(rule, True, "IDEAL" if ok else "CONDITIONAL", dict(at))
 
 
@@ -135,28 +143,35 @@ def _r0108(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     beds = [f for f in c.fixtures("BED", "COT") if (f.get("attributes") or {}).get("room_type") in ("MASTER_BEDROOM", None)]
     if not beds:
         return c.missing_opt(rule, "fixtures[BED/COT]")
-    b = beds[0]
-    at = b.get("attributes") or {}
-    ok = norm_upper(at.get("zone_in_room")) == "SW" and at.get("touches_wall") is False and norm_upper(b.get("facing_direction") or at.get("head_direction")) == "S"
-    return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"fixture_id": str(b["id"]), "zone_in_room": at.get("zone_in_room"), "head": b.get("facing_direction") or at.get("head_direction")})
+    b, at = beds[0], (beds[0].get("attributes") or {})
+    head = norm_upper(b.get("facing_direction") or at.get("head_direction"))
+    ok = norm_upper(at.get("zone_in_room")) == "SW" and at.get("touches_wall") is False and head == "S"
+    return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"fixture_id": str(b["id"]), "zone_in_room": at.get("zone_in_room"), "head": head})
+
+
+def _safe_ok(s: Mapping[str, Any]) -> bool:
+    at = s.get("attributes") or {}
+    return norm_upper(at.get("zone_in_room")) == "SW" and norm_upper(s.get("facing_direction") or at.get("facing_open_direction")) == "N"
 
 
 def _r0109(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     safes, wards = c.fixtures("SAFE", "CASH_SAFE"), c.fixtures("WARDROBE", "CUPBOARD")
     if not safes and not wards:
         return c.missing_opt(rule, "fixtures[SAFE/WARDROBE]")
-    s_ok = all(norm_upper((s.get("attributes") or {}).get("zone_in_room")) == "SW" and norm_upper(s.get("facing_direction") or (s.get("attributes") or {}).get("facing_open_direction")) == "N" for s in safes)
-    w_ok = all(norm_upper((w.get("attributes") or {}).get("zone_in_room")) == "NW" for w in wards)
+    s_ok, w_ok = all(_safe_ok(s) for s in safes), all(norm_upper((w.get("attributes") or {}).get("zone_in_room")) == "NW" for w in wards)
     return c.emit(rule, "IDEAL" if (s_ok and w_ok) else "DEFECT", severity="INFO" if (s_ok and w_ok) else "MEDIUM", evidence={"safe_ok": s_ok, "wardrobe_ok": w_ok})
+
+
+def _zones_in(items: list[Mapping[str, Any]], allowed: tuple[str, ...]) -> bool:
+    return all(norm_upper((it.get("attributes") or {}).get("zone_in_room")) in allowed for it in items)
 
 
 def _r0111(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     dress = c.fixtures("DRESSING_TABLE")
-    baths = [r for r in c.rooms("TOILET") if (r.get("attributes") or {}).get("attached_to_master") or (r.get("attributes") or {}).get("zone_in_room")]
+    baths = [r for r in c.rooms("TOILET") if any(k in (r.get("attributes") or {}) for k in ("attached_to_master", "zone_in_room"))]
     if not dress and not baths:
         return c.missing_opt(rule, "DRESSING_TABLE / attached_toilet")
-    d_ok = all(norm_upper((d.get("attributes") or {}).get("zone_in_room")) in ("E", "N") for d in dress)
-    t_ok = all(norm_upper((t.get("attributes") or {}).get("zone_in_room")) in ("NW", "SE") for t in baths)
+    d_ok, t_ok = _zones_in(dress, ("E", "N")), _zones_in(baths, ("NW", "SE"))
     return c.emit(rule, "IDEAL" if (d_ok and t_ok) else "CONDITIONAL", severity="INFO", evidence={"dressing_ok": d_ok, "attached_toilet_ok": t_ok})
 
 
@@ -203,14 +218,15 @@ def _r0145(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     at = stairs[0].get("attributes") or {}
     if not at:
         return c.missing_opt(rule, "staircase.attributes")
-    ok = (
-        norm_upper(at.get("rotation_direction")) == "CLOCKWISE"
-        and norm_upper(at.get("start_direction")) in ("N", "E")
-        and norm_upper(at.get("end_direction")) in ("S", "W")
-        and at.get("internal_opposite_entrance") is False
-        and at.get("external_crosses_main_door") is False
-        and at.get("under_space_occupied") is False
+    checks = (
+        norm_upper(at.get("rotation_direction")) == "CLOCKWISE",
+        norm_upper(at.get("start_direction")) in ("N", "E"),
+        norm_upper(at.get("end_direction")) in ("S", "W"),
+        at.get("internal_opposite_entrance") is False,
+        at.get("external_crosses_main_door") is False,
+        at.get("under_space_occupied") is False,
     )
+    ok = all(checks)
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "HIGH", evidence=dict(at))
 
 
@@ -253,8 +269,7 @@ def _r0170(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
 
 
 def _r0196(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    wet = c.rooms("BATH", "TOILET")
-    checked = [r for r in wet if "has_window" in (r.get("attributes") or {}) or "has_ventilator" in (r.get("attributes") or {})]
+    checked = [r for r in c.rooms("BATH", "TOILET") if any(k in (r.get("attributes") or {}) for k in ("has_window", "has_ventilator"))]
     if not checked:
         return c.missing_opt(rule, "rooms[BATH/TOILET].attributes.has_window/has_ventilator")
     ok = all((r["attributes"].get("has_window") is False and r["attributes"].get("has_ventilator") is True) for r in checked)

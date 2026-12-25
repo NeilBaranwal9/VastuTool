@@ -12,9 +12,18 @@ from .tables_bk01 import (
 )
 
 
+def _mahadwara_status(evals: list[Dict[str, Any]]) -> str:
+    if any(e["verdict"] == "DEFECT" for e in evals):
+        return "DEFECT"
+    return "IDEAL" if all(e["exalted"] for e in evals) else "CONDITIONAL"
+
+
 def _mahadwara_wall_rule(side: str) -> BK01Handler:
     def _fn(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
-        doors = [o for o in c.all_openings if norm_upper(o.get("wall_side")) == side and o.get("wall_division_9") is not None]
+        doors = [
+            o for o in c.all_openings
+            if norm_upper(o.get("wall_side")) == side and o.get("wall_division_9") is not None
+        ]
         if not doors:
             return c.advisory(rule, False, "CONDITIONAL", {"wall_side": side, "doors_found": 0})
         order = str(c.config.get("mahadwara_counting_order", "CLOCKWISE_PERIMETER"))
@@ -26,9 +35,10 @@ def _mahadwara_wall_rule(side: str) -> BK01Handler:
             )
             for d in doors
         ]
-        st = "DEFECT" if any(e["verdict"] == "DEFECT" for e in evals) else ("IDEAL" if all(e["exalted"] for e in evals) else "CONDITIONAL")
+        st = _mahadwara_status(evals)
         oqs = [e["internal_conflict"] for e in evals if e["internal_conflict"]]
-        return c.advisory(rule, True, st, {"wall_side": side, "divisions": evals}, severity="HIGH" if st == "DEFECT" else "INFO", oq_ids=oqs)
+        sev = "HIGH" if st == "DEFECT" else "INFO"
+        return c.advisory(rule, True, st, {"wall_side": side, "divisions": evals}, severity=sev, oq_ids=oqs)
     return _fn
 
 
@@ -55,17 +65,29 @@ def _r0099(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
     return c.advisory(rule, has, "IDEAL" if ok else "CONDITIONAL", {"doors_all_four_sides_in_4th_zone": ok})
 
 
+def _door_area(op: Dict[str, Any]) -> float | None:
+    w, h = op.get("width"), op.get("height")
+    return float(w) * float(h) if (w and h) else None
+
+
+def _is_other_door(op: Dict[str, Any]) -> bool:
+    return norm_upper(op.get("kind")) in ("DOOR", "EXIT_DOOR") and not op.get("is_main_entrance")
+
+
+def _missing_door_key(c: BK01Context, m_area: float | None) -> str:
+    if m_area is None or not any(_is_other_door(o) for o in c.all_openings):
+        return "openings[main_door + other doors].width/height"
+    return "other_doors.width/height"
+
+
 def _r0100(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     md = c.main_doors()
-    others = [o for o in c.all_openings if norm_upper(o.get("kind")) in ("DOOR", "EXIT_DOOR") and not o.get("is_main_entrance")]
-    if not md or not others or not (md[0].get("width") and md[0].get("height")):
-        return c.missing_opt(rule, "openings[main_door + other doors].width/height")
-    m_area = float(md[0]["width"]) * float(md[0]["height"])
-    o_areas = [float(o["width"]) * float(o["height"]) for o in others if o.get("width") and o.get("height")]
-    if not o_areas:
-        return c.missing_opt(rule, "other_doors.width/height")
-    ok = m_area >= max(o_areas)
-    return c.emit(rule, "IDEAL" if ok else "CONDITIONAL", severity="INFO", evidence={"main_area": round(m_area, 3), "max_other_area": round(max(o_areas), 3)})
+    m_area = _door_area(md[0]) if md else None
+    o_areas = [a for o in c.all_openings if _is_other_door(o) and (a := _door_area(o)) is not None]
+    if m_area is None or not o_areas:
+        return c.missing_opt(rule, _missing_door_key(c, m_area))
+    max_other = max(o_areas)
+    return c.emit(rule, "IDEAL" if m_area >= max_other else "CONDITIONAL", severity="INFO", evidence={"main_area": round(m_area, 3), "max_other_area": round(max_other, 3)})
 
 
 def _r0102(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
@@ -142,14 +164,23 @@ def _r0150(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if GATE_SUBZONE_IDEAL_BY_FACING.get(fd) == gs else "CONDITIONAL", severity="INFO", evidence={"gate_sub_zone": gs, "facing_direction": fd})
 
 
+def _classify_door_subzones(subs: list[str]) -> str:
+    if any(s in SUBZONE_FORBIDDEN for s in subs):
+        return "DEFECT"
+    if all(s in ("E_OF_NE", "N_OF_NE") for s in subs):
+        return "IDEAL"
+    return "ACCEPTABLE" if all(s in SUBZONE_FAV_MAIN for s in subs) else "CONDITIONAL"
+
+
 def _r0153(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    subs = [norm_upper((r.get("attributes") or {}).get("door_sub_zone")) for r in c.all_rooms if (r.get("attributes") or {}).get("door_sub_zone")]
+    subs = [
+        norm_upper(sz) for r in c.all_rooms
+        if (sz := (r.get("attributes") or {}).get("door_sub_zone"))
+    ]
     if not subs:
         return c.missing_opt(rule, "rooms[].attributes.door_sub_zone")
-    if any(s in SUBZONE_FORBIDDEN for s in subs):
-        return c.emit(rule, "DEFECT", severity="HIGH", evidence={"door_sub_zones": subs})
-    st = "IDEAL" if all(s in ("E_OF_NE", "N_OF_NE") for s in subs) else ("ACCEPTABLE" if all(s in SUBZONE_FAV_MAIN for s in subs) else "CONDITIONAL")
-    return c.emit(rule, st, severity="INFO", evidence={"door_sub_zones": subs})
+    st = _classify_door_subzones(subs)
+    return c.emit(rule, st, severity="HIGH" if st == "DEFECT" else "INFO", evidence={"door_sub_zones": subs})
 
 
 def _r0174(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
@@ -180,22 +211,34 @@ def _r0177(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "LOW", evidence={"swing_direction": sw})
 
 
-def _r0183(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
+_VERANDAH_CHECKS = {
+    "SARVATOBHADRA": lambda s: s == {"N", "E", "S", "W"},
+    "NANDYAVARTA": lambda s: s == {"N", "E", "S"},
+    "VARDHAMANA": lambda s: "S" not in s,
+    "SWASTIKA": lambda s: s == {"E"},
+    "RUCHAKA": lambda s: "N" not in s,
+}
+
+
+def _eval_verandah(c: BK01Context, rule: Dict[str, Any], allowed: tuple[str, ...]) -> Dict[str, Any]:
     vt = norm_upper((c.plot.get("building_envelope") or {}).get("verandah_typology"))
-    if vt not in ("SARVATOBHADRA", "NANDYAVARTA", "VARDHAMANA"):
+    if vt not in allowed:
         return c.missing_opt(rule, "plot.building_envelope.verandah_typology")
-    sides = {norm_upper(o.get("wall_side")) for o in c.all_openings if norm_upper(o.get("kind")) in ("DOOR", "MAIN_DOOR", "EXIT_DOOR") and o.get("wall_side")}
-    ok = (vt == "SARVATOBHADRA" and sides == {"N", "E", "S", "W"}) or (vt == "NANDYAVARTA" and sides == {"N", "E", "S"}) or (vt == "VARDHAMANA" and "S" not in sides)
+    sides = {
+        norm_upper(o.get("wall_side"))
+        for o in c.all_openings
+        if norm_upper(o.get("kind")) in ("DOOR", "MAIN_DOOR", "EXIT_DOOR") and o.get("wall_side")
+    }
+    ok = _VERANDAH_CHECKS[vt](sides)
     return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", evidence={"typology": vt, "door_sides": sorted(sides)})
+
+
+def _r0183(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
+    return _eval_verandah(c, rule, ("SARVATOBHADRA", "NANDYAVARTA", "VARDHAMANA"))
 
 
 def _r0184(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any]:
-    vt = norm_upper((c.plot.get("building_envelope") or {}).get("verandah_typology"))
-    if vt not in ("SWASTIKA", "RUCHAKA"):
-        return c.missing_opt(rule, "plot.building_envelope.verandah_typology")
-    sides = {norm_upper(o.get("wall_side")) for o in c.all_openings if norm_upper(o.get("kind")) in ("DOOR", "MAIN_DOOR", "EXIT_DOOR") and o.get("wall_side")}
-    ok = (vt == "SWASTIKA" and sides == {"E"}) or (vt == "RUCHAKA" and "N" not in sides)
-    return c.emit(rule, "IDEAL" if ok else "DEFECT", severity="INFO" if ok else "MEDIUM", evidence={"typology": vt, "door_sides": sorted(sides)})
+    return _eval_verandah(c, rule, ("SWASTIKA", "RUCHAKA"))
 
 
 def _r0186(c: BK01Context, rule: Dict[str, Any]) -> Dict[str, Any] | None:
